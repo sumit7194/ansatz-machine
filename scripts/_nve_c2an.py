@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """C2-AN item 1 (data/nve/route1_check/C2_AN_REGISTRATION.md): the circle-picture LOOP CHAIN on real k, spin 3/5
-(and 4/5, addendum C2-AN-3: R0 = 1.3382, same links, square, cells and controls).
-Certifies that route (i)'s words (M0 = the 96-gon |z| = R0 = 1.35 at 3/5, 1.3382 at 4/5; M1 = the per-k_c capsule lasso) define ONE
+(and 4/5, addendum C2-AN-3: R0 = 1.3382; 3/10, addendum C2-AN-4: R0 = 1.1492, K3 at 4.27; same links, square, cells).
+Certifies that route (i)'s words (M0 = the 96-gon |z| = R0 = 1.35 at 3/5, 1.3382 at 4/5, 1.1492 at 3/10; M1 = the per-k_c capsule lasso) define ONE
 real-analytic family on J = [2.895, 4.005]; it certifies NO monodromy value.
 For each link i (k_c = 59/20 + i/10, i = 0..10; J_i = [k_c - 0.055, k_c + 0.055]) and each real k-cell (width 0.01,
 halved on failure down to MAXLEV levels):
@@ -28,6 +28,7 @@ Controls (registration): K1 (a lasso vertex moved onto p+), K1c (the circle of r
 swapped for its complex conjugate on the gluing): each must refuse.
     NVE_SPIN=3/5 R1_R0=1.35 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
     NVE_SPIN=4/5 R1_R0=1.3382 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
+    NVE_SPIN=3/10 R1_R0=1.1492 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
 """
 import json
 import os
@@ -41,9 +42,11 @@ import _nve_v7_c0 as V7                        # noqa: E402
 from flint import acb, arb, ctx                # noqa: E402
 
 ctx.prec = 256
-# per-spin constants, each registered before its run (3/5: C2_AN_REGISTRATION.md; 4/5: addendum C2-AN-3)
-SPINS = {"3/5": dict(R0S="1.35", tag="3_5", ctl=""),
-         "4/5": dict(R0S="1.3382", tag="4_5", ctl="_4_5")}
+# per-spin constants, each registered before its run (3/5: C2_AN_REGISTRATION.md; 4/5: addendum C2-AN-3;
+# 3/10: addendum C2-AN-4). k3 = K3's k, beyond the spin's k_cross and below 30/7.
+SPINS = {"3/5": dict(R0S="1.35", tag="3_5", ctl="", k3="4.2"),
+         "4/5": dict(R0S="1.3382", tag="4_5", ctl="_4_5", k3="4.2"),
+         "3/10": dict(R0S="1.1492", tag="3_10", ctl="_3_10", k3="4.27")}
 assert V.SPIN in SPINS, f"spin {V.SPIN} has no registered C2-AN constants"
 SP = SPINS[V.SPIN]
 assert os.environ.get("R1_R0", "1.35") == SP["R0S"], "R1_R0 must be the spin's registered circle radius"
@@ -561,9 +564,9 @@ def control(name):
         ok, recs = certify_cells(kc + OV0, kc + OV1, glue_job(las[k], Lb), "K2")
         expected = "gluing"
     elif name == "K3":                             # past k_cross: B's outer zeros leave the circle (addendum C2-AN-1)
-        c = arb(arb("4.2").mid())
+        c = arb(arb(SP["k3"]).mid())
         ok, where = closed_lift_circle(KModel(c, arb("0.005")))
-        recs = [dict(k=4.2, ok=ok, where=where)]
+        recs = [dict(k=float(SP["k3"]), ok=ok, where=where)]
         expected = "closed lift"
     else:
         raise SystemExit(f"unknown control {name}")

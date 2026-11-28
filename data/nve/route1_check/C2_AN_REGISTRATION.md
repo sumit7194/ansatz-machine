@@ -137,3 +137,39 @@ Five minors, all fixed above:
 - the docstring names both radii.
 
 The reader also noted that at 4/5 K1c's segment R0 → 0.8i passes about 0.07 from B's upper zero, so the walk may refuse there first. That is the same named guard.
+
+## Addendum C2-AN-4 (2026-11-29; committed before any registered 3/10 run): item 1 at spin 3/10, on the Air
+**The Bridge's ruling:** GO for 3/10 on the freed Air core, with K3 registered per spin, then a non-author read of the small code change, then the run.
+
+**What is the same as 4/5 (addendum C2-AN-3):** E = 4/5; the 11 links; J = [2.895, 4.005]; the cells, overlaps and MAXLEV; S = 2 ± 1.15(1 + i) and its whole-square certificate; checks (a)–(d) and (f); K1, K1c and K2 with their named guards; the reading of the run and of the controls; the Air directory, guard, runner pattern and memory check.
+
+**The 3/10 constants:**
+- **Spin 3/10, a = 3/10. Circle R0 = 1.1492,** route (i)'s 3/10 circle (`prod_3_10.sh`, R1_R0).
+- **The lassos:** `route1_floats_an_3_10.json`, 11 entries from the committed rule, `NVE_SPIN=3/10 R1_R0=1.1492 R1_FLOATS=route1_floats_an_3_10.json _nve_route1_floats.py <links>`, on the Mac (Python 3.14.5, mpmath 1.3.0). All 11 have geometry ok and 53 vertices.
+  - Cross-check, recorded and not gated: the 59/20 entry's lasso and points equal route (i)'s 3/10 production entry (`air_prod_3_10/…/route1_floats_prod_3_10.json`). Route (i) at 3/10 certified [1/320, 3] (PROD_3_10_RESULT.md), so [2.9, 3] anchors the chain with the same words.
+- **ρ at 3/10:** ρ(k) ≤ 0.3 · 1.2257^{1/2} ≈ 0.332 < 0.85 on J. So S ⊂ Ω_k, as at 3/5, and the union argument of C2-AN-3 holds but is not needed.
+- **K1c** plants ia = 0.3i. The read notes that its segment passes about 0.08 from B's inner zero, so the walk may refuse there first; that is the same named guard. **K3 is now per spin:** k3 = 4.27 at 3/10. 3/10's k_cross is 4.23, so 4.2 would not refuse. 4.27 is below 30/7 even with the cell's ±0.005. At 3/5 and 4/5, k3 stays 4.2.
+- **Outputs:** `c2/c2an_chain_3_10.json` and `c2/c2an_control_{K1,K1c,K2,K3}_3_10.json`.
+
+**The code change** (`scripts/_nve_c2an.py`, committed with this addendum):
+- a 3/10 row in SPINS, and a k3 field in every row;
+- K3 reads its k from k3. For 3/5 and 4/5 the value is "4.2", so K3's ball and its record (k = 4.2) are as before;
+- the docstring names the new row.
+
+**Development (recorded, not gated):**
+- **(f) at 3/10:** holds at 2.9, 3.5, 4.0, 4.005, 4.1, 4.2 and 4.22; refuses at 4.24 (|w| ≤ 18.8), 4.25 and 4.27 (|w| ≤ 75.0). So k_cross ∈ (4.22, 4.24), matching the algebra's 4.23. The margin above J is about 0.22.
+- **The square,** in floats over J: S is at least 0.68 from every singular point of c0″. Every lasso vertex is within 0.851 of the centre (sup norm; the farthest vertex is R0 itself), against the 1.10 limit.
+- **Loop clearances** from r+ and p+, in floats: **this is 3/10's risk.** r+ and p+ close up as k rises: p+ is at 1.970 + 0.173i at 59/20 and 1.958 + 0.088i at 79/20. So the lasso's clearance at the link centre (floats entry) is 0.069 at 59/20, 0.055 at 69/20 and **0.035 at 79/20**. By the same measure 3/5's smallest is 0.084, so 3/10's is about 0.42 of it. The in-cell minimum will be lower still: at 3/5 the cells went from 0.084 down to 0.070, and at 4/5 from 0.138 down to 0.119. The circle is at 0.81 or more.
+- **Development cells at the tight end:** a link cell of 59/20 at k = 2.9, a link cell of 79/20 at k = 4.0, and the gluing 77/20 → 79/20 at k = 3.9 all pass at level 0. They take 3.8 s, 4.0 s and 0.6 s, with a 27 MB peak.
+
+**Predictions:**
+- (a)–(c) and (f) pass for all 11 links: 75%. The lasso clearance at the top links is the risk.
+- (d) passes for all 10 overlaps: 85%.
+- K1, K1c, K2 and K3 each refuse through the named guard: 90%.
+- Within the 3 h bar: 90%. Point estimate 10–20 min on one Air core.
+- The guard never pauses: 90%.
+- **If a top link fails:** the chain stops there, by the registration's reading. The piece below it still carries route (i)'s anchor. The rest is a ruling (redraw that lasso), with no retry.
+
+**Non-author read** (an independent Opus reader, before commit): no MAJOR.
+- It confirmed: K3 is unchanged at 3/5 and 4/5; 4.27 is legal (the ball [4.265, 4.275] is below 30/7; α > 0); K3 refuses (|w| ≈ 75 against 14.66); R0 matches exactly; points[2] is p+; the square margin holds; the 59/20 cross-check holds.
+- Two minors, both fixed above: the clearance comparison now uses one measure (0.084 at 3/5), and ρ at 3/10 is stated.
