@@ -173,3 +173,49 @@ The reader also noted that at 4/5 K1c's segment R0 → 0.8i passes about 0.07 fr
 **Non-author read** (an independent Opus reader, before commit): no MAJOR.
 - It confirmed: K3 is unchanged at 3/5 and 4/5; 4.27 is legal (the ball [4.265, 4.275] is below 30/7; α > 0); K3 refuses (|w| ≈ 75 against 14.66); R0 matches exactly; points[2] is p+; the square margin holds; the 59/20 cross-check holds.
 - Two minors, both fixed above: the clearance comparison now uses one measure (0.084 at 3/5), and ρ at 3/10 is stated.
+
+## Addendum C2-AN-5 (2026-11-29; committed before any registered 9/10 run): item 1 at spin 9/10, extended down to 1.895, on the Air
+**The Bridge's ruling:** option (a), and GO now on the free Air core. The chain runs over **J = [1.895, 4.005]**, so that it overlaps route (i)'s 9/10 target [ε_a, 2]. One analytic chain then covers BOTH 9/10 gaps, [2, 3] and [3, 4]. This addendum is committed first.
+- **Stated in advance, as the Bridge asked:** checks (f) and (a)–(c) must hold down to k = 1.895 at 9/10, and K3 is at 4.2 (9/10's k_cross is 4.05).
+- **The result is recorded as "CHAIN CERTIFIED, anchor pending"** until the 9/10 production certifies [1.9, 2]. It is running and at k = 1.6 as this is written.
+- If the production fails to certify [1.9, 2], the chain still stands but needs another anchor (one rigorous point value in J). That goes back to the Bridge.
+- If the chain breaks, each piece needs its own anchor (design note v3, point 3).
+
+**What is the same as C2-AN-3/4:** E = 4/5; link half-width 0.055; 0.01-cells refined to MAXLEV 3; the overlaps; the square S and its whole-square certificate; checks (a)–(d) and (f); the controls and named guards; the reading of the run; the Air directory, guard, runner pattern and memory check.
+
+**The 9/10 constants:**
+- **Spin 9/10, a = 9/10. Circle R0 = 1.2639,** route (i)'s 9/10 circle (`prod_9_10.sh`, R1_R0).
+- **21 links, k_c = 39/20 + i/10 for i = 0..20** (39/20, 41/20, …, 79/20), so J = [39/20 − 0.055, 79/20 + 0.055] = [1.895, 4.005].
+- **The lassos:** `route1_floats_an_9_10.json`, 21 entries from the committed rule, `NVE_SPIN=9/10 R1_R0=1.2639 R1_FLOATS=route1_floats_an_9_10.json _nve_route1_floats.py <links>`, on the Mac (Python 3.14.5, mpmath 1.3.0). All 21 have geometry ok and 53 vertices.
+  - Cross-check, recorded at result time and not gated: the 39/20 entry against the 9/10 production's own 39/20 entry, which does not exist yet (the production makes it when it reaches [1.9, 2]). Link 0's words should then be route (i)'s words on the anchor.
+- **K1, K1c, K2:** the same links as before (69/20, 67/20 → 69/20), which are links 15 and 14 here. K1c plants ia = 0.9i. **K3 at 4.2.**
+- **Outputs:** `c2/c2an_chain_9_10.json` and `c2/c2an_control_{K1,K1c,K2,K3}_9_10.json`.
+
+**The code change** (`scripts/_nve_c2an.py`, committed with this addendum):
+- a 9/10 row in SPINS, with its own `links` list, written in lowest terms ("9/4", "11/4", "13/4", "15/4") so that it equals the floats file's keys, in order;
+- LINKS is read as `SP.get("links", <the 11-link list>)`, so 3/5, 4/5 and 3/10 are unchanged. Checked by import: 11 links 59/20 … 79/20 for each of them, and 21 links 39/20 … 79/20 for 9/10.
+
+**Development (recorded, not gated):**
+- **(f) at 9/10:** holds at 1.9, 2.0, 2.5, 2.9, 3.5, 4.0, 4.005, 4.03 and 4.04; refuses at 4.06 (|w| ≤ 2.28), 4.1 and 4.2 (|w| ≤ 8.87). So k_cross ∈ (4.04, 4.06), matching the algebra's 4.05. The margin above J is about 0.035, the smallest of the four spins.
+- **ρ at 9/10:** about 0.99 in floats, beyond S's nearest point at 0.85. So S ⊄ Ω_k, as at 4/5, and Γ_k is the union. The union argument needs only ρ(k) < R0, which (f) certifies per cell.
+- **The square,** in floats over J: S is at least 0.33 from every singular point of c0″. Every lasso vertex is within 0.909 of the centre (sup norm), against the 1.10 limit.
+- **Loop clearances,** in floats at the link centres: the lasso is at 0.150 from r+ and p+ at every link; the circle is at 0.242 or more (0.242 at 79/20).
+- **Development cells:**
+  - a link cell of 39/20 at k = 1.9 and at 2.0, and the gluing 39/20 → 41/20 at 2.0, all pass at level 0 (6.1 s, 6.0 s, 2.4 s; 29 MB peak);
+  - **the circle at the top needs refinement.** At level 0 (h = 0.005) the circle check passes at 3.5, 3.8 and 3.9, but fails at 3.95, 3.97, 3.99 and 4.0, on edges 85–92, near the polygon's end.
+- **The diagnosis: this is not a singular point.** At the failing point (1.003 − 0.769i, k = 4.0), G1 ≈ 0.2 + 0.45i and G2 ≈ −0.07 + 0.21i at a point k, far from 0. At h = 0.005, the k-Taylor remainder widens c0 there to about ±0.34 ± 0.44i. The remainder is Q·|dk|²/2, with Q growing with the squared path length from R0 times sup |c0_kk″|. At 9/10, B's zeros (|z| ≈ 0.87–0.90 for k in [3.95, 4.0], in floats; at 4.005 they are at 0.83 and 0.99) sit only 0.27–0.40 inside the circle, so sup |c0_kk″| is large, and the path is longest at the circle's last edges.
+- **The registered refinement should handle it.** With h = 0.0025 the circle passes at k = 4.0. Centred at 4.004375 it fails at h = 0.0025 and passes at h = 0.00125 and 0.000625. Only the last is a registered cell: level 3, 4.004375 ± 0.000625. The registered level-1 and level-2 cells are 4.0025 ± 0.0025 and 4.00375 ± 0.00125, which are different balls. So this is evidence for the refinement, not a test of the registered cells. The cells at k ≥ 3.905 all belong to link 79/20, so the refinement is expected in link 79/20 only, with no new mechanism.
+
+**Predictions:**
+- (a)–(c) and (f) pass for all 21 links, with refinement allowed: 75%. The top cells (k ≳ 3.95) are the risk, and a cell that still fails at level 3 stops the chain.
+- Every refinement is in link 79/20 (k ≥ 3.895), and none below: 80%.
+- (d) passes for all 20 overlaps: 85%.
+- K1, K1c, K2 and K3 refuse through the named guard: 90%.
+- Within the 3 h bar: 90%. Point estimate 25–45 min on one Air core: 231 link cells, 20 gluing cells and the refinements.
+- The guard never pauses: 90%.
+- **If the chain stops at a top link:** the piece below it, [1.895, about 3.9], still carries the anchor. The top becomes a ruling (smaller cells or a different circle radius), with no retry.
+
+**Non-author read** (an independent Opus reader, before commit): no MAJOR.
+- It confirmed: the older spins are unchanged; the 21 link keys equal the floats keys in order; nothing assumes 11 links; R0 matches; certify_cells refines to MAXLEV 3 and stops only there; the diagnosis is consistent with `compose` (halving h cuts the Q·d2 term fourfold, and z-subdivision cannot); K3 at 4.2 is legal and beyond k_cross ≈ 4.048.
+- One link-key mismatch ("65/20" against the file's "13/4") was found by the author during the read and fixed before commit.
+- Minors fixed above: the development cells are not the registered refinement cells; B's zero distances corrected; the refinement is expected in link 79/20 only; the script's docstring and the K1/K2 comments updated.

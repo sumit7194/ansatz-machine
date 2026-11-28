@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """C2-AN item 1 (data/nve/route1_check/C2_AN_REGISTRATION.md): the circle-picture LOOP CHAIN on real k, spin 3/5
-(and 4/5, addendum C2-AN-3: R0 = 1.3382; 3/10, addendum C2-AN-4: R0 = 1.1492, K3 at 4.27; same links, square, cells).
+(and 4/5, addendum C2-AN-3: R0 = 1.3382; 3/10, addendum C2-AN-4: R0 = 1.1492, K3 at 4.27; same links, square, cells;
+9/10, addendum C2-AN-5: R0 = 1.2639, 21 links 39/20 ... 79/20, so J = [1.895, 4.005]; the links and J below are 3/5's).
 Certifies that route (i)'s words (M0 = the 96-gon |z| = R0 = 1.35 at 3/5, 1.3382 at 4/5, 1.1492 at 3/10; M1 = the per-k_c capsule lasso) define ONE
 real-analytic family on J = [2.895, 4.005]; it certifies NO monodromy value.
 For each link i (k_c = 59/20 + i/10, i = 0..10; J_i = [k_c - 0.055, k_c + 0.055]) and each real k-cell (width 0.01,
@@ -29,6 +30,7 @@ swapped for its complex conjugate on the gluing): each must refuse.
     NVE_SPIN=3/5 R1_R0=1.35 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
     NVE_SPIN=4/5 R1_R0=1.3382 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
     NVE_SPIN=3/10 R1_R0=1.1492 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
+    NVE_SPIN=9/10 R1_R0=1.2639 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
 """
 import json
 import os
@@ -46,7 +48,12 @@ ctx.prec = 256
 # 3/10: addendum C2-AN-4). k3 = K3's k, beyond the spin's k_cross and below 30/7.
 SPINS = {"3/5": dict(R0S="1.35", tag="3_5", ctl="", k3="4.2"),
          "4/5": dict(R0S="1.3382", tag="4_5", ctl="_4_5", k3="4.2"),
-         "3/10": dict(R0S="1.1492", tag="3_10", ctl="_3_10", k3="4.27")}
+         "3/10": dict(R0S="1.1492", tag="3_10", ctl="_3_10", k3="4.27"),
+         # 9/10 (addendum C2-AN-5): the chain extends down to overlap route (i)'s certified [1.9, 2] at 9/10
+         "9/10": dict(R0S="1.2639", tag="9_10", ctl="_9_10", k3="4.2",
+                      links=["39/20", "41/20", "43/20", "9/4", "47/20", "49/20", "51/20", "53/20", "11/4", "57/20",
+                             "59/20", "61/20", "63/20", "13/4", "67/20", "69/20", "71/20", "73/20", "15/4", "77/20",
+                             "79/20"])}
 assert V.SPIN in SPINS, f"spin {V.SPIN} has no registered C2-AN constants"
 SP = SPINS[V.SPIN]
 assert os.environ.get("R1_R0", "1.35") == SP["R0S"], "R1_R0 must be the spin's registered circle radius"
@@ -54,7 +61,7 @@ A, E2 = V.A, V.E2
 ROOT = os.path.dirname(HERE)
 OUTD = os.path.join(ROOT, "data", "nve", "route1_check", "c2")
 FLOATS = os.path.join(ROOT, "data", "nve", "eps", f"route1_floats_an_{SP['tag']}.json")
-LINKS = ["59/20", "61/20", "63/20", "13/4", "67/20", "69/20", "71/20", "73/20", "15/4", "77/20", "79/20"]
+LINKS = SP.get("links", ["59/20", "61/20", "63/20", "13/4", "67/20", "69/20", "71/20", "73/20", "15/4", "77/20", "79/20"])
 HALFJ, CELLW, OV0, OV1 = arb("0.055"), arb("0.01"), arb("0.045"), arb("0.055")
 SQ_C, SQ_R = 2.0, 1.15
 MAXLEV = 3
@@ -540,7 +547,7 @@ def run():
 
 def control(name):
     refs, las = load()
-    k, kn = "69/20", "71/20"                       # link 5 and its successor (registration: links 4, 5 -> 67/20, 69/20)
+    k, kn = "69/20", "71/20"                       # link 5 and its successor (links 15, 16 at 9/10); K2 uses 67/20 -> 69/20
     if name == "K1":                               # a G2 zero (p+ of the floats entry) placed ON the lasso
         L = list(las[k])
         p = refs[k]["points"][2]
