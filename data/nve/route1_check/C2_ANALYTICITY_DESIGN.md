@@ -1,4 +1,6 @@
 # Region A by analyticity in k: a design note, v3 (the Bridge's ruling (C); text only, nothing runs)
+> **Superseded for the argument by `MRS_SECTION.md` §5f v-final (2026-11-29),** which applies the two final hostile reads' fixes. In particular, this note's remark that S ∩ Ω_k is S itself on J holds only at 3/5 and 3/10. §5f replaces it with a spin-general connectedness argument. Γ_k is now (Ω_k ∪ S) minus {G1 = 0 or G2 = 0}, with S open. This note is kept as the design record.
+
 **Office ansatz-machine. v1 2026-11-29 (6dd2482). v3 2026-11-29: the re-reads of v2 (Opus: 6 resolved, 3 partly, 1 dropped, nothing new MAJOR; Neon: 7 resolved, 3 partly; both: the 3-DoF scoping is correct) gave ten more fixes, tagged [v3, point n]; item 1 is now CERTIFIED (C2_AN_RESULT.md, 93c2baa). v2 2026-11-29, after two hostile reads (Neon, and an independent Opus reader on the same prompt), relayed and graded by the Bridge.** Both reads confirmed the core: the group lemma, and the monodromy lying in the Galois group (no Fuchsian hypothesis needed). v2 answers all ten of the Bridge's points. **Changed paragraphs carry [v2, point n]**, so the readers can re-read only those.
 
 | point | what was raised | where v2 answers it |

@@ -500,66 +500,125 @@ c2 = tr X² − tr(M1(0) X M1(0)⁻¹ X) and X = M0′(0).
 - **The spin-0.8 degeneracy near 4.0082** is a zero of tr Γ in the half-plane pair. No mechanism ties it to k = 4. It
   is settled by an independent pair either way.
 
-## 5f. Region A by analyticity in k: non-integrability on [3, 4] except possibly finitely many k (added 2026-11-29, C2-AN; DRAFT pending a final hostile read; not part of the claim)
-*Status.* The analyticity hypothesis is CERTIFIED: C2-AN item 1, `route1_check/C2_AN_RESULT.md` (93c2baa). The lemmas below are draft v3 (`route1_check/C2_ANALYTICITY_DESIGN.md`). They are self-contained, and they go to a final hostile read by two readers before anything leaves this repo. Spin 3/5, E = 4/5, M = μ = 1, the conventions of §5.
+## 5f. Region A by analyticity in k: non-integrability on [3, 4] except possibly finitely many k, at four spins (added 2026-11-29, C2-AN; v-final after two final hostile reads; not part of the claim)
+*Status.*
+- The analyticity hypothesis is CERTIFIED at spins 3/10, 3/5 and 4/5. At 9/10 it is certified with its anchor pending. C2-AN item 1: `route1_check/C2_AN_RESULT.md` (3/5), `C2_AN_4_5_RESULT.md`, `C2_AN_3_10_RESULT.md` and `C2_AN_9_10_RESULT.md`. "CERTIFIED" refers to those item-1 inputs only.
+- The lemmas below are v-final (`route1_check/C2_ANALYTICITY_DESIGN.md` v3 plus the fixes of the final reads). Two final hostile reads (Neon and an independent Opus reader, via the Bridge, 2026-11-29) both returned MINOR REVISION. The fixes are tagged [final, n].
+- This section stays inside the repo. Anything going outside is Sumit's call.
+- E = 4/5, M = μ = 1, the conventions of §5. **The spin a is one of 3/10, 3/5, 4/5 and 9/10, fixed throughout an application** [final, 8].
 
 **Setting.**
-- **The equation.** NVE1 in v (§2, Lemma C(b)): v″ + q v = 0, q = (3/16)(P′/P)², P = E² − f0/(f0² + c0²), f0 = 1 − 2z/(z² + a²).
+- **The equation.** NVE1 in v (§2, Lemma C(b)): v″ + q v = 0, with q = (3/16)(P′/P)², P = E² − f0/(f0² + c0²) and f0 = 1 − 2z/(z² + a²).
   - Its system Y′ = [[0, 1], [−q, 0]]Y is trace-free, so every monodromy is in SL₂.
-- **The twist.** c0″ = −√(8/5)·a³·√B/(z² + a²)³, with B(w, k) = α(k)w² − (60 − 18k)w + (10 − k), w = z²/a², α(k) = 90 − 21k.
+  - With G1 = E²(f0² + c0²) − f0 and G2 = f0² + c0², P = G1/G2.
+- **The twist.** c0″ = −√(8/5)·a³·√B/(z² + a²)³, with B(w, k) = α(k)w² − (60 − 18k)w + (10 − k), w = z²/a² and α(k) = 90 − 21k.
   - c0 and c0′ → 0 as z → +∞, and √B > 0 at +∞.
 - **The words.**
-  - M0: the 96-gon C of radius R0 = 1.35, starting and ending at R0 (route (i)'s).
+  - M0: the 96-gon C of radius R0 (route (i)'s circle at that spin), starting and ending at R0.
   - M1: a capsule lasso L based at R0 (the circle-picture rule).
   - The base point is the normalisation point.
-- **The bad set.** F = tr[M1, M0] − 2, T0 = tr M0, T1 = tr M1. P_fin is the polynomial whose roots are the traces T_fin of the elements of the binary tetrahedral, octahedral and icosahedral groups; T_fin ⊂ [−2, 2] and 0 ∈ T_fin.
+- **The bad set.**
+  - F = tr[M1, M0] − 2, T0 = tr M0, T1 = tr M1.
+  - P_fin is the polynomial whose roots are the traces T_fin of the elements of the binary tetrahedral, octahedral and icosahedral groups. T_fin ⊂ [−2, 2] and 0 ∈ T_fin.
 
 **Lemma G (group).** If F ≠ 0, T0 ≠ 0 and P_fin(T1) ≠ 0, the Zariski closure of ⟨M0, M1⟩ ⊂ SL₂(ℂ) is SL₂.
 - *Proof.* A proper algebraic subgroup is reducible, imprimitive or finite:
   - reducible gives a common eigenvector, so F = 0;
   - imprimitive means every element is diagonal or trace-free. T0 ≠ 0 and T1 ≠ 0 (since P_fin(T1) ≠ 0 and 0 ∈ T_fin) make both diagonal, so they commute, so F = 0;
   - finite primitive gives T1 ∈ T_fin. □
-- The differential Galois group over K (below) contains the monodromy group, so its identity component is SL₂, and §1's theorem applies (with §5b for the transverse block).
 
 **Lemma L (closed lifts; the Riemann surface).**
-- Let ρ(k) = max(a, a·max|w±(k)|^{1/2}) over B's roots w±(k), and Ω_k = {|z| > ρ(k)}. Let S be a closed convex set certified free of c0″'s singular points, meeting Ω_k in a connected set. Put Γ_k := (Ω_k ∪ S) ∖ {zeros of P, zeros of f0² + c0², f0 = 0}, and K = M(Γ_k).
-- Then c0 and c0′, normalised at +∞, are single-valued holomorphic on Ω_k ∪ S, q ∈ K, and every loop in Γ_k based at R0 has a closed lift.
-- *Proof.* On Ω_k:
-  - c0″ is holomorphic, and single-valued, because the four zeros of B lie inside and √B returns;
-  - c0″ = O(z⁻⁴) at ∞;
-  - so ∮c0″ and ∮s c0″ round any circle in Ω_k vanish (no z⁻¹ term at ∞).
-  On S, simply connected and free, the continuation is single-valued. The intersection is connected, so the two agree. □
+- **Hypotheses** [final, 8]:
+  - α(k) ≠ 0;
+  - S is an OPEN convex set [final, 3], free of c0″'s singular points (±ia and the zeros of B), with R0 ∈ S;
+  - ρ(k) < R0, where ρ(k) = max(a, a·max|w±(k)|^{1/2}) over B's roots w±(k);
+  - S ⊂ {Re z > 0}.
+- **Definitions.** Ω_k = {|z| > ρ(k)}, and
+  - **Γ_k := (Ω_k ∪ S) ∖ {G1 = 0 or G2 = 0}** [final, 1], an open Riemann surface containing R0;
+  - K = M(Γ_k).
+- **Then:**
+  - c0 and c0′, normalised at +∞, are single-valued and holomorphic on Ω_k ∪ S;
+  - q is holomorphic on Γ_k, so q ∈ K;
+  - every loop in Γ_k based at R0 has a closed lift.
+- *Proof.*
+  - **On Ω_k.** α ≠ 0, so B has four zeros in z, all in |z| ≤ ρ(k).
+    - c0″ is holomorphic on Ω_k, and single-valued, because √B returns round the even number of zeros inside.
+    - c0″ = O(z⁻⁴) at ∞.
+    - So ∮c0″ and ∮s c0″ round any circle in Ω_k vanish (no z⁻¹ term at ∞), and c0, c0′ return.
+  - **On S,** which is convex and free, the continuation is single-valued.
+  - **S ∩ Ω_k is connected and contains R0** [final, 9]. Each point of S ∩ Ω_k joins the convex set S ∩ {Re z > ρ(k)}, which lies in Ω_k because |z| ≥ Re z, by a horizontal segment to the right, inside the open S. Along that segment |z| increases, since Re z > 0, so it stays in Ω_k. And R0 is real with ρ(k) < R0. So the two continuations agree on S ∩ Ω_k, by the identity theorem from R0.
+  - **q.** f0 is holomorphic off ±ia, which lie outside Ω_k ∪ S. P = G1/G2 is holomorphic and nonzero where G1G2 ≠ 0, so q is holomorphic on Γ_k. □
+- **The rod ends** [final, 1].
+  - f0 = 0 at z = 1 ± (1 − a²)^{1/2}.
+  - The inner root, 1 − (1 − a²)^{1/2}, is less than a ≤ ρ(k) for a > 0, so it is not in Ω_k. It is also not in S at any spin below.
+  - The outer root lies in S at every spin: 1.9539 (3/10), 1.8 (3/5), 1.6 (4/5) and 1.4359 (9/10).
+  - There G2 = c0² ≠ 0, G1 = E²c0² ≠ 0, and P = E². So it is an ORDINARY point of NVE1 and stays in Γ_k. The box checks need not exclude it, and they do not.
+  - It is removed only for Proposition 2 (§4b, §5c). Removing finitely many points from Γ_k gives π₁(Γ_k ∖ pts, R0) → π₁(Γ_k, R0) onto, so every element of π₁(Γ_k, R0) is realised by a loop in W = Γ_k ∖ {f0 = 0}, with the same monodromy matrix.
+- **The Galois group** (moved here from Lemma G [final, 8]). The differential Galois group of NVE1 over K contains the monodromy group of loops in Γ_k. So under Lemma G's conditions its identity component is SL₂.
+- **The base field** [final, 7]. Morales–Ramis's base field is the meromorphic functions on the orbit Γ0 in its time parameter. Over our K = M(Γ_k), in the axis coordinate, two finite steps connect the two (§1, Lemma C):
+  - the double cover y² = P is a finite branched covering, so a finite extension of K (Lemma C(a));
+  - ξ1 = f0^{1/2}P^{−1/4}v is an algebraic gauge (Lemma C(b)).
+  Neither changes the identity component.
 
-**Lemma P (the based pair continues).** Let J_i (i = 0..n) be compact real k-intervals whose consecutive members overlap on intervals O_i of positive length. Suppose that:
-- (a) C and each L_i are nonsingular on box covers (G1 = E²(f0² + c0²) − f0, G2 = f0² + c0², B, z² + a² ≠ 0) for every k ∈ J_i, with c0 continued along the word from R0;
-- (b) ρ(k) < R0 cos(π/96) (C's inradius) and α(k) > 0 on J_i, and L_i ⊂ S;
-- (c) on O_i the vertex-to-vertex straight-line homotopy L_i → L_{i+1} (equal vertex counts, common first and last vertex R0) is nonsingular on box covers for every k ∈ O_i.
+**Lemma P (the based pair continues).** Let J_i (i = 0..n) be compact real k-intervals. Consecutive members overlap on intervals O_i = J_i ∩ J_{i+1} of positive length, and non-consecutive members are disjoint. Suppose that:
+- (a) C and each L_i are nonsingular on box covers (G1, G2, B, z² + a² ≠ 0) for every k ∈ J_i, with c0 continued along the word from R0;
+- (b) for every k ∈ J_i:
+  - ρ(k) < R0 cos(π/96), C's inradius;
+  - α(k) > 0;
+  - the closure of S is certified free by a box cover (B, z² + a² ≠ 0);
+  - L_i lies in S;
+- (c) on O_i, the vertex-to-vertex straight-line homotopy L_i → L_{i+1} (equal vertex counts, common first and last vertex R0) is nonsingular on box covers for every k ∈ O_i. Its image lies in conv(L_i ∪ L_{i+1}) ⊂ S.
 
-Then for each k ∈ O_i the based pairs (C, L_i) and (C, L_{i+1}) are equal in π₁(Γ_k, R0). So (M0, M1) is the same pair of matrices for both links: F, T0 and T1 agree there, not only up to conjugacy.
+Then for each k ∈ O_i the based pairs (C, L_i) and (C, L_{i+1}) are equal in π₁(Γ_k, R0). By (a)–(c) every word and homotopy lies in Γ_k, with Lemma L's hypotheses holding. So (M0, M1) is the same pair of matrices for both links: F, T0 and T1 agree there, not only up to conjugacy.
 
 **Lemma H (holomorphy on one connected neighbourhood).**
-- *Claim.* Under (a)–(c) there is ε > 0 such that, on U := {k : dist(k, J) < ε} with J = ∪J_i, the continued M0 and M1 are holomorphic, and F, T0, T1 and P_fin(T1) are holomorphic on U. U is convex, hence connected.
+- *Claim.* Under (a)–(c) there is ε > 0 such that, on U := {k : dist(k, J) < ε}, with J = ∪J_i:
+  - the continued M0 and M1 are holomorphic;
+  - so are F, T0, T1 and P_fin(T1).
+  U is convex, hence connected.
 - *Proof.*
-  1. **The normalisation.** c0(R0) and c0′(R0) are holomorphic in k near J. B ≠ 0 on [R0, ∞): for real k this is the start integrals' Re P(s) > 0 on s ∈ [0, 1/R0], since P(s) = B(w)/w² for s = 1/z; for complex k, (b) and compactness on [R0, R1] give it. √B = (z²/a²)√α (1 + β a²/z² + γ a⁴/z⁴)^{1/2} on [R1, ∞), with |c0″| ≤ C_K |z|⁻⁴ uniformly for k in compact subsets K, so the integrals converge uniformly (Weierstrass).
-  2. **One ε.** Every nonvanishing condition holds on the compact (words ∪ homotopy regions) × J. By compactness it holds on the same sets × U for one ε.
-  3. **The links.** Picard iteration makes the link monodromies holomorphic on U_i = {dist(k, J_i) < ε}.
-  4. **Gluing.** U_i ∩ U_{i+1} is convex and contains O_i. Lemma P on O_i, plus the identity theorem, gives agreement on the whole overlap. □
+  1. **The normalisation** [final, 2]. c0(R0) and c0′(R0) are holomorphic in k near J.
+     - The start integrals run in s = 1/z over [0, 1/R0], with the start polynomial **B̃(s) := B(w)/w² = α(k) − (60 − 18k)a²s² + (10 − k)a⁴s⁴**, where w = 1/(a²s²). It is not the NVE's P.
+     - For real k, B̃(s) > 0 on [0, 1/R0] (certified per cell, check (c)) is exactly B ≠ 0 on [R0, ∞).
+     - For complex k, (b) and compactness on [R0, R1] give it.
+     - On [R1, ∞), √B = (z²/a²)√α (1 + β a²/z² + γ a⁴/z⁴)^{1/2}, with |c0″| ≤ C_K |z|⁻⁴ uniformly for k in compact sets K. So the integrals converge uniformly (Weierstrass).
+  2. **ε, per link and per overlap** [final, 4].
+     - For each i, every nonvanishing condition of (a)–(b) holds on the compact (C ∪ L_i ∪ the closure of S) × J_i. By compactness it holds on the same set × {dist(k, J_i) < ε_i} for some ε_i > 0.
+     - Likewise (c) holds on the compact homotopy image × O_i, and so on that image × {dist(k, O_i) < ε′_i}.
+     - Take ε = min over i of (ε_i, ε′_i), and also ε < (the gap between J_i and J_{i+2})/2. Then non-consecutive U_i = {dist(k, J_i) < ε} are disjoint. With our links' spacing (J_i and J_{i+2} are 0.09 apart) that means ε < 0.045.
+     - So there are no triple overlaps.
+  3. **The links.** Picard iteration makes the link monodromies holomorphic on each U_i.
+  4. **Gluing.**
+     - U_i ∩ U_{i+1} is convex, contains O_i, and lies in {dist(k, O_i) < ε}. Take k there with Re k left of O_i: the nearest point of J_{i+1} to k is O_i's left end, so dist(k, O_i) = dist(k, J_{i+1}) < ε. Likewise on the right.
+     - So the homotopy of (c) is nonsingular for every k in U_i ∩ U_{i+1}. Lemma P on the real O_i, plus the identity theorem on this connected overlap, gives agreement on all of it.
+     - The U_i cover U, consecutive ones overlap on connected sets and non-consecutive ones are disjoint. So the glued functions are well defined on U. □
 
-**Corollary F (finiteness).** Suppose some point of J has F, T0 and P_fin(T1) all nonzero, possibly at different points. Then the set D = {k ∈ [3, 4] : F = 0, or T0 = 0, or P_fin(T1) = 0} is finite whenever [3, 4] ⊂ int J.
-- *Proof.* A function holomorphic on the connected U and not identically zero has isolated zeros, and [3, 4] is compact. □
+**Corollary F (finiteness).** Let I ⊂ int J be a compact interval. Suppose some point of J has F ≠ 0, some point has T0 ≠ 0, and some point has P_fin(T1) ≠ 0 (possibly different points). Then D_I = {k ∈ I : F = 0, or T0 = 0, or P_fin(T1) = 0} is finite.
+- *Proof.* A function holomorphic on the connected U and not identically zero has isolated zeros, and I is compact. □
 
-**Application at spin 3/5 (certified inputs).**
-- **The hypotheses of Lemmas P and H.** C2-AN item 1 certifies (a)–(c) for 11 links k_c = 59/20, …, 79/20, with J_i = k_c ± 0.055 and O_i of width 0.01. So J = [2.895, 4.005].
-  - S = 2 ± 1.15(1 + i) is certified free per cell.
-  - ρ(k) ≤ 0.665 on J, so S ⊂ Ω_k.
-- **The point values.** Route (i) certifies F ≠ 0, T0 ≠ 0 and T1 ∉ [−2, 2] (so P_fin(T1) ≠ 0) for every real k in [2.9, 3.0]. Its words there are C and link 0's lasso (identical vertex for vertex; same base and normalisation).
-- **Conclusion (relative to the applicability chain).** D ⊂ [3, 4] is finite. For every k ∈ [3, 4] ∖ D, the identity component of the Galois group of NVE1 along Γ0 is SL₂.
-  - So the t-reduced H_E (§1; three degrees of freedom, NOT reduced by p_φ) has no first integral independent of H_E and p_φ, in involution with them, and meromorphic near Γ0.
-  - Likewise, by Morales–Ramis on T*M, whose NVE contains the same NVE1 block: none independent of H, p_t and p_φ.
-- **Not claimed:**
-  - D = ∅ (the 50-digit gap-B counts find no zero of F, T0, T1 or T1 − s for s ∈ T_fin, but those counts presuppose holomorphy on a complex rectangle that is not shown);
-  - anything near 30/7, where these functions are not analytic;
-  - other spins or energies.
+**Applications (certified inputs; relative to the applicability chain).**
+
+| spin a | R0 | links (k_c) | J | ρ on J | S ⊂ Ω_k? | outer rod end (in S) | anchor: route (i) certifies F ≠ 0, T0 ≠ 0, T1 ∉ [−2, 2] on | I | record |
+|---|---|---|---|---|---|---|---|---|---|
+| 3/10 | 1.1492 | 11 (59/20 … 79/20) | [2.895, 4.005] | ≤ 0.332 | yes | 1.9539 | [2.9, 3], within [1/320, 3] (PROD_3_10_RESULT.md) | [3, 4] | C2_AN_3_10_RESULT.md |
+| 3/5 | 1.35 | 11 (59/20 … 79/20) | [2.895, 4.005] | ≤ 0.665 | yes | 1.8 | [2.9, 3], within [1/640, 3] (PROD_3_5_RESULT.md) | [3, 4] | C2_AN_RESULT.md |
+| 4/5 | 1.3382 | 11 (59/20 … 79/20) | [2.895, 4.005] | < 0.886 | no (union) | 1.6 | [2.9, 3], within [1/1280, 3] (PROD_4_5_RESULT.md) | [3, 4] | C2_AN_4_5_RESULT.md |
+| 9/10 | 1.2639 | 21 (39/20 … 79/20) | [1.895, 4.005] | < R0 cos(π/96), by (f) per cell; about 0.99 in floats | no (union) | 1.4359 | **[1.9, 2]: PENDING** (the 9/10 production is running) | [2, 4] | C2_AN_9_10_RESULT.md |
+
+- **The hypotheses of Lemmas L, P and H.** C2-AN item 1 certifies (a)–(c), with (f) and the whole-square cover of S = {|Re z − 2| < 1.15, |Im z| < 1.15} in every link and gluing cell (the cover is of its closure). Here J_i = k_c ± 0.055, O_i of width 0.01, and consecutive k_c 0.1 apart.
+- **The words on the anchor.** At each spin, link 0's lasso equals route (i)'s lasso on the anchor segment vertex for vertex, with the same circle, base and normalisation. At 9/10 this check is pending with the anchor.
+- **Conclusion at 3/10, 3/5 and 4/5.** D_I ⊂ [3, 4] is finite. For every k ∈ [3, 4] ∖ D_I, the identity component of the Galois group of NVE1 along Γ0 is SL₂.
+  - So the t-reduced H_E (§1; three degrees of freedom, NOT reduced by p_φ) has no first integral independent of H_E and p_φ, in involution with them, and meromorphic in a neighbourhood of Γ0.
+  - **Equivalently on T*M** [final, 5]: there is no fourth integral beyond H, p_t and p_φ, in involution with them and meromorphic in a neighbourhood of Γ0. This rests on §1's reduction by t and §5b's transverse block, which carries NVE1, relative to the chain.
+- **At 9/10:** the same conclusion on [2, 4] once the anchor lands. Until then it is conditional.
+- **Not claimed** [final, 6]:
+  - **nothing at k ∈ D_I.** D_I is not shown empty. The 50-digit gap-B counts at 3/5 find no zero of F, T0, T1 or T1 − s (s ∈ T_fin), but they presuppose holomorphy on a complex rectangle that is not shown;
+  - nothing near 30/7, where these functions are not analytic, nor on (4, 30/7) in general;
+  - other energies, and other spins than the four;
+  - **physical scope:** these are not black holes; off-axis orbits are unchecked; the null case is untested;
+  - **only integrals meromorphic near the COMPLEX Γ0 are excluded.** Real-analytic or smooth integrals that do not continue are not;
+  - **non-integrability is not chaos;**
+  - **"CERTIFIED" refers to the item-1 inputs only.** The lemmas are proved here by hand and read by two readers. They are not machine-checked.
 
 ## 6. Citations: status (checked at source 2026-11-22; downloaded texts kept locally, not committed)
 - **Morales-Ruiz, Ramis & Simó, Ann. Sci. ÉNS (4) 40 (2007) 845–884, DOI 10.1016/j.ansens.2007.09.002: VERIFIED (full
