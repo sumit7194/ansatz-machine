@@ -75,3 +75,65 @@ The Bridge forwarded two hostile reads (Neon and an independent Opus reader) of 
   The controls were re-run after the fixes: K1, K1c, K2 and K3 each refused through the named guard (`c2/c2an_control_*.json`).
 - **K1c refuses by the walk's singular-point guard,** before any box check, as the registration allows. (a)'s box cover is exercised by K1 for the lasso and by the unplanted run itself.
 - **Route (i)'s floats file path** is `air_prod_3_5/data/nve/eps/route1_floats_prod_3_5.json`.
+
+## Addendum C2-AN-3 (2026-11-29; committed before any registered 4/5 run): item 1 at spin 4/5, on the Air
+**The Bridge's ruling:** GO for item 1 at spin 4/5 on the Air core freed by route (i)'s 4/5 production (PROD_4_5_RESULT.md). It is the same certificate as 3/5's, with an addendum registering the 4/5 constants first. Before launch, the Air's free memory is checked against the O-2 guard: if item 1 would push free memory under about 20%, wait or run on the Mac.
+
+**What is the same as 3/5:** E = 4/5; the 11 links k_c = 59/20 + i/10; J = [2.895, 4.005]; J_i = [k_c − 0.055, k_c + 0.055]; overlaps O_i; 0.01-cells refined to MAXLEV 3; PIECE 0.01; the square S = 2 ± 1.15(1 + i) with the 0.05 vertex margin; checks (a)–(d) and (f) exactly as in addenda C2-AN-1 and C2-AN-2; the controls K1, K1c, K2 and K3 with the same named guards; the reading of the run and of the controls.
+
+**The 4/5 constants:**
+- **Spin 4/5, a = 4/5. Circle R0 = 1.3382,** route (i)'s 4/5 circle (`prod_4_5.sh`, R1_R0), with the same 96-gon rule (`circle_vertices()`).
+- **The lassos:** `route1_floats_an_4_5.json`, 11 entries from the committed circle-picture rule, `NVE_SPIN=4/5 R1_R0=1.3382 R1_FLOATS=route1_floats_an_4_5.json _nve_route1_floats.py <links>`, run on the Mac under Python 3.14.5 and mpmath 1.3.0. All 11 have geometry ok and 53 vertices.
+  - Cross-check, recorded and not gated: the 59/20 entry's lasso and singular points equal route (i)'s 4/5 production entry (`air_prod_4_5/data/nve/eps/route1_floats_prod_4_5.json`), made on the Air under Python 3.14.10. So link 0's words are exactly the words of route (i)'s certified [2.9, 3.0] at 4/5.
+- **The top of J:** region A's top is the A/B switch at k = 4 at every spin (CLOSURE_STOPC_RESULT.md). J's top, 4.005, sits below 4/5's k_cross, which the algebra puts at 4.09.
+- **K1c** plants ia = 0.8i (the polygon R0 → 0.8i → R0). **K3** stays at k = 4.2, beyond 4/5's k_cross.
+- **Outputs:** `c2/c2an_chain_4_5.json` and `c2/c2an_control_{K1,K1c,K2,K3}_4_5.json`. The 3/5 records keep their names and are not touched.
+
+**The code change** (`scripts/_nve_c2an.py`, committed with this addendum): a SPINS table holding R0 and the output tags per spin; FLOATS, R0 and the output names are read from it, and K1c's ia = a is computed from the spin string. For 3/5 every constant, path and output file name is as before. Otherwise only the docstring and the printed lines change (they now name the spin).
+
+**Development (recorded, not gated):**
+- **(f) at 4/5:** holds at 2.9, 3.5, 3.995, 4.0, 4.005, 4.05 and 4.08; refuses at 4.1 (|w| ≤ 3.17) and at 4.2 (|w| ≤ 8.87). So k_cross ∈ (4.08, 4.1), matching the algebra. The margin above J is about 0.08, against about 0.15 at 3/5.
+- **The square at 4/5,** in floats over 2221 k in J: S stays at least 0.40 from every singular point of c0″ (±0.8i and B's zeros), against 0.51 by the same float measure at 3/5. Every lasso vertex is within 0.701 of the centre (sup norm), against the 1.10 limit. R0 is at 0.66.
+- **Loop clearances** from r+ and p+, in floats: the lasso at 0.150 / 0.150 (59/20) to 0.138 / 0.138 (79/20); the circle at 0.30 or more. At 3/5 these were 0.150 to 0.084, and 0.46 or more.
+- **Cost:** one link cell is about 6.2 s at 4/5 on the Mac, with a 28 MB peak resident set.
+
+**One point that does NOT carry over from 3/5, and its replacement:**
+- At 3/5 the post-hoc certified bound ρ(k) ≤ 0.6643 < 0.85 put S inside Ω_k on J (C2_AN_RESULT.md, addendum).
+- At 4/5 the same certified bound on B's roots (max |w| ≤ 1.2257 on J; B does not depend on the spin) gives ρ(k) ≤ 0.8 · 1.2257^{1/2} ≤ 0.8857. That is **more** than 0.85, so S ⊄ Ω_k, and Γ_k really is the union Ω_k ∪ S of design note v3, point 1.
+- **What the union needs** is that S ∩ Ω_k is connected and contains R0. That holds whenever ρ(k) < R0, which check (f) already forces:
+  - each point z of S ∩ Ω_k joins S ∩ {Re z > ρ(k)} by a horizontal segment to the right, along which |z| increases, so the segment stays in Ω_k;
+  - S ∩ {Re z > ρ(k)} is convex and lies in Ω_k;
+  - it contains R0 = 1.3382.
+- So the two continuations of c0 agree on the overlap, by the identity theorem from R0, and c0 is single-valued on Γ_k.
+- This argument is general. It replaces the note's 3/5-only remark "S ∩ Ω_k is S itself on J" in the write-up.
+- The certified ρ bound at 4/5 is recorded with the result as a post-hoc computation, as at 3/5.
+
+**The run:**
+- On the Air, in its own directory `~/GitHub/ansatz-air-c2an`, holding a copy of this commit's four modules (`_nve_c2an`, `_nve_route1_proto`, `_nve_route1_segment_v2`, `_nve_v7_c0`), the 4/5 floats file, and the committed `air/c2an_4_5.sh` (runner), `air/fp_c2an.sh` (the Air's `fp.sh` with only its `cd` line changed) and `air/c2an_job_air.sh`. It uses the Air's own `.venv313` by symlink. No file of the running 9/10 production is touched.
+- `c2an_job_air.sh` is the Air's `job.sh` with its `cd` line changed and one more pause-only condition: it pauses the job's own tree when `memory_pressure` reports free memory under 20%, and resumes at 22% or more. The pressure-level and disk conditions are unchanged. If `memory_pressure` gives no reading, that one condition is skipped.
+- One core, nice 15.
+- Sequence: K1, K1c, K2, K3, then `run`, under `.venv313` (python-flint 0.9.0, Python 3.13.18; the 3/5 run was under 3.13.12 with the same python-flint).
+- **Memory check before launch:** Air free memory is at least 25%. At 03:35 it was 34%; item 1's 28 MB is about 0.3% of the Air's 8 GB.
+- **Cost bar:** 3 h wall. Over it, STOP and report.
+
+**Predictions:**
+- (a)–(c) and (f) pass for all 11 links: 85%.
+- (d) passes for all 10 overlaps: 90%.
+- K1, K1c, K2 and K3 each refuse through the named guard: 90%.
+- Within the cost bar: 90%. Point estimate 20–40 min on one Air core.
+- The guard never pauses: 90%.
+
+**Non-author read of this addendum and its code change** (an independent Opus reader, before commit). No MAJOR. It confirmed:
+- the 3/5 path is unchanged;
+- R0 at 4/5 equals the lasso's first vertex and the polygon's;
+- K1's `points[2]` is p+ in the 4/5 file;
+- the S ∩ Ω_k argument is correct.
+
+Five minors, all fixed above:
+- the threshold is ρ < R0, not 3.15;
+- the 3/5 comparison now uses the same float distance (0.51), not the radial gap;
+- 0.70 becomes 0.701;
+- the code-change sentence is exact;
+- the docstring names both radii.
+
+The reader also noted that at 4/5 K1c's segment R0 → 0.8i passes about 0.07 from B's upper zero, so the walk may refuse there first. That is the same named guard.

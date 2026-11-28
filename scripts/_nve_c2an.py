@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""C2-AN item 1 (data/nve/route1_check/C2_AN_REGISTRATION.md): the circle-picture LOOP CHAIN on real k, spin 3/5.
-Certifies that route (i)'s words (M0 = the 96-gon |z| = R0 = 1.35, M1 = the per-k_c capsule lasso) define ONE
+"""C2-AN item 1 (data/nve/route1_check/C2_AN_REGISTRATION.md): the circle-picture LOOP CHAIN on real k, spin 3/5
+(and 4/5, addendum C2-AN-3: R0 = 1.3382, same links, square, cells and controls).
+Certifies that route (i)'s words (M0 = the 96-gon |z| = R0 = 1.35 at 3/5, 1.3382 at 4/5; M1 = the per-k_c capsule lasso) define ONE
 real-analytic family on J = [2.895, 4.005]; it certifies NO monodromy value.
 For each link i (k_c = 59/20 + i/10, i = 0..10; J_i = [k_c - 0.055, k_c + 0.055]) and each real k-cell (width 0.01,
 halved on failure down to MAXLEV levels):
@@ -26,6 +27,7 @@ second-order Taylor model in z with the exact c0'' and sup |c0'''| (as in _nve_c
 Controls (registration): K1 (a lasso vertex moved onto p+), K1c (the circle of radius a through +-ia), K2 (a lasso
 swapped for its complex conjugate on the gluing): each must refuse.
     NVE_SPIN=3/5 R1_R0=1.35 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
+    NVE_SPIN=4/5 R1_R0=1.3382 .venv313/bin/python -I -u scripts/_nve_c2an.py run|K1|K1c|K2|K3
 """
 import json
 import os
@@ -39,16 +41,21 @@ import _nve_v7_c0 as V7                        # noqa: E402
 from flint import acb, arb, ctx                # noqa: E402
 
 ctx.prec = 256
-assert V.SPIN == "3/5" and os.environ.get("R1_R0", "1.35") == "1.35"
+# per-spin constants, each registered before its run (3/5: C2_AN_REGISTRATION.md; 4/5: addendum C2-AN-3)
+SPINS = {"3/5": dict(R0S="1.35", tag="3_5", ctl=""),
+         "4/5": dict(R0S="1.3382", tag="4_5", ctl="_4_5")}
+assert V.SPIN in SPINS, f"spin {V.SPIN} has no registered C2-AN constants"
+SP = SPINS[V.SPIN]
+assert os.environ.get("R1_R0", "1.35") == SP["R0S"], "R1_R0 must be the spin's registered circle radius"
 A, E2 = V.A, V.E2
 ROOT = os.path.dirname(HERE)
 OUTD = os.path.join(ROOT, "data", "nve", "route1_check", "c2")
-FLOATS = os.path.join(ROOT, "data", "nve", "eps", "route1_floats_an_3_5.json")
+FLOATS = os.path.join(ROOT, "data", "nve", "eps", f"route1_floats_an_{SP['tag']}.json")
 LINKS = ["59/20", "61/20", "63/20", "13/4", "67/20", "69/20", "71/20", "73/20", "15/4", "77/20", "79/20"]
 HALFJ, CELLW, OV0, OV1 = arb("0.055"), arb("0.01"), arb("0.045"), arb("0.055")
 SQ_C, SQ_R = 2.0, 1.15
 MAXLEV = 3
-R0 = complex(1.35, 0.0)                         # the binary double route (i) used (circle_vertices()[0] = lasso[0])
+R0 = complex(float(SP["R0S"]), 0.0)            # the binary double route (i) used (circle_vertices()[0] = lasso[0])
 U = acb(arb(0, 1), arb(0, 1))
 PIECE = 0.01                                    # boxes along an edge: pieces of at most this length
 
@@ -524,8 +531,8 @@ def run():
                 break
     out["wall"] = round(time.time() - t0, 1)
     out["verdict"] = "CHAIN CERTIFIED" if out["stop"] is None else f"STOPPED at {out['stop']}"
-    json.dump(out, open(os.path.join(OUTD, "c2an_chain_3_5.json"), "w"), indent=1)
-    print(f"C2-AN chain 3/5: {out['verdict']}; {out['wall']} s", flush=True)
+    json.dump(out, open(os.path.join(OUTD, f"c2an_chain_{SP['tag']}.json"), "w"), indent=1)
+    print(f"C2-AN chain {V.SPIN}: {out['verdict']}; {out['wall']} s", flush=True)
 
 
 def control(name):
@@ -539,7 +546,7 @@ def control(name):
         ok, recs = certify_cells(kc - CELLW / 2, kc + CELLW / 2, link_job(L, refs[k], None), "K1")
         expected = "lasso"
     elif name == "K1c":                            # a polygon from R0 out to ia (c0's log branch point) and back
-        poly = [R0, complex(0.0, 0.6), R0]
+        poly = [R0, complex(0.0, int(V.SPIN.split("/")[0]) / int(V.SPIN.split("/")[1])), R0]   # ia
         kc = frac(k)
 
         def job(km):
@@ -569,8 +576,8 @@ def control(name):
     verdict = ("REFUSED (as it must, through the named guard)" if (not ok and named_ok) else
                "refused, not as specified" if not ok else "DID NOT REFUSE")      # read minor 3
     json.dump(dict(control=name, ok=ok, cells=recs, expected=expected, verdict=verdict),
-              open(os.path.join(OUTD, f"c2an_control_{name}.json"), "w"), indent=1)
-    print(f"C2-AN control {name}: {verdict}", flush=True)
+              open(os.path.join(OUTD, f"c2an_control_{name}{SP['ctl']}.json"), "w"), indent=1)
+    print(f"C2-AN control {name} at {V.SPIN}: {verdict}", flush=True)
 
 
 if __name__ == "__main__":
