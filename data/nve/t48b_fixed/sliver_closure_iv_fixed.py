@@ -370,7 +370,25 @@ def compute_conditioning_basis(l1, a_f, E2_f, mu2_f, is_kerr=False):
 # ---------------------------------------------------------------------------
 # 5. Basis-Conditioned Quintic Defect-Gronwall mpmath.iv certifier for VE1
 # ---------------------------------------------------------------------------
-def certify_loop_ve1_iv(pts, a_iv, E2_iv, mu2_iv, S_iv, nsub=8, tol_loc=2e-6, max_depth=12, is_kerr=False, pert_params=None):
+class DefectRefused(Exception):
+    """The propagated defect bound is too large: eta = exp(rho_total) - 1 >= 0.1 (a refusal, not a crash)."""
+
+
+def _iv_mat4(y):
+    """Four DOP853 values -> 2x2 iv matrix, by the SAME conversion the Hermite nodes use (iv.mpc of str)."""
+    c = [iv.mpc(str(x.real), str(x.imag)) for x in y]
+    return [[c[0], c[1]], [c[2], c[3]]]
+
+
+def _jump_beta(left, right):
+    """Rigour fix 2: beta = || Phi_right^-1 (Phi_right - Phi_left) ||_inf, upper bound in iv. With W = Phi_tilde^-1 Phi
+    and Phi continuous, W_right = (I - Phi_right^-1 J) W_left, and 1 + beta <= exp(beta): beta adds to rho_total."""
+    return mat2_inf_upper(mat2_mul(mat2_inv_iv(right), mat2_sub(right, left)))
+
+
+def certify_loop_ve1_iv(pts, a_iv, E2_iv, mu2_iv, S_iv, nsub=8, tol_loc=2e-6, max_depth=12, is_kerr=False, pert_params=None, plant=None):
+    """plant (controls only): a relative jump eps planted at the middle vertex, the next edge starting from
+    Phi_left / (1 - eps), so that beta there is eps."""
     a_f, E2_f, mu2_f = float(a_iv.mid), float(E2_iv.mid), float(mu2_iv.mid)
     pts_c = [complex(p.real.mid, p.imag.mid) for p in pts]
     S_inv_iv = mat2_inv_iv(S_iv)
@@ -386,6 +404,9 @@ def certify_loop_ve1_iv(pts, a_iv, E2_iv, mu2_iv, S_iv, nsub=8, tol_loc=2e-6, ma
     max_phi_inv_inf = iv.mpf(1)
     max_D1 = iv.mpf(0)
     S_len = iv.mpf(0)
+    Phi_left = S_iv                    # rigour fix 2: the start junction is the exact initial matrix S
+    jumps = []
+    plant_at = (len(pts) - 1) // 2
     t_iv = iv.mpf(['-0.5', '0.5'])
     t3_iv = iv.mpf(['-0.125', '0.125'])
     tol_iv = iv.mpf(str(tol_loc))
@@ -419,6 +440,9 @@ def certify_loop_ve1_iv(pts, a_iv, E2_iv, mu2_iv, S_iv, nsub=8, tol_loc=2e-6, ma
             ]
 
         sol = solve_ivp(rhs_c, (0.0, 1.0), Phi_curr, method="DOP853", dense_output=True, rtol=1e-13, atol=1e-13)
+        beta_v = _jump_beta(Phi_left, _iv_mat4(list(sol.sol(0.0))))     # junction: this edge's first piece start
+        rho_total = rho_total + beta_v
+        jumps.append(beta_v)
         Phi_curr = list(sol.y[:, -1])
 
         def eval_sub(s0_iv, s1_iv, depth=0):
@@ -527,14 +551,21 @@ def certify_loop_ve1_iv(pts, a_iv, E2_iv, mu2_iv, S_iv, nsub=8, tol_loc=2e-6, ma
 
         for k in range(nsub):
             eval_sub(iv.mpf(k) / nsub, iv.mpf(k + 1) / nsub, 0)
+        Phi_left = _iv_mat4(list(sol.sol(1.0)))                          # this edge's last piece end
+        if plant is not None and seg_i == plant_at:
+            Phi_curr = [x / (1 - plant) for x in Phi_curr]
 
-    Phi_end_pt = [
-        [iv.mpc(str(Phi_curr[0].real), str(Phi_curr[0].imag)), iv.mpc(str(Phi_curr[1].real), str(Phi_curr[1].imag))],
-        [iv.mpc(str(Phi_curr[2].real), str(Phi_curr[2].imag)), iv.mpc(str(Phi_curr[3].real), str(Phi_curr[3].imag))],
-    ]
+    # rigour fix 2: Phi_tilde_end is the last piece's end value (not sol.y[:, -1]), so the end is the last junction
+    Phi_end_pt = Phi_left
     M_S_pt = mat2_mul(S_inv_iv, Phi_end_pt)
+    bmax = max(jumps, key=lambda x: x.b)
+    bsum = sum(jumps, iv.mpf(0))
+    print(f"    [fix 2] junction jumps: {len(jumps)} junctions, max beta <= {iv.nstr(bmax.b, 4)}, sum beta <= "
+          f"{iv.nstr(bsum.b, 4)}, rho_total <= {iv.nstr(rho_total.b, 6)}{' [PLANT ' + str(plant) + ']' if plant else ''}",
+          flush=True)
     eta = (iv.exp(rho_total) - 1).b
-    assert eta.b < iv.mpf('0.1').a, f"Defect too large (eta={eta}, rho={rho_total})"
+    if not eta.b < iv.mpf('0.1').a:
+        raise DefectRefused(f"Defect too large (eta={eta}, rho={rho_total})")
     rad_end = mat2_inf_upper(M_S_pt) * eta
     M_S_cert = [[iv_inflate(M_S_pt[i][j], rad_end) for j in range(2)] for i in range(2)]
     K_cert = ((1 + eta) * max_phi_inf) * (max_phi_inv_inf / (1 - eta))

@@ -41,8 +41,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "nve", "eps")
 R0S = os.environ.get("EPS_R0", {"3/10": "1.1492", "3/5": "1.35", "4/5": "1.3382", "9/10": "1.2639",
                                 "227/250": "1.30"}.get(str(A), "1.30"))
-_f = Fraction(R0S)
-R0C = R(_f.numerator, _f.denominator)
+R0F = float(Fraction(R0S))                    # rigour fix 1 (iii): the circle radius IS the lasso's base point b,
+R0C = iv.mpf(R0F)                             # an exact binary point (R0S rounded to the nearest double)
+PLANT = os.environ.get("EPS_PLANT", "")       # must-fail controls only: branch, branch0, inward
 REFUSE = os.environ.get("EPS_REFUSE", "") == "1"
 DELTA = os.environ.get("EPS_DELTA", "")               # "" = registered capsule; "wide" or a number = alternative
 TAG = os.environ.get("EPS_TAG", "")
@@ -53,11 +54,26 @@ af = fl(a.mid)
 
 
 def ub(x):
-    return float(iv.mpf(x).b)
+    """Rigour fix 1: OUTWARD (next double above the interval's upper end)."""
+    return math.nextafter(float(iv.mpf(x).b), math.inf)
 
 
 def lb(x):
-    return float(iv.mpf(x).a)
+    """Rigour fix 1: OUTWARD (next double below the interval's lower end)."""
+    return math.nextafter(float(iv.mpf(x).a), -math.inf)
+
+
+class BranchFail(Exception):
+    pass
+
+
+class InwardFail(Exception):
+    pass
+
+
+def has0(z):
+    """True if the complex box z may contain 0."""
+    return bool(z.re.a <= 0 <= z.re.b and z.im.a <= 0 <= z.im.b)
 
 
 # ------------------------------------------------------------------------------------------ Kerr data on a box
@@ -133,7 +149,7 @@ def box_bounds(z, r):
     Everything below is a bound by moduli; sigma < 1/2 and |gamma s| < 1/2 certify G2 != 0 and P != 0 on the box."""
     dq, K, c1, dc1 = dq_first(z)
     A0, A1, PH = majorants(z)
-    if r * PH >= 0.5:
+    if not (iv.mpf(r) * iv.mpf(PH)).b < 0.5:
         raise NotRHP("|k| phi >= 1/2 on the radial ray")
     fac = iv.mpf(PH) * r * r / (8 * (1 - iv.mpf(r) * PH))
     e0, e1 = iv.mpf(ub(A0 * fac)), iv.mpf(ub(A1 * fac))
@@ -203,7 +219,7 @@ def capsule_polygon():
     polygon is a legitimate loop; this one is the engine's k = 0 lasso to float accuracy."""
     rp, rm = complex(fl(r_plus.mid)), complex(fl(r_minus.mid))
     pp, pm = complex(2, af), complex(2, -af)
-    b = complex(fl(R0C.mid))
+    b = complex(R0F, 0.0)                               # exactly the circle's base point (fix 1 (iii))
 
     def seg_dist(c, A_, B_):
         ab = B_ - A_
@@ -223,41 +239,73 @@ def capsule_polygon():
     return [b] + ring + [b], delta
 
 
+def _branch(Z, angs):
+    """The tracked branch of sqrt(N D) on the box (or point) Z, with the cut of each factor rotated by its angle.
+    csqrt refuses a box whose rotated argument is not in Re > 0, so on an accepted box this is ONE holomorphic,
+    nonvanishing root."""
+    v = C(C0)
+    for rt, ang in zip(ROOTS, angs):
+        t = iv.mpf(ang)
+        v = v * C(iv.cos(t / 2), iv.sin(t / 2)) * csqrt((1 - Z / rt) * C(iv.cos(t), -iv.sin(t)))
+    return v
+
+
 def lasso_boxes():
-    """Pieces of the lasso with enclosures of sqrt(N D) (continuous branch, tracked) and of U (interval Euler)."""
+    """Pieces of the lasso with enclosures of sqrt(N D) and of U (interval Euler). Rigour fix 1 + Amendment 1:
+    consecutive pieces share their vertex EXACTLY; at each shared vertex z*, 0 is not in s_k(z*) + s_{k+1}(z*)
+    (same branch, not its negative); the first branch is PINNED at b against sqND (0 not in s_0(b) + sqND(b));
+    the winding numbers are certified in iv from the polygon's exact argument increments."""
     poly, delta = capsule_polygon()
     pieces = []
     for P0, P1 in zip(poly[:-1], poly[1:]):
         n = max(1, int(math.ceil(abs(P1 - P0) / H_L)))
-        for i in range(n):
-            pieces.append((P0 + (P1 - P0) * i / n, P0 + (P1 - P0) * (i + 1) / n))
+        pts = [P0] + [P0 + (P1 - P0) * i / n for i in range(1, n)] + [P1]
+        pieces += [(pts[i], pts[i + 1]) for i in range(n)]
+    assert all(pa[1] == pb[0] for pa, pb in zip(pieces[:-1], pieces[1:])), "lasso pieces must share their vertices"
+    assert pieces[0][0] == poly[0] and pieces[-1][1] == poly[-1] == poly[0]
     rootsf = [complex(fl(r.re.mid), fl(r.im.mid)) for r in ROOTS]
     b = poly[0]
     theta = [cmath.phase(1 - b / rf) for rf in rootsf]
-    th0 = list(theta)
-    U = Uf(C(iv.mpf(b.real), iv.mpf(b.imag)))
+    Cp = lambda z: C(iv.mpf(z.real), iv.mpf(z.imag))
+    U = Uf(Cp(b))
     U0 = U
     out = []
-    for z0, z1 in pieces:
+    prev = None
+    flip_at = len(pieces) // 2
+    wsum = [iv.mpf(0)] * len(ROOTS)
+    for idx, (z0, z1) in enumerate(pieces):
         zb = C(iv.mpf([min(z0.real, z1.real), max(z0.real, z1.real)]), iv.mpf([min(z0.imag, z1.imag), max(z0.imag, z1.imag)]))
         zm = (z0 + z1) / 2
-        s = C(C0)
-        for i, (rt, rf) in enumerate(zip(ROOTS, rootsf)):
+        angs = []
+        for i, rf in enumerate(rootsf):                      # float PROPOSAL of the rotation; certified below
             ang = cmath.phase(1 - zm / rf)
             ang += 2 * math.pi * round((theta[i] - ang) / (2 * math.pi))
             assert abs(ang - theta[i]) < 0.5, "branch tracking step too large"
             theta[i] = ang
-            t = iv.mpf(ang)
-            rot_m = C(iv.cos(t), -iv.sin(t))
-            rot_h = C(iv.cos(t / 2), iv.sin(t / 2))
-            s = s * rot_h * csqrt((1 - zb / rt) * rot_m)
+            angs.append(ang)
+        sgn_p = -1 if (PLANT == "branch0" or (PLANT == "branch" and idx == flip_at)) else 1
+        s = _branch(zb, angs) * sgn_p
+        Zv = Cp(z0)
+        if prev is None:
+            if has0(_branch(Zv, angs) * sgn_p + sqND(Zv)):
+                raise BranchFail("the first branch at b is not pinned to sqND (0 in s_0(b) + sqND(b))")
+        else:
+            pangs, psgn = prev
+            if has0(_branch(Zv, pangs) * psgn + _branch(Zv, angs) * sgn_p):
+                raise BranchFail(f"vertex {idx}: 0 in s_k(z*) + s_k+1(z*) (the branch may flip)")
+        prev = (angs, sgn_p)
+        for i, rt in enumerate(ROOTS):                       # winding: exact argument increment of the segment
+            wq = (rt - Cp(z1)) / (rt - Cp(z0))
+            if not wq.re.a > 0:
+                raise NotRHP("winding: a lasso piece subtends >= pi/2 at a root")
+            wsum[i] = wsum[i] + iv.atan2(wq.im, wq.re)
         g = s.inv()
         dz = C(iv.mpf(z1.real) - iv.mpf(z0.real), iv.mpf(z1.imag) - iv.mpf(z0.imag))
         step = dz * g
         hull = C(U.re + step.re * iv.mpf([0, 1]), U.im + step.im * iv.mpf([0, 1]))
-        out.append(dict(z=zb, len=ub(iv.sqrt(dz.abs2())), sq=s.absub(), reU=hull.re))
+        out.append(dict(z=zb, len=iv.sqrt(dz.abs2()).b, sq=s.absub(), reU=hull.re))
         U = U + step
-    wind = [(t1 - t0_) / (2 * math.pi) for t1, t0_ in zip(theta, th0)]
+    wind = [w_ / (2 * iv.pi) for w_ in wsum]
     return out, delta, U - U0, wind, len(poly)
 
 
@@ -302,8 +350,19 @@ def omega_certificate():
 
 
 # ------------------------------------------------------------------------------------------ assembly
+def _circ(cst, T, CE):
+    return 4 * cst["S2"] * (T ** 3 * cst["xoff"] * CE + CE ** 2 * T ** 4)
+
+
+def _circ_indep(cst, T, CE):
+    """The same quantity by a different evaluation order (factored): an INDEPENDENT enclosure (Neon (ii))."""
+    return (cst["S2"] * CE) * (T * T * T) * (cst["xoff"] + CE * T) * 4
+
+
 def assemble(cst, t, variant=None):
-    """-> (ok, parts) for |k| = t <= r_ref, with every quantity an upper bound except c2lo."""
+    """-> (ok, parts) for |k| = t <= r_ref. Rigour fix 1: every constant is an iv.mpf (upper bounds used as .b, lower
+    bounds as .a); no float arithmetic. EPS_PLANT=inward moves the circle remainder inward by 1e-6 relative; an
+    independent unplanted recomputation must catch it."""
     v = variant or {}
     cL = cst["cL"] * v.get("cL", 1.0)
     CE = cst["CE"] * v.get("CE", 1.0)
@@ -311,21 +370,23 @@ def assemble(cst, t, variant=None):
     T = iv.mpf(t)
     eta = iv.exp(cL * T) - 1
     nuN = T * cst["nX"] + CE * T * T
-    circ = 4 * cst["S2"] * (T ** 3 * cst["xoff"] * CE + CE ** 2 * T ** 4)
-    # |tr(M D M^-1 N)| with M = diag(m, 1/m): entry (1,2) of D is weighted by |m|^2 and pairs with n21, entry (2,1)
-    # by |m|^-2 and pairs with n12 (roles swapped if |m| < 1). Cauchy-Schwarz over the four entries.
+    circ = _circ(cst, T, CE)
+    if PLANT == "inward":
+        circ = circ * (1 - iv.mpf("1e-6"))
+    indep = _circ_indep(cst, T, CE)                            # independent, unplanted
+    if circ.b < indep.a or indep.b < circ.a:                   # two enclosures of one number must intersect
+        raise InwardFail("the circle remainder and its independent recomputation are disjoint (inward rounding)")
     big, small = (cst["a21"], cst["a12"]) if cst["m_gt_1"] else (cst["a12"], cst["a21"])
     e2 = CE * T * T
-    # [office fix 2026-11-26] the |m|^-4 weight needs a LOWER bound of |m|^2 (mu2lo), not the upper bound mu2
     mu2lo = cst["mu2lo"]
-    wN = iv.sqrt(2 * (T * cst["a11"] + e2) ** 2 + mu2 ** 2 * (T * big + e2) ** 2 + (T * small + e2) ** 2 / iv.mpf(mu2lo) ** 2)
+    wN = iv.sqrt(2 * (T * cst["a11"] + e2) ** 2 + mu2 ** 2 * (T * big + e2) ** 2 + (T * small + e2) ** 2 / mu2lo ** 2)
     lass = eta * (2 + eta) * nuN * wN
     lhs = cst["c2lo"] * T * T
-    z1 = lhs.a > (circ + lass).b
-    z2 = (math.sqrt(2) * nuN).b < 2
-    z3 = (cst["nM1"] * eta).b < cst["imtr"]
+    z1 = bool(lhs.a > (circ + lass).b)
+    z2 = bool((iv.sqrt(2) * nuN).b < 2)
+    z3 = bool((cst["nM1"] * eta).b < cst["imtr"].a)
     return bool(z1 and z2 and z3), dict(lhs=lb(lhs), circ=ub(circ), lass=ub(lass), eta=ub(eta), nuN=ub(nuN),
-                                        z1=bool(z1), z2=bool(z2), z3=bool(z3))
+                                        z1=z1, z2=z2, z3=z3)
 
 
 def largest_t(cst, rref, variant=None):
@@ -358,11 +419,12 @@ def main():
     c2 = -sinh2 * x12 * x21 * 4
     ew = cexp(w)
     trM1 = -(ew + ew.inv())
-    mu = math.exp(max(abs(lb(w.re)), abs(ub(w.re))))
-    # [office fix 2026-11-26] a lower bound of |m|^2 = exp(2|Re kappa omega|), from the enclosure of Re w
-    if lb(w.re) <= 0 <= ub(w.re):
+    # rigour fix 1: mu = exp|Re kappa omega| and the lower bound of |m|^2 in iv
+    if w.re.a <= 0 <= w.re.b:
         print("  GATE FAILED: Re(kappa omega) interval contains 0"); return 1
-    mu2lo = math.exp(2 * min(abs(lb(w.re)), abs(ub(w.re)))) * (1 - 1e-7)
+    are = iv.mpf([min(abs(w.re.a), abs(w.re.b)), max(abs(w.re.a), abs(w.re.b))])    # |Re w| (0 excluded above)
+    mu = iv.exp(iv.mpf(are.b))                               # upper bound of |m| (degenerate at the upper end)
+    mu2lo = iv.exp(2 * iv.mpf(are.a))                        # lower bound of |m|^2
     print(f"  first-order certificate: boundary bounds M = {[f'{fl(m):.3e}' for m in err[0]]}, trapezoid errors <= "
           f"{[f'{fl(e_):.1e}' for e_ in err[1]]}   [{time.time() - t0:.0f} s]")
     print(f"  X (Kerr basis): x11 = {iv_s(x11.re)} + i {iv_s(x11.im)}")
@@ -370,35 +432,39 @@ def main():
     print(f"                  x21 = {iv_s(x21.re)} + i {iv_s(x21.im)}")
     print(f"  kappa*omega = -+({iv_s(w.re)} + i {iv_s(w.im)});  tr M1(0) = {iv_s(trM1.re)} + i {iv_s(trM1.im)}")
     print(f"  c2 = {iv_s(c2.re)} + i {iv_s(c2.im)}")
-    def mig(x):                                              # smallest |value| in a real interval
-        return 0.0 if lb(x) <= 0 <= ub(x) else min(abs(lb(x)), abs(ub(x)))
-    c2lo = lb(iv.sqrt(iv.mpf(mig(c2.re)) ** 2 + iv.mpf(mig(c2.im)) ** 2))
+    def mig(x):                                              # smallest |value| in a real interval, as an iv.mpf
+        return iv.mpf(0) if x.a <= 0 <= x.b else iv.mpf(min(abs(x.a), abs(x.b)))
+    c2lo = iv.mpf(iv.sqrt(mig(c2.re) ** 2 + mig(c2.im) ** 2).a)
     if REFUSE:
-        c2lo = 0.0
+        c2lo = iv.mpf(0)
     imtr = mig(trM1.im)
-    S2 = sinh2.absub()
-    nM1 = math.sqrt(mu ** 2 + 1) * 1.0000001                 # |M1(0)|_F = sqrt(|m|^2 + |m|^-2) <= sqrt(mu^2 + 1)
-    print(f"  |c2| >= {c2lo:.6e};  |sinh^2| <= {fl(S2):.6f};  mu^2 = exp(2|Re kappa omega|) <= {mu ** 2:.4f};  "
-          f"|Im tr M1(0)| >= {imtr:.4f}")
+    S2 = iv.mpf(sinh2.absub())
+    nM1 = iv.mpf(iv.sqrt(iv.mpf(mu.b) ** 2 + 1).b)            # |M1(0)|_F = sqrt(|m|^2 + |m|^-2) <= sqrt(mu^2 + 1)
+    print(f"  |c2| >= {lb(c2lo):.6e};  |sinh^2| <= {ub(S2):.6f};  mu^2 = exp(2|Re kappa omega|) <= {ub(mu ** 2):.4f};  "
+          f"|Im tr M1(0)| >= {lb(imtr):.4f}")
 
     cb = circle_boxes()
     lbx, delta, dU, wind, nv = lasso_boxes()
     kw = dU * kappa
-    print(f"  lasso: {nv - 1} edges, capsule radius {delta:.4f}, {len(lbx)} pieces, length {sum(b['len'] for b in lbx):.4f}; "
-          f"winding numbers about r+, r-, p+, p-: {', '.join(f'{x:+.6f}' for x in wind)}")
+    print(f"  lasso: {nv - 1} edges, capsule radius {delta:.4f}, {len(lbx)} pieces, length {float(sum(b['len'] for b in lbx)):.4f}; "
+          f"winding numbers about r+, r-, p+, p- (iv): {', '.join(iv_s(x) for x in wind)}")
     print(f"         kappa * (U increment around the lasso) in {iv_s(kw.re)} + i {iv_s(kw.im)}  (must contain +- kappa*omega)")
-    ok_w = all(abs(abs(wind[i]) - 1) < 1e-2 for i in (0, 2)) and all(abs(wind[i]) < 1e-2 for i in (1, 3))
-    sgn = 1 if abs(fl(kw.re.mid) - fl(w.re.mid)) < abs(fl(kw.re.mid) + fl(w.re.mid)) else -1
+    # rigour fix 1: the WHOLE winding enclosure must lie within 1e-2 of the target (Neon (i))
+    def near(x, tgt):
+        return bool(abs(tgt) - 1e-2 < x.a and x.b < abs(tgt) + 1e-2) or bool(-abs(tgt) - 1e-2 < x.a and x.b < -abs(tgt) + 1e-2)
+    ok_w = near(wind[0], 1) and near(wind[2], 1) and near(wind[1], 0) and near(wind[3], 0)
     m_gt_1 = bool(kw.re.a > 0)
     if not (kw.re.a > 0 or kw.re.b < 0):
         print("  cannot decide the sign of Re(kappa omega) along the lasso"); return 1
-    ok_u = (kw.re - sgn * w.re).a <= 0 <= (kw.re - sgn * w.re).b and (kw.im - sgn * w.im).a <= 0 <= (kw.im - sgn * w.im).b
+    # the branch is pinned (lasso_boxes), so kw is certified; its relation to w (whose sign is omega_certificate's
+    # convention) is decided by interval containment, not by float midpoints (rigour fix 1, replacing line 391)
+    cpos, cneg = has0(kw - w), has0(kw + w)
+    ok_u = cpos and not cneg                                  # the pinned sign: kw contains +w, and excludes -w
     print(f"         homotopy checks: winding (1, 0, 1, 0) {ok_w}; U increment consistent with omega {ok_u}")
     if not (ok_w and ok_u):                                   # [office fix 2026-11-26] a correctness gate, not a print
         print(f"VERDICT spin {A}: GATE FAILED (lasso homotopy checks: winding {ok_w}, U increment {ok_u}); no r reported")
         return 1
     # the free basis scaling v+- -> exp(-+ kappa u0) v+-: choose u0 from a few candidates
-    reU_all = [fl(b["reU"].mid) for b in cb + lbx]
     u0s = [round(-1.5 + 0.1 * j, 1) for j in range(31)]
     best = None
     rows = []
@@ -412,26 +478,29 @@ def main():
             print(f"  r_ref = {rref:g}: holomorphy boxes FAILED ({e})", flush=True)
             continue
         for u0 in u0s:
-            def psi(bx):
+            def psi(bx):                      # rigour fix 1: in iv (cosh is even and convex: max at an end)
                 d = (bx["reU"] - u0) * (2 * kappa)
-                return ub(iv.mpf(bx["sq"]) * iv.mpf(max(math.cosh(lb(d)), math.cosh(ub(d))) * 1.0000001) / kappa)
-            lC = sum(b["len"] * b["alpha"] * psi(b) for b in cb) * 1.0000001
-            eC = sum(b["len"] * b["beta"] * psi(b) for b in cb) * 1.0000001
-            lL = sum(b["len"] * b["alpha"] * psi(b) for b in lbx) * 1.0000001
-            if lC > 50:                       # exp(lC) is astronomically large: this r_ref is useless, not wrong
-                rows.append(dict(rref=rref, u0=u0, domain=True, t=0.0, lC=lC, eC=eC, lL=lL, note="ell_C > 50"))
+                chm = iv.mpf(max(((iv.exp(iv.mpf(x_)) + iv.exp(-iv.mpf(x_))) / 2).b for x_ in (d.a, d.b)))
+                return iv.mpf(bx["sq"]) * chm / kappa
+            lC = sum((iv.mpf(b["len"]) * iv.mpf(b["alpha"]) * psi(b) for b in cb), iv.mpf(0))
+            eC = sum((iv.mpf(b["len"]) * iv.mpf(b["beta"]) * psi(b) for b in cb), iv.mpf(0))
+            lL = sum((iv.mpf(b["len"]) * iv.mpf(b["alpha"]) * psi(b) for b in lbx), iv.mpf(0))
+            if lC.b > 50:                     # exp(lC) is astronomically large: this r_ref is useless, not wrong
+                rows.append(dict(rref=rref, u0=u0, domain=True, t=0.0, lC=ub(lC), eC=ub(eC), lL=ub(lL), note="ell_C > 50"))
                 continue
-            CE = ub((iv.mpf(eC) + iv.mpf(lC) ** 2 * iv.exp(iv.mpf(lC)) / 2) / iv.mpf(rref) ** 2)
+            lCu, eCu, lLu = iv.mpf(lC.b), iv.mpf(eC.b), iv.mpf(lL.b)
+            CE = iv.mpf(((eCu + lCu ** 2 * iv.exp(lCu) / 2) / iv.mpf(rref) ** 2).b)
             sc = iv.exp(2 * kappa * u0)
             a12, a21 = iv.mpf(x12.absub()) * sc, iv.mpf(x21.absub()) / sc
-            nX = ub(iv.sqrt(2 * iv.mpf(x11.absub()) ** 2 + a12 ** 2 + a21 ** 2))
-            xoff = ub(iv.sqrt(a12 ** 2 + a21 ** 2))
-            cst = dict(cL=lL / rref, CE=CE, nX=nX, xoff=xoff, S2=ub(S2), mu2=mu ** 2 * 1.0000001, mu2lo=mu2lo, c2lo=c2lo,
-                       nM1=nM1, imtr=imtr, lC=lC, eC=eC, lL=lL, rref=rref, u0=u0, a11=ub(x11.absub()),
-                       a12=ub(a12), a21=ub(a21), m_gt_1=m_gt_1)
+            nX = iv.mpf(iv.sqrt(2 * iv.mpf(x11.absub()) ** 2 + a12 ** 2 + a21 ** 2).b)
+            xoff = iv.mpf(iv.sqrt(a12 ** 2 + a21 ** 2).b)
+            cst = dict(cL=iv.mpf((lLu / iv.mpf(rref)).b), CE=CE, nX=nX, xoff=xoff, S2=S2, mu2=iv.mpf((iv.mpf(mu.b) ** 2).b),
+                       mu2lo=iv.mpf(mu2lo.a), c2lo=c2lo, nM1=nM1, imtr=imtr, lC=lCu, eC=eCu, lL=lLu, rref=rref, u0=u0,
+                       a11=iv.mpf(x11.absub()), a12=iv.mpf(a12.b), a21=iv.mpf(a21.b), m_gt_1=m_gt_1)
             allc.append(cst)
             t = largest_t(cst, rref)
-            rows.append(dict(rref=rref, u0=u0, domain=True, t=t, cL=cst["cL"], CE=CE, nX=nX, lC=lC, eC=eC, lL=lL))
+            rows.append(dict(rref=rref, u0=u0, domain=True, t=t, cL=ub(cst["cL"]), CE=ub(CE), nX=ub(nX), lC=ub(lC),
+                             eC=ub(eC), lL=ub(lL)))
             if best is None or t > best[0]:
                 best = (t, cst)
         rr = max((r_ for r_ in rows if r_["rref"] == rref and r_.get("domain")), key=lambda r_: r_["t"])
@@ -450,7 +519,7 @@ def main():
                 _ok, pp = assemble(c_, c_["rref"] * 1e-12)
                 fails |= {nm for nm in ("z1", "z2", "z3") if not pp[nm]}
             why = ("(Z1) fails at every t, even t = 1e-12 r_ref"
-                   + (f": the |c2| lower bound is {c2lo:g}, so c2 k^2 cannot dominate" if c2lo == 0 else "")
+                   + (f": the |c2| lower bound is {ub(c2lo):g}, so c2 k^2 cannot dominate" if c2lo.b <= 0 else "")
                    if fails == {"z1"} else f"checks failing at the smallest t: {sorted(fails)}")
         print(f"VERDICT spin {A}: NO r  ({why})   [{time.time() - t0:.0f} s, peak {peak:.0f} MB]")
         json.dump(dict(spin=str(A), R0=R0S, r=None, why=why, rows=rows, refuse=REFUSE),
@@ -462,25 +531,34 @@ def main():
     if not ok:
         print(f"VERDICT spin {A}: GATE FAILED (the returned r does not pass the corrected test)"); return 1
     print(f"  |m| > 1 in the basis (v+, v-): {cst['m_gt_1']};  |x11|, |x12|, |x21| after scaling: "
-          f"{cst['a11']:.5f}, {cst['a12']:.5f}, {cst['a21']:.5f}")
-    print(f"  constants at the best choice (r_ref = {cst['rref']:g}, u0 = {cst['u0']:.4f}): c_L = {cst['cL']:.4e}, "
-          f"C_E = {cst['CE']:.4e}, |X|_F <= {cst['nX']:.5f}, ell_C/r = {cst['lC'] / cst['rref']:.4e}")
+          f"{ub(cst['a11']):.5f}, {ub(cst['a12']):.5f}, {ub(cst['a21']):.5f}")
+    print(f"  constants at the best choice (r_ref = {cst['rref']:g}, u0 = {cst['u0']:.4f}): c_L = {ub(cst['cL']):.4e}, "
+          f"C_E = {ub(cst['CE']):.4e}, |X|_F <= {ub(cst['nX']):.5f}, ell_C/r = {ub(cst['lC']) / cst['rref']:.4e}")
     print(f"  at |k| = r: |c2| r^2 >= {parts['lhs']:.4e};  circle remainder <= {parts['circ']:.4e};  "
           f"lasso remainder <= {parts['lass']:.4e};  eta <= {parts['eta']:.4e};  Z1 {parts['z1']} Z2 {parts['z2']} Z3 {parts['z3']}")
     sens = {}
     for name, var in (("lasso term 10x better (c_L/10)", dict(cL=0.1)), ("circle term 10x better (C_E/10)", dict(CE=0.1)),
-                      ("no conjugation loss (mu^2 -> 1)", dict(mu2=1.0 / cst["mu2"])),
+                      ("no conjugation loss (mu^2 -> 1)", dict(mu2=1 / cst["mu2"])),
                       ("both 10x better", dict(cL=0.1, CE=0.1))):
         sens[name] = max(largest_t(c_, c_["rref"], var) for c_ in allc)
     print("  sensitivity (hypothetical, NOT certified): " + "; ".join(f"{k_}: r = {v_:.3e}" for k_, v_ in sens.items()))
     print(f"  bound on |F - c2 k^2| at |k| = r: {parts['circ'] + parts['lass']:.6e}")
     print(f"VERDICT spin {A}: Statement A holds with epsilon = r = {t:.6e}  (Z1, Z2, Z3 for all 0 < |k| <= r; "
           f"interval arithmetic)   [{time.time() - t0:.0f} s, peak {peak:.0f} MB]")
-    json.dump(dict(spin=str(A), R0=R0S, r=t, constants={k_: v_ for k_, v_ in cst.items()}, parts=parts, sensitivity=sens,
+    json.dump(dict(spin=str(A), R0=R0S, R0_float=R0F, r=t,
+                   constants={k_: (ub(v_) if isinstance(v_, type(iv.mpf(0))) else v_) for k_, v_ in cst.items()},
+                   parts=parts, sensitivity=sens,
                    rows=rows, c2=[lb(c2.re), ub(c2.re), lb(c2.im), ub(c2.im)], refuse=REFUSE),
               open(os.path.join(OUT, f"eps_{str(A).replace('/', '_')}{TAG}.json"), "w"), indent=1)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BranchFail as e:                 # exit 6: the branch certificate refused (fix 1, Amendment 1)
+        print(f"VERDICT spin {A}: GATE FAILED (branch certificate: {e}){' [PLANT ' + PLANT + ']' if PLANT else ''}")
+        sys.exit(6)
+    except InwardFail as e:                 # exit 7: the inward-rounding check refused
+        print(f"VERDICT spin {A}: GATE FAILED (inward check: {e}){' [PLANT ' + PLANT + ']' if PLANT else ''}")
+        sys.exit(7)
