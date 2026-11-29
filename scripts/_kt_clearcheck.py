@@ -45,8 +45,28 @@ def raises(f, *a):
     return False
 
 
+# v1.3.0: the one input of this battery that is not rebuilt here, shipped in the archive and PINNED by its hash
+# (regenerating it is the rank-3 sGB double expansion of RESULTS §131, hours of compute; see RELEASE_NOTES_v1.3.0.md)
+PINNED = ("data/kt_double_z_r3_d6_n1.pkl", "383578f6a994fd4b65bbbaa8d9d24cd61f8ff4dc97a5d4f08d619cecd951bc8c")
+
+
+def check_pinned():
+    import hashlib
+    path, want = PINNED
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    full = os.environ.get("KT4_PIN_FILE") or os.path.join(root, path)   # override: the must-fail control only;
+    #                                                                    any file must still match the pinned hash
+    if not os.path.exists(full):
+        print(f"KT4 REFUSED: pinned input {path} is missing"); sys.exit(2)
+    got = hashlib.sha256(open(full, "rb").read()).hexdigest()
+    if got != want:
+        print(f"KT4 REFUSED: pinned input {path} has sha256 {got}, expected {want}"); sys.exit(2)
+    print(f"pinned input {path}: sha256 OK")
+
+
 if __name__ == "__main__":
     quick = "--quick" in sys.argv          # the verify.sh gate: 2 sources, 100 operator columns
+    check_pinned()
     srcs, _, D2, p = build_sources(3, 6, 6)
     if quick:
         srcs = srcs[:2]

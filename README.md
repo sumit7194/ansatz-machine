@@ -2,7 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24431694.svg)](https://doi.org/10.5281/zenodo.24431694)
 
-**Only Kerr axis-integrability results:** see [`ONLY_KERR.md`](ONLY_KERR.md). Archived on Zenodo: all versions [10.5281/zenodo.24431694](https://doi.org/10.5281/zenodo.24431694) (resolves to the latest); v1.2.0 [10.5281/zenodo.24593416](https://doi.org/10.5281/zenodo.24593416); v1.1.0 [10.5281/zenodo.24533026](https://doi.org/10.5281/zenodo.24533026); v1.0.0 [10.5281/zenodo.24431695](https://doi.org/10.5281/zenodo.24431695).
+**v1.3.0 is the archive of preprint version 2** (`paper/main.pdf`, a computer-assisted theorem over most of the twist range; the rest numerical): start at [`ARCHIVE_INDEX.md`](ARCHIVE_INDEX.md) and [`RELEASE_NOTES_v1.3.0.md`](RELEASE_NOTES_v1.3.0.md).
+
+**Only Kerr axis-integrability results:** see [`ONLY_KERR.md`](ONLY_KERR.md). (Earlier statement, kept as written; where it differs from the paper, the paper governs.) Archived on Zenodo: all versions [10.5281/zenodo.24431694](https://doi.org/10.5281/zenodo.24431694) (resolves to the latest); v1.2.0 [10.5281/zenodo.24593416](https://doi.org/10.5281/zenodo.24593416); v1.1.0 [10.5281/zenodo.24533026](https://doi.org/10.5281/zenodo.24533026); v1.0.0 [10.5281/zenodo.24431695](https://doi.org/10.5281/zenodo.24431695).
 
 **Preprint (paper):** concept DOI [10.5281/zenodo.24623410](https://doi.org/10.5281/zenodo.24623410). Latest: version 1.1 (corrections only), [doi:10.5281/zenodo.24646332](https://doi.org/10.5281/zenodo.24646332), tag `preprint-v1.1`. Version 1: [doi:10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411): *Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow* (draft 1, AI-assisted, not yet externally reviewed); its sources are in [`paper/`](paper/) on `main`.
 

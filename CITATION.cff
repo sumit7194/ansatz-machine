@@ -4,48 +4,44 @@ title: "Ansatz Machine: a propose-verify-evolve loop for exact solutions of Eins
 abstract: >-
   A research codebase for exact computations in general relativity: symbolic searches for exact vacuum
   solutions, exact Killing-tensor (hidden-symmetry) searches over finite fields, and Morales-Ramis
-  (differential Galois) integrability tests of geodesic motion, with pre-registered runs and failed runs kept.
-  Its "Only Kerr" axis-integrability results (see ONLY_KERR.md): for stationary axisymmetric vacuum fields with
-  Kerr's mass profile and a branched twist deformation, the first-order normal variational equation along the
-  lower-axis timelike geodesic has Zariski-dense monodromy for every twist in the physical range at four tested
-  spins, so no complete set of meromorphic first integrals exists near that orbit; this is a numerical result
-  (50-digit floating point), interval-certified only near the end of the range. A related result, checked by hand
-  against Kovacic's algorithm: any stationary axisymmetric vacuum field whose axis function is rational of
-  degree at least 3 has Galois group
-  SL(2,C) for the axis variational equation at generic energy.
-  Since v1.1.0, one local piece near Kerr is rigorous relative to the applicability chain ("Statement A"): at each
-  tested spin the monodromy is Zariski-dense for all sufficiently small twists, from a closed-form k^2 coefficient
-  certified nonzero in interval arithmetic; the overall result remains numerical, not a theorem.
-  Since v1.2.0, Statement A carries an explicit, interval-certified radius per spin (from 1.06e-4 to 2.79e-3 in
-  the twist), and a separate interval-certification of stretches of the twist range (route (i)) is recorded as
-  internal, partly verified work, not part of the claim.
-  AI-assisted; see the AI-assistance statement in README.md and ONLY_KERR.md. The author takes full
-  responsibility for the content.
+  (differential Galois) integrability tests of geodesic motion, with predictions fixed before the runs and
+  failed runs kept.
+  v1.3.0 is the archive of preprint version 2 (paper/main.pdf): its code, certificates, logs and records in one
+  tree. For a one-parameter family of stationary axisymmetric vacuum fields with Kerr's mass profile on the axis
+  and a deformed twist k, along the lower-axis timelike geodesic at E = 0.8 and spins 0.3, 0.6, 0.8 and 0.9, the
+  preprint proves by a computer-assisted argument, relative to a stated chain of applicability results, that the
+  monodromy of the transverse first-order variational equation is Zariski-dense for k in most of the range
+  (0, 30/7]: near Kerr, from small k up to 3 (2 at spin 0.9), on [3, 4] except possibly finitely many k, and at
+  the end of the range; the rest is numerical (50-digit counts). By the Morales-Ramis theorem, no additional
+  first integral meromorphic near the complexified orbit exists for those k. The chain includes the author's own
+  unrefereed proof that the off-axis metric exists near the orbit, and an assumption that an asymptotically flat
+  solution with these axis data exists.
+  AI-assisted; see the AI-assistance statement in README.md and in the preprint. No external expert has reviewed
+  this work. The author takes full responsibility for the content.
 authors:
   - given-names: Sumit
     family-names: Pal
     affiliation: Independent researcher
     orcid: "https://orcid.org/0009-0000-9541-2793"
     alias: sumit7194
-version: 1.2.0
-doi: "10.5281/zenodo.24593416"
+version: 1.3.0
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24623411"
-    description: "Preprint describing the Only Kerr results (draft 1, AI-assisted; Publication/Preprint record)"
+    value: "10.5281/zenodo.24623410"
+    description: "The preprint (all versions; version 2 is the paper archived here), Publication/Preprint record"
   - type: doi
     value: "10.5281/zenodo.24593416"
-    description: "Ansatz Machine v1.2.0 (this version)"
+    description: "Ansatz Machine v1.2.0 (previous version)"
   - type: doi
     value: "10.5281/zenodo.24431694"
     description: "All versions (resolves to the latest)"
   - type: doi
     value: "10.5281/zenodo.24533026"
-    description: "Ansatz Machine v1.1.0 (previous version)"
+    description: "Ansatz Machine v1.1.0"
   - type: doi
     value: "10.5281/zenodo.24431695"
     description: "Ansatz Machine v1.0.0"
-date-released: "2026-11-27"
+date-released: "2026-11-29"
 type: software
 repository-code: "https://github.com/sumit7194/ansatz-machine"
 license: MIT

@@ -1,0 +1,42 @@
+# Ansatz Machine v1.3.0: archive index
+
+This release is the archive of **preprint version 2**, *Twisted Kerr-mass vacuum fields: non-integrability of
+geodesics along the symmetry axis* (`paper/main.pdf`, 21 pages). It holds the paper's code, certificates, logs and
+records in **one tree**. The published copy of version 2 is on the preprint record (concept DOI
+10.5281/zenodo.24623410). It is the version of record, and it cites this archive by its DOI. The copy in `paper/` is
+the same text, except that it calls this archive "this archive".
+
+**Statement of record.** The theorem, its hypotheses and its grades are the ones in `paper/main.pdf` (Theorem 1, §3).
+Older claim texts kept in this tree, such as `data/nve/CLAIM_FAMILY_II.md` (claim v3.1, "numerical, not a theorem")
+and `ONLY_KERR.md`, are earlier statements, kept as written for the record. Where they differ from the paper, the
+paper governs.
+
+## Where each claim lives (full map: `paper/REFEREE_GUIDE.md`)
+| piece (Table 1 of the paper) | proof | code | certificates and records |
+|---|---|---|---|
+| the variational equation and its reduction | Appendices A–D | `paper/checks/nve_derivation_check.py` (36 checks) | `data/nve/MRS_SECTION.md` |
+| Statement A, 0 < k ≤ ε_a | Appendix E | `scripts/_nve_c2_certify.py`, `scripts/_nve_eps_certify.py` | `data/nve/eps/eps_<spin>_r2.out/.json`; `data/nve/rigour/` |
+| segment certificates, up to k = 3 (2 at spin 0.9) | Appendix G | `scripts/_nve_route1_segment_v6.py`, `_nve_route1_production.py`, `_nve_route1_engine_gate.py` | `data/nve/route1_check/PROD_<spin>_RESULT.md` and the `air_prod_<spin>/` logs |
+| [3, 4] by analyticity in k | Appendix F | `scripts/_nve_c2an.py` | `data/nve/route1_check/C2_AN_*_RESULT.md` |
+| the end sliver and k = 30/7 | Appendix H | `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` | `*_r2.txt` there; `data/nve/rigour/` |
+| the numerical result over (0, 30/7] | §4.1 | (as in v1.2.0) | (as in v1.2.0) |
+
+## How the tree was made
+The tree is `main` (v1.2.0 and preprint v1 at 348744b) with three branches merged in, in this order:
+- `personal/2026-11-26-route1-check` at d0cab6c: segment certificates, the [3, 4] chain, and their records;
+- `personal/2026-11-29-rigour-fixes` at 8e88159: outward rounding and the branch certificate in Statement A, the
+  junction jumps in the end sliver, with their controls; no published number changed;
+- `personal/2026-11-29-preprint-v2` at d96fc99: the paper, after its final non-author read.
+
+Two kinds of conflict came up. `docs/JOURNAL.md` was resolved as the union of both sides' entries, and
+`paper/README.md` was taken from v2. One file was edited after the merges: `paper/make_figure_data.py` now reads its
+logs from this tree instead of from git, and its output is byte-identical to the committed figure data.
+
+**Not included:** the spin-0.6 interval certificates on (4, 30/7) (branch `personal/2026-11-29-base2-fix`). That
+work is unfinished, and preprint version 2 does not use it.
+
+## Environments
+- Counts and Statement A: Python 3.14.5, mpmath 1.3.0, sympy 1.14.0, numpy 2.4.6.
+- End sliver: the same Python, plus scipy 1.18.0.
+- Segment certificates and the [3, 4] inputs: Python 3.13 with python-flint 0.9.0 (Arb).
+- See `ENVIRONMENT/` and `paper/REFEREE_GUIDE.md` for the commands, expected outputs and run times.

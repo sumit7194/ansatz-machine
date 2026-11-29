@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """Figure data for the paper: the certified lower bound on |F| = |tr[M1, M0] - 2| per route-(i) segment.
 
-Reads the committed production logs straight from git (branch personal/2026-11-26-route1-check), so the figure is
-reproducible from the repository alone:
+Reads the committed production logs from the archive's own tree (in v1.3.0 they are merged in from branch
+personal/2026-11-26-route1-check at d0cab6c), so the figure is reproducible from the archive alone, without git:
     python3 paper/make_figure_data.py            # writes paper/fig_bounds_<spin>.dat for 3_10, 3_5, 4_5, 9_10
 Dyadic (F/k^2) segments certify |F/k^2| >= b on [k_lo, k_hi]; they are plotted as |F| >= b * k_lo^2 (a valid, slightly
 weaker bound). Each segment is a horizontal step; blank lines separate the steps.
 """
 import os
 import re
-import subprocess
 from fractions import Fraction
 
-BRANCH = "personal/2026-11-26-route1-check"
 SRC = {tag: f"data/nve/route1_check/air_prod_{tag}/data/nve/eps/route1_prod_{tag}.out"
        for tag in ("3_10", "3_5", "4_5", "9_10")}     # v2: all four spins (4/5 at c7a3b6b, 9/10 at 64d24f0)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,8 +19,7 @@ PAT = re.compile(r"CERTIFIED \[([0-9/]+), ([0-9/]+)\]: n = (\d+), \|f\| >= ([0-9
 
 def main():
     for tag, path in SRC.items():
-        text = subprocess.run(["git", "-C", ROOT, "show", f"{BRANCH}:{path}"], check=True, capture_output=True,
-                              text=True).stdout
+        text = open(os.path.join(ROOT, path)).read()
         segs = {}
         for line in text.splitlines():
             m = PAT.search(line)

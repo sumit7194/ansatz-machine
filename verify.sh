@@ -128,16 +128,19 @@ NAMES+=("04 campaign");           CMDS+=("scripts/04_campaign.py")
 [ -f scripts/_kt_prep_parallel_check.py ] && { NAMES+=("KT9b prep check SABOTAGE: one flipped matrix value must turn it red"); CMDS+=("scripts/_kt_prep_parallel_check.py --sabotage 4 -- --rank 4 --denpow 7 --margin 4 --slots o3tphi,o3rphi,o3yphi"); }
 
 fail=0
+# v1.3.0: per-run log directory (was the fixed /tmp/cm_verify_<i>.log, shared by every concurrent run)
+LOGDIR="$(mktemp -d "${TMPDIR:-/tmp}/cm_verify.XXXXXX")" || exit 1
+echo "battery logs: $LOGDIR"
 GATE="$(dirname "$0")/gate.log"; : > "$GATE"   # also written here so the dashboard (reads ROOT/gate.log) stays current
 for i in "${!NAMES[@]}"; do
     start=$(date +%s)
-    if $PY ${CMDS[$i]} >/tmp/cm_verify_$i.log 2>&1; then
+    if $PY ${CMDS[$i]} >"$LOGDIR/$i.log" 2>&1; then
         line="  PASS  ${NAMES[$i]}  ($(( $(date +%s) - start ))s)"
         echo "$line"; echo "$line" >> "$GATE"
     else
         line="  FAIL  ${NAMES[$i]}  ($(( $(date +%s) - start ))s)"
         echo "$line  — tail of log:"; echo "$line" >> "$GATE"
-        tail -5 /tmp/cm_verify_$i.log | sed 's/^/        /'
+        tail -5 "$LOGDIR/$i.log" | sed 's/^/        /'
         fail=1
     fi
 done
