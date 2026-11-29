@@ -68,7 +68,7 @@ We state each result at exactly its grade: \emph{proved} (relative to stated inp
 arithmetic, computer-assisted), \emph{numerical} (50-digit floating point, with controls), or \emph{unverified}.
 
 \paragraph{What is new in version 2.} Version~1 (28 November 2026) was numerical over the whole range, with
-certificates near Kerr, at the end sliver, and over $(0,3]$ at two spins. Version~2 adds the interval certificates at
+certificates near Kerr, at the end sliver, and over most of $(0,3]$ at two spins. Version~2 adds the interval certificates at
 $a=0.8$ and $a=0.9$ (\S\ref{sec:segments}), and an argument by analyticity in $k$ that covers $[3,4]$ at every spin
 except possibly finitely many $k$ (\S\ref{sec:analytic}). Together these make most of the range a computer-assisted
 theorem (Theorem~\ref{thm:main}).
@@ -431,7 +431,8 @@ elliptic period. Check (b) of \S\ref{sec:analytic} certifies the enclosure on ev
 \item The lemmas of \S\ref{sec:analytic} are proofs by hand, read by AI sessions; they are not machine-checked.
 \item The sets $D_a$ are finite but not shown to be empty, and nothing is said about which $k$ they contain.
 \item $(4,30/7-\delta_a]$ at every spin and the two small-$k$ stretches at $a=0.3$ and $a=0.9$ are numerical only.
-Near $30/7$ the functions are not analytic in the circle picture, so \S\ref{sec:analytic} does not extend there.
+The circle picture ends where the circle stops enclosing all branch points ($k\approx4.05$--$4.23$, depending on
+the spin), and near $30/7$ the functions are not analytic, so \S\ref{sec:analytic} does not extend there.
 \item Only the four spins and one energy are tested ($E=1.5$ only on the end sliver at $a=0.6$). The obstruction
 weakens roughly like $a^7$--$a^8$ toward low spin, and spins below 0.3 are untested.
 \item The excluded integrals are those meromorphic near the complexified orbit. Integrals real-analytic on the
