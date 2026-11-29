@@ -1,8 +1,8 @@
 # Preprint bundle, version 2: Twisted Kerr-mass vacuum fields (NOT yet published)
 
 The files below form the planned Zenodo Publication/Preprint record. The software, data and logs are in the separate
-software record, Ansatz Machine v1.3.0 (its DOI is minted at release; the previous version, v1.2.0, is
-doi:10.5281/zenodo.24593416), and in the repository https://github.com/sumit7194/ansatz-machine (tag v1.3.0).
+software record, Ansatz Machine v1.3.0 (doi:10.5281/zenodo.24658556), and in the repository
+https://github.com/sumit7194/ansatz-machine (tag v1.3.0).
 
 | file | what it is |
 |---|---|
@@ -15,7 +15,7 @@ doi:10.5281/zenodo.24593416), and in the repository https://github.com/sumit7194
 | `fig_bounds_{3_10,3_5,4_5,9_10}.dat`, `make_figure_data.py` | Figure 1 data and the script that extracts it from the committed production logs |
 | `SHA256SUMS.txt` | checksums of the files in this bundle |
 
-**Status:** version 2 (text final after the reads; not yet published), to be a new version of the Zenodo record (concept DOI
+**Status:** version 2, a new version of the Zenodo record (concept DOI
 [10.5281/zenodo.24623410](https://doi.org/10.5281/zenodo.24623410); version 1.1:
 [10.5281/zenodo.24646332](https://doi.org/10.5281/zenodo.24646332), 2026-11-29; version 1:
 [10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411), 2026-11-28, CC BY 4.0). `SHA256SUMS.txt` lists the files to be

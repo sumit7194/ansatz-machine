@@ -1,4 +1,4 @@
-# Zenodo record, version 2 (a new version of concept DOI 10.5281/zenodo.24623410; NOT published; for the Bridge's read)
+# Zenodo record, version 2 (a new version of concept DOI 10.5281/zenodo.24623410; for upload)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof
@@ -7,6 +7,7 @@
 - **Publication date:** at publication
 - **Version:** 2 (new version of the same record; version 1 was "draft 1", 2026-11-28)
 - **Language:** English
+- **Notes (disclosure):** This PDF differs from the copy archived in Ansatz Machine v1.3.0 (doi:10.5281/zenodo.24658556, `paper/main.pdf`) only in §7 (the archive's DOI and the software citations) and in the bibliography (six software and method entries added).
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
@@ -96,7 +97,7 @@ AI-assisted research
 ## Related identifiers
 | relation | identifier | what |
 |---|---|---|
-| isSupplementedBy | (the v1.3.0 DOI, filled in at release) (DOI) | Ansatz Machine v1.3.0: the code, certificates, logs and records of this paper, in one tree |
+| isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the code, certificates, logs and records of this paper, in one tree |
 | isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.3.0 (URL) | repository at tag v1.3.0 |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
 | cites | 10.1103/PhysRevLett.11.237 | Kerr 1963 |
@@ -120,7 +121,13 @@ AI-assisted research
 | cites | 10.1137/130932132 | Trefethen and Weideman 2014 |
 | cites | 10.1137/1.9781611975949 | Trefethen, ATAP (2019) |
 | cites | 10.1109/TC.2017.2690633 | Johansson, Arb (2017) |
+| references | 10.7717/peerj-cs.103 | SymPy (Meurer et al. 2017), version 1.14.0 |
+| references | http://mpmath.org/ (URL) | mpmath 1.3.0 (the mpmath development team, 2023) |
+| references | 10.1038/s41586-020-2649-2 | NumPy (Harris et al. 2020), version 2.4.6 |
+| references | 10.1038/s41592-019-0686-2 | SciPy (Virtanen et al. 2020), version 1.18.0 |
+| references | https://flintlib.org (URL) | FLINT 3.6.0 (the FLINT team, 2026), through python-flint 0.9.0 |
+| cites | 10.1007/978-3-540-78862-1 | Hairer, Nørsett and Wanner 1993 (the DOP853 method) |
 
 Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Brink 2008, Kruglikov–Matveev 2012 and Lukes-Gerakopoulos 2012 (new in version 2)
 at Crossref and the arXiv API on 2026-11-29; Audin 2003
-(new in version 2) on 2026-11-29. Titles, venues and years match the reference list.
+(new in version 2) on 2026-11-29. Titles, venues and years match the reference list. The software and method entries (SymPy, NumPy, SciPy, Hairer–Nørsett–Wanner) were resolved at Crossref on 2026-11-29, and mpmath and FLINT in the forms their own sites request (mpmath.org, flintlib.org/citation.html), checked the same day.

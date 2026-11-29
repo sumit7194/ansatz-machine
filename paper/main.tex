@@ -346,11 +346,14 @@ black holes. Null geodesics are untested.
 \end{itemize}
 
 \section{Reproducibility}
-All code, logs, certificates and records are archived together with this paper as Ansatz Machine~v1.3.0
-(this archive: tag \texttt{v1.3.0} of \url{https://github.com/sumit7194/ansatz-machine}). \nolinkurl{paper/REFEREE_GUIDE.md} maps
-each claim and each hypothesis to its proof or script, expected output and run time. Environment: Python 3.14.5 with
-mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6 for the counts; Python 3.13 with python-flint 0.9.0 (Arb) for the
-interval certificates. Run times, on one laptop core: counts minutes to hours; end sliver 3--15\,min; $\varepsilon_a$
+All code, logs, certificates and records are archived together with this paper as Ansatz Machine~v1.3.0,
+\href{https://doi.org/10.5281/zenodo.24658556}{\nolinkurl{doi:10.5281/zenodo.24658556}} (tag \texttt{v1.3.0} of
+\url{https://github.com/sumit7194/ansatz-machine}). \nolinkurl{paper/REFEREE_GUIDE.md} maps
+each claim and each hypothesis to its proof or script, expected output and run time. Software: the counts and
+Statement A use mpmath 1.3.0~\cite{mpmath}, SymPy 1.14.0~\cite{SymPy2017} and NumPy 2.4.6~\cite{NumPy2020} under Python
+3.14.5; the end sliver also uses SciPy 1.18.0~\cite{SciPy2020}, whose DOP853 integrator~\cite{HairerNorsettWanner1993}
+only seeds the interval enclosures; the segment certificates and the $[3,4]$ inputs use Arb ball
+arithmetic~\cite{Arb2017} in FLINT 3.6.0~\cite{FLINT}, through python-flint 0.9.0 under Python 3.13. Run times, on one laptop core: counts minutes to hours; end sliver 3--15\,min; $\varepsilon_a$
 about 2--3\,min; segment productions 14--55\,h; chains 11--30\,min; peaks below 100\,MB.
 
 \section{Process, checks and corrections}\label{sec:process}
@@ -451,5 +454,17 @@ Comput.\ 66 (2017) 1281. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1
 \bibitem{MankoNovikov1992} V.~S.~Manko and I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics
 possessing an arbitrary set of mass-multipole moments, Class.\ Quantum Grav.\ 9 (1992) 2477.
 \href{https://doi.org/10.1088/0264-9381/9/11/013}{doi:10.1088/0264-9381/9/11/013}
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic
+(version 1.3.0), 2023. \url{http://mpmath.org/}
+\bibitem{SymPy2017} A.~Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput.\ Sci.\ 3 (2017) e103.
+\href{https://doi.org/10.7717/peerj-cs.103}{doi:10.7717/peerj-cs.103}
+\bibitem{NumPy2020} C.~R.~Harris et al., Array programming with NumPy, Nature 585 (2020) 357.
+\href{https://doi.org/10.1038/s41586-020-2649-2}{doi:10.1038/s41586-020-2649-2}
+\bibitem{SciPy2020} P.~Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat.\
+Methods 17 (2020) 261. \href{https://doi.org/10.1038/s41592-019-0686-2}{doi:10.1038/s41592-019-0686-2}
+\bibitem{HairerNorsettWanner1993} E.~Hairer, S.~P.~N{\o}rsett and G.~Wanner, \emph{Solving Ordinary Differential
+Equations I: Nonstiff Problems}, 2nd ed., Springer (1993).
+\href{https://doi.org/10.1007/978-3-540-78862-1}{doi:10.1007/978-3-540-78862-1}
+\bibitem{FLINT} The FLINT team, FLINT: Fast Library for Number Theory, 2026, version 3.6.0. \url{https://flintlib.org}
 \end{thebibliography}
 \end{document}
