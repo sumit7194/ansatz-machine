@@ -27,7 +27,13 @@
 ## The next decision, and who makes it
 - **v1.2.0 is released** (2026-11-27, tag on 312571f; approved by Sumit via the Bridge). Version DOI
   10.5281/zenodo.24593416, verified on Zenodo by the Bridge.
-- **v1.3** waits for the 9/10, 3/10 and 4/5 productions. **Sumit** approves its notes.
+- **Preprint published** (concept DOI 10.5281/zenodo.24623410): version 1, 2026-11-28, doi:10.5281/zenodo.24623411
+  (draft 1, CC BY 4.0); **version 1.1 (corrections only), 2026-11-29, doi:10.5281/zenodo.24646332** (tag
+  `preprint-v1.1` on bf30d3e). Version 2 (the computer-assisted theorem, with its proofs) is in review on
+  `personal/2026-11-29-preprint-v2`.
+- **The v7 plan** (certify the top of the range) is DRAFT, with Sumit via the Bridge.
+- **v1.3** (the one archive for preprint v2: code, certificates and records) follows v2's reads; all four route (i)
+  productions are done. **Sumit** approves its notes.
 
 ## Practices in force
 - **Fleet rule 7 (2026-11-27):**
