@@ -73,7 +73,9 @@
 The 9/10 production exited rc 0 at 2026-11-29 11:18:41. Its record is `PROD_9_10_RESULT.md`, with the outputs in
 `air_prod_9_10/`, sha256 equal to the Air's. Both checks named above hold.
 - **(i) The words.** The production's 39/20 floats entry (`air_prod_9_10/data/nve/eps/route1_floats_prod_9_10.json`)
-  equals link 0's entry in `route1_floats_an_9_10.json`.
+  equals link 0's entry in `route1_floats_an_9_10.json` in every field except `sec`, the float generator's wall time
+  (34.5 s against 35.3 s). No computation uses it; it enters only the run's identity hash (ENV6). *(Erratum, 2026-11-29: first written as "equals"; my first check
+  compared only the fields listed below, and a recheck of every field found `sec`. The same holds at 3/10, 3/5 and 4/5.)*
   - The lasso is identical vertex for vertex (53 of 53).
   - So are spin, R0, F, T0, T1 and the points; geometry_ok is True in both.
   - So link 0's words are route (i)'s words on the anchor, with the same circle, base and normalisation.
