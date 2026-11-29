@@ -11,7 +11,7 @@ P13=$HOME/GitHub/ansatz-air-b2fix/.venv313/bin/python
 L=data/nve/route1_check/v7
 MAN=data/nve/route1_check/C2_B2FIX2_MANIFEST.txt
 echo "$(date '+%F %T') lane $LANE (Air): split = Mac lane M (E1 E3 ... E27), Air lane A (E2 E4 ... E26)"
-if [[ $LANE == M ]]; then
+if [[ $LANE == M || $LANE == A ]]; then   # the Air lane also runs the seven controls first (Bridge GO 2026-11-29)
   # amendment 1: every control must give its EXACT exit code (3 = self-test FAIL, 0 = PASS; anything else, e.g. a
   # crash's 1, is not a pass of a must-fail).
   E8KC=15359979/3584000; E8H=1/512000; E27KC=8053063679979/1879048192000; E27H=1/268435456000
