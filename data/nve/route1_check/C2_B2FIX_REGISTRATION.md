@@ -44,3 +44,36 @@ Branch `personal/2026-11-29-base2-fix`, worktree `conjecture_machine-b2fix`. It 
 - B5 (P3) certifies: 90%.
 - D8–D27 all certify: 50%. Node precision against |F| and the outer branch point are untested below d = 1e−3, and tr M0 (tr Gamma) is about −0.0031 near the end, small against its error bound at that size.
 - At least 15 of 20 certify: 75%.
+
+## Addendum B-AIR (2026-11-29, before any Air run): a second lane on the Air, by the Bridge's ruling
+**The ruling (relayed from Sumit by the Bridge, 11:4x):** the Air is the fleet's until the current work is done. Run a
+second (B) lane there in parallel with B5 on the Mac, same scripts and commit, nice 10, pause-only guard, engine gate;
+split the manifest so no segment runs twice, and state the split in the run log. One lane on the Air (Planetes's O-2
+has priority there). If B5 fails, the Air lane stops at its next segment boundary.
+
+- **The split.** The manifest's own lanes: the **Air runs lane A** (D8, D10, …, D26) and the **Mac runs lane B**
+  (D9, D11, …, D27) once B5 has passed. Each segment runs exactly once. The Air lane starts before B5's verdict; the
+  stop rule below covers a B5 failure.
+- **The code is unchanged.** The Air directory `~/GitHub/ansatz-air-b2fix` gets the tracked files of this commit
+  (`git archive`), plus the CAPD driver binary `scripts/c2_capd/build/c2_driver_v2`, byte-identical to the Mac's
+  (sha256 bb511d44…; it is in C2-M's CODE hash). Every deployed file is hashed against the worktree, not against the
+  deploy pipe, and the empty-file hash is rejected (rule 125).
+- **Three Air-only environment differences, stated in advance:**
+  1. **Two shared libraries.** The binary links Homebrew mpfr and gmp, which the Air does not have. The Mac's own
+     `libmpfr.6.dylib` (sha256 3bcf49b4…) and `libgmp.10.dylib` (14123464…) ship in `lib/`, found through
+     `DYLD_LIBRARY_PATH`, exported inside the segment runner (macOS strips DYLD_* at `/bin/zsh`'s launch). Same bytes,
+     so the same arithmetic. A smoke test on the Air must show the driver loads them before launch.
+  2. **Python 3.13.18** (the Air's `.venv313`; the Mac's is 3.13.12), python-flint 0.9.0 in both. ENVSTR carries the
+     Python version, so the Air segments' CODE hash differs from the Mac's by that string only.
+  3. **The engine gate's mpmath** runs under the Air's `.venv` (Python 3.14.10, mpmath 1.3.0).
+- **Runners** (`air/b2air/`, new files; nothing that a running process executes is edited):
+  - `job_air.sh`: the pause-only guard, PAUSE below 25% free memory (or 5 GB free disk), RESUME at 27% or more. That
+    is above Planetes's ~20% line, so we pause first. Nothing is killed.
+  - `c2m_segment_air.sh`: `air/c2m_segment.sh` with the Air's paths, the DYLD export and the deploy commit in the
+    header in place of `git rev-parse`. Otherwise identical (diff in this commit).
+  - `c2m_lane_air.sh`: `air/c2m_prod.sh` with the split stated in its first log line, and a `STOP_LANE` file checked
+    before each segment.
+- **The B5 rule.** If B5 on the Mac does not PASS, I create `STOP_LANE` on the Air at once. The lane finishes the
+  segment it is in and stops, and I report.
+- **Reading and predictions:** as the registration above, unchanged. The Air is slower and shared: per-segment wall
+  time there is expected 1.5–2.5 h. The report trigger at 120 min applies to Mac segments; on the Air it is 240 min.
