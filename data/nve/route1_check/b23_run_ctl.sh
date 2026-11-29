@@ -16,6 +16,8 @@ one() {  # name required-rc kc half args...
 E1KC=119979/28000; E1H=1/4000; U28KC=59911/14000; U28H=61/14000
 one plant-R_INF 0 $E1KC $E1H plant R_INF
 one plant-START_NF 0 $E1KC $E1H plant START_NF
-one replay-P1-U28-L0_11 0 $U28KC $U28H replay L0_11 RPL$1
+# P1 is not reproducible under b2fix (baseline): the harness reports FAIL (= not refused, exit 3), and its line must
+# show rc 0 with no Traceback, the same as the baseline record
+one replay-P1-U28-L0_11 3 $U28KC $U28H replay L0_11 RPL$1
 one replay-P2-U28-L0_21 0 $U28KC $U28H replay L0_21 RPL$1
 echo "=== end [$1]" >> $L
