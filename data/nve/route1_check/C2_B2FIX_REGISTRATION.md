@@ -246,3 +246,84 @@ path is replayed with the cover's own geometry and environment, under the new co
 - plant START_NF: rc 2, the named start message, no Traceback;
 - P2 replay: rc 2, the named start message, no Traceback;
 - P1 replay: rc 0, as in the baseline, no Traceback.
+
+## Addendum B2-4 (2026-11-30, the Bridge's GO for option 1; committed BEFORE the new M1 is written or run): M1 at a resolved reference precision
+**What was seen.** Mac lane M, E19 (code ca7326772a48a891, HEAD 993c9e6): OUTCOME CERTIFIED, M2F/M2T0/M2T1 ALARM, M4 rc 1,
+engine gate B 5/5, but control M1 FAILED. In 14 of 25 cells (L0_0–3, L0_5–14), F's point value is not contained in the
+cell's F enclosure. T0 and T1 are contained everywhere. Under this registration's bar (Control B5: "CERTIFIED with no
+ALARM, M1, …"), **E19 is NOT PASSED (M1)**, and so is every later segment until the new M1 below passes on it. Every
+earlier segment passed M1 (Mac E1–E17, Air E2–E12).
+
+**Diagnosis (read-only; `m1hp/diag/`).**
+- `e19_m1_diag_*.out`: all 14 failing cells were recomputed. In every one the reference ball and the enclosure
+  OVERLAP. None is disjoint, so the failure contradicts no enclosure: the control lacked the resolution to decide.
+- `enc_radii.out`: the narrowest enclosure over F/T0/T1 and the leaves, per segment, is ALWAYS T0. It shrinks by
+  11.6, 10.6, 8.7, 7.5, 7.1, 6.8, 6.2, 5.6 and 5.0 per two segments (Mac E1→E19). Measured: E17 5.61e-10, E19 1.13e-10.
+  The old reference's F ball stays at about 6e-7, so containment was bound to fail once the F enclosure came near it
+  (F: E17 6.62e-6 passed, E19 1.28e-6 failed).
+- `m1_radius_probe_E19_L0_0.out`: the reference ball's width is the Taylor truncation of the walk. The field c0 is good
+  to about 1e-74, and the monodromy entries' radii are about 1e-12 at the old order NT = 70. Forming F
+  (tr(M1 M0 M1⁻¹ M0⁻¹) − 2, with entries up to about 22) multiplies that by about 1e5. Measured F radius at E19 L0_0:
+  6.4e-7 (NT 70), 3.1e-16 (NT 100), 3.9e-28 (NT 140). That is about 2^−(NT−70) times 6.4e-7, as the tail bound
+  Kc·x^(NT+1)/(1−x) with x = 1/2 predicts.
+
+**1. The rule (from the Bridge; checked per cell at run time, not assumed).** In every cell it checks, the reference
+point ball's largest radius over F, T0 and T1 (real and imaginary parts) must be ≤ 1/100 of that cell's narrowest
+enclosure radius over F, T0 and T1 (real and imaginary parts).
+- **Precision needed per segment.** It is 1/100 of the narrowest enclosure. Measured: E19 1.1e-12. Projected, at the
+  LARGEST observed shrink, 11.6 per two segments, i.e. 3.41 per segment, from E19's 1.13e-10, divided by 100:
+  E20 3.3e-13, E21 9.7e-14, E22 2.9e-14, E23 8.4e-15, E24 2.5e-15, E25 7.2e-16, E26 2.1e-16, **E27 6.2e-17 (worst
+  case)**. This corrects the Bridge-relayed "~1e-11" for E27: that figure was my F-only estimate, and the rule's
+  narrowest quantity is T0.
+- **Engine and precision.** The order is derived from the measured scaling: 6.4e-7 · 2^−(NT−70) ≤ 6.2e-17 needs
+  NT ≥ 104. **NT = 140 is used.** It measured 3.9e-28 at E19, a margin of about 2^36 for error in the projection, at
+  about 28 s a point (old: 15 s).
+- **The engine is the OLD M1's reference engine, unchanged except for the Taylor order.** That is
+  `V.evaluate(k.real, k.imag, S6.REF)`: the v2 walk with v7B's native step and FieldB, around the circle polygon Γ and
+  the lasso of S6.REF, in python-flint 0.9.0 (FLINT/Arb ball arithmetic) at ctx.prec = 256 (asserted). Only the module
+  constant `V.NT` changes (70 → 140). The native step reads it at call time, and the run asserts this by recording the
+  radii.
+- **Same engine across all segments.** Its files are byte-identical at every commit a segment ran on
+  (`git diff a2cfe17 993c9e6` over proto, v2–v7, v7_c0 and v7_floatsB is empty). v7B changed only in `selftest_B`,
+  which `evaluate` does not call.
+- **Independence from the CAPD cover.** Different integrator (an Arb Taylor walk, not CAPD's C++/MPFR C2-4 glue),
+  arithmetic library, loop discretisation (Γ and the lasso, not LOOP0/LOOP1) and error control. M1 reads the cover
+  file only for the cells' centres and enclosures; no CAPD output enters a reference value. **Shared, and not tested by
+  M1 (unchanged from the old M1):** the equation (q from c0 and f0), the c0 start values at the base point (V7.C0.start,
+  Arb quadrature at rel_tol 2^−240) and the segment geometry.
+- **Point.** As the old M1: each leaf's centre `acb(c.real.mid(), c.imag.mid())` from the cover's exact cell. The
+  production labels differ from BOX, so no step 0' samples are involved.
+
+**The new M1 (`scripts/c2m_m1hp.py`, a NEW file; `_nve_c2m.py` and every file a lane runs are untouched).** Records
+are per cell, resumable jsonl, now WITH the point values and radii (the old M1 kept only booleans). Verdict per segment:
+- **ALARM** if any cell's reference ball and enclosure are DISJOINT (a contradiction between two rigorous enclosures;
+  reported at once);
+- else **FAIL** if any cell's reference is not contained;
+- else **UNRESOLVED** if any cell breaks the rule (fail-closed: not a pass);
+- else **PASS**.
+Plants run only under `M1HP_PLANT`, are written to separately named files, and are refused in grading.
+
+**2. Controls (each can fail; all run before any grading).**
+- **(a) Agreement.** On every Mac (E1–E17) and Air (E2–E12) segment where M1 passed, all 25 cells:
+  - recompute the OLD reference (NT = 70). Its containment booleans must equal the original `c2m_<L>_M1.jsonl`
+    record for every cell (shows the old reference was recomputed faithfully);
+  - compute the NEW reference (NT = 140). It must lie INSIDE the old reference ball, for F, T0 and T1, in every cell.
+  - Air inputs are copied to the Mac read-only, with sha256 recorded at both ends.
+  - **Any mismatch or any new value outside its old ball: STOP and report.**
+- **(b) Planted error.** Shift one reference value (E17 L0_0, T0, the narrowest quantity, real part) by 10× its cell's
+  T0 enclosure radius. The new M1 must FAIL on that cell, and only on it. The same plant is repeated on E19 L0_0 after
+  E19's regrade.
+- **(c) Planted resolution failure.** The new M1 at NT = 70 on E19 must reproduce the old FAIL: exactly the 14 cells
+  (L0_0–3, L0_5–14) not contained, none disjoint, with the rule reported broken.
+
+**3. Regrade (only after (a)–(c) are as required).**
+- Run the new M1 alone on the saved covers, reading the cover files only, with no CAPD recompute. It runs on Mac
+  E19, E21, …, E27 and on every Air segment from E14 on, as each completes, plus any earlier segment whose old M1
+  failed.
+- Grade each segment against the full bar: OUTCOME CERTIFIED with no ALARM, M3 fired, M2F/M2T0/M2T1 ALARM (rc 3), M4
+  trips (rc 1), engine gate B n/n, and the NEW M1 PASS.
+- Segments whose old M1 passed keep that grade; control (a) covers them.
+- Cost: about 12 min a segment on one core. Up to two processes on the Mac (10 cores, load about 5 with lane M and
+  production (A)); paused, never killed, under pressure.
+
+**Stop rules.** (a), (b) or (c) not as required: halt, no regrade, report. Any ALARM in the regrade: report at once.
