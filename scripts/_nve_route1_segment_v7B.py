@@ -524,10 +524,24 @@ V.precondition = precondition_B
 
 
 # ------------------------------------------------------------------------------------------------ self-test (region B points)
+def selftest_step():
+    """Addendum B2-2: the central-difference step, min(1e-6, (30/7 - k_hi)/1024), exact in fmpq (k_hi = k_c + half,
+    from R1_KC and R1_HALF). B22_OLDSTEP=1 restores the old fixed 1e-6 (the must-fail control only)."""
+    if os.environ.get("B22_OLDSTEP") == "1":
+        return arb(1) / 10 ** 6
+    from flint import fmpq
+    q = lambda t: fmpq(*[int(x) for x in t.split("/")]) if "/" in t else fmpq(int(t))
+    khi = q(S5.KCS) + q(S5.HALFS)
+    st = min(fmpq(1, 10 ** 6), (fmpq(30, 7) - khi) / 1024)
+    assert st > 0, "B2-2: k_hi >= 30/7"
+    return arb(st)
+
+
 def selftest_B(kc, lau_c, laud_c):
     """v2's self-test at five points of the Gamma loop (inside the disc): dc0/dk and d2c0/dk2 (addendum 5) against
-    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check)."""
-    h = arb(1) / 10 ** 6
+    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check). Addendum B2-2: the step
+    scales with the distance to 30/7 (selftest_step)."""
+    h = selftest_step()
     lp, lm = V.laurent(acb(kc + h)), V.laurent(acb(kc - h))
     ldp, ldm = V.laurent(acb(kc + h), True), V.laurent(acb(kc - h), True)
     ok = True
@@ -549,7 +563,7 @@ def selftest_B(kc, lau_c, laud_c):
             bool(e2[1].overlaps(f2p + arb("1e-8") * V.UNIT))          # E0 AND E1 (reader item 4)
         good = e0 < 1e-8 and e1 < 1e-8 and 0.5 < rq <= 1.0000001 and o2
         ok &= good
-        say(f"    z = {zz}: |D0 - FD| <= {e0:.1e}, |D1 - FD| <= {e1:.1e}; |FD dq/dk| / sup = {rq:.6f}; "
+        say(f"    z = {zz}: step {float(h.mid()):.2e}: |D0 - FD| <= {e0:.1e}, |D1 - FD| <= {e1:.1e}; |FD dq/dk| / sup = {rq:.10f}; "
             f"second derivatives E0, E1 (addendum 5) overlap their FD: {o2}  -> {'ok' if good else 'FAIL'}")
     return ok
 

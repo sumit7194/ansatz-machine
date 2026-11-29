@@ -77,3 +77,64 @@ has priority there). If B5 fails, the Air lane stops at its next segment boundar
   segment it is in and stops, and I report.
 - **Reading and predictions:** as the registration above, unchanged. The Air is slower and shared: per-segment wall
   time there is expected 1.5–2.5 h. The report trigger at 120 min applies to Mac segments; on the Air it is 240 min.
+
+## Addendum B2-2 (2026-11-29, before any rerun): the self-test step scales with the distance to 30/7
+**Why.** D8 (Air) ended NOT_CERTIFIED although every certificate condition held (|F| ≥ 2.847, |tr M0| ≥ 3.10e−3,
+|Im tr M1| ≥ 0.702) and every control behaved: the verdict ANDs in the proof file's self-test, which uses a FIXED
+central-difference step of 1e−6 in k. At D8 (about 3.9e−6 from 30/7, where the coefficient is singular) the finite
+difference's own truncation error is 1.7e−5 (threshold 1e−8) and the ratio |FD dq/dk| / sup reads 1.00002
+(threshold ≤ 1.0000001). A development diagnostic at D8 shows the error falling exactly as step² (1.7e−5, 1.7e−7,
+1.7e−9 at steps 1e−6, 1e−7, 1e−8) and the ratio tending to 1: the proved sup is not breached; the gate is too coarse.
+D9 (Mac) shows the same (5.0e−5; 1.00006). From D11 on, k_c + 1e−6 > 30/7 and the c0 constructor refuses.
+Production (A)'s D1–D7 carry the same gate. **The Bridge's ruling (2026-11-29):** checkpoint-stop both (B) lanes
+(Air after D10, Mac after D9) and production (A) after U28; record D8 and D9 as NOT_CERTIFIED for this reason and do
+not count them; move (A)'s D1–D7 into this rerun; GO to draft this addendum.
+
+**Records of the stopped run (not counted):** D8 NOT_CERTIFIED (self-test; conditions held); D9 NOT_CERTIFIED
+(self-test; Mac, 12:45–13:47; its conditions held); D10 (Air) runs to its end and is recorded the
+same way. Production (A)'s D1–D7 were **moved, not run**.
+
+**1. The step.** In `selftest_B` (v7B), the central-difference step becomes
+`step = min(1e−6, (30/7 − k_hi)/1024)`, computed exactly (`fmpq`, then `arb`), with k_hi = k_c + half. The thresholds
+are unchanged: |D0 − FD| < 1e−8, |D1 − FD| < 1e−8, 0.5 < ratio ≤ 1.0000001, and the second-derivative overlap with
+tolerance 1e−8. The divisor 1024 was chosen in development: /64 fails at D8 (6.4e−8), /256 fails at D1, D3, D5
+(1.1–2.2e−8, where the 1e−6 cap or the step is too coarse); /1024 passes at every segment with margin ≥ 2.8×.
+
+**2. Precision.** The self-test runs in Arb at 256 bits (`ctx.prec = 256`), and Arb encloses roundoff in each ball's
+radius, which the thresholds see (`abs_upper`). Measured in development at all 28 segments (P3 and D1–D27; one Γ point,
+`c2/b22_dev_step_scan.out`): truncation |D0 − FD| ≤ 3.54e−9 (largest at P3), falling to 3.49e−13 at D27; the
+finite difference's ball radius (the roundoff) ≤ 3.2e−59 (at D27, step 7.3e−15). With all five Γ points, e1, and the
+second-derivative overlap (`c2/b22_dev_fullgate.out`, at P3, D1, D7, D8, D16, D27): every self-test passes; worst
+e0 3.54e−9, worst e1 2.70e−10. Both truncation (∝ step²) and roundoff (∝ 2^−256/step) are below 1e−8 at every
+segment; double precision is not used, so no Richardson step is needed.
+
+**3. Controls (must-fail and no-regression).**
+- `B22_OLDSTEP=1` restores the fixed 1e−6 step: the self-test must FAIL at D8 (development: e0 1.74e−5, ratio
+  1.0000204, FAIL).
+- No regression: with the scaled step the self-test must PASS at P3/B5, where the old step passed (development: PASS,
+  e0 3.54e−9).
+- Both are run before the segments, as `c2m_selftest_ctl.py` (no cover, no certificate; the self-test alone).
+- The registered segment controls (M1, M2F, M2T0, M2T1, M3, M4, engine gate B) are unchanged.
+
+**4. Refusal is a stop.** If a segment's log shows the c0 constructor's refusal ("k outside (0, 30/7]") or any
+Traceback other than M4's planted one, the lane STOPS before its next segment and I report. Implemented in the lane
+runners (`air/c2m_prod_b22.sh`, `air/b2air/c2m_lane_air_b22.sh`), which also keep the STOP_LANE file.
+
+**5. Code hash.** The change alters `_nve_route1_segment_v7B.py`, which is in C2-M's CODE files, so the code hash
+changes and every node and cover record is recomputed (no reuse of D8/D9/D10 records). New labels `E1`–`E27`
+(E_j = the old D_j segment), so no log or record collides with the stopped run's.
+
+**6. Manifest and projection.** `C2_B2FIX2_MANIFEST.txt`: E1–E27 (the old D1–D27), split between the Mac and the
+Air. Measured segment times: Mac 75 min (B5) to about 95 min (production U segments under load); Air about 107 min
+(D8). With two lanes (Mac, Air) that is 14 rounds, about 22–25 h. Once production (A) has stopped (after U28), its
+two Mac lanes are free, so a second Mac lane can run if the load stays under 8 (three lanes, about 15–17 h). The
+three-lane option is for your GO.
+
+**Development smoke test (isolated copy, before this commit):** `c2m_selftest_ctl.py` with the edited v7B gives
+SELFTEST FAIL (rc 3) at E8 with `B22_OLDSTEP=1`, SELFTEST PASS (rc 0) at P3 and SELFTEST PASS at E8 with the scaled step.
+
+**Predictions.**
+- Both self-test controls behave as stated: 95%.
+- E1–E27: at least 24 of 27 CERTIFIED, 70%; all 27, 50% (the registration's original 50%, for the same untested reasons
+  near the end: node precision against |F| and tr M0 ≈ −0.0031).
+- No segment stops on a constructor refusal: 90%.

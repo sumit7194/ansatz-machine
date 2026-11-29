@@ -1,0 +1,7 @@
+# output of b22_dev_fullgate.py (isolated copy of a2cfe17; development, 2026-11-29; all five Gamma points per segment)
+P3/B5: step 9.77e-07; worst e0 3.54e-09, e1 2.70e-10, ratio 1.0000000049; self-test PASS
+D1: step 4.88e-07; worst e0 2.61e-09, e1 1.39e-10, ratio 1.0000000036; self-test PASS
+D7: step 7.63e-09; worst e0 3.54e-10, e1 2.26e-12, ratio 1.0000000005; self-test PASS
+D8: step 3.81e-09; worst e0 2.51e-10, e1 1.13e-12, ratio 1.0000000003; self-test PASS
+D16: step 1.49e-11; worst e0 1.58e-11, e1 4.41e-15, ratio 1.0000000000; self-test PASS
+D27: step 7.28e-15; worst e0 3.49e-13, e1 2.15e-18, ratio 1.0000000000; self-test PASS
