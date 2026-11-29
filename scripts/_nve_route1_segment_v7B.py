@@ -547,9 +547,10 @@ def selftest_B(kc, lau_c, laud_c):
     segments, so this is a calibrated internal-consistency gate, not an out-of-sample test. A step proportional to
     (30/7 - k_hi) only reduces the finite difference's truncation error; it cannot make a wrong derivative pass.
     Amendment 1 (Neon's read): every comparison in Arb (no float casts); the ratio tests use |FD| upper against sup's
-    lower and |FD| lower against sup's upper; the second-derivative check is CONTAINMENT of the FD value (widened by
-    1e-8) in a finite enclosure e2 (e2 is a loose enclosure by design, radius 7 to 1e6, so a |e2 - FD| < 1e-8 test
-    would fail everywhere; containment is stricter than the old overlap and cannot pass on an indeterminate ball);
+    lower and |FD| lower against sup's upper; the second-derivative check is CONTAINMENT of the whole FD ball in the
+    finite enclosure e2 widened by 1e-8 (e2 is a loose enclosure by design, radius 7 to 1e6, so a |e2 - FD| < 1e-8
+    test would fail everywhere; widening e2, not the FD value, keeps the test valid where e2 is thin, e.g. a point
+    imaginary part on the real axis; containment rejects an indeterminate FD ball, which the old overlap did not);
     ctx.prec >= 256 is asserted. B22_PLANT in {D0, sup, e2} plants a bug for the must-fail controls only."""
     assert ctx.prec >= 256, f"B2-2 amendment 1: the self-test needs ctx.prec >= 256, have {ctx.prec}"
     h = selftest_step(kc)
@@ -578,13 +579,13 @@ def selftest_B(kc, lau_c, laud_c):
             e2 = (e2[0] + 10 * e2[0].rad() + 1, e2[1])
         dp, dm = V.c0_at(Z, ldp), V.c0_at(Z, ldm)
         f2, f2p = (dp[0] - dm[0]) / (2 * h), (dp[1] - dm[1]) / (2 * h)
-        o2 = (e2 is not None and e2[0].is_finite() and e2[1].is_finite()
-              and bool(e2[0].contains(f2 + tol * V.UNIT)) and bool(e2[1].contains(f2p + tol * V.UNIT)))
+        o2 = (e2 is not None and e2[0].is_finite() and e2[1].is_finite() and f2.is_finite() and f2p.is_finite()
+              and bool((e2[0] + tol * V.UNIT).contains(f2)) and bool((e2[1] + tol * V.UNIT).contains(f2p)))
         good = ok01 and okr and o2
         ok &= good
         rq = fdq.abs_upper() / arb(sup).lower()
         say(f"    z = {zz}: step {h.mid().str(3)}: |D0 - FD| <= {e0.str(2)}, |D1 - FD| <= {e1.str(2)}; |FD dq/dk| / sup "
-            f"<= {rq.upper().str(12)}; ratio tests {okr}; FD second derivatives (+-1e-8) contained in E0, E1: {o2}"
+            f"<= {rq.upper().str(12)}; ratio tests {okr}; FD second derivatives contained in E0, E1 (+-1e-8): {o2}"
             f"{' [PLANT ' + plant + ']' if plant else ''}  -> {'ok' if good else 'FAIL'}")
     return ok
 

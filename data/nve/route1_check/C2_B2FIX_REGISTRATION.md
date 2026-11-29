@@ -165,3 +165,10 @@ Neon found real, mostly pre-existing weaknesses in the self-test; the Bridge rul
    its exact site (`scripts/c2m_log_check.py`: one Traceback, inside the `=== control M4` section, ending in the
    node-precision AssertionError from `_nve_c2m.py` `node_precision`); any other Traceback or the constructor refusal
    stops the lane. Checked on the D9 and U08 logs (pass) and a planted bad log (stop, rc 4).
+
+**Amendment 1, item 1 corrected (2026-11-29, before any segment):** the first control run (02f357d) gave rc 3 for the
+scaled step at P3 and at E27 (required 0). Cause: the containment widened the FD value by 1e−8·UNIT, a complex box,
+while at the two Γ points on the real axis e2's imaginary part is a point (radius 0), so no widened box fits inside
+it. Corrected to contain the whole FD ball in e2 widened by 1e−8 (`(e2 + 1e−8·UNIT).contains(f2)`), with every ball
+finite. This still rejects an indeterminate FD ball (Neon's concern) and is valid where e2 is thin. The controls are
+rerun at the corrected commit; the failed run is kept in `v7/b22_ctl.log`.
