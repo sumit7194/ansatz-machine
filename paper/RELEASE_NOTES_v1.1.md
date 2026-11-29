@@ -1,6 +1,7 @@
 # Preprint version 1.1 (corrections only), 29 November 2026
 
-Version 1.1 is a **new version of the same record** (doi:10.5281/zenodo.24623411). It corrects errors in
+Version 1.1 is a **new version of the same record** (concept DOI 10.5281/zenodo.24623410; version 1 is
+10.5281/zenodo.24623411). It corrects errors in
 version 1 (28 November 2026) and states each piece's methods accurately. **It makes no new claim**: the claims are
 version 1's, corrected where they were wrong. Results obtained since version 1 will appear in version 2, after their
 own reads.

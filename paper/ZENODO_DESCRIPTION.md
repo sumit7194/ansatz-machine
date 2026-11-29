@@ -1,4 +1,4 @@
-# Zenodo record, version 1.1 (corrections; a NEW VERSION of 10.5281/zenodo.24623411; NOT published)
+# Zenodo record, version 1.1 (corrections; a new version of concept DOI 10.5281/zenodo.24623410; version 1 is 10.5281/zenodo.24623411)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow. Numerical results, with
