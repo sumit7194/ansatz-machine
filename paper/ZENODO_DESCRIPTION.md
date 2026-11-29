@@ -1,38 +1,48 @@
-# Zenodo record draft (NOT published; for the Bridge's read and Sumit's yes)
+# Zenodo record, version 2 (a NEW VERSION of 10.5281/zenodo.24623411; NOT published; for the Bridge's read)
 
 - **Resource type:** Publication / Preprint
-- **Title:** Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow. Numerical results, with
-  computer-assisted certificates near Kerr and over part of the twist range (AI-assisted)
+- **Title:** Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow. A computer-assisted proof
+  for most of the twist range (finitely many possible exceptions), numerical on the rest (AI-assisted)
 - **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
 - **Publication date:** at publication
-- **Version:** draft 1
+- **Version:** 2 (new version of the same record; version 1 was "draft 1", 2026-11-28)
 - **Language:** English
-- **License (proposal; Sumit to confirm):** Creative Commons Attribution 4.0 International (CC BY 4.0)
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
   - `SUMMARY.pdf` (one-page plain summary);
   - `REFEREE_GUIDE.md`, `README.md`, `SHA256SUMS.txt`;
-  - the LaTeX source `main.tex`, `SUMMARY.tex`, the figure data `fig_bounds_*.dat` and `make_figure_data.py`.
+  - the LaTeX source `main.tex`, `SUMMARY.tex`, the figure data `fig_bounds_{3_10,3_5,4_5,9_10}.dat` and
+    `make_figure_data.py`;
+  - `RELEASE_NOTES_v2.md` (what changed since version 1);
+  - `EXPERT_CHECKLIST.md` is internal and is NOT uploaded.
   - The record has few files, with no ZIP, so the preview works. The code lives in the software record below.
 
 ## Description (sections as they will appear)
 
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
-symmetry axis and deform only the twist (k = 0 is Kerr; physical range 0 ≤ k ≤ 30/7), we find the following. The
-first-order normal variational equation along the L_z = 0 timelike geodesic on the lower symmetry axis has a
-Zariski-dense monodromy group in SL(2, C) for every real k in (0, 30/7], at energy E = 0.8 and spins
-a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1). By Morales–Ramis–Simó theory, the geodesic flow then has no complete set of first
-integrals meromorphic near the complexified orbit; so, at this numerical grade, Carter's constant does not
-survive the twist.
+symmetry axis and deform only the twist (k = 0 is Kerr; physical range 0 ≤ k ≤ 30/7), at energy E = 0.8 and spins
+a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), we prove, by a computer-assisted argument and relative to a stated chain of
+applicability results, the following. For every real k in a set K_a, the first-order normal variational equation
+along the L_z = 0 timelike geodesic on the lower symmetry axis has differential Galois group with identity component
+SL(2, C). K_a contains all of (0, 3] at a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of
+(0, 2] at a = 0.9 except (1.06e−4, 1/80); every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and
+the end sliver (30/7 − δ_a, 30/7]. By the Morales–Ramis–Simó theorem the geodesic flow then has no first integral
+beyond H, p_t and p_φ that is in involution with them and meromorphic near the complexified orbit. So, for every k
+in K_a (computer-assisted), Carter's constant does not survive the twist; on the rest of (0, 30/7], namely
+(4, 30/7 − δ_a], the two stretches above and the finite exceptional sets, it does not survive at the numerical grade
+only. The applicability chain includes our own proof that the off-axis metric exists near the orbit
+("Proposition 2"), which has not yet been independently checked.
 
 **Grades.**
-- **Numerical over the whole range:** 50-digit argument-principle counts.
-- **Proved next to Kerr,** relative to a stated chain of applicability results, for 0 < |k| ≤ ε_a, with
-  ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4.
+- **Proved next to Kerr,** relative to the chain, for 0 < |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4.
+- **Certified by computer-assisted interval arithmetic** for every real k in [1/320, 3], [1/640, 3], [1/1280, 3] and
+  [1/80, 2] at a = 0.3, 0.6, 0.8, 0.9.
+- **Computer-assisted, by analyticity in k:** every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many.
+  The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.
 - **Certified in interval arithmetic** at the end sliver near k = 30/7.
-- **Certified by computer-assisted interval arithmetic** for every real k in [1/640, 3] at a = 0.6 (with the above,
-  all of 0 < k ≤ 3) and in [1/320, 3] at a = 0.3.
-- Runs at a = 0.8 and 0.9 are in progress.
+- **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, the two small-k stretches,
+  and the finite exceptional sets.
 
 **Method.**
 - Monodromy of the axis variational equation around two loops, with
@@ -40,20 +50,28 @@ survive the twist.
 - Argument-principle counts over complex twist rectangles.
 - Near Kerr: a closed-form k² coefficient and a certified remainder bound.
 - Over segments: Chebyshev interpolation of Arb node values, with a proved bound on a Bernstein ellipse.
+- On [3, 4]: the monodromies continued in k as one holomorphic family over a chain of k-intervals (certified box
+  covers of the loops and their homotopies), anchored by one certified segment, so the test functions have only
+  isolated zeros.
 
 **Verification.**
 - Every node value of every certified segment was recomputed by an independent 50-digit implementation.
 - Must-fail controls (a planted zero, a held-out node, a shrunken bound, a planted precondition) behaved as required.
+- On [3, 4], four must-fail controls per spin (a singular point on a loop, a word through a branch point, a conjugated
+  gluing, a k past the enclosure limit) each refused through its named guard.
 - Certified verdicts reran byte-identically, and one certificate was reproduced on a second machine.
+- The [3, 4] argument had two further hostile reads by AI sessions; both returned minor revisions, now made.
 - Predictions were fixed before each run and committed, with hits and misses reported.
 - Independent checks were made by separate AI sessions, as described below.
 
 **Limits.**
 - Four spins and one energy.
-- Only integrals meromorphic near the complexified orbit are excluded.
+- Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos.
 - Nothing off the axis is checked, and these are not black holes.
-- Part of the applicability chain is our own unrefereed proof.
-- The twist range [3, 30/7 − δ0] is numerical only.
+- Part of the applicability chain is our own unrefereed proof (Proposition 2).
+- The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite
+  but not shown to be empty.
+- (4, 30/7 − δ_a] and the two small-k stretches are numerical only.
 - No external expert has reviewed this work.
 
 **AI assistance.**
@@ -71,13 +89,14 @@ AI-assisted research
 | relation | identifier | what |
 |---|---|---|
 | isSupplementedBy | 10.5281/zenodo.24593416 (DOI) | Ansatz Machine v1.2.0: software, data and logs |
-| isSupplementedBy | https://github.com/sumit7194/ansatz-machine (URL) | repository; the segment-certificate logs are on branch `personal/2026-11-26-route1-check` |
+| isSupplementedBy | https://github.com/sumit7194/ansatz-machine (URL) | repository; the segment certificates, the [3, 4] chain and their records are on branch `personal/2026-11-26-route1-check` at commit d0cab6c |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
 | cites | 10.1103/PhysRevLett.11.237 | Kerr 1963 |
 | cites | 10.1103/PhysRev.167.1175 | Ernst 1968 |
 | cites | 10.1007/978-3-0348-8718-2 | Morales-Ruiz 1999 (book) |
 | cites | 10.4310/MAA.2001.v8.n1.a3 | Morales-Ruiz and Ramis 2001 |
 | cites | 10.1016/j.ansens.2007.09.002 | Morales-Ruiz, Ramis and Simó 2007 |
+| cites | 10.5802/afst.1042 | Audin 2003 |
 | cites | 10.1016/S0747-7171(86)80010-4 | Kovacic 1986 |
 | cites | 10.1103/PhysRevD.88.064003 | Maciejewski, Przybylska and Stachowiak 2013 |
 | cites | 10.1007/s10714-023-03170-z | Destounis and Kokkotas 2023 |
@@ -91,5 +110,5 @@ AI-assisted research
 | cites | 10.1137/1.9781611975949 | Trefethen, ATAP (2019) |
 | cites | 10.1109/TC.2017.2690633 | Johansson, Arb (2017) |
 
-Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28. Titles, venues
-and years match the reference list.
+Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Audin 2003
+(new in version 2) on 2026-11-29. Titles, venues and years match the reference list.

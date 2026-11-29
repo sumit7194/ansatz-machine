@@ -1,19 +1,20 @@
 # Referee guide: claim → file → expected output → run time
 
-For the draft preprint `paper/main.pdf`. Paths are relative to the repository root
+For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
 - The software release is v1.2.0, doi:10.5281/zenodo.24593416.
 - **Two places hold the files:**
   - the counts, the end sliver and Statement A are on `main` (and in the v1.2.0 archive);
-  - the route-(i) production certificates are on the public branch `personal/2026-11-26-route1-check`
-    (written `[branch]` below), at the commits named.
+  - the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4 are on the public branch
+    `personal/2026-11-26-route1-check` (written `[branch]` below). **Every `[branch]` path below exists at commit
+    `d0cab6c`**, the commit the paper cites; the commits named per row are where each record was first written.
 - **Environment:**
   - counts and Statement A: Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6
     (`ENVIRONMENT/requirements-lock.txt`);
   - route (i): Python 3.13.18 with python-flint 0.9.0, in a separate venv.
 - Run times are on one laptop core (Apple M1 or M-series). Every script's docstring repeats its own command.
 
-## 1. The numerical result over (0, 30/7] (Table 1, rows 1–3; §3.1)
+## 1. The numerical result over (0, 30/7] (Table 2, last rows; §4.1)
 
 | claim | command | expected output | run time |
 |---|---|---|---|
@@ -25,7 +26,7 @@ For the draft preprint `paper/main.pdf`. Paths are relative to the repository ro
 | end sliver, spins 0.8, 0.9 and 0.3 | `T48_GEO=data/nve/t48b_spin/geo_<spin>.json python data/nve/t48b_spin/sliver_spin.py`; `data/nve/t48b_s4/sliver_s4.py` | `data/nve/t48b_spin/out_*.txt` (δ0 2.4e−10, 3.6e−10); `data/nve/t48b_s4/out_3_10.txt` (7.4e−15) | 3–15 min each |
 | degenerate cases (post hoc) | `scripts/_nve_spin_locate.py`, `_nve_spin_kstar.py`, `_nve_spin_locateA.py`, `_nve_ac.py` | `data/nve/spin_locate_4_5.out`, `spin_kstar_4_5.out`, `spin_locateA_9_10.out`, `ac_secant.out`, `ac_circle.out` | minutes |
 
-## 2. Statement A (§3.2)
+## 2. Statement A (§4.2)
 
 | claim | command | expected output | run time |
 |---|---|---|---|
@@ -38,17 +39,46 @@ For the draft preprint `paper/main.pdf`. Paths are relative to the repository ro
 
 The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R0` = 1.1492, 1.3382, 1.2639.
 
-## 3. Interval certificates over part of the twist range (§3.3, Figure 1)
+## 3. Interval certificates over segments (§4.3, Table 3, Figure 1)
 
 | claim | where | expected output | run time |
 |---|---|---|---|
-| spin 0.6: every real k in [1/640, 3] | `[branch]` `data/nve/route1_check/PROD_3_5_RESULT.md` (commit f7b8e55); log `air_prod_3_5/data/nve/eps/route1_prod_3_5.out` | 35 `CERTIFIED` segments; last lines `batch rerun ... identical True` and `REACH ... [1/640, 3] ... covers the target [eps_a, 3]: True` | 15.9 h |
-| spin 0.3: every real k in [1/320, 3] | `[branch]` `data/nve/route1_check/PROD_3_10_RESULT.md` (commit b3e7494); log `air_prod_3_10/.../route1_prod_3_10.out` | 34 `CERTIFIED` segments, one `STOP RULE (radius-limited)` at [1/640, 1/320], `REACH ... [1/320, 3]` | 14.1 h |
-| predictions fixed before the runs | `[branch]` `PROD_SEAL.md` (3/5), `PROD_SEAL_3_10_4_5.md` (3/10) | compare with the "Against the seal" tables in the result files | n/a |
-| rerun a production | `PY313=.venv313/bin/python PY314=.venv/bin/python NVE_SPIN=3/5 R1_R0=1.35 PROD_TOP=3 PROD_EPS=1.92e-3 .venv313/bin/python -I -u scripts/_nve_route1_production.py` (on `[branch]`; 3/10: `R1_R0=1.1492 PROD_EPS=2.79e-3`) | the same log, with byte-identical verdicts | 14–16 h |
-| Figure 1 data | `python3 paper/make_figure_data.py` (on `main`; it reads the two logs from `[branch]` via git) | `paper/fig_bounds_3_5.dat`, `fig_bounds_3_10.dat` (35 and 34 segments) | seconds |
+| spin 0.3: every real k in [1/320, 3] | `[branch]` `data/nve/route1_check/PROD_3_10_RESULT.md` (b3e7494); log `air_prod_3_10/data/nve/eps/route1_prod_3_10.out` | 34 `CERTIFIED` segments, one `STOP RULE (radius-limited)` at [1/640, 1/320], `REACH ... [1/320, 3]` | 14.1 h |
+| spin 0.6: every real k in [1/640, 3] | `[branch]` `data/nve/route1_check/PROD_3_5_RESULT.md` (f7b8e55); log `air_prod_3_5/data/nve/eps/route1_prod_3_5.out` | 35 `CERTIFIED` segments; `batch rerun ... identical True`; `REACH ... [1/640, 3] ... covers the target [eps_a, 3]: True` | 15.9 h |
+| spin 0.8: every real k in [1/1280, 3] | `[branch]` `data/nve/route1_check/PROD_4_5_RESULT.md` (c7a3b6b); log `air_prod_4_5/data/nve/eps/route1_prod_4_5.out` | 36 `CERTIFIED` segments; `REACH ... [1/1280, 3] ... covers the target [eps_a, 3]: True` | 36.2 h |
+| spin 0.9: every real k in [1/80, 2] | `[branch]` `data/nve/route1_check/PROD_9_10_RESULT.md` (64d24f0); log `air_prod_9_10/data/nve/eps/route1_prod_9_10.out` | 22 `CERTIFIED` segments, one `STOP RULE (radius-limited)` at [1/160, 1/80], `REACH ... [1/80, 2] ... covers the target [eps_a, 2]: False` | 54.5 h |
+| the engine gate (independent 50-digit node check) | inside each log above: `ENGINE GATE: n/n node values inside their enclosures` | one per certified segment, every one n/n | minutes per segment |
+| predictions fixed before the runs | `[branch]` `PROD_SEAL.md` (0.6 and 0.9), `PROD_SEAL_3_10_4_5.md` (0.3 and 0.8) | compare with the "Against the seal" tables in the result files | n/a |
+| rerun a production | `PY313=.venv313/bin/python PY314=.venv/bin/python NVE_SPIN=3/5 R1_R0=1.35 PROD_TOP=3 PROD_EPS=1.92e-3 .venv313/bin/python -I -u scripts/_nve_route1_production.py` (on `[branch]`). 0.3: `NVE_SPIN=3/10 R1_R0=1.1492 PROD_EPS=2.79e-3`; 0.8: `NVE_SPIN=4/5 R1_R0=1.3382 PROD_EPS=8.39e-4`; 0.9: `NVE_SPIN=9/10 R1_R0=1.2639 PROD_TOP=2 PROD_EPS=1.06e-4` | the same log, with byte-identical verdicts | 14–55 h |
+| Figure 1 data | `python3 paper/make_figure_data.py` (on the preprint branch; it reads the four logs from `[branch]` via git) | `paper/fig_bounds_{3_10,3_5,4_5,9_10}.dat` (34, 35, 36 and 22 segments) | seconds |
 | loop validity (circle closes while it encloses all branch points) | `[branch]` `NVE_SPIN=<a> python scripts/_closure_check.py`; record `CLOSURE_STOPC_RESULT.md` (06a256a) | `closure_stopc/closure_*.out`: CLOSES up to k_cross, DOES NOT CLOSE beyond | 74 s per spin |
 
-## 4. Not in the paper's results (in progress, or out of scope)
-- **Spins 0.8 and 0.9:** the route-(i) productions are still running. No result is claimed.
-- **The top of the range [3, 30/7 − δ0]:** numerical only. A plan to certify it exists but is not approved.
+## 4. [3, 4] by analyticity in k (§4.4, Table 4)
+
+| claim | where | expected output | run time |
+|---|---|---|---|
+| the lemmas (Lemmas 1–3 and Corollary 1 of the paper) | `[branch]` `data/nve/MRS_SECTION.md` §5f (Lemmas G, L, P, H and Corollary F, with full proofs; the paper gives sketches) | hand proofs; read by two hostile readers (verdicts recorded in §5f's status lines) | read |
+| the design, its hostile reads and the registered checks | `[branch]` `data/nve/route1_check/C2_ANALYTICITY_DESIGN.md`, `C2_AN_REGISTRATION.md` (addenda C2-AN-1 … C2-AN-5), `C2_AN_READ.md` | the checks (a)–(f) and the controls K1, K1c, K2, K3, fixed before each run | read |
+| the chain at spin 0.6 | `[branch]` `NVE_SPIN=3/5 R1_R0=1.35 .venv313/bin/python -I -u scripts/_nve_c2an.py run`; record `C2_AN_RESULT.md`; output `data/nve/route1_check/c2/c2an_chain_3_5.json` | `CHAIN CERTIFIED`: 11 links, 121 cells, 10 gluings, no refinement | about 12 min |
+| the chain at 0.3, 0.8, 0.9 | the same with `NVE_SPIN=3/10 R1_R0=1.1492`, `4/5 R1_R0=1.3382`, `9/10 R1_R0=1.2639`; records `C2_AN_3_10_RESULT.md`, `C2_AN_4_5_RESULT.md`, `C2_AN_9_10_RESULT.md`; outputs `c2/c2an_chain_{3_10,4_5,9_10}.json` | `CHAIN CERTIFIED` at each; at 0.9, 21 links with 7 cells of the top link refined (deepest level 2 of 3) | 11–30 min |
+| the controls | `scripts/_nve_c2an.py K1|K1c|K2|K3` with the spin's environment; outputs `c2/c2an_control_*.json` | each `REFUSED (as it must, through the named guard)` | about 1 min |
+| the anchor's words equal the chain's link 0 | at 0.3, 0.6, 0.8: the production's 59/20 floats entry against `data/nve/eps/route1_floats_an_<spin>.json`'s; at 0.9, the 39/20 entry (`air_prod_9_10/data/nve/eps/route1_floats_prod_9_10.json` against `route1_floats_an_9_10.json`), recorded in `C2_AN_9_10_RESULT.md` | identical, vertex for vertex | seconds |
+
+## 5. Where each hypothesis of Theorem 1 is proved or cited (§3, "The hypotheses")
+
+| # | hypothesis | proved or cited at | status |
+|---|---|---|---|
+| 1a | Proposition 2: the off-axis metric exists near the orbit and is single-valued | `[branch]` `data/nve/MRS_SECTION.md` §4 and §4b (our majorant-series proof), §5c (loops and the zeros of f0); sources §6 | **our own proof, not independently checked** |
+| 1b | e₋ = 1/e₊ on the lower axis | `[branch]` `data/nve/MRS_SECTION.md` §5 | derived for asymptotically flat data, or taken as the definition |
+| 1c | the covering and gauge step (Lemma C) | `[branch]` `data/nve/MRS_SECTION.md` §1 (Lemma C), §6 (citation status) | Morales-Ruiz–Ramis 2001 Thm 5 cited secondhand; the double-cover case verified at source in Audin 2003, p. 7 |
+| 2 | the density criterion (Lemma 1 of the paper) | the paper §2; `[branch]` `data/nve/MRS_SECTION.md` §5f, Lemma G | proof by hand (short; standard classification) |
+| 3 | the pointwise pieces (Arb, Chebyshev with ATAP Thm 8.2, Dyson bound for M, holomorphy boxes, engine gate, controls) | `[branch]` `scripts/_nve_route1_segment_v6.py` (the certificate), `_nve_route1_production.py` (the driver), `_nve_route1_engine_gate.py` (the 50-digit check); §3 of this guide | computer-assisted; code read by a non-author AI session |
+| 4 | the [3, 4] piece | `[branch]` `data/nve/MRS_SECTION.md` §5f; `scripts/_nve_c2an.py`; §4 of this guide | analyticity hypothesis certified by box covers; lemmas by hand, **not machine-checked** |
+| 5 | Statement A | `main` `data/nve/CLAIM_FAMILY_II.md`; §2 of this guide | c2 certified nonzero; remainder bound certified |
+| 6 | scope | the paper §6 (Limits) | stated limits |
+
+## 6. Not in the paper's results (in progress, or out of scope)
+- **(4, 30/7 − δ_a] at spin 0.6:** interval certificates are running (the same segment method in the half-plane
+  picture, plus a fix near 30/7). No result is claimed in version 2.
+- **(4, 30/7 − δ_a] at the other spins, and the two small-k stretches at spins 0.3 and 0.9:** numerical only; no
+  run is planned yet.

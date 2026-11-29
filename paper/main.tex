@@ -9,48 +9,54 @@
 
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\SL}{\mathrm{SL}(2,\mathbb{C})}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 
 \title{Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow\\[6pt]
-\large Numerical results, with computer-assisted certificates near Kerr and over part of the twist range\\
+\large A computer-assisted proof for most of the twist range (finitely many possible exceptions), numerical on
+the rest\\
 (AI-assisted)}
 \author{Sumit Pal\\ Independent researcher \\ ORCID \href{https://orcid.org/0009-0000-9541-2793}{0009-0000-9541-2793}}
-\date{DRAFT, 28 November 2026 (not yet externally reviewed)}
+\date{Version 2, 29 November 2026 (not yet externally reviewed)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
-symmetry axis and deform only the twist (parameter $k$, with $k=0$ Kerr and the physical range $0\le k\le 30/7$),
-the first-order normal variational equation along the $L_z=0$ timelike geodesic on the lower symmetry axis has a
-Zariski-dense monodromy group in $\SL$ for every real $k\in(0,30/7]$, at energy $E=0.8$ and spins
-$a\in\{0.3,0.6,0.8,0.9\}$ ($M=1$). This is a \emph{numerical} result: it rests on 50-digit floating-point
-argument-principle counts. By the Morales--Ramis--Sim\'o theory it rules out a complete set of first integrals
-meromorphic near the complexified orbit, so, at this numerical grade, Carter's constant does not survive the twist.
-Three pieces are stronger. (i) Next to Kerr, for $0<|k|\le\varepsilon_a$ with
-$\varepsilon_a = 2.79\times10^{-3},\,1.92\times10^{-3},\,8.39\times10^{-4},\,1.06\times10^{-4}$, the statement is
-proved, relative to a stated chain of applicability results, by a closed-form $k^2$ coefficient and a certified
-remainder bound. (ii) The end sliver $(30/7-\delta_0,30/7]$ is certified in interval arithmetic.
-(iii) Computer-assisted interval-arithmetic certificates cover every real $k\in[1/640,3]$ at $a=0.6$ (so, with (i),
-all of $0<k\le3$) and $k\in[1/320,3]$ at $a=0.3$. Each node value was confirmed by an independent
-50-digit implementation. The work is AI-assisted: the code, analysis and checks were done by AI sessions under
-the author's direction, and no external expert has yet reviewed it.
+We study a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
+symmetry axis and deform only the twist (parameter $k$; $k=0$ is Kerr and the physical range is $0\le k\le 30/7$).
+At energy $E=0.8$ and spins $a\in\{0.3,0.6,0.8,0.9\}$ ($M=1$), we prove, by a computer-assisted argument and
+relative to a stated chain of applicability results, the following. For every real $k$ in a set $K_a$, the
+first-order normal variational equation along the $L_z=0$ timelike geodesic on the lower symmetry axis has
+differential Galois group with identity component $\SL$. $K_a$ contains all of $(0,3]$ at $a=0.6$ and $a=0.8$, all
+of $(0,3]$ at $a=0.3$ except the stretch $(2.79\times10^{-3},\,1/320)$, and all of $(0,2]$ at $a=0.9$ except
+$(1.06\times10^{-4},\,1/80)$. It also contains every $k\in[3,4]$ ($[2,4]$ at $a=0.9$) except possibly finitely many,
+and the end sliver $(30/7-\delta_a,\,30/7]$. By the Morales--Ramis--Sim\'o theorem the geodesic flow then has no
+first integral beyond $H$, $p_t$ and $p_\phi$ that is in involution with them and meromorphic near the complexified
+orbit. So, for every $k\in K_a$ (computer-assisted), Carter's constant does not survive the twist; on the rest of
+$(0,30/7]$, namely $(4,30/7-\delta_a]$, the two stretches above and the finite exceptional sets, it does not
+survive at the numerical grade only (50-digit argument-principle counts). The applicability chain includes our own
+proof that the off-axis metric exists near the orbit (``Proposition~2''), which has not yet been independently
+checked. The work is AI-assisted, and no external expert has yet reviewed it.
 \end{abstract}
 
 \section{Introduction}
-Geodesics of the Kerr metric~\cite{Kerr1963} are integrable because of Carter's constant~\cite{Carter1968}, a hidden symmetry not shared by
-generic stationary axisymmetric spacetimes. Whether deformations of Kerr keep or lose it matters for the modelling
-of extreme-mass-ratio inspirals. Numerical studies of exact ``bumpy'' or non-Kerr spacetimes, such as the Manko--Novikov family~\cite{MankoNovikov1992}, find chaotic orbits and
-plateaus in rotation numbers~\cite{GairLiMandel2008,LukesGerakopoulos2010}. Those are statements about sampled
-orbits. A different, algebraic route is Morales--Ramis theory~\cite{MoralesRuiz1999,MoralesRamis2001,MRS2007}: if
-the variational equation along one particular solution has a differential Galois group whose identity component is
-not abelian, then there is no complete set of first integrals meromorphic near that orbit.
+Geodesics of the Kerr metric~\cite{Kerr1963} are integrable because of Carter's constant~\cite{Carter1968}, a hidden
+symmetry not shared by generic stationary axisymmetric spacetimes. Whether deformations of Kerr keep or lose it
+matters for the modelling of extreme-mass-ratio inspirals. Numerical studies of exact ``bumpy'' or non-Kerr
+spacetimes, such as the Manko--Novikov family~\cite{MankoNovikov1992}, find chaotic orbits and plateaus in rotation
+numbers~\cite{GairLiMandel2008,LukesGerakopoulos2010}. Those are statements about sampled orbits. A different,
+algebraic route is Morales--Ramis theory~\cite{MoralesRuiz1999,MoralesRamis2001,MRS2007}: if the variational
+equation along one particular solution has a differential Galois group whose identity component is not abelian,
+then there is no complete set of first integrals meromorphic near that orbit.
 
 That route has been used for static Zipoy--Voorhees fields~\cite{MPS2013}. For the Hartle--Thorne slowly
-rotating metric, non-integrability has been shown numerically~\cite{DestounisKokkotas2023}. For undeformed Kerr with a non-spinning orbiting body carrying a tidally induced quadrupole, an analytic proof
-shows that no deformation of the geodesic Carter constant stays conserved, for generic tidal couplings and spin,
-with numerical evidence of chaos~\cite{Ramond2026}. For equatorially symmetric Newtonian models, Markakis
-discusses which multipole structures admit a Carter-like constant~\cite{Markakis2014}.
+rotating metric, non-integrability has been shown numerically~\cite{DestounisKokkotas2023}. For undeformed Kerr with
+a non-spinning orbiting body carrying a tidally induced quadrupole, an analytic proof shows that no deformation of
+the geodesic Carter constant stays conserved, for generic tidal couplings and spin, with numerical evidence of
+chaos~\cite{Ramond2026}. For equatorially symmetric Newtonian models, Markakis discusses which multipole structures
+admit a Carter-like constant~\cite{Markakis2014}.
 
 Here we study a family that keeps Kerr's \emph{mass} profile on the axis exactly and changes only the twist. The
 orbit we use runs up and down the lower symmetry axis. On the axis the field is described by Ernst
@@ -61,6 +67,12 @@ member with $k\neq0$ is a regular vacuum black hole~\cite{ChruscielCosta2008}.
 We state each result at exactly its grade: \emph{proved} (relative to stated inputs), \emph{certified} (by interval
 arithmetic, computer-assisted), \emph{numerical} (50-digit floating point, with controls), or \emph{unverified}.
 
+\paragraph{What is new in version 2.} Version~1 (28 November 2026) was numerical over the whole range, with
+certificates near Kerr, at the end sliver, and over $(0,3]$ at two spins. Version~2 adds the interval certificates at
+$a=0.8$ and $a=0.9$ (\S\ref{sec:segments}), and an argument by analyticity in $k$ that covers $[3,4]$ at every spin
+except possibly finitely many $k$ (\S\ref{sec:analytic}). Together these make most of the range a computer-assisted
+theorem (Theorem~\ref{thm:main}).
+
 \section{Setting}
 \paragraph{Units and coordinates.} $M=1$; the particle is timelike ($\mu=1$), with energy per unit mass $E$. The
 coordinate $z$ is the Weyl coordinate shifted by $M$, so that Kerr's upper-axis Ernst potential is
@@ -68,7 +80,7 @@ $e_+=(z-ia-2)/(z-ia)$, with real part $f_0=1-2z/(z^2+a^2)$. The rod endpoints ar
 lower outer axis is $z<1-\sqrt{1-a^2}$.
 
 \paragraph{The family.} The upper-axis data keep $f_0$ and replace Kerr's twist $c_0$ by
-\begin{equation}
+\begin{equation}\label{eq:family}
 (c_0'')^2=\frac{8\,B(u^2,k)}{5a^6(u^2+1)^6},\qquad u=z/a,\qquad B(w,k)=(90-21k)w^2-(60-18k)w+(10-k),
 \end{equation}
 with $c_0,c_0'\to0$ as $z\to+\infty$ (asymptotically flat, no NUT charge), and the branch of $\sqrt B$ positive at
@@ -78,140 +90,308 @@ coefficient vanishes.
 
 \paragraph{The lower axis and the equation.} The lower-axis data are $e_-=1/e_+$. We derive this for
 asymptotically flat data, without reflection symmetry. The lower-axis mass function is $f_0^-=f_0/(f_0^2+c_0^2)$.
-Along the $L_z=0$ geodesic on the lower axis, the first-order normal variational equation is
-\begin{equation}
-v''=-\tfrac{3}{16}\Big(\frac{P'}{P}\Big)^2 v,\qquad P=E^2-f_0^-.
+Along the $L_z=0$ geodesic $\Gamma_0$ on the lower axis, the first-order normal variational equation is
+\begin{equation}\label{eq:nve}
+v''=-\tfrac{3}{16}\Big(\frac{P'}{P}\Big)^2 v,\qquad P=E^2-f_0^-=\frac{G_1}{G_2},\qquad
+G_1=E^2(f_0^2+c_0^2)-f_0,\quad G_2=f_0^2+c_0^2.
 \end{equation}
-Its singular points away from the branch structure of $c_0$ are the zeros $r_\pm$ of $P$ and the zeros $p_\pm$ of
-$f_0^2+c_0^2$. The equation depends on $c_0$ itself, through $f_0^-$, as well as on $c_0'$.
+Its singular points away from the branch structure of $c_0$ are the zeros $r_\pm$ of $G_1$ and the zeros $p_\pm$ of
+$G_2$. The equation depends on $c_0$ itself, through $f_0^-$, as well as on $c_0'$. The system form is trace-free,
+so every monodromy matrix lies in $\mathrm{SL}(2,\mathbb C)$.
 
 \paragraph{Loops and the test.} For $k$ up to about 4, $M_0$ is the monodromy around a circle $|z|=R_0$ (with
-$R_0=1.1492,1.35,1.3382,1.2639$ at $a=0.3,0.6,0.8,0.9$) that encloses every singularity of $c_0$. $M_1$ is the
-monodromy around a capsule lasso that encircles the segment $[r_+,p_+]$. On the circle and the lasso $c_0$ is
-single-valued, so both are genuine monodromy elements. Near $k=30/7$ a ``half-plane'' picture is used instead: two
-loops inside a disc in $\operatorname{Re}z>0$ that is free of $c_0$'s singularities. With
+$R_0=1.1492,1.35,1.3382,1.2639$ at $a=0.3,0.6,0.8,0.9$; in the computations, a 96-gon) that encloses every
+singularity of $c_0$. $M_1$ is the monodromy around a capsule lasso that encircles the segment $[r_+,p_+]$, based
+at $R_0$. On the circle and the lasso $c_0$ is single-valued, so both are genuine monodromy elements. Near
+$k=30/7$ a ``half-plane'' picture is used instead: two loops inside a disc in $\operatorname{Re}z>0$ that is free of
+$c_0$'s singularities. Let
 \[
-F(k)=\tr[M_1,M_0]-2,
+F(k)=\tr[M_1,M_0]-2,\qquad T_0=\tr M_0,\qquad T_1=\tr M_1,
 \]
-the conditions $F\neq0$ (irreducible), $\tr M_0\neq0$ and $\tr M_1\neq0$ (not imprimitive), and $\tr M_1$ not the
-trace of an element of a finite primitive subgroup (not finite) imply that the Zariski closure of the monodromy
-group is $\SL$. By the algebraic-subgroup classification (as in Kovacic~\cite{Kovacic1986}), every proper algebraic
-subgroup is reducible, imprimitive or finite.
+and let $P_{\rm fin}$ be the polynomial whose roots are the traces $T_{\rm fin}$ of the elements of the binary
+tetrahedral, octahedral and icosahedral groups ($T_{\rm fin}\subset[-2,2]$, $0\in T_{\rm fin}$).
 
-\section{Results}
+\begin{lemma}[Zariski density]\label{lem:G}
+If $F\neq0$, $T_0\neq0$ and $P_{\rm fin}(T_1)\neq0$, the Zariski closure of $\langle M_0,M_1\rangle$ is $\SL$. In
+particular this holds if $F\neq0$, $T_0\neq0$ and $T_1\notin[-2,2]$.
+\end{lemma}
+\begin{proof}
+A proper algebraic subgroup of $\SL$ is reducible, imprimitive or finite (as in Kovacic~\cite{Kovacic1986}).
+Reducible gives a common eigenvector, so $F=0$. Imprimitive means every element is diagonal or trace-free; $T_0\neq0$
+and $T_1\neq0$ make both diagonal, so they commute and $F=0$. Finite primitive gives $T_1\in T_{\rm fin}$.
+\end{proof}
+The monodromy group is contained in the differential Galois group, so under Lemma~\ref{lem:G} the identity component
+of the Galois group is $\SL$. Morales--Ramis work over the meromorphic functions on $\Gamma_0$ in its time
+parameter. In the axis coordinate two finite steps connect the two base fields: the double cover $y^2=P$ (a finite
+branched covering) and the algebraic gauge $\xi_1=f_0^{1/2}P^{-1/4}v$. Neither changes the identity
+component~\cite{MoralesRamis2001,Audin2003}.
+
+\section{The main result}
+
+\begin{theorem}[computer-assisted, relative to the applicability chain]\label{thm:main}
+Let $M=1$, $\mu=1$, $E=4/5$, and let $a$ be one of $3/10$, $3/5$, $4/5$, $9/10$. Consider the family
+\eqref{eq:family} with $0\le k\le 30/7$ and the $L_z=0$ geodesic $\Gamma_0$ on the lower symmetry axis. For every
+real $k$ in the set $K_a$ below, the identity component of the differential Galois group of the first-order normal
+variational equation \eqref{eq:nve} along $\Gamma_0$ is $\SL$. Hence, by the Morales--Ramis--Sim\'o
+theorem~\cite{MRS2007}, the geodesic flow has no first integral beyond $H$, $p_t$ and $p_\phi$ that is in involution
+with them and meromorphic in a neighbourhood of the complexified $\Gamma_0$. The set is
+\[
+K_a=(0,\varepsilon_a]\;\cup\;[k_a,3]\;\cup\;\big([3,4]\setminus D_a\big)\;\cup\;(30/7-\delta_a,\,30/7]
+\qquad(a=0.3,\,0.6,\,0.8),
+\]
+\[
+K_{0.9}=(0,\varepsilon_{0.9}]\;\cup\;[1/80,2]\;\cup\;\big([2,4]\setminus D_{0.9}\big)\;\cup\;
+(30/7-\delta_{0.9},\,30/7],
+\]
+with the values in Table~\ref{tab:Ka}. Each $D_a$ is a finite set, not shown to be empty. \textbf{The theorem does not
+cover}: $(2.79\times10^{-3},\,1/320)$ at $a=0.3$; $(1.06\times10^{-4},\,1/80)$ at $a=0.9$; $(4,\,30/7-\delta_a]$ at
+every spin; and the points of $D_a$. On these, Zariski density holds only at the numerical grade (\S\ref{sec:num}).
+\end{theorem}
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{@{}p{5.2cm}p{4.9cm}p{4.6cm}@{}}
+\begin{tabular}{@{}lllll@{}}
 \toprule
-range of real $k$ (each tested spin) & method & grade\\
+spin $a$ & $\varepsilon_a$ (Statement A) & $k_a$ (lowest certified segment) & gap above Statement A & $\delta_a$\\
 \midrule
+$0.3$ & $2.79\times10^{-3}$ & $1/320=3.125\times10^{-3}$ & $(2.79\times10^{-3},\,1/320)$ & $7.4\times10^{-15}$\\
+$0.6$ & $1.92\times10^{-3}$ & $1/640=1.5625\times10^{-3}$ & none & $1.37\times10^{-11}$\\
+$0.8$ & $8.39\times10^{-4}$ & $1/1280=7.8125\times10^{-4}$ & none & $2.4\times10^{-10}$\\
+$0.9$ & $1.06\times10^{-4}$ & $1/80=1.25\times10^{-2}$ & $(1.06\times10^{-4},\,1/80)$ & $3.6\times10^{-10}$\\
+\bottomrule
+\end{tabular}
+\caption{The constants of Theorem~\ref{thm:main}. At $a=0.6$ and $0.8$, $\varepsilon_a>k_a$, so Statement~A and the
+segment certificates overlap. The segment certificates reach $k=3$ ($k=2$ at $a=0.9$).}
+\label{tab:Ka}
+\end{table}
+
+\paragraph{The hypotheses.} The theorem rests on the following, each stated where it is proved or cited.
+\begin{enumerate}
+\item \textbf{The applicability chain} (unchanged from version 1):
+  \begin{itemize}
+  \item \emph{Proposition 2}: the off-axis metric exists near the orbit and is single-valued there, by our own
+  majorant-series proof. \textbf{It has not yet been independently checked.}
+  \item $e_-=1/e_+$ is derived for asymptotically flat data, or equivalently taken as the definition of the
+  lower-axis data.
+  \item The covering step cites Theorem~5 of Morales-Ruiz--Ramis~2001~\cite{MoralesRamis2001} by number,
+  secondhand. The double-cover case we use is verified at source in Audin~\cite{Audin2003}.
+  \end{itemize}
+\item \textbf{The density criterion,} Lemma~\ref{lem:G}.
+\item \textbf{The pointwise pieces} (Statement A, the segment certificates, the end sliver) are computer-assisted:
+Arb midpoint-radius enclosures~\cite{Arb2017} throughout, with must-fail controls and an independent 50-digit
+cross-check (\S\ref{sec:verif}).
+\item \textbf{The piece on $[3,4]$} (\S\ref{sec:analytic}): its analyticity hypothesis is certified by box covers at
+all four spins. Its lemmas are proofs by hand, read by two hostile readers but \textbf{not machine-checked}.
+\item \textbf{Statement A} (\S\ref{sec:A}): a closed-form $k^2$ coefficient, certified nonzero, and a certified
+remainder bound.
+\item \textbf{Scope:} one energy and four spins; only integrals meromorphic near the complexified orbit are
+excluded; nothing off the axis is checked; these are not black holes; non-integrability is not chaos.
+\end{enumerate}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{5.6cm}p{4.9cm}p{4.2cm}@{}}
+\toprule
+range of real $k$ & method & grade\\
+\midrule
+$(0,\varepsilon_a]$ (Statement A) & closed-form $c_2$ plus a certified remainder bound & proved, relative to the
+chain\\
+$[k_a,3]$ ($[1/80,2]$ at $a=0.9$) & segment certificates (Chebyshev and Arb) & certified, computer-assisted\\
+$[3,4]$ ($[2,4]$ at $a=0.9$), except finitely many $k$ & analyticity in $k$, certified box covers, one anchor
+segment & computer-assisted; lemmas by hand\\
+$(30/7-\delta_a,30/7]$, and $k=30/7$ & Zariski-density certificate; direct classification & certified (interval
+arithmetic)\\
 $(0,30/7-10^{-12}]$ & argument-principle counts over complex $k$-rectangles & numerical (50-digit)\\
-$k=30/7$ & direct classification & certified (interval arithmetic)\\
-$(30/7-\delta_0,30/7]$ & Zariski-density certificate & certified (interval arithmetic)\\
-$(0,\varepsilon_a]$ (Statement A) & closed-form $c_2$ plus a certified remainder bound & proved, relative to the chain of \S3.2\\
-$[1/640,3]$ at $a=0.6$; $[1/320,3]$ at $a=0.3$ & segment certificates (Chebyshev and Arb) & certified, computer-assisted\\
-$a=0.8$ ($[\varepsilon_a,3]$), $a=0.9$ ($[\varepsilon_a,2]$) & the same & in progress, not reported\\
+not covered by the theorem: the two small-$k$ stretches, $(4,30/7-\delta_a]$, and $D_a$ & the counts above &
+numerical only\\
 three degenerate cases & independent loop pairs, located & numerical, post hoc\\
 \bottomrule
 \end{tabular}
-\caption{What is established, and at what grade. $\delta_0=7.4\times10^{-15},\,1.37\times10^{-11},\,
-2.4\times10^{-10},\,3.6\times10^{-10}$ at $a=0.3,0.6,0.8,0.9$.}
+\caption{What is established, and at what grade, at each tested spin.}
 \label{tab:grades}
 \end{table}
 
-\subsection{The numerical result over the whole range}
+\section{The pieces}
+
+\subsection{The numerical result over the whole range}\label{sec:num}
 At each tested spin, the counts show that $F$ has exactly Kerr's double zero at $k=0$ in the near-Kerr rectangle,
 and that $F$, $\tr M_0$, $\tr M_1$ and $\tr M_1-s$ for every finite-subgroup trace $s$ are zero-free elsewhere. The
 rectangles are $[-1/2,\,\approx4]\times[-1/2,1/2]\,i$ in the circle picture and $[3.95,\,30/7-10^{-12}]\times
 [-1/4,1/4]\,i$ in the half-plane picture ($[3.8,\dots]\times[-0.15,0.15]\,i$ at $a=0.9$). The endpoint $k=30/7$ is
 classified directly. Three degenerate cases were resolved after the counts, in floating point:
 \begin{itemize}
-\item at $a=0.8$ the test pair degenerates at $k\approx4.0082$, and an independent pair settles it;
+\item at $a=0.8$ the test pair degenerates at $k\approx4.0082$, outside $[3,4]$, and an independent pair settles it;
 \item at $a=0.9$ an extra zero of $F$ is non-real;
 \item at the untested spin $a_c\approx0.858446$ the endpoint pair degenerates, and an independent pair in two
 implementations settles it.
 \end{itemize}
+The counts suggest that every $D_a$ is empty, but they are floating point, and they presuppose holomorphy on a
+complex rectangle that is not itself certified. So we do not claim it.
 
-\subsection{Statement A: next to Kerr, proved relative to the chain}
+\subsection{Statement A: next to Kerr}\label{sec:A}
 For $0<|k|\le\varepsilon_a$ the monodromy group is Zariski-dense. The $k^2$ coefficient of $F$ has the closed form
 $c_2=\sinh^2(\kappa\omega)\,I_+I_-/\kappa^2$, with $\kappa=a\sqrt{1-E^2}$, built from Kerr's explicit solutions.
 Its nonvanishing is certified per spin in interval arithmetic, by a trapezoid rule with the Trefethen--Weideman
 error bound~\cite{TrefethenWeideman2014}. We find $|c_2|\approx0.054,\,0.217,\,0.163,\,0.016$. A certified bound
 $|F-c_2k^2|<|c_2||k|^2$ on $0<|k|\le\varepsilon_a$ then gives the radius. It comes from an exact $\mathrm{SL}_2$
-identity for $F$ and a Dyson bound in Kerr's solution basis, and takes about 80\,s per spin.
+identity for $F$ and a Dyson bound in Kerr's solution basis, and takes about 80\,s per spin. $c_2$ changes sign at
+$a^*\approx0.908$, so Statement A is per spin, not spin-uniform.
 
-The \emph{chain} has three links, and its caveats are part of the statement:
-\begin{itemize}
-\item the off-axis metric near the orbit (``Proposition 2'') rests on our own majorant-series proof, which is not
-yet independently checked;
-\item $e_-=1/e_+$ is derived for asymptotically flat data, or equivalently taken as the definition of the lower-axis
-data;
-\item one cited theorem number in the covering argument is secondhand.
-\end{itemize}
-Also, $c_2$ changes sign at $a^*\approx0.908$, so Statement A is per spin, not spin-uniform.
+\subsection{Interval certificates over segments}\label{sec:segments}
+Each certificate covers a segment $[k_{\rm lo},k_{\rm hi}]$ and proves $F\neq0$, $\tr M_0\neq0$ and
+$\tr M_1\notin[-2,2]$ for every real $k$ in it. We interpolate $F$, or $F/k^2$ on dyadic segments near $k=0$, at
+$n+1$ Chebyshev points from validated node values computed in Arb~\cite{Arb2017}. A bound $M$ on a Bernstein ellipse
+$E_\rho$ ($\rho=4$) is proved by a Dyson bound. ATAP Theorem~8.2~\cite{ATAP} then bounds the interpolation error by
+$4M\rho^{-n}/(\rho-1)$, and the conditions follow if the interpolant clears that bound. Geometric ``holomorphy
+boxes'' certify that no singular point reaches either loop for any complex $k$ in the ellipse. A segment that will
+not certify is halved at most twice; a segment that would fail even with zero interpolation error
+(``radius-limited'') stops its chain.
 
-\subsection{Interval certificates over part of the twist range}
-Each certificate covers a segment $[k_{\rm lo},k_{\rm hi}]$. We interpolate $F$, or $F/k^2$ on dyadic segments near
-$k=0$, at $n+1$ Chebyshev points from validated node values computed in Arb~\cite{Arb2017}. A bound $M$ on a
-Bernstein ellipse $E_\rho$ ($\rho=4$) is proved by a Dyson bound. ATAP Theorem~8.2~\cite{ATAP} then bounds the
-interpolation error by $4M\rho^{-n}/(\rho-1)$, and the conditions follow if the interpolant clears that bound.
-Geometric ``holomorphy boxes'' certify that no singular point reaches either loop for any complex $k$ in the
-ellipse.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+spin & certified & segments (dyadic $+$ width 0.1) & splits & wall time\\
+\midrule
+$0.3$ & $[1/320,3]$ & $5+29$ & 0 & 14.1\,h\\
+$0.6$ & $[1/640,3]$ & $6+29$ & 0 & 15.9\,h\\
+$0.8$ & $[1/1280,3]$ & $7+29$ & 0 & 36.2\,h\\
+$0.9$ & $[1/80,2]$ & $3+19$ & 0 & 54.5\,h\\
+\bottomrule
+\end{tabular}
+\caption{The four segment-certificate productions, one laptop core each.}
+\label{tab:prod}
+\end{table}
 
-\begin{itemize}
-\item \textbf{$a=0.6$.} Every real $k\in[1/640,3]$ is certified, in 35 segments (6 dyadic, 29 of width 0.1), with
-no splits. With Statement A, whose interval overlaps it, all of $0<k\le3$ is covered. Production took 15.9\,h on
-one core.
-\item \textbf{$a=0.3$.} Every real $k\in[1/320,3]$ is certified, in 34 segments. Below $1/320$ the Arb node radii
-alone exceed $|F/k^2|$, so the segment $[1/640,1/320]$ cannot be certified at any width. A sliver
-$[2.79\times10^{-3},3.125\times10^{-3}]$ above Statement A stays numerical. Production took 14.1\,h.
-\item \textbf{$a=0.8$ and $a=0.9$.} Runs over $[\varepsilon_a,3]$ and $[\varepsilon_a,2]$ are in progress, and no
-result is reported here. At $a=0.9$ the same floor is reached at $k=1/80$, so a larger gap above Statement A will
-remain there.
-\item \textbf{Earlier.} The stretches $k\in[1,1.1]$ were certified at $a=0.6$, then independently rechecked, and at
-$a=0.9$, then reproduced byte for byte on a second machine.
-\end{itemize}
-The method stops before the top of the range. Segment centres above $k\approx3.7$--$3.8$ fail, because the
-Laurent-series evaluation of $c_0$ used in the circle picture cannot be enclosed tightly enough there. So
-$[3,\,30/7-\delta_0]$ remains numerical at every spin.
+At $a=0.3$ and $a=0.9$ the downward chain stops radius-limited: below $1/320$ (resp.\ $1/80$) the Arb node radii
+alone are too large against $|F/k^2|$, so the next dyadic segment cannot be certified at any width. That leaves the
+two stretches above Statement A that Theorem~\ref{thm:main} does not cover. The value method itself stops near the
+top: segment centres above $k\approx3.7$--$3.8$ fail, because the Laurent-series evaluation of $c_0$ used in the
+circle picture cannot be enclosed tightly enough there. That is why $[3,4]$ needs the different argument of the next
+section, which certifies no values there.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{loglogaxis}[width=0.92\textwidth,height=7.2cm,xmin=1e-3,xmax=5,ymin=1e-7,ymax=20,
+\begin{loglogaxis}[width=0.92\textwidth,height=7.4cm,xmin=5e-4,xmax=4.6,ymin=1e-8,ymax=20,
   xlabel={twist parameter $k$},ylabel={certified lower bound on $|F(k)|$},
-  legend style={font=\small,at={(0.2,0.97)},anchor=north west},grid=major,grid style={gray!20}]
-\fill[green!10] (axis cs:1e-3,1e-7) rectangle (axis cs:1.92e-3,20);
-\fill[gray!18] (axis cs:3,1e-7) rectangle (axis cs:4.2857,20);
-\addplot[blue,very thick,unbounded coords=jump] table[x=k,y=bound,empty line=jump] {fig_bounds_3_5.dat};
-\addlegendentry{$a=0.6$: certified segments}
+  legend style={font=\small,at={(0.02,0.97)},anchor=north west},grid=major,grid style={gray!20}]
+\fill[blue!8] (axis cs:3,1e-8) rectangle (axis cs:4,20);
+\fill[gray!22] (axis cs:4,1e-8) rectangle (axis cs:4.2857,20);
 \addplot[red!70!black,very thick,unbounded coords=jump] table[x=k,y=bound,empty line=jump] {fig_bounds_3_10.dat};
-\addlegendentry{$a=0.3$: certified segments}
-\draw[dashed,green!50!black] (axis cs:1.92e-3,1e-7) -- (axis cs:1.92e-3,20);
-\draw[dashed,red!70!black] (axis cs:2.79e-3,1e-7) -- (axis cs:2.79e-3,20);
-\draw[black] (axis cs:4.2857,1e-7) -- (axis cs:4.2857,20);
-\node[font=\footnotesize,align=right,anchor=east] at (axis cs:2.9,3e-6) {numerical only $\rightarrow$\\(grey band)};
-\node[font=\footnotesize,rotate=90,anchor=south] at (axis cs:4.2857,1e-5) {$k=30/7$};
-\node[font=\footnotesize,rotate=90,anchor=center] at (axis cs:1.38e-3,3e-3) {Statement A, $a{=}0.6$};
+\addlegendentry{$a=0.3$}
+\addplot[blue,very thick,unbounded coords=jump] table[x=k,y=bound,empty line=jump] {fig_bounds_3_5.dat};
+\addlegendentry{$a=0.6$}
+\addplot[green!50!black,very thick,unbounded coords=jump] table[x=k,y=bound,empty line=jump] {fig_bounds_4_5.dat};
+\addlegendentry{$a=0.8$}
+\addplot[orange!85!black,very thick,unbounded coords=jump] table[x=k,y=bound,empty line=jump] {fig_bounds_9_10.dat};
+\addlegendentry{$a=0.9$}
+\draw[black] (axis cs:4.2857,1e-8) -- (axis cs:4.2857,20);
 \end{loglogaxis}
 \end{tikzpicture}
-\caption{Certified lower bounds on $|F|=|\tr[M_1,M_0]-2|$, one horizontal step per certified segment. On dyadic
-segments the certified bound $|F/k^2|\ge b$ is drawn as $|F|\ge b\,k_{\rm lo}^2$. Green: Statement A's interval at
-$a=0.6$, $k\le\varepsilon_{0.6}=1.92\times10^{-3}$. Dashed red: $\varepsilon_{0.3}=2.79\times10^{-3}$, below the
-first certified $a=0.3$ segment at $1/320$. Grey: $[3,30/7]$, covered numerically (and by the end-sliver
-certificate). Near $k=0$, $|F|\approx|c_2|k^2$. Data: \texttt{paper/make\_figure\_data.py}, from the committed
-production logs.}
+\caption{Certified lower bounds on $|F|=|\tr[M_1,M_0]-2|$, one horizontal step per certified segment, at the four
+spins. On dyadic segments the certified bound $|F/k^2|\ge b$ is drawn as $|F|\ge b\,k_{\rm lo}^2$. Below each
+curve, Statement A covers $(0,\varepsilon_a]$ (Table~\ref{tab:Ka}). Blue band: $[3,4]$ ($[2,4]$ at $a=0.9$),
+covered by analyticity in $k$ except possibly finitely many $k$, with no values certified. Grey band:
+$(4,30/7)$, numerical only, except the certified end sliver. Black line: $k=30/7$. (On this log scale the
+two bands are narrow.) Near $k=0$, $|F|\approx|c_2|k^2$. Data:
+\texttt{paper/make\_figure\_data.py}, from the committed production logs.}
 \label{fig:bounds}
 \end{figure}
 
-\section{Verification}
+\subsection{$[3,4]$ by analyticity in $k$}\label{sec:analytic}
+The idea is classical: a function holomorphic on a connected neighbourhood of a compact interval $I$ and not
+identically zero has only finitely many zeros in $I$. We apply it to $F$, $T_0$, $T_1$ and $P_{\rm fin}(T_1)$, with
+the monodromies continued in $k$ as one family. What has to be certified is that the continuation exists, is
+holomorphic, and returns the same matrices along a chain of $k$-intervals; one certified value then rules out
+identical vanishing. The values on $[3,4]$ are not computed.
+
+Fix the spin. Let $\alpha(k)=90-21k$, let $\rho(k)=\max\!\big(a,\,a\max|w_\pm(k)|^{1/2}\big)$ over the roots
+$w_\pm$ of $B(\cdot,k)$, and let $S=\{|\operatorname{Re}z-2|<1.15,\ |\operatorname{Im}z|<1.15\}$, the open square
+that holds the lassos.
+
+\begin{lemma}[closed lifts]\label{lem:L}
+Suppose $\alpha(k)\neq0$, $S$ is free of the singular points of $c_0''$ (namely $\pm ia$ and the zeros of $B$),
+$R_0\in S$ and $\rho(k)<R_0$. Let $\Omega_k=\{|z|>\rho(k)\}$ and $\Gamma_k=(\Omega_k\cup S)\setminus\{G_1G_2=0\}$.
+Then $c_0$ and $c_0'$, normalised at $+\infty$, are single-valued and holomorphic on $\Omega_k\cup S$; the
+coefficient of \eqref{eq:nve} is holomorphic on $\Gamma_k$; and every loop in $\Gamma_k$ based at $R_0$ has a closed
+lift.
+\end{lemma}
+\begin{proof}[Sketch]
+All four zeros of $B$ in $z$ lie in $|z|\le\rho(k)$, so $\sqrt B$ returns round them; $c_0''=O(z^{-4})$, so $c_0$ and
+$c_0'$ return round any circle in $\Omega_k$. $S$ is convex and free, so the continuation there is single-valued,
+and $S\cap\Omega_k$ is connected and contains $R_0$ (join each point to the right by a horizontal segment, along
+which $|z|$ increases). The two continuations agree by the identity theorem. The outer rod end
+$1+\sqrt{1-a^2}$ lies in $S$; there $P=E^2$, so it is an ordinary point.
+\end{proof}
+
+Now take compact real $k$-intervals $J_0,\dots,J_n$ (``links'') with consecutive overlaps $O_i$ of positive length and
+non-consecutive ones disjoint. On each link the words are the circle $C$ and a lasso $L_i$. The \textbf{certified
+inputs} are, for every $k$ in the link or overlap:
+\begin{enumerate}
+\item[(a)] $C$ and $L_i$ are covered by boxes on which $G_1$, $G_2$, $B$ and $z^2+a^2$ are nonzero, with $c_0$
+continued along the word from $R_0$;
+\item[(b)] $\rho(k)<R_0\cos(\pi/96)$ (the 96-gon's inradius), $\alpha(k)>0$, the closure of $S$ is free (a box cover
+of the whole square), and $L_i\subset S$;
+\item[(c)] the start integrals from $+\infty$ to $R_0$ are analytic in $k$ (the start polynomial
+$\tilde B(s)=B(w)/w^2$, $s=1/z$, is positive on $[0,1/R_0]$);
+\item[(d)] on each overlap, the vertex-to-vertex straight-line homotopy $L_i\to L_{i+1}$ is nonsingular on box covers.
+\end{enumerate}
+\begin{lemma}[one family]\label{lem:H}
+Under (a)--(d), the pairs $(C,L_i)$ and $(C,L_{i+1})$ are equal in $\pi_1(\Gamma_k,R_0)$ for $k\in O_i$, so they give
+the same matrices. There is $\varepsilon>0$ such that the continued $M_0$, $M_1$, and hence $F$, $T_0$, $T_1$ and
+$P_{\rm fin}(T_1)$, are holomorphic on the convex set $U=\{k:\operatorname{dist}(k,\cup J_i)<\varepsilon\}$.
+\end{lemma}
+\begin{proof}[Sketch]
+Each nonvanishing condition holds on a compact set of $(z,k)$, so it persists for $|{\rm Im}\,k|$ small, per link and
+per overlap; take $\varepsilon$ below their minimum and below half the gap between $J_i$ and $J_{i+2}$, so there are
+no triple overlaps. Picard iteration makes each link's monodromies holomorphic; on each overlap the homotopy and the
+identity theorem glue them.
+\end{proof}
+\begin{corollary}[finiteness]\label{cor:F}
+Let $I$ be a compact interval in the interior of $\cup J_i$. If $F$, $T_0$ and $P_{\rm fin}(T_1)$ are each nonzero at
+some point of $\cup J_i$, then $D_I=\{k\in I: F=0\ \text{or}\ T_0=0\ \text{or}\ P_{\rm fin}(T_1)=0\}$ is finite, and
+Lemma~\ref{lem:G} applies on $I\setminus D_I$.
+\end{corollary}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+spin & $R_0$ & links ($k$-centres) & $\cup J_i$ & $\rho$ on $\cup J_i$ & anchor segment & $I$\\
+\midrule
+$0.3$ & $1.1492$ & 11 ($59/20,\dots,79/20$) & $[2.895,4.005]$ & $\le0.332$ & $[2.9,3]$ & $[3,4]$\\
+$0.6$ & $1.35$ & 11 ($59/20,\dots,79/20$) & $[2.895,4.005]$ & $\le0.665$ & $[2.9,3]$ & $[3,4]$\\
+$0.8$ & $1.3382$ & 11 ($59/20,\dots,79/20$) & $[2.895,4.005]$ & $<0.886$ & $[2.9,3]$ & $[3,4]$\\
+$0.9$ & $1.2639$ & 21 ($39/20,\dots,79/20$) & $[1.895,4.005]$ & $<R_0\cos(\pi/96)$ & $[1.9,2]$ & $[2,4]$\\
+\bottomrule
+\end{tabular}
+\caption{The four applications. Each link is $k_c\pm0.055$, consecutive centres $0.1$ apart, overlaps of width
+$0.01$. Checks (a)--(d) are certified in Arb over real $k$-cells of width $0.01$, with registered refinement. At
+$a=0.8$ and $0.9$, $S\not\subset\Omega_k$, and $\Gamma_k$ is the union of Lemma~\ref{lem:L}; the bound
+$\rho<R_0$ that this needs is check (b).}
+\label{tab:analytic}
+\end{table}
+
+\paragraph{The applications.} At each spin (Table~\ref{tab:analytic}) all checks passed. Only at $a=0.9$ did any
+cell need refinement: seven cells at the top link, where a Taylor remainder in $k$ grows near the point at which the
+circle stops enclosing all branch points ($k\approx4.04$--$4.06$ at that spin), all certified by level 2 of 3. The
+anchor is a segment certificate of \S\ref{sec:segments} whose lasso is the chain's first lasso, vertex for vertex,
+with the same circle, base point and normalisation. So the anchor's values are values of the same functions, and
+none of them vanishes identically. Corollary~\ref{cor:F} then gives Theorem~\ref{thm:main} on $I$. The chain runs
+took 11--30\,min per spin.
+
+\paragraph{Controls.} At each spin four must-fail controls refused through their named guards: a singular point
+planted on the lasso; a word that crosses a branch point; a gluing with one lasso conjugated; and a $k$ beyond the
+point where the circle stops enclosing all branch points ($k=4.2$, or $4.27$ at $a=0.3$).
+
+\section{Verification}\label{sec:verif}
 \begin{itemize}
 \item \textbf{Two implementations.} Every node value of every certified segment was recomputed by an independent
-50-digit engine (mpmath) and had to lie inside its Arb enclosure: 36 of 36 gate runs at $a=0.6$, 34 of 34 at
-$a=0.3$, and 44 of 44 nodes on the earlier stretches. The two codes share the formula for $c_0''$ and the loop
-vertices, and nothing else.
-\item \textbf{Must-fail controls,} per mode:
+50-digit engine (mpmath) and had to lie inside its Arb enclosure: 34 of 34 gate runs at $a=0.3$, 36 of 36 at
+$a=0.6$, 36 of 36 at $a=0.8$ (700 nodes), 23 of 23 at $a=0.9$ (461 nodes), and 44 of 44 nodes on two earlier
+stretches. The two codes share the formula for $c_0''$ and the loop vertices, and nothing else.
+\item \textbf{Must-fail controls,} per mode of the segment certificates:
   \begin{itemize}
   \item a planted zero between nodes must be refused;
   \item a held-out node must lie inside the interpolation bound;
@@ -219,60 +399,74 @@ vertices, and nothing else.
   \item a planted precondition failure must fire.
   \end{itemize}
   For Statement A, the $c_2$ certificate refuses a planted case, and the $\varepsilon$ certifier refuses an
-  over-large radius.
+  over-large radius. For \S\ref{sec:analytic}, the four controls listed there.
 \item \textbf{Reproducibility.} Every certified verdict was rerun from its stored node data, and the reruns are
-byte-identical. The $[1,1.1]$ certificate at $a=0.9$ was reproduced on a second machine.
+byte-identical. A certificate on $[1,1.1]$ at $a=0.9$ was reproduced on a second machine.
 \item \textbf{Predictions fixed before the data were examined.} Each run's predictions were committed before it ran,
 and hits and misses are recorded.
   \begin{itemize}
   \item At $a=0.3$ all nine predictions hit, including the gap.
   \item At $a=0.6$ every prediction hit except the wall time, which came in under its range.
+  \item At $a=0.8$ every prediction hit except the wall time (under its range); the full reach to the bottom was the
+  outcome given 40\%, against 45\% for a radius-limited stop.
   \item At $a=0.9$ the predicted lower end of the reach was missed: the floor came at $1/80$, not in
-$[7.8\times10^{-4},3.1\times10^{-3}]$.
+  $[7.8\times10^{-4},3.1\times10^{-3}]$. The prediction had used the ratio of node radius to $|F|$ at the segment's
+  centre; the stop rule tests the worst node. The wall time also came in under its range.
+  \item For \S\ref{sec:analytic}, every registered prediction held at all four spins, including the refinement at
+  $a=0.9$, which was predicted from a development run.
   \end{itemize}
 \item \textbf{Reading.} The interval code was read by an AI session that did not write it, and so were the
-derivation of $c_2$ and the $\varepsilon_a$ certificate. Two hostile referee rounds on the argument were run by a
-different AI model and answered point by point.
-\item \textbf{Loop validity.} A separate floating-point check (50 digits) showed that the circle is a closed loop for the multivalued $c_0$
-exactly while it encloses all of $c_0$'s branch points. Past that point it acquires a nonzero elliptic period.
+derivation of $c_2$, the $\varepsilon_a$ certificate and the chain code of \S\ref{sec:analytic}. Two hostile
+referee rounds on the argument were run by a different AI model and answered point by point. The argument of
+\S\ref{sec:analytic} had two further hostile reads, both of which returned minor revisions, now made.
+\item \textbf{Loop validity.} A separate floating-point check (50 digits) showed that the circle is a closed loop for
+the multivalued $c_0$ exactly while it encloses all of $c_0$'s branch points. Past that point it acquires a nonzero
+elliptic period. Check (b) of \S\ref{sec:analytic} certifies the enclosure on every link.
 \end{itemize}
 
 \section{Limits}
 \begin{itemize}
+\item Theorem~\ref{thm:main} is relative to the applicability chain, which includes our own unrefereed proof
+(Proposition~2).
+\item The lemmas of \S\ref{sec:analytic} are proofs by hand, read by AI sessions; they are not machine-checked.
+\item The sets $D_a$ are finite but not shown to be empty, and nothing is said about which $k$ they contain.
+\item $(4,30/7-\delta_a]$ at every spin and the two small-$k$ stretches at $a=0.3$ and $a=0.9$ are numerical only.
+Near $30/7$ the functions are not analytic in the circle picture, so \S\ref{sec:analytic} does not extend there.
 \item Only the four spins and one energy are tested ($E=1.5$ only on the end sliver at $a=0.6$). The obstruction
 weakens roughly like $a^7$--$a^8$ toward low spin, and spins below 0.3 are untested.
 \item The excluded integrals are those meromorphic near the complexified orbit. Integrals real-analytic on the
-physical exterior that do not continue meromorphically are not excluded.
+physical exterior that do not continue meromorphically are not excluded. Non-integrability in this sense is not a
+proof of chaos.
 \item Nothing off the axis is checked: horizons, the rod, singularities and causality are unexamined. These are not
 black holes. Null geodesics are untested.
-\item The chain of \S3.2 includes our own unrefereed proof, and the numerical part rests on floating-point counts.
 \item No professional physicist or mathematician has reviewed this work.
 \end{itemize}
 
 \section{Reproducibility}
 The software, with the counts, the end-sliver and Statement A outputs, is archived as Ansatz Machine~v1.2.0
-(\href{https://doi.org/10.5281/zenodo.24593416}{doi:10.5281/zenodo.24593416}). The segment-certificate production logs and
-records are not in that archive yet. They are on the public branch\\
-\texttt{personal/2026-11-26-route1-check} of \url{https://github.com/sumit7194/ansatz-machine}.
+(\href{https://doi.org/10.5281/zenodo.24593416}{doi:10.5281/zenodo.24593416}). The segment certificates, the
+\S\ref{sec:analytic} chain and its records are not in that archive yet. They are on the public branch\\
+\texttt{personal/2026-11-26-route1-check} of \url{https://github.com/sumit7194/ansatz-machine}, at commit
+\texttt{d0cab6c}.
 \begin{itemize}
 \item \textbf{Environment.} Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6 for the counts. Python
-3.13.18 with python-flint 0.9.0 (Arb) for the interval certificates.
+3.13 with python-flint 0.9.0 (Arb) for the interval certificates.
 \item \textbf{Run times on one laptop core.} Counts take minutes to a few hours, the end-sliver certificates
-3--15\,min, the $\varepsilon_a$ certificates about 80\,s, and the segment-certificate productions 14--16\,h, with peaks below
-100\,MB.
-\item \textbf{Referee guide.} \texttt{paper/REFEREE\_GUIDE.md} maps each claim to its script, expected output and
-run time.
+3--15\,min, the $\varepsilon_a$ certificates about 80\,s, the segment-certificate productions 14--55\,h, and the
+chains of \S\ref{sec:analytic} 11--30\,min, with peaks below 100\,MB.
+\item \textbf{Referee guide.} \texttt{paper/REFEREE\_GUIDE.md} maps each claim and each hypothesis to its proof or
+script, expected output and run time.
 \end{itemize}
 
 \section{AI assistance}
 This work was carried out with AI assistance. Claude (Anthropic) wrote most of the code, ran the analyses and
-drafted the text under the author's direction. Gemini (Google) ran the hostile referee reads. Independent checks
-were made by separate AI sessions:
+drafted the text under the author's direction. Gemini (Google) ran the earlier hostile referee reads. Independent
+checks were made by separate AI sessions:
 \begin{itemize}
 \item reimplementations;
 \item a 50-digit engine against the interval code;
 \item exact symbolic checks;
-\item code reads by a session that did not write the code.
+\item code and proof reads by sessions that did not write the code or the proof.
 \end{itemize}
 These are \emph{not} human peer review, and no external expert has read this work yet. The author chose the
 questions, directed and reviewed the work, and takes full responsibility for the content.
@@ -291,6 +485,8 @@ Hamiltonian systems, Methods Appl.\ Anal.\ 8 (2001) 33. \href{https://doi.org/10
 \bibitem{MRS2007} J.~J.~Morales-Ruiz, J.-P.~Ramis and C.~Sim\'o, Integrability of Hamiltonian systems and
 differential Galois groups of higher variational equations, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ 40 (2007) 845.
 \href{https://doi.org/10.1016/j.ansens.2007.09.002}{doi:10.1016/j.ansens.2007.09.002}
+\bibitem{Audin2003} M.~Audin, Exemples de hamiltoniens non int\'egrables en m\'ecanique analytique r\'eelle,
+Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) 12 (2003) 1. \href{https://doi.org/10.5802/afst.1042}{doi:10.5802/afst.1042}
 \bibitem{Kovacic1986} J.~J.~Kovacic, An algorithm for solving second order linear homogeneous differential
 equations, J.\ Symb.\ Comput.\ 2 (1986) 3. \href{https://doi.org/10.1016/S0747-7171(86)80010-4}{doi:10.1016/S0747-7171(86)80010-4}
 \bibitem{MPS2013} A.~J.~Maciejewski, M.~Przybylska and T.~Stachowiak, Nonexistence of the final first integral in
