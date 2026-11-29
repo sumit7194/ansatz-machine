@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24431694.svg)](https://doi.org/10.5281/zenodo.24431694)
 
-Archived on Zenodo as Ansatz Machine: all versions [10.5281/zenodo.24431694](https://doi.org/10.5281/zenodo.24431694) (resolves to the latest); v1.2.0 [10.5281/zenodo.24593416](https://doi.org/10.5281/zenodo.24593416); v1.1.0 [10.5281/zenodo.24533026](https://doi.org/10.5281/zenodo.24533026); v1.0.0 [10.5281/zenodo.24431695](https://doi.org/10.5281/zenodo.24431695). See [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) for what changed since v1.1.0, and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md) for v1.0.0 to v1.1.0.
+Archived on Zenodo as Ansatz Machine: all versions [10.5281/zenodo.24431694](https://doi.org/10.5281/zenodo.24431694) (resolves to the latest); v1.3.0 [10.5281/zenodo.24658556](https://doi.org/10.5281/zenodo.24658556) (the archive of preprint version 2); v1.2.0 [10.5281/zenodo.24593416](https://doi.org/10.5281/zenodo.24593416); v1.1.0 [10.5281/zenodo.24533026](https://doi.org/10.5281/zenodo.24533026); v1.0.0 [10.5281/zenodo.24431695](https://doi.org/10.5281/zenodo.24431695). See [`RELEASE_NOTES_v1.2.0.md`](RELEASE_NOTES_v1.2.0.md) for what changed since v1.1.0, and [`RELEASE_NOTES_v1.1.0.md`](RELEASE_NOTES_v1.1.0.md) for v1.0.0 to v1.1.0.
 
-**Preprint (paper):** [doi:10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411): *Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow* (draft 1, AI-assisted, not yet externally reviewed); sources in [`paper/`](paper/).
+**Preprint (paper):** all versions [10.5281/zenodo.24623410](https://doi.org/10.5281/zenodo.24623410); latest: version 2, [doi:10.5281/zenodo.24659299](https://doi.org/10.5281/zenodo.24659299) (sources in [`paper/`](paper/)), which supersedes this page's statement where they differ. Version 1: [doi:10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411) (draft 1).
 
 **In five lines.**
 1. We take stationary axisymmetric vacuum fields with exactly Kerr's mass profile along the symmetry axis, and

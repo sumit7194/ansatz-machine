@@ -1,0 +1,58 @@
+<p><b>Start here: the paper.</b> <a href="https://doi.org/10.5281/zenodo.24623410">Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis</a> (preprint, all versions: doi:10.5281/zenodo.24623410; version 2: <a href="https://doi.org/10.5281/zenodo.24659299">doi:10.5281/zenodo.24659299</a>). The paper is the readable account. This record holds its code, certificates and logs.</p>
+
+<p><b>What this is.</b> Ansatz Machine is a research codebase for exact computations in general relativity. v1.3.0 is the archive of preprint version 2. The preprint considers a family of stationary axisymmetric vacuum fields with Kerr's mass profile on the axis and a deformed twist k, and the timelike geodesic along the lower axis at E = 0.8 and spins 0.3, 0.6, 0.8 and 0.9. For most of the range (0, 30/7] (on [3, 4] with finitely many possible exceptions) it proves, by a computer-assisted argument and relative to a stated chain of applicability results, that the geodesic flow has no additional first integral meromorphic near the complexified orbit. The rest of the range is numerical only (50-digit counts). AI-assisted; no external expert has reviewed this work.</p>
+
+<p><b>What's in the archive</b> (one tree; open these first):</p>
+<ul>
+<li><code>ARCHIVE_INDEX.md</code>: which file proves, computes or certifies each piece of the theorem.</li>
+<li><code>paper/main.pdf</code> and <code>paper/REFEREE_GUIDE.md</code>: for each claim and hypothesis, the file, the command, the expected output and the run time.</li>
+<li><code>RELEASE_NOTES_v1.3.0.md</code>: what changed since v1.2.0, and what is not included.</li>
+<li><code>data/nve/route1_check/PROD_&lt;spin&gt;_RESULT.md</code>: the interval-certificate productions (Arb).</li>
+<li><code>data/nve/rigour/RIGOUR_FIXES_RESULT.md</code>: the outward-rounding and junction-jump fixes and their controls. No published number changed.</li>
+<li><code>verify.sh</code>: the local gate, where known results must pass and planted errors must fail.</li>
+</ul>
+
+<p><b>How to verify.</b></p>
+<ul>
+<li><code>./verify.sh</code>: about 2 h on one laptop core, 117 batteries.</li>
+<li><code>python paper/checks/nve_derivation_check.py</code>: an independent re-derivation of the variational equation, 36 identities, about 25 s.</li>
+<li><code>python scripts/122_ck_order2.py</code> (no <code>--quick</code>): about 80 min on a cold tree. It builds the signature cache that <code>--quick</code> needs.</li>
+<li>Environments: Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0, numpy 2.4.6 and scipy 1.18.0; Python 3.13 with python-flint 0.9.0 (Arb) for the interval certificates.</li>
+</ul>
+
+<p><b>Limits and known issues.</b></p>
+<ul>
+<li>The result covers one energy and four spins. It excludes only integrals meromorphic near the complexified orbit. It relies on the author's own unrefereed Proposition 2 and on an assumption (A) that an asymptotically flat solution with these axis data exists. Away from the certified pieces it is numerical only.</li>
+<li>Near k = 30/7 the CAPD glue can crash instead of refusing. It fails closed and cannot certify anything. A fix is registered for the next release.</li>
+<li>Production (A) at spin 0.6 on [4, 30/7 − 1/500] is registered in the tree but is not part of preprint version 2.</li>
+<li>Verify battery 122 needs its signature cache (<code>data/s122_cache</code>) to finish inside <code>--quick</code>'s 900 s. On a cold tree it reports UNDECIDED, which fails closed.</li>
+</ul>
+
+<p><b>References and software.</b> Papers whose methods or results the code implements or relies on:</p>
+<ul>
+<li>F. J. Ernst, New formulation of the axially symmetric gravitational field problem, Phys. Rev. 167 (1968) 1175. <a href="https://doi.org/10.1103/PhysRev.167.1175">doi:10.1103/PhysRev.167.1175</a></li>
+<li>R. P. Kerr, Gravitational field of a spinning mass as an example of algebraically special metrics, Phys. Rev. Lett. 11 (1963) 237. <a href="https://doi.org/10.1103/PhysRevLett.11.237">doi:10.1103/PhysRevLett.11.237</a></li>
+<li>B. Carter, Global structure of the Kerr family of gravitational fields, Phys. Rev. 174 (1968) 1559. <a href="https://doi.org/10.1103/PhysRev.174.1559">doi:10.1103/PhysRev.174.1559</a></li>
+<li>J. J. Morales-Ruiz, Differential Galois Theory and Non-Integrability of Hamiltonian Systems, Birkhäuser (1999). <a href="https://doi.org/10.1007/978-3-0348-8718-2">doi:10.1007/978-3-0348-8718-2</a></li>
+<li>J. J. Morales-Ruiz and J.-P. Ramis, Galoisian obstructions to integrability of Hamiltonian systems, Methods Appl. Anal. 8 (2001) 33. <a href="https://doi.org/10.4310/MAA.2001.v8.n1.a3">doi:10.4310/MAA.2001.v8.n1.a3</a></li>
+<li>J. J. Kovacic, An algorithm for solving second order linear homogeneous differential equations, J. Symb. Comput. 2 (1986) 3. <a href="https://doi.org/10.1016/S0747-7171(86)80010-4">doi:10.1016/S0747-7171(86)80010-4</a></li>
+<li>R. Meinel and G. Neugebauer, Asymptotically flat solutions to the Ernst equation with reflection symmetry, Class. Quantum Grav. 12 (1995) 2045. <a href="https://doi.org/10.1088/0264-9381/12/8/019">doi:10.1088/0264-9381/12/8/019</a></li>
+<li>L. N. Trefethen and J. A. C. Weideman, The exponentially convergent trapezoidal rule, SIAM Rev. 56 (2014) 385. <a href="https://doi.org/10.1137/130932132">doi:10.1137/130932132</a></li>
+<li>L. N. Trefethen, Approximation Theory and Approximation Practice, extended edition, SIAM (2019). <a href="https://doi.org/10.1137/1.9781611975949">doi:10.1137/1.9781611975949</a></li>
+<li>E. Hairer, S. P. Nørsett and G. Wanner, Solving Ordinary Differential Equations I: Nonstiff Problems, 2nd ed., Springer (1993) [the DOP853 method]. <a href="https://doi.org/10.1007/978-3-540-78862-1">doi:10.1007/978-3-540-78862-1</a></li>
+</ul>
+<p>Software the results depend on (the versions used, cited as each project asks):</p>
+<ul>
+<li>SymPy 1.14.0: A. Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput. Sci. 3 (2017) e103. <a href="https://doi.org/10.7717/peerj-cs.103">doi:10.7717/peerj-cs.103</a></li>
+<li>mpmath 1.3.0: The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023. <a href="http://mpmath.org/">http://mpmath.org/</a></li>
+<li>NumPy 2.4.6: C. R. Harris et al., Array programming with NumPy, Nature 585 (2020) 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a></li>
+<li>SciPy 1.18.0: P. Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat. Methods 17 (2020) 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
+<li>FLINT 3.6.0 (through python-flint 0.9.0): The FLINT team, FLINT: Fast Library for Number Theory, 2026, version 3.6.0. <a href="https://flintlib.org">https://flintlib.org</a></li>
+<li>Arb ball arithmetic (in FLINT): F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017) 1281–1292. <a href="https://doi.org/10.1109/TC.2017.2690633">doi:10.1109/TC.2017.2690633</a></li>
+<li>CAPD (own build of master at commit 2f06098): T. Kapela, M. Mrozek, D. Wilczak and P. Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, Commun. Nonlinear Sci. Numer. Simul. 101 (2021) 105578. <a href="https://doi.org/10.1016/j.cnsns.2020.105578">doi:10.1016/j.cnsns.2020.105578</a></li>
+<li>MPFR 4.2.2 (linked by the CAPD driver): L. Fousse, G. Hanrot, V. Lefèvre, P. Pélissier and P. Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, ACM Trans. Math. Softw. 33 (2007) 13. <a href="https://doi.org/10.1145/1236463.1236468">doi:10.1145/1236463.1236468</a></li>
+</ul>
+
+<p><b>AI assistance.</b> This work was carried out with AI assistance: Claude (Anthropic) for code, analysis, literature checks and drafting, and Gemini (Google) for hostile referee reads and cross-checks. AI outputs were treated as unverified until checked. Every result reported as established was verified independently: by exact symbolic computation, exact linear algebra over two finite fields, independent reimplementations and 50-digit numerics with must-fail controls, interval-arithmetic certificates where stated, and sources read at source. Results not yet verified this way are labelled as relayed, numerical or unverified. The author takes full responsibility for the content.</p>
+
+<p><b>Licence and how to cite.</b> MIT licence. Cite all versions as <a href="https://doi.org/10.5281/zenodo.24431694">doi:10.5281/zenodo.24431694</a> (it resolves to the latest version). This version is doi:10.5281/zenodo.24658556. Cite the paper as <a href="https://doi.org/10.5281/zenodo.24623410">doi:10.5281/zenodo.24623410</a>.</p>

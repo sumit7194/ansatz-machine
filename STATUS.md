@@ -25,12 +25,12 @@
 | spin 4/5 production | [ε_a, 3] | bottom certified to 1/1280 (no gap); upward chain running; check-in passed (projected 45–50 h) | about 2026-11-29 13:00 (08:00–20:00) |
 
 ## The next decision, and who makes it
-- **v1.2.0 is released** (2026-11-27, tag on 312571f; approved by Sumit via the Bridge). Version DOI
-  10.5281/zenodo.24593416, verified on Zenodo by the Bridge.
+- **v1.3.0 is released** (2026-11-29, tag on 7d62be1; Sumit's go via the Bridge): the archive of preprint version 2,
+  version DOI 10.5281/zenodo.24658556, verified on Zenodo by the Bridge. v1.2.0: 10.5281/zenodo.24593416.
 - **Preprint published** (concept DOI 10.5281/zenodo.24623410): version 1, 2026-11-28, doi:10.5281/zenodo.24623411
-  (draft 1, CC BY 4.0); **version 1.1 (corrections only), 2026-11-29, doi:10.5281/zenodo.24646332** (tag
-  `preprint-v1.1` on bf30d3e). Version 2 (the computer-assisted theorem, with its proofs) is in review on
-  `personal/2026-11-29-preprint-v2`.
+  (draft 1, CC BY 4.0); version 1.1 (corrections only), 2026-11-29, doi:10.5281/zenodo.24646332 (tag
+  `preprint-v1.1` on bf30d3e); **version 2 (the computer-assisted theorem, with its proofs), 2026-11-29,
+  doi:10.5281/zenodo.24659299**, sources in `paper/`.
 - **The v7 plan** (certify the top of the range) is DRAFT, with Sumit via the Bridge.
 - **v1.3** (the one archive for preprint v2: code, certificates and records) follows v2's reads; all four route (i)
   productions are done. **Sumit** approves its notes.
