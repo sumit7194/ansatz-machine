@@ -1,38 +1,43 @@
-# Zenodo record draft (NOT published; for the Bridge's read and Sumit's yes)
+# Zenodo record, version 1.1 (corrections; a NEW VERSION of 10.5281/zenodo.24623411; NOT published)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow. Numerical results, with
   computer-assisted certificates near Kerr and over part of the twist range (AI-assisted)
 - **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
 - **Publication date:** at publication
-- **Version:** draft 1
+- **Version:** 1.1 (corrections; version 1 was "draft 1", 2026-11-28)
 - **Language:** English
-- **License (proposal; Sumit to confirm):** Creative Commons Attribution 4.0 International (CC BY 4.0)
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
   - `SUMMARY.pdf` (one-page plain summary);
-  - `REFEREE_GUIDE.md`, `README.md`, `SHA256SUMS.txt`;
+  - `REFEREE_GUIDE.md`, `README.md`, `RELEASE_NOTES_v1.1.md`, `SHA256SUMS.txt`;
   - the LaTeX source `main.tex`, `SUMMARY.tex`, the figure data `fig_bounds_*.dat` and `make_figure_data.py`.
   - The record has few files, with no ZIP, so the preview works. The code lives in the software record below.
 
 ## Description (sections as they will appear)
 
+**Version 1.1 corrects version 1 and makes no new claim.** The corrections are listed at the end of the preprint
+(§8) and in `RELEASE_NOTES_v1.1.md`. In particular, version 1's summary said every certified number was recomputed
+by a second, independent program; that was false (it holds for the segment certificates only).
+
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
-symmetry axis and deform only the twist (k = 0 is Kerr; physical range 0 ≤ k ≤ 30/7), we find the following. The
-first-order normal variational equation along the L_z = 0 timelike geodesic on the lower symmetry axis has a
-Zariski-dense monodromy group in SL(2, C) for every real k in (0, 30/7], at energy E = 0.8 and spins
-a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1). By Morales–Ramis–Simó theory, the geodesic flow then has no complete set of first
-integrals meromorphic near the complexified orbit; so, at this numerical grade, Carter's constant does not
-survive the twist.
+symmetry axis and deform only the twist (k = 0 is Kerr; the range with real axis data is 0 ≤ k ≤ 30/7), we find the
+following. The first-order normal variational equation along the L_z = 0 timelike geodesic on the lower symmetry
+axis has a Zariski-dense monodromy group in SL(2, C) for every real k in (0, 30/7], at energy E = 0.8 and spins
+a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), except at a = 0.3 on (30/7 − 1e−12, 30/7 − 7.4e−15], which neither the counts nor
+the end-sliver certificate covers. By the Morales–Ramis theorem this rules out, at this numerical grade, any first
+integral beyond H, p_t and p_φ that is in involution with them and meromorphic near the complexified orbit.
 
 **Grades.**
-- **Numerical over the whole range:** 50-digit argument-principle counts.
-- **Proved next to Kerr,** relative to a stated chain of applicability results, for 0 < |k| ≤ ε_a, with
-  ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4.
-- **Certified in interval arithmetic** at the end sliver near k = 30/7.
-- **Certified by computer-assisted interval arithmetic** for every real k in [1/640, 3] at a = 0.6 (with the above,
-  all of 0 < k ≤ 3) and in [1/320, 3] at a = 0.3.
-- Runs at a = 0.8 and 0.9 are in progress.
+- **Numerical over the whole range** (except the stretch above): 50-digit argument-principle counts.
+- **Computer-assisted next to Kerr,** relative to a stated chain of applicability results, for 0 < |k| ≤ ε_a, with
+  ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4 (mpmath interval arithmetic with floating-point glue; one open rigour
+  item).
+- **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (mpmath interval
+  arithmetic seeded by a floating-point solution; one open rigour item).
+- **Certified by computer-assisted interval arithmetic (Arb)** for every real k in [1/640, 3] at a = 0.6 (with the
+  above, all of 0 < k ≤ 3) and in [1/320, 3] at a = 0.3.
 
 **Method.**
 - Monodromy of the axis variational equation around two loops, with
@@ -42,7 +47,8 @@ survive the twist.
 - Over segments: Chebyshev interpolation of Arb node values, with a proved bound on a Bernstein ellipse.
 
 **Verification.**
-- Every node value of every certified segment was recomputed by an independent 50-digit implementation.
+- Every node value of every certified segment was recomputed by an independent 50-digit implementation. (This covers
+  the segment certificates only; the near-Kerr and end-sliver certificates have no second implementation.)
 - Must-fail controls (a planted zero, a held-out node, a shrunken bound, a planted precondition) behaved as required.
 - Certified verdicts reran byte-identically, and one certificate was reproduced on a second machine.
 - Predictions were fixed before each run and committed, with hits and misses reported.
@@ -52,7 +58,9 @@ survive the twist.
 - Four spins and one energy.
 - Only integrals meromorphic near the complexified orbit are excluded.
 - Nothing off the axis is checked, and these are not black holes.
-- Part of the applicability chain is our own unrefereed proof.
+- Part of the applicability chain is our own unrefereed proof, which covers the Ernst potentials; the step to the
+  full metric near the axis is a stated hypothesis.
+- Two open rigour items (rounding in the near-Kerr and end-sliver certificates), to be fixed in version 2.
 - The twist range [3, 30/7 − δ0] is numerical only.
 - No external expert has reviewed this work.
 

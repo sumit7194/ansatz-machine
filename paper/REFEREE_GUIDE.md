@@ -1,6 +1,7 @@
 # Referee guide: claim → file → expected output → run time
 
-For the draft preprint `paper/main.pdf`. Paths are relative to the repository root
+For the preprint `paper/main.pdf`, version 1.1 (corrections). The arithmetic of each piece, and two open rigour
+items, are in §4.1 of the paper. Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
 - The software release is v1.2.0, doi:10.5281/zenodo.24593416.
 - **Two places hold the files:**
@@ -50,5 +51,6 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 | loop validity (circle closes while it encloses all branch points) | `[branch]` `NVE_SPIN=<a> python scripts/_closure_check.py`; record `CLOSURE_STOPC_RESULT.md` (06a256a) | `closure_stopc/closure_*.out`: CLOSES up to k_cross, DOES NOT CLOSE beyond | 74 s per spin |
 
 ## 4. Not in the paper's results (in progress, or out of scope)
-- **Spins 0.8 and 0.9:** the route-(i) productions are still running. No result is claimed.
+- **Spins 0.8 and 0.9:** the route-(i) productions finished after version 1. Their results are not part of version 1.1;
+  they will appear in version 2.
 - **The top of the range [3, 30/7 − δ0]:** numerical only. A plan to certify it exists but is not approved.
