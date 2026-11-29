@@ -614,6 +614,7 @@ Then for each k ∈ O_i the based pairs (C, L_i) and (C, L_{i+1}) are equal in �
 - **Not claimed** [final, 6]:
   - **nothing at k ∈ D_I.** D_I is not shown empty. The 50-digit gap-B counts at 3/5 find no zero of F, T0, T1 or T1 − s (s ∈ T_fin), but they presuppose holomorphy on a complex rectangle that is not shown;
   - nothing near 30/7, where these functions are not analytic, nor on (4, 30/7) in general;
+  - **nothing below I, and the small-k coverage has gaps** [gaps]. The anchor column gives each production's certified range, not full coverage of region A. Between Statement A's edge ε_a and the bottom of those ranges: no gap at 3/5 or 4/5; the sliver [2.79e−3, 3.125e−3] at 3/10; and (ε_a, 1/80) = (1.06e−4, 1.25e−2) at 9/10 (PROD_9_10_RESULT.md). Whether to close them is a later decision;
   - other energies, and other spins than the four;
   - **physical scope:** these are not black holes; off-axis orbits are unchecked; the null case is untested;
   - **only integrals meromorphic near the COMPLEX Γ0 are excluded.** Real-analytic or smooth integrals that do not continue are not;
