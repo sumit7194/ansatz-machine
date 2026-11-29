@@ -2,15 +2,14 @@
 
 For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
-- The software release is v1.2.0, doi:10.5281/zenodo.24593416.
-- **Three places hold the files** (one tree in the v1.3.0 archive):
-  - the counts, the end sliver and Statement A are on `main` (and in the v1.2.0 archive);
-  - the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4 are on the public branch
-    `personal/2026-11-26-route1-check` (written `[branch]` below). **Every `[branch]` path below exists at commit
-    `d0cab6c`**, the commit the paper cites; the commits named per row are where each record was first written.
-  - the rigour fixes of 2026-11-29 (Statement A's outward rounding and branch certificate; the sliver's junction
-    jumps), with their reruns of ε_a and δ_a and the controls, are on `personal/2026-11-29-rigour-fixes` (written
-    `[rigour]` below), code at `f367b95`, results at `8e88159`.
+- **One tree:** every path below exists in Ansatz Machine v1.3.0, the archive of this paper (tag `v1.3.0` of the
+  repository). The marks say where each record was first written, for its history only:
+  - `main`: the counts, the end sliver and Statement A (also in the earlier v1.2.0 archive, doi:10.5281/zenodo.24593416);
+  - `[branch]`: the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4, from
+    `personal/2026-11-26-route1-check` at `d0cab6c`; the commits named per row are where each record was first written;
+  - `[rigour]`: the rigour fixes of 2026-11-29 (Statement A's outward rounding and branch certificate; the sliver's
+    junction jumps), with their reruns of ε_a and δ_a and the controls, from `personal/2026-11-29-rigour-fixes`, code
+    at `f367b95`, results at `8e88159`.
 - **Environment:**
   - counts and Statement A: Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6
     (`ENVIRONMENT/requirements-lock.txt`);

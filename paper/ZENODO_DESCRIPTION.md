@@ -96,8 +96,8 @@ AI-assisted research
 ## Related identifiers
 | relation | identifier | what |
 |---|---|---|
-| isSupplementedBy | 10.5281/zenodo.24593416 (DOI) | Ansatz Machine v1.2.0: software, data and logs |
-| isSupplementedBy | https://github.com/sumit7194/ansatz-machine (URL) | repository; the segment certificates, the [3, 4] chain and their records are on branch `personal/2026-11-26-route1-check` at commit d0cab6c |
+| isSupplementedBy | (the v1.3.0 DOI, filled in at release) (DOI) | Ansatz Machine v1.3.0: the code, certificates, logs and records of this paper, in one tree |
+| isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.3.0 (URL) | repository at tag v1.3.0 |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
 | cites | 10.1103/PhysRevLett.11.237 | Kerr 1963 |
 | cites | 10.1103/PhysRev.167.1175 | Ernst 1968 |

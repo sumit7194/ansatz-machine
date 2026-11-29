@@ -1,4 +1,4 @@
-# Preprint version 2 (DRAFT for reading, 29 November 2026): what changed since version 1.1
+# Preprint version 2 (29 November 2026): what changed since version 1.1
 
 Version 1.1 (bf30d3e, tag preprint-v1.1; doi:10.5281/zenodo.24646332, under concept DOI 10.5281/zenodo.24623410) corrected version 1 and made no new claim. Version 2
 adds a **computer-assisted theorem** over most of the twist range (Theorem 1), relative to a stated applicability
@@ -38,6 +38,9 @@ chain, and contains its proof (Appendices A–H). It was rewritten after two hos
   verification.
 - AI disclosure names the models (§9).
 - All ten corrections of version 1.1 are carried over.
+- After the final non-author read (Neon, of 08ef78a: minor fixes): §2 now says the end-sliver loops are three loops
+  in the open half-plane Re z > 0 (no disc); Appendix C's meaning of "the complexified Γ₀" points to its four loop
+  domains (the half-plane one had been omitted); file paths and DOIs that ran into the margin now break.
 - The two rigour items that version 1.1 named as open are closed (§5; registration, code f367b95 and results 8e88159 on
   `personal/2026-11-29-rigour-fixes`): Statement A's certifier rounds outward throughout and certifies its branch (vertex test, pin at the
   base point); the end sliver encloses every junction jump. No number changed: ε_a rose by about 3e-7 relative and is
