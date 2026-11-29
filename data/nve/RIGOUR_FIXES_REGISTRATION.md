@@ -82,3 +82,61 @@ must-fail: a planted jump of 1e−6 (relative) at one vertex must shrink δ_a (o
 ## What is unchanged
 The claims, until the runs say otherwise; the segment certificates (Arb throughout, not affected); the [3, 4]
 argument (Arb, not affected).
+
+## Amendment 1 (2026-11-29, after Neon's read: PASS WITH FIXES; before any code change)
+Every finding below was checked against the code at fe65284 by me (four of them also by the Bridge).
+
+### Fix 1 (Statement A), widened
+1. **Inventory additions** (all confirmed at source): `assemble()` uses `mu2 ** 2` on a float (line 321);
+   `box_bounds()` tests `r * PH >= 0.5` in floats (136); `main()` forms `cL = lL / rref` and `mu2 = mu ** 2 *
+   1.0000001` in floats (429); the lasso piece endpoints are float expressions `P0 + (P1 − P0)·i/n` (lasso_boxes), so
+   the last piece of an edge can miss the vertex P1 by an ulp and consecutive boxes need not touch; the base point
+   `b` is a float, while R0 is not dyadic; the winding check `ok_w` (390) is float-only.
+   **Fix:** all of `cst` stays `iv.mpf` end to end; `lb`/`ub` appear only at print and JSON, outward; any `lb(x)`
+   whose result could be 0 is guarded. `r·PH` is compared in iv. Piece endpoints are exact: z0 = P0 at i = 0 and
+   z1 = P1 at i = n − 1, and boxes are built from the iv endpoints, so consecutive boxes share their vertex exactly.
+   The base point is the exact binary point the polygon uses, and the U and winding computations start there. The
+   winding numbers are certified in iv: each piece's argument increment of (1 − z/r) is enclosed in iv (the box
+   excludes the rotated cut, so the increment is the principal argument difference), and the enclosed sums must lie
+   within 1e−2 of 1, 0, 1, 0.
+2. **The branch certificate, corrected.** "Overlapping enclosures that exclude 0 are the same branch" is FALSE:
+   two convex enclosures can each exclude 0, overlap (say at 1 − i), and still hold opposite branches (1 + i and
+   −1 − i) at their shared vertex. **Replaced by:**
+   - each box's rotated argument must exclude the cut on the WHOLE box (already enforced: the interval `csqrt`
+     refuses a box whose rotated argument meets Re ≤ 0);
+   - at each shared vertex z*, with s_k and s_{k+1} the two boxes' branch formulas evaluated AT z* in iv:
+     0 ∉ s_k(z*) + s_{k+1}(z*). Same branch gives 2s ≠ 0; opposite branches give 0, refused;
+   - **the initial branch is PINNED at b:** 0 ∉ s_0(b) + sqND(b), where sqND is the reference branch that defines
+     U and ω. Otherwise a global sign flip would pass every pairwise test, since `ok_u` accepts either sign.
+   - The float sign choice `sgn` (391) is replaced by this pinned branch; `ok_u` then tests the pinned sign only.
+3. **Controls (Fix 1):** `EPS_REFUSE=1` must print NO r. Must-fail: `EPS_PLANT=branch` (one interior box's branch
+   flipped) and `EPS_PLANT=branch0` (a global sign flip) must each be refused by the vertex and pinning tests.
+   `EPS_PLANT=inward` must be caught; since `lb`/`ub` leave the internal arithmetic, the plant moves the iv
+   assembly's result inward by 1e−6 relative and must be detected by recomputing that bound two ways. Each control
+   must give its exact refusal message, and a crash does not count.
+
+### Fix 2 (end sliver), corrected
+4. **The inverse side.** With W = Φ̃⁻¹Φ (Φ the true solution, Φ̃ the piecewise approximant), at a junction with
+   jump J = Φ̃_right − Φ̃_left the true Φ is continuous, so W_right = Φ̃_right⁻¹Φ̃_left·W_left = (I − Φ̃_right⁻¹J)·W_left.
+   The factor's deviation is β = ‖Φ̃_right⁻¹ J‖_∞, and 1 + β ≤ e^β, so **β is added to ρ_total**. Using Φ̃_left⁻¹
+   (as registered) gives (I + Φ̃_left⁻¹J)⁻¹, whose deviation β/(1 − β) exceeds e^β − 1: that was wrong.
+   **Fix:** at EVERY junction compute in iv β_v = mat2_inf_upper(inv_iv(Φ̃_right) · (Φ̃_right − Φ̃_left)), from the
+   same iv endpoint matrices used by the Hermite pieces. The junctions are:
+   - the start (the initial matrix S against edge 0's first piece value);
+   - each interior junction (an edge's last piece end against the next edge's first piece start);
+   - the end. `Phi_end_pt = sol.y[:, -1]` is not a Hermite piece value, so `max_phi_inv_inf` does not bound its
+     inverse. **Fix:** set Φ̃_end = the last piece's end value (its iv matrix), so the end is the last junction
+     already counted.
+5. **Controls (Fix 2):** Kerr and wrong-tail as before. A planted jump of 1e−6 (relative) at one vertex must raise
+   ρ_total by at least 1e−6, asserted directly; it is visible at E = 0.8, whose `tol_end` is 1e−7. A LARGE planted
+   jump (0.15) must trip the existing η < 0.1 refusal.
+
+### Stop rules (both fixes), fixed before any run
+- Any control fails: halt; no number is updated.
+- Fix 1: if a spin's ε_a shrinks below the left endpoint of its first certified segment (1/320, 1/640, 1/1280, 1/80),
+  a new gap appears near k = 0. Record it, or amend first; do not update silently.
+- Fix 2: if δ_a falls below 1e−12 at 3/5, 4/5 or 9/10, the stretch (30/7 − 1e−12, 30/7 − δ_a] reopens there.
+  Record it, or amend first.
+- Retuning any parameter (H_L, KC_ARCS, tol_end, tol_loc, nsub, max_depth, iv.dps) needs an amendment. Note:
+  `iv.dps = 14` in the spin-0.6 sliver is close to the predicted round-off scale of the jumps (~1e−12 relative). If the
+  enclosed jumps are wide at dps 14, raising dps is an amendment, not a silent change.
