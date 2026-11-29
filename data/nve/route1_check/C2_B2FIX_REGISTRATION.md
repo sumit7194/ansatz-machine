@@ -138,3 +138,30 @@ SELFTEST FAIL (rc 3) at E8 with `B22_OLDSTEP=1`, SELFTEST PASS (rc 0) at P3 and 
 - E1–E27: at least 24 of 27 CERTIFIED, 70%; all 27, 50% (the registration's original 50%, for the same untested reasons
   near the end: node precision against |F| and tr M0 ≈ −0.0031).
 - No segment stops on a constructor refusal: 90%.
+
+### B2-2 amendment 1 (2026-11-29, after Neon's read: PASS WITH FIXES; before any rerun)
+Neon found real, mostly pre-existing weaknesses in the self-test; the Bridge ruled them fixed before the rerun.
+1. **The second-derivative check.** Neon asked to replace `overlaps` by |e2 − FD| < 1e−8. Measured in development
+   (`c2/b22_dev_e2_radii.out`): e2 = `d2kc0` is a loose enclosure **by design** (radius 7 at P3, 1.3e3 at E8, 1.4e6 at
+   E27; it is a bound used elsewhere), so |e2 − FD| < 1e−8 would fail at every segment. **Changed to containment:** e2
+   must be finite and must CONTAIN the FD value widened by 1e−8 (`e2.contains(f2 + 1e−8·UNIT)`, both components).
+   Containment is strictly stronger than the old overlap and cannot pass on an indeterminate ball. **This departs from
+   Neon's wording, for the measured reason above; flagged for the Bridge.**
+2. **The ratio tests in Arb.** `dq_sup` returns a point arb (radius 0). Now: |FD dq/dk| lower > sup upper / 2, and
+   |FD dq/dk| upper ≤ 1.0000001 × sup lower; e0 and e1 compared in Arb (`abs_upper() < 1/10^8`), no float casts.
+3. `assert ctx.prec >= 256` at the start of `selftest_B`.
+4. **Controls, exact exit codes** (3 = FAIL, 0 = PASS; a crash's 1 satisfies nothing): old step at E8 → 3; scaled at
+   P3 → 0; scaled at E27 → 0; planted D0 (+1e−6) at E8 → 3 and at E27 → 3; planted sup (×0.999) at E27 → 3; planted e2
+   (shifted by 10·radius + 1) at E8 → 3. `B22_PLANT` acts in the control processes only. The Mac lane runs all seven
+   before any segment and stops unless every code is exact.
+5. **Disclosure** (in `selftest_B`'s docstring and here): 1024 was calibrated on the target segments, so the self-test
+   is a calibrated internal-consistency gate, not an out-of-sample test. A step proportional to (30/7 − k_hi) only
+   reduces the finite difference's truncation error; it cannot make a wrong derivative pass.
+6. **Minor.** `selftest_step(kc)` asserts R1_KC agrees with the k_c it is called with. Float scan of the call chain
+   (`q_ball`, `dq_sup`, `d2kc0_B`, `c0_at`, `laurent`/FieldB): `fieldB_for`'s two float uses are an assertion and a
+   cache key; `FieldB.at` uses float midpoints only to pick the nearest cached centre; `FieldB.box` converts a box
+   radius to float with a ×1.0000001 inflation (relative rounding ≤ 1.1e−16, so outward) and bounds over the square
+   z + [−r, r]² (`sup_box`), which contains the box. No unsound cast found. M4's planted Traceback is now matched by
+   its exact site (`scripts/c2m_log_check.py`: one Traceback, inside the `=== control M4` section, ending in the
+   node-precision AssertionError from `_nve_c2m.py` `node_precision`); any other Traceback or the constructor refusal
+   stops the lane. Checked on the D9 and U08 logs (pass) and a planted bad log (stop, rc 4).

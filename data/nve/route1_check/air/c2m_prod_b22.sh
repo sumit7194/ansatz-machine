@@ -12,12 +12,22 @@ L=data/nve/route1_check/v7
 MAN=data/nve/route1_check/C2_B2FIX2_MANIFEST.txt
 echo "$(date '+%F %T') lane $LANE (Mac): split = Mac lane M (E1 E3 ... E27), Air lane A (E2 E4 ... E26)"
 if [[ $LANE == M ]]; then
-  run_ctl() { env C2M_LABEL=CTL BOX=P2 NVE_SPIN=3/5 R1_R0=1.35 R1_KC=$2 R1_HALF=$3 R1_FLOATS=route1_floats_v7B_3_5.json \
-              R1_RHOS=4 R1_MODE=F R1_TOLMODE=rel B22_OLDSTEP=$1 $P13 -I -u scripts/c2m_selftest_ctl.py < /dev/null; }
-  run_ctl 1 15359979/3584000 1/512000 >> $L/b22_ctl.log 2>&1; r1=$?
-  run_ctl 0 59979/14000 1/2000 >> $L/b22_ctl.log 2>&1; r2=$?
-  echo "$(date '+%F %T') controls: old step at E8 rc $r1 (must be 3), scaled step at P3 rc $r2 (must be 0)"
-  if [[ $r1 -ne 3 || $r2 -ne 0 ]]; then echo "$(date '+%F %T') B22 CONTROLS NOT AS REQUIRED: the lane stops"; exit 5; fi
+  # amendment 1: every control must give its EXACT exit code (3 = self-test FAIL, 0 = PASS; anything else, e.g. a
+  # crash's 1, is not a pass of a must-fail).
+  E8KC=15359979/3584000; E8H=1/512000; E27KC=8053063679979/1879048192000; E27H=1/268435456000
+  run_ctl() { env C2M_LABEL=CTL BOX=P2 NVE_SPIN=3/5 R1_R0=1.35 R1_KC=$3 R1_HALF=$4 R1_FLOATS=route1_floats_v7B_3_5.json \
+              R1_RHOS=4 R1_MODE=F R1_TOLMODE=rel B22_OLDSTEP=$1 B22_PLANT=$2 ${=P13} -I -u scripts/c2m_selftest_ctl.py < /dev/null \
+              >> $L/b22_ctl.log 2>&1; echo $?; }
+  fails=0
+  for spec in "1 - $E8KC $E8H 3 old-step-E8" "0 - 59979/14000 1/2000 0 scaled-P3" "0 - $E27KC $E27H 0 scaled-E27" \
+              "0 D0 $E8KC $E8H 3 plantD0-E8" "0 D0 $E27KC $E27H 3 plantD0-E27" "0 sup $E27KC $E27H 3 plantsup-E27" \
+              "0 e2 $E8KC $E8H 3 plante2-E8"; do
+    set -- ${=spec}; pl=$2; [[ $pl == - ]] && pl=""
+    rc=$(run_ctl $1 "$pl" $3 $4)
+    echo "$(date '+%F %T') control $6: rc $rc (required $5)"
+    [[ $rc == $5 ]] || fails=1
+  done
+  if [[ $fails -ne 0 ]]; then echo "$(date '+%F %T') B22 CONTROLS NOT AS REQUIRED: the lane stops"; exit 5; fi
 fi
 while read ln lbl kc half; do
   [[ $ln == $LANE ]] || continue
@@ -25,8 +35,7 @@ while read ln lbl kc half; do
   echo "$(date '+%F %T') lane $LANE: start $lbl ($kc, half $half)"
   data/nve/route1_check/air/c2m_segment.sh $lbl $kc $half < /dev/null >> $L/c2m_$lbl.log 2>&1
   echo "$(date '+%F %T') lane $LANE: $lbl exited rc $?"
-  nt=$(grep -c "Traceback" $L/c2m_$lbl.log); nm=$(grep -c "=== control M4" $L/c2m_$lbl.log)
-  if grep -q "k outside (0, 30/7\]" $L/c2m_$lbl.log || [[ $nt -gt $nm ]]; then
+  if ! ${=P13} -I scripts/c2m_log_check.py $L/c2m_$lbl.log; then
     echo "$(date '+%F %T') lane $LANE: refusal or unexpected Traceback in $lbl: the lane STOPS (B2-2 item 4)"; break
   fi
 done < $MAN

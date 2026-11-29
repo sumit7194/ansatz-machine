@@ -524,13 +524,16 @@ V.precondition = precondition_B
 
 
 # ------------------------------------------------------------------------------------------------ self-test (region B points)
-def selftest_step():
+def selftest_step(kc=None):
     """Addendum B2-2: the central-difference step, min(1e-6, (30/7 - k_hi)/1024), exact in fmpq (k_hi = k_c + half,
-    from R1_KC and R1_HALF). B22_OLDSTEP=1 restores the old fixed 1e-6 (the must-fail control only)."""
-    if os.environ.get("B22_OLDSTEP") == "1":
-        return arb(1) / 10 ** 6
+    from R1_KC and R1_HALF). Amendment 1: asserts that R1_KC agrees with the k_c the self-test is called with.
+    B22_OLDSTEP=1 restores the old fixed 1e-6 (the must-fail control only)."""
     from flint import fmpq
     q = lambda t: fmpq(*[int(x) for x in t.split("/")]) if "/" in t else fmpq(int(t))
+    if kc is not None:
+        assert kc.overlaps(arb(q(S5.KCS))), "B2-2 amendment 1: R1_KC disagrees with the self-test's k_c"
+    if os.environ.get("B22_OLDSTEP") == "1":
+        return arb(1) / 10 ** 6
     khi = q(S5.KCS) + q(S5.HALFS)
     st = min(fmpq(1, 10 ** 6), (fmpq(30, 7) - khi) / 1024)
     assert st > 0, "B2-2: k_hi >= 30/7"
@@ -539,9 +542,19 @@ def selftest_step():
 
 def selftest_B(kc, lau_c, laud_c):
     """v2's self-test at five points of the Gamma loop (inside the disc): dc0/dk and d2c0/dk2 (addendum 5) against
-    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check). Addendum B2-2: the step
-    scales with the distance to 30/7 (selftest_step)."""
-    h = selftest_step()
+    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check).
+    Addendum B2-2: the step scales with the distance to 30/7 (selftest_step); 1024 was calibrated on the target
+    segments, so this is a calibrated internal-consistency gate, not an out-of-sample test. A step proportional to
+    (30/7 - k_hi) only reduces the finite difference's truncation error; it cannot make a wrong derivative pass.
+    Amendment 1 (Neon's read): every comparison in Arb (no float casts); the ratio tests use |FD| upper against sup's
+    lower and |FD| lower against sup's upper; the second-derivative check is CONTAINMENT of the FD value (widened by
+    1e-8) in a finite enclosure e2 (e2 is a loose enclosure by design, radius 7 to 1e6, so a |e2 - FD| < 1e-8 test
+    would fail everywhere; containment is stricter than the old overlap and cannot pass on an indeterminate ball);
+    ctx.prec >= 256 is asserted. B22_PLANT in {D0, sup, e2} plants a bug for the must-fail controls only."""
+    assert ctx.prec >= 256, f"B2-2 amendment 1: the self-test needs ctx.prec >= 256, have {ctx.prec}"
+    h = selftest_step(kc)
+    plant = os.environ.get("B22_PLANT", "")
+    tol = arb(1) / 10 ** 8
     lp, lm = V.laurent(acb(kc + h)), V.laurent(acb(kc - h))
     ldp, ldm = V.laurent(acb(kc + h), True), V.laurent(acb(kc - h), True)
     ok = True
@@ -549,22 +562,30 @@ def selftest_B(kc, lau_c, laud_c):
     for zz in pts:
         Z = acb(zz.real, zz.imag)
         D0, D1 = V.c0_at(Z, laud_c)
+        if plant == "D0":
+            D0 = D0 + arb(1) / 10 ** 6
         cp, cm = V.c0_at(Z, lp), V.c0_at(Z, lm)
         fd0, fd1 = (cp[0] - cm[0]) / (2 * h), (cp[1] - cm[1]) / (2 * h)
         fdq = (V.q_ball(Z, acb(kc + h), lp) - V.q_ball(Z, acb(kc - h), lm)) / (2 * h)
         sup = V.dq_sup(Z, acb(kc), None, lau_c, laud_c)[0]
-        e0 = float((D0 - fd0).abs_upper())
-        e1 = float((D1 - fd1).abs_upper())
-        rq = float(fdq.abs_lower()) / float(sup)
+        if plant == "sup":
+            sup = sup * arb("0.999")
+        e0, e1 = (D0 - fd0).abs_upper(), (D1 - fd1).abs_upper()
+        ok01 = bool(e0 < tol) and bool(e1 < tol)
+        okr = bool(fdq.abs_lower() > arb(sup).upper() / 2) and bool(fdq.abs_upper() <= arb("1.0000001") * arb(sup).lower())
         e2 = V.d2kc0(Z, acb(kc))                    # looked up at call time, so a control can replace it
+        if plant == "e2" and e2 is not None:
+            e2 = (e2[0] + 10 * e2[0].rad() + 1, e2[1])
         dp, dm = V.c0_at(Z, ldp), V.c0_at(Z, ldm)
         f2, f2p = (dp[0] - dm[0]) / (2 * h), (dp[1] - dm[1]) / (2 * h)
-        o2 = e2 is not None and bool(e2[0].overlaps(f2 + arb("1e-8") * V.UNIT)) and \
-            bool(e2[1].overlaps(f2p + arb("1e-8") * V.UNIT))          # E0 AND E1 (reader item 4)
-        good = e0 < 1e-8 and e1 < 1e-8 and 0.5 < rq <= 1.0000001 and o2
+        o2 = (e2 is not None and e2[0].is_finite() and e2[1].is_finite()
+              and bool(e2[0].contains(f2 + tol * V.UNIT)) and bool(e2[1].contains(f2p + tol * V.UNIT)))
+        good = ok01 and okr and o2
         ok &= good
-        say(f"    z = {zz}: step {float(h.mid()):.2e}: |D0 - FD| <= {e0:.1e}, |D1 - FD| <= {e1:.1e}; |FD dq/dk| / sup = {rq:.10f}; "
-            f"second derivatives E0, E1 (addendum 5) overlap their FD: {o2}  -> {'ok' if good else 'FAIL'}")
+        rq = fdq.abs_upper() / arb(sup).lower()
+        say(f"    z = {zz}: step {h.mid().str(3)}: |D0 - FD| <= {e0.str(2)}, |D1 - FD| <= {e1.str(2)}; |FD dq/dk| / sup "
+            f"<= {rq.upper().str(12)}; ratio tests {okr}; FD second derivatives (+-1e-8) contained in E0, E1: {o2}"
+            f"{' [PLANT ' + plant + ']' if plant else ''}  -> {'ok' if good else 'FAIL'}")
     return ok
 
 
