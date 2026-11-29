@@ -17,10 +17,17 @@ path walk keeps every step box outside $|z|=\mathrm{LIMZ}\ge a/0.9$, so both the
 region, and their lifts close. Since $a/0.9\le1.0<R_0\cos(\pi/96)$ at every spin used, this also implies the ring
 condition $\rho(k)<R_0\cos(\pi/96)$ of Appendix~\ref{app:analytic}.
 
-\paragraph{Node values.} At the $n+1$ Chebyshev nodes $k_j=k_c+h\cos(\pi j/n)$ (balls), $F$ (or $F/k^2$ on dyadic
-segments), $T_0$ and $T_1$ are computed at the ball's midpoint by validated integration of the equation along the
-words, and widened by $(M/\mathrm{dist})\cdot\mathrm{diam}(k_j)$, a Cauchy bound for the variation over the node ball
-($M$ the proved bound on $E_\rho$, $\mathrm{dist}$ the distance from the segment to the edge of the $k$-disc).
+\paragraph{Node values.} At the $n+1$ Chebyshev nodes $k_j=k_c+h\cos(\pi j/n)$ (balls of radius $r_j$), $F$ (or
+$F/k^2$ on dyadic segments), $T_0$ and $T_1$ are computed at the ball's midpoint by validated integration of the
+equation along the words: each step expands the coefficient in Arb ball power series about the step centre to order
+70, propagates both solutions by the recurrence, and bounds the tail by a majorant $|v_j|\le K\mu^j$, $\mu=2/\rho$,
+valid once $Q\rho^2\le2\cdot70\cdot71$, with step length $\rho/4$ (so the tail is at most $K2^{-70}$); $c_0$ comes
+from its Laurent series at infinity to order 190 with a Cauchy tail bound. The value is widened by
+$(M/\mathrm{dist})\cdot\mathrm{diam}(k_j)$, with $M$ the proved bound on $E_\rho$ and $\mathrm{dist}$ the distance
+from the segment to the edge of the $k$-disc. This is a valid Cauchy bound for the variation over the node ball when
+$r_j\le\mathrm{dist}/2$ (then $\sup|f'|\le M/(\mathrm{dist}-r_j)\le2M/\mathrm{dist}$ on the ball); the node radii are
+at round-off size ($\sim10^{-70}$), far below $\mathrm{dist}/2$. The Chebyshev degree $n$ is chosen per segment by the
+error target ($n=16$--$22$ on most segments, at most $38$ in the productions; recorded per segment in the logs).
 
 \paragraph{The interpolant and its error.} The Chebyshev coefficients
 $c_m=\tfrac2n\sum_j{}''f_j\cos(\pi mj/n)$ are summed in ball arithmetic directly from the ball-valued $f_j$, so the

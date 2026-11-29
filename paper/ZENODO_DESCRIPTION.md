@@ -1,4 +1,4 @@
-# Zenodo record, version 2 (a NEW VERSION of 10.5281/zenodo.24623411; NOT published; for the Bridge's read)
+# Zenodo record, version 2 (a new version of concept DOI 10.5281/zenodo.24623410; NOT published; for the Bridge's read)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof

@@ -1,6 +1,6 @@
 # Preprint version 2 (DRAFT for reading, 29 November 2026): what changed since version 1.1
 
-Version 1.1 (24fe74b; doi:10.5281/zenodo.24623411, new version) corrected version 1 and made no new claim. Version 2
+Version 1.1 (bf30d3e, tag preprint-v1.1; doi:10.5281/zenodo.24646332, under concept DOI 10.5281/zenodo.24623410) corrected version 1 and made no new claim. Version 2
 adds a **computer-assisted theorem** over most of the twist range (Theorem 1), relative to a stated applicability
 chain, and contains its proof (Appendices A–H). It was rewritten after two hostile reads of an earlier v2 draft
 (ba5b0be), which found the core mathematics sound where they checked it but the paper not self-contained.

@@ -15,9 +15,10 @@ https://github.com/sumit7194/ansatz-machine.
 | `fig_bounds_{3_10,3_5,4_5,9_10}.dat`, `make_figure_data.py` | Figure 1 data and the script that extracts it from the committed production logs |
 | `SHA256SUMS.txt` | checksums of the files in this bundle |
 
-**Status:** version 2, prepared as a NEW VERSION of the Zenodo preprint record
-[doi:10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411) (version 1: 2026-11-28, CC BY 4.0). Not yet
-published: it goes out only after its hostile reads and the Bridge's checks. `SHA256SUMS.txt` lists the files to be
+**Status:** version 2 (DRAFT for reading), to be a new version of the Zenodo record (concept DOI
+[10.5281/zenodo.24623410](https://doi.org/10.5281/zenodo.24623410); version 1.1:
+[10.5281/zenodo.24646332](https://doi.org/10.5281/zenodo.24646332), 2026-11-29; version 1:
+[10.5281/zenodo.24623411](https://doi.org/10.5281/zenodo.24623411), 2026-11-28, CC BY 4.0). `SHA256SUMS.txt` lists the files to be
 uploaded. `EXPERT_CHECKLIST.md` is internal and is not uploaded.
 **Author:** Sumit Pal (independent researcher, ORCID 0009-0000-9541-2793).
 **AI-assisted:** see §8 of `main.pdf`. No external expert has reviewed this work.

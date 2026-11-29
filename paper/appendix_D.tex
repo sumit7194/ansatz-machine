@@ -19,7 +19,7 @@ reflection symmetry is used.
 \begin{proof}
 Write $\xi=(1-\mathcal E)/(1+\mathcal E)$; the claim is $\xi_-=-\xi_+$. Compactify near spatial infinity with
 $\bar r=1/r$ and conformal factor $\Omega=\bar r^2$: the rescaled potential $\tilde\xi=\Omega^{-1/2}\xi=\xi/\bar r$ is
-analytic in compactified Cartesian coordinates at the point $\Lambda$ added at infinity (Beig--Simon; in compactified
+analytic in compactified Cartesian coordinates at the point $\Lambda$ added at infinity (Beig--Simon~\cite{BeigSimon1981}; in compactified
 Weyl coordinates $\bar\rho=\rho/(\rho^2+z^2)$, $\bar z=z/(\rho^2+z^2)$). Both outer axis segments end at $\Lambda$,
 and on the axis $\bar z=1/z$ on both, so $\tilde\xi|_{\rm axis}=\mathcal F(1/z)$ for one function $\mathcal F$
 analytic at $0$. Undoing the rescaling, $\xi=\bar r\tilde\xi$ with $\bar r=1/|z|$ on the axis: $\xi_+(z)=\mathcal
@@ -32,7 +32,7 @@ Two analytic functions that agree near $-\infty$ agree on the whole segment.
 \emph{Checks.} For Kerr, from its closed-form Ernst potential, $e_-e_+-1=0$ identically; for two unequal Curzon
 particles (a static solution with no plane of reflection symmetry), $\psi_-+\psi_+=0$ identically
 (\texttt{scripts/\_nve\_t51\_axis\_check.py}). The same identity is derived from asymptotic flatness in
-Meinel--Neugebauer (gr-qc/0302114, Eq.~35, \S III), who then combine it with reflection symmetry. Our family with
+Meinel--Neugebauer~\cite{MeinelNeugebauer1995} (Eq.~35, \S III), who then combine it with reflection symmetry. Our family with
 $k\ne0$ is not reflection-symmetric about any plane (exact; \texttt{scripts/\_nve\_family2\_reflection.py}).
 
 So the lower-axis mass function is $f_0^-=f_0/(f_0^2+c_0^2)$ and the lower-axis twist
@@ -41,8 +41,11 @@ $c_0^-=-c_0/(f_0^2+c_0^2)$.
 \paragraph{The limit $k\to0^+$ on the real axis.} For $0<k<4$, $B$ has negative discriminant $240k(k-4)$ and positive
 leading coefficient, so $B>0$ on the whole real $u$-axis and the real-axis branch of $\sqrt B$ is positive there. As
 $k\to0^+$ it tends to $\sqrt{10}\,|3w-1|$, which equals Kerr's analytic $\sqrt{10}\,(3w-1)$ only where $3w>1$,
-i.e.\ $|z|>a/\sqrt3$. So on the stretch $|z|<a/\sqrt3$ of the lower axis the real-axis data do not tend to Kerr's;
-``$k=0$ is Kerr'' refers to the analytic continuation. This stretch lies inside $|z|\le a\le\rho(k)$, outside every
-domain $\Omega_k$, $S$ and $\{|z|\ge1.2a\}$ that our loops use; there the coefficient is the physical real-axis
-continuation and does tend to Kerr's. The caveat therefore concerns only the description of the family as a
+i.e.\ $|z|>a/\sqrt3$. The lower-axis data are continued from $z=-\infty$ along the real line; $c_0$ is a double
+integral, so once the path enters $(-a/\sqrt3,a/\sqrt3)$ the difference accumulates. Hence on the whole stretch
+$(-a/\sqrt3,\,1-\sqrt{1-a^2})$ of the lower outer axis the real-axis data do not tend to Kerr's (at $a=0.9$,
+$a/\sqrt3=0.5196<1-\sqrt{1-a^2}=0.5641$, so the stretch extends past $a/\sqrt3$); ``$k=0$ is Kerr'' refers to the
+analytic continuation. Since $1-\sqrt{1-a^2}<a$ for $0<a<1$ (equivalently $1-a<1+a$), the stretch lies inside
+$|z|<a\le\rho(k)$, outside every domain $\Omega_k$, $S$, $\{|z|\ge1.2a\}$ and $\{|z|\ge a/0.9\}$ that our loops use;
+there the coefficient is the analytic continuation and does tend to Kerr's. The caveat therefore concerns only the description of the family as a
 deformation of Kerr, not the loops or the theorem.

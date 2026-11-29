@@ -4,8 +4,27 @@
 \section{The end sliver and $k=30/7$}\label{app:sliver}
 
 Near $k=30/7$ the circle picture fails (the leading coefficient $\alpha(k)=90-21k$ of $B$ vanishes at $30/7$), and
-the ``half-plane'' picture is used: three loops $M_1,M_2,M_3$, based in a disc $\mathcal D$ in $\operatorname{Re}z>0$
-that is free of $c_0$'s singular points, so $c_0$ is single-valued along them. Write $L=\alpha(k)=21(30/7-k)\ge0$.
+the ``half-plane'' picture is used. Write $L=\alpha(k)=21(30/7-k)\ge0$.
+
+\paragraph{The domain.} For $4\le k\le30/7$ every singular point of $c_0''$ lies on the imaginary axis: for
+$4\le k<30/7$ both roots $w_\pm$ of $B(\cdot,k)$ are real (discriminant $240k(k-4)\ge0$), with negative sum
+$(60-18k)/\alpha$ and positive product $(10-k)/\alpha$, so both are negative and the zeros of $B$ in $z=a\sqrt w$ are
+at $\pm ia\sqrt{|w_\pm|}$;
+at $k=30/7$, $B$ is linear with its root at $w=-1/3$; and $\pm ia$ are imaginary. On the real axis $B>0$ for $k>10/3$
+(all coefficients of $B$ in $w\ge0$ are positive). So the open half-plane $H=\{\operatorname{Re}z>0\}$ contains no
+singular point of $c_0''$; it is simply connected, and $c_0$, $c_0'$, normalised by integration from $+\infty$ along
+paths in $H$, are single-valued and holomorphic on $H$. $H$ contains the piece $(0,1-\sqrt{1-a^2})$ of the real lower
+outer axis, so the domain $H\setminus\{G_1G_2=0\}$ is connected, contains a piece of $\Gamma_0$, and contains the loops.
+
+\paragraph{The loops.} In $u=z/a$, all loops are based at a real point $u_0$ and lie in $\operatorname{Re}u>0$: two
+squares around the poles $u_{p,\pm}$ of the equation (mirror images) and a rectangle around the turning point
+$u_{\rm tp}$, with vertices fixed per spin from the endpoint geometry (\texttt{data/nve/t48b\_spin/geo\_<spin>.json}).
+At $a=0.6$, $E=0.8$: $u_0=3.25$; squares of half-side $0.044$ about $3.005534\pm0.089019\,i$; the rectangle
+$[2.90,3.10]\times[-0.04,0.04]$. At the other spins: squares of half-side $0.49\operatorname{Im}u_{p,+}$ about
+$u_{p,\pm}$, and $u_0=\max(\operatorname{Re}u_{p,+},u_{\rm tp})+\max(0.25,2\operatorname{Im}u_{p,+})$. Every box on
+which the coefficient is enclosed lies in $\operatorname{Re}u>0$ (at $a=0.6$, in $\operatorname{Re}u\ge2.9$); a box
+meeting a singular point of the coefficient
+cannot be enclosed, so the enclosures also certify that the loops avoid them.
 
 \paragraph{Endpoint enclosures.} At $k=30/7$ the monodromies are enclosed in \texttt{mpmath.iv} (30 digits at
 $a=0.3$). A floating-point DOP853 solution only \emph{seeds} a $C^1$ quintic Hermite polynomial $\tilde\Phi$ on each

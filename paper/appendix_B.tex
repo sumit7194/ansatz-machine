@@ -24,8 +24,10 @@ data $a_0,b_0$, and $h_n=(a_n+b_n)/2$ (so $h_0=f_0$). At order $t^{n-1}$, for $n
 4n^2h_0a_n=-\sum_{j=1}^{n-1}4(n-j)^2h_ja_{n-j}-\sum_{i+j=n-1}h_ja_i''+4\sum_{\substack{i+j=n\\i,j\ge1}}ij\,a_ia_j
 +\sum_{i+j=n-1}a_i'a_j',
 \]
-and the same with $a\leftrightarrow b$. Only $4n^2h_0a_n$ contains index $n$, so for $f_0\ne0$ the series is uniquely
-determined by the axis data. (The indicial polynomial $4h_0n^2$ vanishes only at $n=0$, the free datum.)
+and the same with $a\leftrightarrow b$. Only $4n^2h_0a_n$ contains index $n$, so for $h_0\ne0$ the series is uniquely
+determined by the axis data. ($h_0$ is the axis mass function of the segment the data are given on; on the lower
+axis it is $f_0^-=f_0/(f_0^2+c_0^2)$, which is nonzero exactly where $f_0\ne0$ and $f_0^2+c_0^2\ne0$, i.e.\ on
+$W$.) (The indicial polynomial $4h_0n^2$ vanishes only at $n=0$, the free datum.)
 
 \begin{proposition}[Proposition 2]\label{prop:2}
 Let $\mathcal K$ be a compact subset of the complex domain $W$. Then the series $\mathcal E$, $\tilde{\mathcal E}$
@@ -55,12 +57,12 @@ $(t,z)$ and, by the recursion, solves the system.
 Only $f_0\ne0$ is used, never $f_0>0$. \emph{Status:} our own proof, checked by its author and by a numerical
 control (the recursion reproduces Kerr's exact off-axis Ernst potential, $|{\rm error}|\sim10^{-27}$ at $\rho=0.5$,
 and a sign-flipped recursion fails by $10^{14}$; \texttt{scripts/\_nve\_prop2\_majorant\_control.py}); \textbf{not
-yet independently checked.} Supporting references: the Fuchsian Cauchy--Kovalevskaya theorem of Baouendi--Goulaouic
-(read at source for the scalar case) and B\"ackdahl's analogous majorant at infinity (gr-qc/0612043, Lemma~7).
+yet independently checked.} Supporting references: the Fuchsian Cauchy--Kovalevskaya theorem of Baouendi--Goulaouic~\cite{BaouendiGoulaouic1976}
+(its 1974 announcements read at source for the scalar case) and B\"ackdahl's analogous majorant at infinity~\cite{Backdahl2007} (Lemma~7).
 
 \begin{lemma}[$\omega$, $\gamma$ and the Hamiltonian near the axis]\label{lem:omgam}
-On $\{|t|<\tau_{\mathcal K}\}\times\mathcal K$, with $\mathcal K\subset W$ compact and connected and containing a
-piece of an outer axis segment:
+Let $\mathcal K\subset W$ be compact and connected and contain a piece of the real lower outer axis. There is
+$0<\tau'_{\mathcal K}\le\tau_{\mathcal K}$ such that on $\{|t|<\tau'_{\mathcal K}\}\times\mathcal K$:
 \begin{enumerate}
 \item the metric functions $\omega$ and $\gamma$ are holomorphic functions of $(t,z)$, $t=\rho^2$, with
 $\omega=O(t)$ and $\gamma=O(t)$;
@@ -86,11 +88,20 @@ are holomorphic in $(t,z)$, and $\partial_\rho=2\rho\,\partial_t$. Hence
 \partial_t\gamma=\tfrac1{8f^2}\big(4t\,\mathcal E_t\tilde{\mathcal E}_t-\mathcal E_z\tilde{\mathcal E}_z\big),\quad
 \partial_z\gamma=\tfrac{t}{2f^2}\big(\mathcal E_t\tilde{\mathcal E}_z+\mathcal E_z\tilde{\mathcal E}_t\big),
 \]
-all holomorphic in $(t,z)$. At $t=0$, $\partial_z\omega=\partial_z\gamma=0$, so $\omega(0,\cdot)$ and
-$\gamma(0,\cdot)$ are constant on the connected $\mathcal K$. On an outer axis segment, which reaches infinity,
-asymptotic flatness with no NUT charge gives $\omega\to0$ and elementary flatness gives $\gamma\to0$ at infinity; so
-both constants are $0$, and $\omega(t,z)=\int_0^t\partial_t\omega$, $\gamma(t,z)=\int_0^t\partial_t\gamma$ are
-holomorphic in $(t,z)$ and $O(t)$. This is item~1.
+all holomorphic in $(t,z)$ wherever $f\ne0$. Since $f(0,z)=h_0(z)\ne0$ on the compact $\mathcal K$ and $f$ is
+continuous, there is $0<\tau'_{\mathcal K}\le\tau_{\mathcal K}$ with $f\ne0$ on $\{|t|<\tau'_{\mathcal K}\}\times
+\mathcal K$; we work there. At $t=0$, $\partial_z\omega=\partial_z\gamma=0$, so $\omega(0,\cdot)$ and
+$\gamma(0,\cdot)$ are constant on the connected $\mathcal K$. The whole real lower outer axis
+$(-\infty,1-\sqrt{1-a^2})$ lies in $W$ (there $f_0>0$, $f_0^2+c_0^2>0$, and the tree $K_k$ meets $\mathbb R$ only at
+$u=1$, inside the rod), and it reaches infinity; asymptotic flatness with no NUT charge gives $\omega\to0$, and
+elementary flatness $\gamma\to0$, along it. Continuing these constants along that segment into the piece of it in
+$\mathcal K$, both are $0$. Define $\omega(t,z)=\int_0^t\partial_t\omega\,dt'$ and
+$\gamma(t,z)=\int_0^t\partial_t\gamma\,dt'$, the integrals taken along the segment $[0,t]$ in the disc $|t|<\tau'_
+{\mathcal K}$: the disc is simply connected and the integrands are single-valued and holomorphic on
+$\{|t|<\tau'_{\mathcal K}\}\times\mathcal K$, so these are single-valued and holomorphic in $(t,z)$ even where
+$\mathcal K$ is multiply connected, and $O(t)$. By closedness of the 1-forms,
+$\partial_z\!\int_0^t\partial_t\omega=\int_0^t\partial_t\partial_z\omega=\partial_z\omega(t,\cdot)-\partial_z\omega(0,
+\cdot)=\partial_z\omega$, and likewise for $\gamma$, so these are the metric functions. This is item~1.
 
 For item~2, $e^{2\gamma}d\rho^2+\rho^2d\phi^2=dx^2+dy^2+\frac{e^{2\gamma}-1}{t}(x\,dx+y\,dy)^2$ and
 $\omega\,d\phi=\frac{\omega}{t}(x\,dy-y\,dx)$, with $(e^{2\gamma}-1)/t$ and $\omega/t$ holomorphic in $(t,z)$ by
