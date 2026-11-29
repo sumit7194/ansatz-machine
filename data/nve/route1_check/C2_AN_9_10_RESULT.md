@@ -1,4 +1,4 @@
-# C2-AN item 1 at spin 9/10: CHAIN CERTIFIED, anchor pending (Air, 2026-11-29)
+# C2-AN item 1 at spin 9/10: CHAIN CERTIFIED, anchor landed (Air, 2026-11-29)
 **Run:**
 - Registered in `C2_AN_REGISTRATION.md`, addendum C2-AN-5 (36992a0), after its non-author read.
 - On the Air in `~/GitHub/ansatz-air-c2an`, from files hash-equal to the worktree at 36992a0 (`MANIFEST_C2AN_9_10.sha256` there, no empty-file hash).
@@ -52,7 +52,7 @@
 
 **Footprint:** sampled every 600 s, 19 MB at most. Free memory on the Air was 32% at launch.
 
-## The anchor: PENDING
+## The anchor: PENDING (as written at the chain's result; landed, see below)
 - The chain's family contains route (i)'s 9/10 target segment [1.9, 2] (k_c 39/20 = link 0's k_c). The 9/10 production certifies that segment only when it reaches it. As this is written, that production has certified up to 8/5 and is running [8/5, 17/10].
 - **When it certifies [1.9, 2],** two things are checked and appended here:
   - (i) its 39/20 floats entry equals link 0's lasso (`route1_floats_an_9_10.json`), vertex for vertex;
@@ -68,3 +68,21 @@
   - route (i) covers [ε_a, 8/5] so far and is running;
   - once the anchor lands and the reads clear, [2, 4] is "except finitely many k" from this one chain, covering both 9/10 gaps, [2, 3] and [3, 4];
   - nothing is said about (4, 30/7).
+
+## The anchor: LANDED (appended 2026-11-29, after the 9/10 production exited)
+The 9/10 production exited rc 0 at 2026-11-29 11:18:41. Its record is `PROD_9_10_RESULT.md`, with the outputs in
+`air_prod_9_10/`, sha256 equal to the Air's. Both checks named above hold.
+- **(i) The words.** The production's 39/20 floats entry (`air_prod_9_10/data/nve/eps/route1_floats_prod_9_10.json`)
+  equals link 0's entry in `route1_floats_an_9_10.json`.
+  - The lasso is identical vertex for vertex (53 of 53).
+  - So are spin, R0, F, T0, T1 and the points; geometry_ok is True in both.
+  - So link 0's words are route (i)'s words on the anchor, with the same circle, base and normalisation.
+- **(ii) The segment.** [19/10, 2] is CERTIFIED: F ≠ 0, tr M0 ≠ 0 and tr M1 ∉ [−2, 2] for every real k in it, with
+  n = 20 and |f| ≥ 0.460.
+  - Its engine gate passed 21 of 21 node values.
+  - The batch rerun of every certified verdict was identical, and full controls passed for both modes.
+- **So none of the three conditions vanishes identically on J, and D ⊂ [2, 4] is finite at 9/10,** by §5f (v-final,
+  b40ca9d), whose 9/10 table row is updated to match.
+- **Not changed by this:** no monodromy value is certified, and D is not shown empty. Nothing is said about (4, 30/7).
+  The production's small-k gap (1.06e−4, 1.25e−2) is a separate matter, stated in `PROD_9_10_RESULT.md`. It does not
+  touch [2, 4].

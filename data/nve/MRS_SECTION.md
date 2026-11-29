@@ -502,7 +502,7 @@ c2 = tr X² − tr(M1(0) X M1(0)⁻¹ X) and X = M0′(0).
 
 ## 5f. Region A by analyticity in k: non-integrability on [3, 4] except possibly finitely many k, at four spins (added 2026-11-29, C2-AN; v-final after two final hostile reads; not part of the claim)
 *Status.*
-- The analyticity hypothesis is CERTIFIED at spins 3/10, 3/5 and 4/5. At 9/10 it is certified with its anchor pending. C2-AN item 1: `route1_check/C2_AN_RESULT.md` (3/5), `C2_AN_4_5_RESULT.md`, `C2_AN_3_10_RESULT.md` and `C2_AN_9_10_RESULT.md`. "CERTIFIED" refers to those item-1 inputs only.
+- The analyticity hypothesis is CERTIFIED at spins 3/10, 3/5, 4/5 and 9/10. At 9/10 the anchor landed on 2026-11-29 (`route1_check/PROD_9_10_RESULT.md`) [anchor]. C2-AN item 1: `route1_check/C2_AN_RESULT.md` (3/5), `C2_AN_4_5_RESULT.md`, `C2_AN_3_10_RESULT.md` and `C2_AN_9_10_RESULT.md`. "CERTIFIED" refers to those item-1 inputs only.
 - The lemmas below are v-final (`route1_check/C2_ANALYTICITY_DESIGN.md` v3 plus the fixes of the final reads). Two final hostile reads (Neon and an independent Opus reader, via the Bridge, 2026-11-29) both returned MINOR REVISION. The fixes are tagged [final, n].
 - This section stays inside the repo. Anything going outside is Sumit's call.
 - E = 4/5, M = μ = 1, the conventions of §5. **The spin a is one of 3/10, 3/5, 4/5 and 9/10, fixed throughout an application** [final, 8].
@@ -603,14 +603,14 @@ Then for each k ∈ O_i the based pairs (C, L_i) and (C, L_{i+1}) are equal in �
 | 3/10 | 1.1492 | 11 (59/20 … 79/20) | [2.895, 4.005] | ≤ 0.332 | yes | 1.9539 | [2.9, 3], within [1/320, 3] (PROD_3_10_RESULT.md) | [3, 4] | C2_AN_3_10_RESULT.md |
 | 3/5 | 1.35 | 11 (59/20 … 79/20) | [2.895, 4.005] | ≤ 0.665 | yes | 1.8 | [2.9, 3], within [1/640, 3] (PROD_3_5_RESULT.md) | [3, 4] | C2_AN_RESULT.md |
 | 4/5 | 1.3382 | 11 (59/20 … 79/20) | [2.895, 4.005] | < 0.886 | no (union) | 1.6 | [2.9, 3], within [1/1280, 3] (PROD_4_5_RESULT.md) | [3, 4] | C2_AN_4_5_RESULT.md |
-| 9/10 | 1.2639 | 21 (39/20 … 79/20) | [1.895, 4.005] | < R0 cos(π/96), by (f) per cell; about 0.99 in floats | no (union) | 1.4359 | **[1.9, 2]: PENDING** (the 9/10 production is running) | [2, 4] | C2_AN_9_10_RESULT.md |
+| 9/10 | 1.2639 | 21 (39/20 … 79/20) | [1.895, 4.005] | < R0 cos(π/96), by (f) per cell; about 0.99 in floats | no (union) | 1.4359 | [1.9, 2], within [1/80, 2] (PROD_9_10_RESULT.md) [anchor] | [2, 4] | C2_AN_9_10_RESULT.md |
 
 - **The hypotheses of Lemmas L, P and H.** C2-AN item 1 certifies (a)–(c), with (f) and the whole-square cover of S = {|Re z − 2| < 1.15, |Im z| < 1.15} in every link and gluing cell (the cover is of its closure). Here J_i = k_c ± 0.055, O_i of width 0.01, and consecutive k_c 0.1 apart.
-- **The words on the anchor.** At each spin, link 0's lasso equals route (i)'s lasso on the anchor segment vertex for vertex, with the same circle, base and normalisation. At 9/10 this check is pending with the anchor.
+- **The words on the anchor.** At each spin, link 0's lasso equals route (i)'s lasso on the anchor segment vertex for vertex, with the same circle, base and normalisation. At 9/10 it was checked when the anchor landed: the whole 39/20 entry is identical (C2_AN_9_10_RESULT.md) [anchor].
 - **Conclusion at 3/10, 3/5 and 4/5.** D_I ⊂ [3, 4] is finite. For every k ∈ [3, 4] ∖ D_I, the identity component of the Galois group of NVE1 along Γ0 is SL₂.
   - So the t-reduced H_E (§1; three degrees of freedom, NOT reduced by p_φ) has no first integral independent of H_E and p_φ, in involution with them, and meromorphic in a neighbourhood of Γ0.
   - **Equivalently on T*M** [final, 5]: there is no fourth integral beyond H, p_t and p_φ, in involution with them and meromorphic in a neighbourhood of Γ0. This rests on §1's reduction by t and §5b's transverse block, which carries NVE1, relative to the chain.
-- **At 9/10:** the same conclusion on [2, 4] once the anchor lands. Until then it is conditional.
+- **Conclusion at 9/10,** with I = [2, 4]: D_I ⊂ [2, 4] is finite, and the same two statements hold for every k ∈ [2, 4] ∖ D_I [anchor].
 - **Not claimed** [final, 6]:
   - **nothing at k ∈ D_I.** D_I is not shown empty. The 50-digit gap-B counts at 3/5 find no zero of F, T0, T1 or T1 − s (s ∈ T_fin), but they presuppose holomorphy on a complex rectangle that is not shown;
   - nothing near 30/7, where these functions are not analytic, nor on (4, 30/7) in general;
