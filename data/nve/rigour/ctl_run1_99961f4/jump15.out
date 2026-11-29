@@ -1,0 +1,2 @@
+    [fix 2] junction jumps: 5 junctions, max beta <= [0.15, 0.15], sum beta <= [0.15, 0.15], rho_total <= [0.150045, 0.150045] [PLANT 0.15]
+CONTROL jump15: refused as required (Defect too large (eta=[0.1618862922735715415, 0.1618862922735715415], rho=[0.1500447984551336322, 0.1500447984553325842]))   [31 s]

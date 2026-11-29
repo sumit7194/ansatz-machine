@@ -1,0 +1,21 @@
+=== rigour controls at 99961f4 2026-11-29 14:25:40
+2026-11-29 14:25:52 control refuse: rc 1 (required 0); message [VERDICT spin 3/5: NO r] found NO
+CONTROL NOT AS REQUIRED: refuse
+    return self.cast(float, libmp.to_float)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine/.venv/lib/python3.14/site-packages/mpmath/ctx_iv.py", line 50, in cast
+    raise ValueError
+ValueError
+2026-11-29 14:26:01 control branch: rc 6 (required 6); message [GATE FAILED (branch certificate: vertex] found YES
+2026-11-29 14:26:10 control branch0: rc 6 (required 6); message [GATE FAILED (branch certificate: the first branch at b is not pinned] found YES
+2026-11-29 14:26:21 control inward: rc 1 (required 7); message [GATE FAILED (inward check: the circle remainder and its independent recomputation are disjoint] found NO
+CONTROL NOT AS REQUIRED: inward
+    return self.cast(float, libmp.to_float)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine/.venv/lib/python3.14/site-packages/mpmath/ctx_iv.py", line 50, in cast
+    raise ValueError
+ValueError
+2026-11-29 14:27:25 control jump6: rc 0 (required 0); message [CONTROL jump6:] found YES
+2026-11-29 14:27:56 control jump15: rc 0 (required 0); message [CONTROL jump15: refused as required (Defect too large] found YES
+ALL CONTROLS EXACT: NO
+JOB_EXIT 0

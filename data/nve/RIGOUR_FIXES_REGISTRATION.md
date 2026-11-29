@@ -140,3 +140,14 @@ Every finding below was checked against the code at fe65284 by me (four of them 
 - Retuning any parameter (H_L, KC_ARCS, tol_end, tol_loc, nsub, max_depth, iv.dps) needs an amendment. Note:
   `iv.dps = 14` in the spin-0.6 sliver is close to the predicted round-off scale of the jumps (~1e−12 relative). If the
   enclosed jumps are wide at dps 14, raising dps is an amendment, not a silent change.
+
+## Record of implementation (2026-11-29; departures accepted by the Bridge before the runs finished)
+Code 99961f4 (fixes) and f367b95 (print-only: a `float()` of an interval sum crashed the REFUSE and inward controls in
+run 1, after the lasso, winding and branch checks had passed; run-1 logs kept in `data/nve/rigour/ctl_run1_99961f4/`).
+Run 2 of the controls at f367b95: all six exact (codes 0, 6, 6, 7, 0, 0 with their own refusal messages).
+- **Departure (a).** Box- and table-level bounds (majorant tables `T1U`, `S_U`, `PHU`; per-box `alpha`, `beta`, `dq`,
+  the circle piece length) are still stored as doubles, through `ub()`, which is now OUTWARD (`nextafter` toward
+  +inf); they remain valid upper bounds. Everything from `cst` through the assembly is `mpmath.iv`.
+- **Departure (b).** The pinned sign is: kappa times the lasso's U increment CONTAINS +w and EXCLUDES -w (w from
+  `omega_certificate`), the sign all four published runs had; `ok_u` tests exactly that.
+- jump6 allowance: PASS iff rho_planted - rho_unplanted >= 1e-6 - 1e-12 (fixed in `sliver_jump_ctl.py` before its run).
