@@ -16,6 +16,9 @@ items, are in §4.1 of the paper. Paths are relative to the repository root
 
 ## 1. The numerical result over (0, 30/7] (Table 1, rows 1–3; §3.1)
 
+At spin 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither the counts below nor the end-sliver certificate
+(§3.3 and §5 of the paper).
+
 | claim | command | expected output | run time |
 |---|---|---|---|
 | counts on (0, 4.05], spin 0.6 | `.venv/bin/python scripts/_nve_lower_kc_count.py` (resumable; finite-group case `_nve_lower_kc_finite.py`) | `data/nve/gapb.out`, `gapb_verdict.json`: F has Kerr's double zero at 0, and everything else is zero-free | hours |
