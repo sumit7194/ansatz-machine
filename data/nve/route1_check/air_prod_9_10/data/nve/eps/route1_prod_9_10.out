@@ -1,0 +1,1991 @@
+[2026-11-27 01:35:21] == pilot == spin 9/10; segment [1/20, 1/10] (k_c 3/40), mode Fk2
+--- prove v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/20, 1/10]; mode Fk2, tol rel; |F(k_c)| (engine) 8.687292e-05; code f8735a61a76a7c95
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/20, 1/10]; circle 1.2639; code f8735a61a76a7c95; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.7e-16, |D1 - FD| <= 3.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.9e-16, |D1 - FD| <= 2.3e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.7e-16, |D1 - FD| <= 2.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 21022 steps, lasso 914 steps; F1 checks so far {'step': 176960, 'series': 0}  [329 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.901E+0   [447 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.948E+1   [453 s]
+  rho = 4.0: M_F <= 9.810E+3, n = 20; coverage {'circle': {'steps': 21022, 'bounds': 21022, 'ksub': 25, 'pairs': 525550}, 'lasso': {'steps': 914, 'bounds': 914, 'ksub': 25, 'pairs': 22850}}; F1 checks {'step': 176960, 'series': 570336}   [1826 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2278 s, peak rss 50 MB
+--- verdict v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/20, 1/10]; mode Fk2; rho = 4.0, n = 20; code f8735a61a76a7c95; node records on disk 0; full controls False
+  node0: 286.72 s, steps [20982, 914], radius of F 2.6e-08
+  node1: 286.59 s, steps [20983, 914], radius of F 2.6e-08
+  node2: 286.81 s, steps [20985, 914], radius of F 2.6e-08
+  node3: 287.98 s, steps [20987, 913], radius of F 2.6e-08
+  node4: 289.79 s, steps [20992, 913], radius of F 2.6e-08
+  node5: 290.7 s, steps [20995, 914], radius of F 2.6e-08
+  node6: 290.99 s, steps [21000, 914], radius of F 2.6e-08
+  node7: 290.09 s, steps [21007, 915], radius of F 2.6e-08
+  node8: 290.82 s, steps [21014, 914], radius of F 2.6e-08
+  node9: 288.25 s, steps [21018, 914], radius of F 2.6e-08
+  node10: 288.41 s, steps [21022, 914], radius of F 2.6e-08
+  node11: 268.65 s, steps [21031, 914], radius of F 2.6e-08
+  node12: 236.93 s, steps [21038, 914], radius of F 2.6e-08
+  node13: 243.39 s, steps [21042, 914], radius of F 2.6e-08
+  node14: 237.95 s, steps [21049, 914], radius of F 2.6e-08
+  node15: 238.93 s, steps [21054, 915], radius of F 2.6e-08
+  node16: 240.01 s, steps [21057, 915], radius of F 2.6e-08
+  node17: 241.23 s, steps [21061, 915], radius of F 2.6e-08
+  node18: 238.36 s, steps [21065, 914], radius of F 2.6e-08
+  node19: 237.95 s, steps [21066, 914], radius of F 2.6e-08
+  node20: 237.97 s, steps [21066, 914], radius of F 2.6e-08
+  F/k^2: min |p| >= 0.015107808; proved error bound <= 2.486E-5 -> |F/k^2| >= 0.015082948; != 0: True
+  tr M0: min |p| >= 1.999834551; bound <= 2.835E-12 -> |tr M0| >= 1.999834551; != 0: True
+  tr M1: min |Im p| >= 3.796777457; bound <= 3.017E-11 -> |Im tr M1| >= 3.796777457; not in [-2, 2]: True
+  held t=1/8: 241.93 s, steps [21019, 914], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.0e-09] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 243.12 s, steps [20943, 913], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 244.49 s, steps [21104, 916], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.2e+09, x1.2e+00, x6.5e+00)
+  node balls: largest radius of F/k^2 3.18e-05, smallest |F/k^2| 1.54e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- verdict (full controls) v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/20, 1/10]; mode Fk2; rho = 4.0, n = 20; code f8735a61a76a7c95; node records on disk 24; full controls True
+  F/k^2: min |p| >= 0.015107808; proved error bound <= 2.486E-5 -> |F/k^2| >= 0.015082948; != 0: True
+  tr M0: min |p| >= 1.999834551; bound <= 2.835E-12 -> |tr M0| >= 1.999834551; != 0: True
+  tr M1: min |Im p| >= 3.796777457; bound <= 3.017E-11 -> |Im tr M1| >= 3.796777457; not in [-2, 2]: True
+  held t=-5/8: 238.28 s, steps [21051, 914], radius of F 2.6e-08
+  held-out t = -5/8: |p - f| in [0.0e+00, 2.9e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.8e-10] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.0e-09] (tr M1)
+  held t=3/4: 235.46 s, steps [20993, 914], radius of F 2.6e-08
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 9.4e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse1/8 rho=4.0: 240.82 s, steps [20993, 915], radius of F 2.6e-08
+  ellipse2/8 rho=4.0: 244.33 s, steps [21059, 913], radius of F 2.6e-08
+  ellipse3/8 rho=4.0: 245.92 s, steps [21104, 915], radius of F 2.6e-08
+  ellipse5/8 rho=4.0: 237.17 s, steps [21058, 914], radius of F 2.6e-08
+  ellipse6/8 rho=4.0: 242.84 s, steps [20989, 913], radius of F 2.6e-08
+  ellipse7/8 rho=4.0: 243.37 s, steps [20937, 914], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.2e+09, x1.2e+00, x6.5e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 3.18e-05, smallest |F/k^2| 1.54e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 8; peak rss 33 MB
+--- engine gate v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/40, half 1/40; 21 node records; lasso of 3/40 (53 vertices); 0 done
+  node0: k = 0.1; F inside True (radius 6.31e-8), tr M0 True, tr M1 True; 39.7 s
+  node1: k = 0.0996922085149; F inside True (radius 7.19e-8), tr M0 True, tr M1 True; 40.1 s
+  node2: k = 0.0987764129074; F inside True (radius 6.79e-8), tr M0 True, tr M1 True; 41.3 s
+  node3: k = 0.0972751631047; F inside True (radius 7.44e-8), tr M0 True, tr M1 True; 39.5 s
+  node4: k = 0.0952254248594; F inside True (radius 6.93e-8), tr M0 True, tr M1 True; 39.8 s
+  node5: k = 0.0926776695297; F inside True (radius 7.03e-8), tr M0 True, tr M1 True; 42.1 s
+  node6: k = 0.0896946313073; F inside True (radius 4.47e-8), tr M0 True, tr M1 True; 42.3 s
+  node7: k = 0.0863497624935; F inside True (radius 5.66e-8), tr M0 True, tr M1 True; 40.8 s
+  node8: k = 0.0827254248594; F inside True (radius 4.76e-8), tr M0 True, tr M1 True; 40.5 s
+  node9: k = 0.078910861626; F inside True (radius 6.33e-8), tr M0 True, tr M1 True; 43.0 s
+  node10: k = 0.075; F inside True (radius 7.55e-8), tr M0 True, tr M1 True; 41.1 s
+  node11: k = 0.071089138374; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 42.2 s
+  node12: k = 0.0672745751406; F inside True (radius 7.0e-8), tr M0 True, tr M1 True; 41.1 s
+  node13: k = 0.0636502375065; F inside True (radius 5.28e-8), tr M0 True, tr M1 True; 42.6 s
+  node14: k = 0.0603053686927; F inside True (radius 5.53e-8), tr M0 True, tr M1 True; 42.3 s
+  node15: k = 0.0573223304703; F inside True (radius 6.69e-8), tr M0 True, tr M1 True; 42.1 s
+  node16: k = 0.0547745751406; F inside True (radius 6.76e-8), tr M0 True, tr M1 True; 43.8 s
+  node17: k = 0.0527248368953; F inside True (radius 4.64e-8), tr M0 True, tr M1 True; 43.6 s
+  node18: k = 0.0512235870926; F inside True (radius 7.23e-8), tr M0 True, tr M1 True; 43.4 s
+  node19: k = 0.0503077914851; F inside True (radius 7.0e-8), tr M0 True, tr M1 True; 43.7 s
+  node20: k = 0.05; F inside True (radius 6.51e-8), tr M0 True, tr M1 True; 45.1 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 04:45:38] PILOT OUTCOME: certified; {'base': 'v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95', 'n': 20, 'abs_f_ge': '0.015082948', 'abs_F_ge': '0.000037707', 'fullctl': True, 'vjson': '/Users/akash7194/Github/ansatz-air/data/nve/eps/route1_seg_verdict_v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95.json', 'vjson_sha': '935272ab9b8e66851e58932bfc13ba43e125ac9d567adde2e5376928b165ffb9', 'nodef': '/Users/akash7194/Github/ansatz-air/data/nve/eps/route1_seg_nodes_v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95.jsonl', 'nodes_sha': 'd7f8b44b1a3f38db3dd583d69f0dfc24921e399447ea401497e33453630fa382', 'mjson': '/Users/akash7194/Github/ansatz-air/data/nve/eps/route1_seg_M_v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95.json'}
+[2026-11-27 04:49:10] == route (i) production == spin 9/10; target [eps_a = 1.060e-04, 2]; 10 dyadic (Fk2) + 19 0.1-wide (F) segments; DMAX 2; 0 outcomes already on disk
+[2026-11-27 04:49:10] down chain: segment [1/20, 1/10] (k_c 3/40, depth 0, mode Fk2, full controls if it certifies)
+--- prove v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/20, 1/10]; mode Fk2, tol rel; |F(k_c)| (engine) 8.687292e-05; code f8735a61a76a7c95
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/20, 1/10]; circle 1.2639; code f8735a61a76a7c95; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 111, rows 1
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.7e-16, |D1 - FD| <= 3.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.9e-16, |D1 - FD| <= 2.3e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.7e-16, |D1 - FD| <= 2.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 21022 steps, lasso 914 steps; F1 checks so far {'step': 176960, 'series': 0}  [283 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.901E+0   [390 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.948E+1   [395 s]
+  rho = 4.0: from this code's checkpoint
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 395 s, peak rss 48 MB
+--- verdict v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/20, 1/10]; mode Fk2; rho = 4.0, n = 20; code f8735a61a76a7c95; node records on disk 32; full controls False
+  F/k^2: min |p| >= 0.015107808; proved error bound <= 2.486E-5 -> |F/k^2| >= 0.015082948; != 0: True
+  tr M0: min |p| >= 1.999834551; bound <= 2.835E-12 -> |tr M0| >= 1.999834551; != 0: True
+  tr M1: min |Im p| >= 3.796777457; bound <= 3.017E-11 -> |Im tr M1| >= 3.796777457; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.0e-09] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.2e+09, x1.2e+00, x6.5e+00)
+  node balls: largest radius of F/k^2 3.18e-05, smallest |F/k^2| 1.54e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 30 MB
+--- verdict (full controls) v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/20, 1/10]; mode Fk2; rho = 4.0, n = 20; code f8735a61a76a7c95; node records on disk 32; full controls True
+  F/k^2: min |p| >= 0.015107808; proved error bound <= 2.486E-5 -> |F/k^2| >= 0.015082948; != 0: True
+  tr M0: min |p| >= 1.999834551; bound <= 2.835E-12 -> |tr M0| >= 1.999834551; != 0: True
+  tr M1: min |Im p| >= 3.796777457; bound <= 3.017E-11 -> |Im tr M1| >= 3.796777457; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 2.9e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.8e-10] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.0e-09] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 9.4e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.2e+09, x1.2e+00, x6.5e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 3.18e-05, smallest |F/k^2| 1.54e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- engine gate v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/40, half 1/40; 21 node records; lasso of 3/40 (53 vertices); 21 done
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 04:55:48]   CERTIFIED [1/20, 1/10]: n = 20, |f| >= 0.015082948 (full controls passed)  (398 s)
+[2026-11-27 04:55:48] down chain: segment [1/40, 1/20] (k_c 3/80, depth 0, mode Fk2)
+--- floats k_c 3/80: scripts/_nve_route1_floats.py 3/80
+3/80 F (2.19184352593843e-5 - 8.50429772518981e-8j) T0 (1.99997696566131 - 1.47641727499619e-30j) T1 (0.254619708182269 + 3.79612376541695j) geo True 54s
+--- prove v6_9_10_kc3o80h1o80_Fk2_88af01eed8786736: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/40, 1/20]; mode Fk2, tol rel; |F(k_c)| (engine) 2.191860e-05; code 88af01eed8786736
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/40, 1/20]; circle 1.2639; code 88af01eed8786736; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.1e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.6e-16, |D1 - FD| <= 3.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.6e-16, |D1 - FD| <= 2.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 21085 steps, lasso 915 steps; F1 checks so far {'step': 177572, 'series': 0}  [292 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.774E+0   [398 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.940E+1   [404 s]
+  rho = 4.0: M_F <= 1.898E+3, n = 20; coverage {'circle': {'steps': 21085, 'bounds': 21085, 'ksub': 25, 'pairs': 527125}, 'lasso': {'steps': 915, 'bounds': 915, 'ksub': 25, 'pairs': 22875}}; F1 checks {'step': 177572, 'series': 572000}   [1738 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2142 s, peak rss 51 MB
+--- verdict v6_9_10_kc3o80h1o80_Fk2_88af01eed8786736: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/40, 1/20]; mode Fk2; rho = 4.0, n = 20; code 88af01eed8786736; node records on disk 0; full controls False
+  node0: 289.58 s, steps [21066, 914], radius of F 2.6e-08
+  node1: 285.33 s, steps [21066, 914], radius of F 2.6e-08
+  node2: 284.59 s, steps [21066, 914], radius of F 2.6e-08
+  node3: 284.84 s, steps [21069, 914], radius of F 2.6e-08
+  node4: 285.53 s, steps [21071, 914], radius of F 2.6e-08
+  node5: 286.21 s, steps [21072, 914], radius of F 2.6e-08
+  node6: 287.13 s, steps [21075, 914], radius of F 2.6e-08
+  node7: 286.38 s, steps [21076, 914], radius of F 2.6e-08
+  node8: 284.4 s, steps [21078, 914], radius of F 2.6e-08
+  node9: 285.98 s, steps [21084, 915], radius of F 2.6e-08
+  node10: 285.57 s, steps [21085, 915], radius of F 2.6e-08
+  node11: 287.27 s, steps [21089, 914], radius of F 2.6e-08
+  node12: 287.29 s, steps [21093, 914], radius of F 2.6e-08
+  node13: 288.78 s, steps [21097, 915], radius of F 2.6e-08
+  node14: 288.41 s, steps [21100, 915], radius of F 2.6e-08
+  node15: 285.64 s, steps [21102, 915], radius of F 2.6e-08
+  node16: 288.1 s, steps [21102, 915], radius of F 2.6e-08
+  node17: 284.24 s, steps [21103, 915], radius of F 2.6e-08
+  node18: 286.03 s, steps [21106, 915], radius of F 2.6e-08
+  node19: 286.02 s, steps [21108, 915], radius of F 2.6e-08
+  node20: 285.17 s, steps [21108, 915], radius of F 2.6e-08
+  F/k^2: min |p| >= 0.014396346; proved error bound <= 1.924E-5 -> |F/k^2| >= 0.014377116; != 0: True
+  tr M0: min |p| >= 1.999958953; bound <= 2.572E-12 -> |tr M0| >= 1.999958953; != 0: True
+  tr M1: min |Im p| >= 3.795469101; bound <= 1.459E-11 -> |Im tr M1| >= 3.795469101; not in [-2, 2]: True
+  held t=1/8: 286.29 s, steps [21084, 915], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-03] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 8.4e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 289.02 s, steps [21048, 913], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 291.01 s, steps [21124, 916], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x9.7e+08, x1.1e+00, x3.2e+00)
+  node balls: largest radius of F/k^2 1.26e-04, smallest |F/k^2| 1.55e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- engine gate v6_9_10_kc3o80h1o80_Fk2_88af01eed8786736: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/80, half 1/80; 21 node records; lasso of 3/80 (53 vertices); 0 done
+  node0: k = 0.05; F inside True (radius 6.51e-8), tr M0 True, tr M1 True; 53.7 s
+  node1: k = 0.0498461042574; F inside True (radius 7.18e-8), tr M0 True, tr M1 True; 53.6 s
+  node2: k = 0.0493882064537; F inside True (radius 7.34e-8), tr M0 True, tr M1 True; 53.7 s
+  node3: k = 0.0486375815524; F inside True (radius 6.32e-8), tr M0 True, tr M1 True; 53.9 s
+  node4: k = 0.0476127124297; F inside True (radius 5.12e-8), tr M0 True, tr M1 True; 53.9 s
+  node5: k = 0.0463388347648; F inside True (radius 6.98e-8), tr M0 True, tr M1 True; 53.0 s
+  node6: k = 0.0448473156537; F inside True (radius 6.49e-8), tr M0 True, tr M1 True; 51.9 s
+  node7: k = 0.0431748812467; F inside True (radius 5.69e-8), tr M0 True, tr M1 True; 54.2 s
+  node8: k = 0.0413627124297; F inside True (radius 5.34e-8), tr M0 True, tr M1 True; 53.2 s
+  node9: k = 0.039455430813; F inside True (radius 7.2e-8), tr M0 True, tr M1 True; 53.2 s
+  node10: k = 0.0375; F inside True (radius 1.12e-7), tr M0 True, tr M1 True; 54.3 s
+  node11: k = 0.035544569187; F inside True (radius 4.64e-8), tr M0 True, tr M1 True; 54.4 s
+  node12: k = 0.0336372875703; F inside True (radius 7.49e-8), tr M0 True, tr M1 True; 53.5 s
+  node13: k = 0.0318251187533; F inside True (radius 4.7e-8), tr M0 True, tr M1 True; 53.5 s
+  node14: k = 0.0301526843463; F inside True (radius 6.05e-8), tr M0 True, tr M1 True; 53.7 s
+  node15: k = 0.0286611652352; F inside True (radius 7.33e-8), tr M0 True, tr M1 True; 53.7 s
+  node16: k = 0.0273872875703; F inside True (radius 6.4e-8), tr M0 True, tr M1 True; 52.6 s
+  node17: k = 0.0263624184476; F inside True (radius 6.09e-8), tr M0 True, tr M1 True; 52.5 s
+  node18: k = 0.0256117935463; F inside True (radius 6.09e-8), tr M0 True, tr M1 True; 55.2 s
+  node19: k = 0.0251538957426; F inside True (radius 6.18e-8), tr M0 True, tr M1 True; 53.9 s
+  node20: k = 0.025; F inside True (radius 6.22e-8), tr M0 True, tr M1 True; 55.2 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 07:45:53]   CERTIFIED [1/40, 1/20]: n = 20, |f| >= 0.014377116  (10205 s)
+[2026-11-27 07:45:53] down chain: segment [1/80, 1/40] (k_c 3/160, depth 0, mode Fk2)
+--- floats k_c 3/160: scripts/_nve_route1_floats.py 3/160
+3/160 F (5.51925421935923e-6 - 2.96122792400439e-7j) T0 (1.99999425840834 - 2.95150187740612e-31j) T1 (0.250873864866344 + 3.79514140923875j) geo True 55s
+--- prove v6_9_10_kc3o160h1o160_Fk2_01db1ae93cd8ac51: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/80, 1/40]; mode Fk2, tol rel; |F(k_c)| (engine) 5.527192e-06; code 01db1ae93cd8ac51
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/80, 1/40]; circle 1.2639; code 01db1ae93cd8ac51; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.1e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.5e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.6e-16, |D1 - FD| <= 2.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 21116 steps, lasso 916 steps; F1 checks so far {'step': 177885, 'series': 0}  [295 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.804E+0   [402 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.937E+1   [406 s]
+  rho = 4.0: M_F <= 9.640E+2, n = 20; coverage {'circle': {'steps': 21116, 'bounds': 21116, 'ksub': 25, 'pairs': 527900}, 'lasso': {'steps': 916, 'bounds': 916, 'ksub': 25, 'pairs': 22900}}; F1 checks {'step': 177885, 'series': 572832}   [1728 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2135 s, peak rss 50 MB
+--- verdict v6_9_10_kc3o160h1o160_Fk2_01db1ae93cd8ac51: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/80, 1/40]; mode Fk2; rho = 4.0, n = 20; code 01db1ae93cd8ac51; node records on disk 0; full controls False
+  node0: 286.47 s, steps [21108, 915], radius of F 2.6e-08
+  node1: 287.0 s, steps [21108, 915], radius of F 2.6e-08
+  node2: 287.87 s, steps [21108, 915], radius of F 2.6e-08
+  node3: 287.96 s, steps [21108, 915], radius of F 2.6e-08
+  node4: 284.88 s, steps [21109, 915], radius of F 2.6e-08
+  node5: 288.59 s, steps [21109, 915], radius of F 2.6e-08
+  node6: 287.22 s, steps [21111, 916], radius of F 2.6e-08
+  node7: 287.31 s, steps [21113, 916], radius of F 2.6e-08
+  node8: 287.48 s, steps [21115, 916], radius of F 2.6e-08
+  node9: 284.95 s, steps [21116, 916], radius of F 2.6e-08
+  node10: 288.26 s, steps [21116, 916], radius of F 2.6e-08
+  node11: 290.09 s, steps [21118, 916], radius of F 2.6e-08
+  node12: 286.91 s, steps [21121, 915], radius of F 2.6e-08
+  node13: 286.26 s, steps [21121, 915], radius of F 2.6e-08
+  node14: 286.34 s, steps [21122, 915], radius of F 2.6e-08
+  node15: 289.19 s, steps [21123, 916], radius of F 2.6e-08
+  node16: 284.03 s, steps [21125, 916], radius of F 2.6e-08
+  node17: 287.04 s, steps [21126, 916], radius of F 2.6e-08
+  node18: 288.63 s, steps [21126, 916], radius of F 2.6e-08
+  node19: 287.25 s, steps [21126, 916], radius of F 2.6e-08
+  node20: 288.51 s, steps [21126, 916], radius of F 2.6e-08
+  F/k^2: min |p| >= 0.010985698; proved error bound <= 3.909E-5 -> |F/k^2| >= 0.010946614; != 0: True
+  tr M0: min |p| >= 1.999989766; bound <= 2.492E-12 -> |tr M0| >= 1.999989766; != 0: True
+  tr M1: min |Im p| >= 3.794813476; bound <= 1.074E-11 -> |Im tr M1| >= 3.794813476; not in [-2, 2]: True
+  held t=1/8: 284.09 s, steps [21116, 916], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 4.5e-03] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.1e-09] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 295.92 s, steps [21098, 915], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 293.38 s, steps [21135, 916], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+09, x1.0e+00, x2.3e+00)
+  node balls: largest radius of F/k^2 5.53e-04, smallest |F/k^2| 1.51e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- engine gate v6_9_10_kc3o160h1o160_Fk2_01db1ae93cd8ac51: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/160, half 1/160; 21 node records; lasso of 3/160 (53 vertices); 0 done
+  node0: k = 0.025; F inside True (radius 6.22e-8), tr M0 True, tr M1 True; 53.4 s
+  node1: k = 0.0249230521287; F inside True (radius 6.25e-8), tr M0 True, tr M1 True; 53.9 s
+  node2: k = 0.0246941032268; F inside True (radius 7.49e-8), tr M0 True, tr M1 True; 54.2 s
+  node3: k = 0.0243187907762; F inside True (radius 6.5e-8), tr M0 True, tr M1 True; 54.8 s
+  node4: k = 0.0238063562148; F inside True (radius 6.8e-8), tr M0 True, tr M1 True; 54.0 s
+  node5: k = 0.0231694173824; F inside True (radius 7.27e-8), tr M0 True, tr M1 True; 52.6 s
+  node6: k = 0.0224236578268; F inside True (radius 7.3e-8), tr M0 True, tr M1 True; 53.9 s
+  node7: k = 0.0215874406234; F inside True (radius 6.39e-8), tr M0 True, tr M1 True; 54.0 s
+  node8: k = 0.0206813562148; F inside True (radius 5.22e-8), tr M0 True, tr M1 True; 53.4 s
+  node9: k = 0.0197277154065; F inside True (radius 3.83e-8), tr M0 True, tr M1 True; 53.1 s
+  node10: k = 0.01875; F inside True (radius 4.55e-8), tr M0 True, tr M1 True; 54.5 s
+  node11: k = 0.0177722845935; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 53.6 s
+  node12: k = 0.0168186437852; F inside True (radius 7.04e-8), tr M0 True, tr M1 True; 53.0 s
+  node13: k = 0.0159125593766; F inside True (radius 6.94e-8), tr M0 True, tr M1 True; 54.3 s
+  node14: k = 0.0150763421732; F inside True (radius 5.28e-8), tr M0 True, tr M1 True; 53.6 s
+  node15: k = 0.0143305826176; F inside True (radius 5.59e-8), tr M0 True, tr M1 True; 53.6 s
+  node16: k = 0.0136936437852; F inside True (radius 7.59e-8), tr M0 True, tr M1 True; 53.7 s
+  node17: k = 0.0131812092238; F inside True (radius 5.98e-8), tr M0 True, tr M1 True; 53.8 s
+  node18: k = 0.0128058967732; F inside True (radius 4.77e-8), tr M0 True, tr M1 True; 55.9 s
+  node19: k = 0.0125769478713; F inside True (radius 5.26e-8), tr M0 True, tr M1 True; 53.9 s
+  node20: k = 0.0125; F inside True (radius 6.73e-8), tr M0 True, tr M1 True; 53.7 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 10:36:23]   CERTIFIED [1/80, 1/40]: n = 20, |f| >= 0.010946614  (10231 s)
+[2026-11-27 10:36:23] down chain: segment [1/160, 1/80] (k_c 3/320, depth 0, mode Fk2)
+--- prove v6_9_10_kc3o320h1o320_Fk2_1614022a70215a99: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/160, 1/80]; mode Fk2, tol rel; |F(k_c)| (engine) 1.389072e-06; code 1614022a70215a99
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/160, 1/80]; circle 1.2639; code 1614022a70215a99; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.1e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.5e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.6e-16, |D1 - FD| <= 2.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 21131 steps, lasso 916 steps; F1 checks so far {'step': 178030, 'series': 0}  [292 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.843E+0   [401 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.936E+1   [406 s]
+  rho = 4.0: M_F <= 7.134E+2, n = 20; coverage {'circle': {'steps': 21131, 'bounds': 21131, 'ksub': 25, 'pairs': 528275}, 'lasso': {'steps': 916, 'bounds': 916, 'ksub': 25, 'pairs': 22900}}; F1 checks {'step': 178030, 'series': 573222}   [1747 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2153 s, peak rss 52 MB
+--- verdict v6_9_10_kc3o320h1o320_Fk2_1614022a70215a99: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/160, 1/80]; mode Fk2; rho = 4.0, n = 20; code 1614022a70215a99; node records on disk 0; full controls False
+  node0: 290.45 s, steps [21126, 916], radius of F 2.6e-08
+  node1: 289.21 s, steps [21126, 916], radius of F 2.6e-08
+  node2: 290.61 s, steps [21126, 916], radius of F 2.6e-08
+  node3: 292.26 s, steps [21126, 916], radius of F 2.6e-08
+  node4: 290.22 s, steps [21126, 916], radius of F 2.6e-08
+  node5: 294.28 s, steps [21126, 916], radius of F 2.6e-08
+  node6: 294.42 s, steps [21126, 916], radius of F 2.6e-08
+  node7: 294.06 s, steps [21129, 916], radius of F 2.6e-08
+  node8: 294.87 s, steps [21130, 916], radius of F 2.6e-08
+  node9: 292.25 s, steps [21131, 916], radius of F 2.6e-08
+  node10: 301.39 s, steps [21131, 916], radius of F 2.6e-08
+  node11: 309.47 s, steps [21131, 916], radius of F 2.6e-08
+  node12: 308.6 s, steps [21131, 916], radius of F 2.6e-08
+  node13: 306.4 s, steps [21131, 916], radius of F 2.6e-08
+  node14: 308.45 s, steps [21133, 915], radius of F 2.6e-08
+  node15: 309.87 s, steps [21133, 915], radius of F 2.6e-08
+  node16: 314.69 s, steps [21133, 915], radius of F 2.6e-08
+  node17: 310.54 s, steps [21133, 915], radius of F 2.6e-08
+  node18: 305.67 s, steps [21133, 915], radius of F 2.6e-08
+  node19: 311.37 s, steps [21133, 915], radius of F 2.6e-08
+  node20: 315.38 s, steps [21133, 915], radius of F 2.6e-08
+  F/k^2: min |p| >= 0.000000000; proved error bound <= 1.157E-4 -> |F/k^2| >= -0.000115700; != 0: False
+  tr M0: min |p| >= 1.999997434; bound <= 2.458E-12 -> |tr M0| >= 1.999997434; != 0: True
+  tr M1: min |Im p| >= 3.794485306; bound <= 9.324E-12 -> |Im tr M1| >= 3.794485306; not in [-2, 2]: True
+  held t=1/8: 313.51 s, steps [21131, 916], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.3e-02] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 8.9e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 314.74 s, steps [21121, 916], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 316.15 s, steps [21141, 915], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x4.4e+09, x1.0e+00, x2.0e+00)
+  node balls: largest radius of F/k^2 2.68e-03, smallest |F/k^2| 1.29e-02; conditions failing even at e = 0 (splitting cannot cure): ['f']
+  OUTCOME: NOT_CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+[2026-11-27 13:13:26]   STOP RULE (radius-limited): [1/160, 1/80]: not certified; fails even with zero interpolation error for ['f'] (largest node radius 2.676e-03, smallest |f| 1.285e-02); the down chain stops here without splitting
+[2026-11-27 13:13:26] up chain: segment [1/10, 1/5] (k_c 3/20, depth 0, mode F, full controls if it certifies)
+--- floats k_c 3/20: scripts/_nve_route1_floats.py 3/20
+3/20 F (0.000336749269337743 + 0.000107356907834127j) T0 (1.99962478203564 - 4.37947974490588e-29j) T1 (0.277257373430441 + 3.80197098172186j) geo True 52s
+--- prove v6_9_10_kc3o20h1o20_bf7da7e597708fcd: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/10, 1/5]; mode F, tol rel; |F(k_c)| (engine) 3.534481e-04; code bf7da7e597708fcd
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/10, 1/5]; circle 1.2639; code bf7da7e597708fcd; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.4e-15, |D1 - FD| <= 6.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.8e-16, |D1 - FD| <= 3.3e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 3.0e-16, |D1 - FD| <= 2.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 20892 steps, lasso 913 steps; F1 checks so far {'step': 175689, 'series': 0}  [319 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.732E+0   [437 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.963E+1   [443 s]
+  rho = 4.0: M_F <= 1.490E+6, n = 20; coverage {'circle': {'steps': 20892, 'bounds': 20892, 'ksub': 25, 'pairs': 522300}, 'lasso': {'steps': 913, 'bounds': 913, 'ksub': 25, 'pairs': 22825}}; F1 checks {'step': 175689, 'series': 566930}   [1947 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2390 s, peak rss 59 MB
+--- verdict v6_9_10_kc3o20h1o20_bf7da7e597708fcd: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/10, 1/5]; mode F; rho = 4.0, n = 20; code bf7da7e597708fcd; node records on disk 0; full controls False
+  node0: 295.84 s, steps [20767, 911], radius of F 2.6e-08
+  node1: 284.26 s, steps [20768, 911], radius of F 2.6e-08
+  node2: 285.37 s, steps [20773, 910], radius of F 2.6e-08
+  node3: 283.2 s, steps [20782, 910], radius of F 2.6e-08
+  node4: 282.41 s, steps [20791, 910], radius of F 2.6e-08
+  node5: 290.02 s, steps [20803, 911], radius of F 2.6e-08
+  node6: 290.98 s, steps [20819, 913], radius of F 2.6e-08
+  node7: 358.52 s, steps [20837, 913], radius of F 2.6e-08
+  node8: 370.41 s, steps [20858, 913], radius of F 2.6e-08
+  node9: 343.62 s, steps [20876, 913], radius of F 2.6e-08
+  node10: 410.55 s, steps [20892, 913], radius of F 2.6e-08
+  node11: 463.43 s, steps [20907, 913], radius of F 2.6e-08
+  node12: 461.81 s, steps [20922, 912], radius of F 2.6e-08
+  node13: 439.8 s, steps [20933, 913], radius of F 2.6e-08
+  node14: 434.23 s, steps [20946, 913], radius of F 2.6e-08
+  node15: 442.52 s, steps [20956, 913], radius of F 2.6e-08
+  node16: 454.51 s, steps [20966, 915], radius of F 2.6e-08
+  node17: 455.39 s, steps [20970, 914], radius of F 2.6e-08
+  node18: 429.46 s, steps [20979, 914], radius of F 2.6e-08
+  node19: 431.74 s, steps [20980, 914], radius of F 2.6e-08
+  node20: 365.21 s, steps [20982, 914], radius of F 2.6e-08
+  F: min |p| >= 0.000152984; proved error bound <= 1.808E-6 -> |F| >= 0.000151177; != 0: True
+  tr M0: min |p| >= 1.999327516; bound <= 4.391E-12 -> |tr M0| >= 1.999327516; != 0: True
+  tr M1: min |Im p| >= 3.799382348; bound <= 2.464E-10 -> |Im tr M1| >= 3.799382347; not in [-2, 2]: True
+  held t=1/8: 421.66 s, steps [20878, 913], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 9.3e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 413.42 s, steps [20636, 912], radius of F 2.7e-08
+  ellipse4/8 rho=4.0: 412.31 s, steps [21062, 916], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.5e+09, x1.8e+00, x5.3e+01)
+  node balls: largest radius of F 1.03e-07, smallest |F| 1.54e-04; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- verdict (full controls) v6_9_10_kc3o20h1o20_bf7da7e597708fcd: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/10, 1/5]; mode F; rho = 4.0, n = 20; code bf7da7e597708fcd; node records on disk 24; full controls True
+  F: min |p| >= 0.000152984; proved error bound <= 1.808E-6 -> |F| >= 0.000151177; != 0: True
+  tr M0: min |p| >= 1.999327516; bound <= 4.391E-12 -> |tr M0| >= 1.999327516; != 0: True
+  tr M1: min |Im p| >= 3.799382348; bound <= 2.464E-10 -> |Im tr M1| >= 3.799382347; not in [-2, 2]: True
+  held t=-5/8: 401.07 s, steps [20949, 912], radius of F 2.6e-08
+  held-out t = -5/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.7e-10] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 9.3e-10] (tr M1)
+  held t=3/4: 407.67 s, steps [20798, 911], radius of F 2.6e-08
+  held-out t = 3/4: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.8e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse1/8 rho=4.0: 420.31 s, steps [20767, 914], radius of F 2.7e-08
+  ellipse2/8 rho=4.0: 418.52 s, steps [20939, 917], radius of F 2.6e-08
+  ellipse3/8 rho=4.0: 398.89 s, steps [21061, 916], radius of F 2.6e-08
+  ellipse5/8 rho=4.0: 397.71 s, steps [20940, 914], radius of F 2.6e-08
+  ellipse6/8 rho=4.0: 417.9 s, steps [20764, 918], radius of F 2.6e-08
+  ellipse7/8 rho=4.0: 358.92 s, steps [20641, 916], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.3e+09, x1.8e+00, x5.3e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 1.03e-07, smallest |F| 1.54e-04; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 8; peak rss 33 MB
+--- engine gate v6_9_10_kc3o20h1o20_bf7da7e597708fcd: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/20, half 1/20; 21 node records; lasso of 3/20 (53 vertices); 0 done
+  node0: k = 0.2; F inside True (radius 7.56e-8), tr M0 True, tr M1 True; 55.2 s
+  node1: k = 0.19938441703; F inside True (radius 5.41e-8), tr M0 True, tr M1 True; 59.7 s
+  node2: k = 0.197552825815; F inside True (radius 6.79e-8), tr M0 True, tr M1 True; 63.3 s
+  node3: k = 0.194550326209; F inside True (radius 4.73e-8), tr M0 True, tr M1 True; 61.3 s
+  node4: k = 0.190450849719; F inside True (radius 4.09e-8), tr M0 True, tr M1 True; 63.6 s
+  node5: k = 0.185355339059; F inside True (radius 7.25e-8), tr M0 True, tr M1 True; 63.6 s
+  node6: k = 0.179389262615; F inside True (radius 5.46e-8), tr M0 True, tr M1 True; 59.5 s
+  node7: k = 0.172699524987; F inside True (radius 5.13e-8), tr M0 True, tr M1 True; 56.2 s
+  node8: k = 0.165450849719; F inside True (radius 4.01e-8), tr M0 True, tr M1 True; 56.1 s
+  node9: k = 0.157821723252; F inside True (radius 6.77e-8), tr M0 True, tr M1 True; 56.2 s
+  node10: k = 0.15; F inside True (radius 7.56e-8), tr M0 True, tr M1 True; 56.0 s
+  node11: k = 0.142178276748; F inside True (radius 7.61e-8), tr M0 True, tr M1 True; 56.2 s
+  node12: k = 0.134549150281; F inside True (radius 4.62e-8), tr M0 True, tr M1 True; 60.9 s
+  node13: k = 0.127300475013; F inside True (radius 6.09e-8), tr M0 True, tr M1 True; 66.3 s
+  node14: k = 0.120610737385; F inside True (radius 5.84e-8), tr M0 True, tr M1 True; 66.9 s
+  node15: k = 0.114644660941; F inside True (radius 5.58e-8), tr M0 True, tr M1 True; 67.8 s
+  node16: k = 0.109549150281; F inside True (radius 7.6e-8), tr M0 True, tr M1 True; 79.1 s
+  node17: k = 0.105449673791; F inside True (radius 7.22e-8), tr M0 True, tr M1 True; 76.8 s
+  node18: k = 0.102447174185; F inside True (radius 5.47e-8), tr M0 True, tr M1 True; 68.5 s
+  node19: k = 0.10061558297; F inside True (radius 7.0e-8), tr M0 True, tr M1 True; 67.8 s
+  node20: k = 0.1; F inside True (radius 6.3e-8), tr M0 True, tr M1 True; 69.8 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 17:42:04]   CERTIFIED [1/10, 1/5]: n = 20, |f| >= 0.000151177 (full controls passed)  (16119 s)
+[2026-11-27 17:42:04] up chain: segment [1/5, 3/10] (k_c 1/4, depth 0, mode F)
+--- floats k_c 1/4: scripts/_nve_route1_floats.py 1/4
+1/4 F (0.000906557333339786 + 0.000579810654134752j) T0 (1.99894066600703 - 4.43714167674232e-29j) T1 (0.297613305502571 + 3.80709701913911j) geo True 67s
+--- prove v6_9_10_kc1o4h1o20_04650f8e0774f71e: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/5, 3/10]; mode F, tol rel; |F(k_c)| (engine) 1.076116e-03; code 04650f8e0774f71e
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/5, 3/10]; circle 1.2639; code 04650f8e0774f71e; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.5e-15, |D1 - FD| <= 6.5e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 4.1e-16, |D1 - FD| <= 3.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 3.2e-16, |D1 - FD| <= 2.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 3.0e-16, |D1 - FD| <= 2.3e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 20633 steps, lasso 909 steps; F1 checks so far {'step': 173022, 'series': 0}  [409 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.805E+0   [564 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.985E+1   [571 s]
+  rho = 4.0: M_F <= 1.708E+6, n = 20; coverage {'circle': {'steps': 20633, 'bounds': 20633, 'ksub': 25, 'pairs': 515825}, 'lasso': {'steps': 909, 'bounds': 909, 'ksub': 25, 'pairs': 22725}}; F1 checks {'step': 173022, 'series': 560092}   [2359 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2930 s, peak rss 59 MB
+--- verdict v6_9_10_kc1o4h1o20_04650f8e0774f71e: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/5, 3/10]; mode F; rho = 4.0, n = 20; code 04650f8e0774f71e; node records on disk 0; full controls False
+  node0: 368.72 s, steps [20493, 906], radius of F 2.6e-08
+  node1: 356.76 s, steps [20494, 906], radius of F 2.6e-08
+  node2: 393.31 s, steps [20499, 906], radius of F 2.6e-08
+  node3: 403.24 s, steps [20508, 907], radius of F 2.6e-08
+  node4: 387.89 s, steps [20519, 906], radius of F 2.6e-08
+  node5: 391.78 s, steps [20532, 908], radius of F 2.6e-08
+  node6: 394.69 s, steps [20550, 908], radius of F 2.6e-08
+  node7: 395.61 s, steps [20573, 909], radius of F 2.6e-08
+  node8: 396.6 s, steps [20593, 909], radius of F 2.6e-08
+  node9: 394.8 s, steps [20612, 910], radius of F 2.6e-08
+  node10: 391.03 s, steps [20633, 909], radius of F 2.6e-08
+  node11: 394.74 s, steps [20656, 911], radius of F 2.6e-08
+  node12: 398.77 s, steps [20675, 910], radius of F 2.6e-08
+  node13: 399.18 s, steps [20695, 910], radius of F 2.6e-08
+  node14: 364.31 s, steps [20713, 910], radius of F 2.6e-08
+  node15: 354.14 s, steps [20728, 911], radius of F 2.6e-08
+  node16: 357.76 s, steps [20742, 912], radius of F 2.6e-08
+  node17: 359.06 s, steps [20752, 912], radius of F 2.6e-08
+  node18: 357.48 s, steps [20760, 913], radius of F 2.6e-08
+  node19: 357.91 s, steps [20764, 913], radius of F 2.6e-08
+  node20: 352.48 s, steps [20767, 912], radius of F 2.6e-08
+  F: min |p| >= 0.000650426; proved error bound <= 2.072E-6 -> |F| >= 0.000648355; != 0: True
+  tr M0: min |p| >= 1.998461941; bound <= 4.429E-12 -> |tr M0| >= 1.998461941; != 0: True
+  tr M1: min |Im p| >= 3.804542747; bound <= 2.662E-10 -> |Im tr M1| >= 3.804542747; not in [-2, 2]: True
+  held t=1/8: 305.14 s, steps [20617, 910], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 7.4e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 309.13 s, steps [20349, 908], radius of F 2.7e-08
+  ellipse4/8 rho=4.0: 315.83 s, steps [20874, 913], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x7.5e+08, x1.8e+00, x5.7e+01)
+  node balls: largest radius of F 1.05e-07, smallest |F| 6.52e-04; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB
+--- engine gate v6_9_10_kc1o4h1o20_04650f8e0774f71e: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 1/4, half 1/20; 21 node records; lasso of 1/4 (53 vertices); 0 done
+  node0: k = 0.3; F inside True (radius 7.14e-8), tr M0 True, tr M1 True; 51.2 s
+  node1: k = 0.29938441703; F inside True (radius 5.45e-8), tr M0 True, tr M1 True; 49.6 s
+  node2: k = 0.297552825815; F inside True (radius 6.2e-8), tr M0 True, tr M1 True; 48.7 s
+  node3: k = 0.294550326209; F inside True (radius 4.75e-8), tr M0 True, tr M1 True; 48.1 s
+  node4: k = 0.290450849719; F inside True (radius 4.65e-8), tr M0 True, tr M1 True; 48.1 s
+  node5: k = 0.285355339059; F inside True (radius 5.77e-8), tr M0 True, tr M1 True; 48.1 s
+  node6: k = 0.279389262615; F inside True (radius 6.24e-8), tr M0 True, tr M1 True; 48.5 s
+  node7: k = 0.272699524987; F inside True (radius 5.67e-8), tr M0 True, tr M1 True; 48.5 s
+  node8: k = 0.265450849719; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 48.2 s
+  node9: k = 0.257821723252; F inside True (radius 6.62e-8), tr M0 True, tr M1 True; 48.5 s
+  node10: k = 0.25; F inside True (radius 6.91e-8), tr M0 True, tr M1 True; 49.8 s
+  node11: k = 0.242178276748; F inside True (radius 7.11e-8), tr M0 True, tr M1 True; 49.5 s
+  node12: k = 0.234549150281; F inside True (radius 6.29e-8), tr M0 True, tr M1 True; 49.0 s
+  node13: k = 0.227300475013; F inside True (radius 5.94e-8), tr M0 True, tr M1 True; 49.6 s
+  node14: k = 0.220610737385; F inside True (radius 5.25e-8), tr M0 True, tr M1 True; 49.3 s
+  node15: k = 0.214644660941; F inside True (radius 7.35e-8), tr M0 True, tr M1 True; 48.8 s
+  node16: k = 0.209549150281; F inside True (radius 7.52e-8), tr M0 True, tr M1 True; 48.3 s
+  node17: k = 0.205449673791; F inside True (radius 6.34e-8), tr M0 True, tr M1 True; 48.2 s
+  node18: k = 0.202447174185; F inside True (radius 6.18e-8), tr M0 True, tr M1 True; 48.0 s
+  node19: k = 0.20061558297; F inside True (radius 3.33e-8), tr M0 True, tr M1 True; 47.2 s
+  node20: k = 0.2; F inside True (radius 7.56e-8), tr M0 True, tr M1 True; 47.6 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-27 21:17:28]   CERTIFIED [1/5, 3/10]: n = 20, |f| >= 0.000648355  (12924 s)
+[2026-11-27 21:17:28] up chain: segment [3/10, 2/5] (k_c 7/20, depth 0, mode F)
+--- floats k_c 7/20: scripts/_nve_route1_floats.py 7/20
+7/20 F (0.00173184577408412 + 0.00171389580638069j) T0 (1.99788910118695 - 1.53983423883346e-29j) T1 (0.318187929386478 + 3.81215044788538j) geo True 50s
+--- prove v6_9_10_kc7o20h1o20_b29c21d8b50f55aa: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [3/10, 2/5]; mode F, tol rel; |F(k_c)| (engine) 2.436540e-03; code b29c21d8b50f55aa
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [3/10, 2/5]; circle 1.2639; code b29c21d8b50f55aa; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.5e-15, |D1 - FD| <= 6.7e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 4.3e-16, |D1 - FD| <= 3.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 3.4e-16, |D1 - FD| <= 2.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 3.1e-16, |D1 - FD| <= 2.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 20344 steps, lasso 907 steps; F1 checks so far {'step': 170041, 'series': 0}  [300 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.923E+0   [410 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.006E+1   [415 s]
+  rho = 4.0: M_F <= 2.232E+6, n = 20; coverage {'circle': {'steps': 20344, 'bounds': 20344, 'ksub': 25, 'pairs': 508600}, 'lasso': {'steps': 907, 'bounds': 907, 'ksub': 25, 'pairs': 22675}}; F1 checks {'step': 170041, 'series': 552526}   [1715 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2130 s, peak rss 60 MB
+--- verdict v6_9_10_kc7o20h1o20_b29c21d8b50f55aa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/10, 2/5]; mode F; rho = 4.0, n = 20; code b29c21d8b50f55aa; node records on disk 0; full controls False
+  node0: 286.72 s, steps [20181, 908], radius of F 2.6e-08
+  node1: 285.33 s, steps [20181, 908], radius of F 2.6e-08
+  node2: 288.12 s, steps [20187, 908], radius of F 2.6e-08
+  node3: 288.97 s, steps [20194, 908], radius of F 2.6e-08
+  node4: 286.65 s, steps [20210, 909], radius of F 2.6e-08
+  node5: 286.22 s, steps [20226, 908], radius of F 2.6e-08
+  node6: 283.9 s, steps [20248, 909], radius of F 2.6e-08
+  node7: 286.51 s, steps [20268, 909], radius of F 2.6e-08
+  node8: 286.41 s, steps [20293, 908], radius of F 2.6e-08
+  node9: 287.27 s, steps [20316, 909], radius of F 2.6e-08
+  node10: 288.63 s, steps [20344, 907], radius of F 2.6e-08
+  node11: 289.36 s, steps [20365, 909], radius of F 2.6e-08
+  node12: 289.33 s, steps [20388, 909], radius of F 2.6e-08
+  node13: 288.34 s, steps [20414, 910], radius of F 2.6e-08
+  node14: 288.1 s, steps [20431, 910], radius of F 2.6e-08
+  node15: 288.0 s, steps [20449, 909], radius of F 2.6e-08
+  node16: 289.05 s, steps [20461, 911], radius of F 2.6e-08
+  node17: 288.71 s, steps [20476, 911], radius of F 2.6e-08
+  node18: 288.6 s, steps [20483, 910], radius of F 2.6e-08
+  node19: 289.38 s, steps [20490, 910], radius of F 2.6e-08
+  node20: 287.3 s, steps [20493, 910], radius of F 2.6e-08
+  F: min |p| >= 0.001656209; proved error bound <= 2.707E-6 -> |F| >= 0.001653503; != 0: True
+  tr M0: min |p| >= 1.997219697; bound <= 4.754E-12 -> |tr M0| >= 1.997219697; != 0: True
+  tr M1: min |Im p| >= 3.809633142; bound <= 2.891E-10 -> |Im tr M1| >= 3.809633142; not in [-2, 2]: True
+  held t=1/8: 285.75 s, steps [20319, 909], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.5e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 9.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 286.98 s, steps [20010, 906], radius of F 2.7e-08
+  ellipse4/8 rho=4.0: 292.21 s, steps [20631, 912], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x5.0e+08, x2.0e+00, x6.2e+01)
+  node balls: largest radius of F 1.03e-07, smallest |F| 1.66e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- engine gate v6_9_10_kc7o20h1o20_b29c21d8b50f55aa: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 7/20, half 1/20; 21 node records; lasso of 7/20 (53 vertices); 0 done
+  node0: k = 0.4; F inside True (radius 4.04e-8), tr M0 True, tr M1 True; 47.4 s
+  node1: k = 0.39938441703; F inside True (radius 4.62e-8), tr M0 True, tr M1 True; 47.6 s
+  node2: k = 0.397552825815; F inside True (radius 5.2e-8), tr M0 True, tr M1 True; 47.1 s
+  node3: k = 0.394550326209; F inside True (radius 5.21e-8), tr M0 True, tr M1 True; 47.3 s
+  node4: k = 0.390450849719; F inside True (radius 7.16e-8), tr M0 True, tr M1 True; 46.8 s
+  node5: k = 0.385355339059; F inside True (radius 6.35e-8), tr M0 True, tr M1 True; 46.7 s
+  node6: k = 0.379389262615; F inside True (radius 6.97e-8), tr M0 True, tr M1 True; 46.9 s
+  node7: k = 0.372699524987; F inside True (radius 6.15e-8), tr M0 True, tr M1 True; 46.9 s
+  node8: k = 0.365450849719; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 48.0 s
+  node9: k = 0.357821723252; F inside True (radius 5.52e-8), tr M0 True, tr M1 True; 48.6 s
+  node10: k = 0.35; F inside True (radius 7.23e-8), tr M0 True, tr M1 True; 47.3 s
+  node11: k = 0.342178276748; F inside True (radius 6.9e-8), tr M0 True, tr M1 True; 46.9 s
+  node12: k = 0.334549150281; F inside True (radius 5.75e-8), tr M0 True, tr M1 True; 46.6 s
+  node13: k = 0.327300475013; F inside True (radius 7.21e-8), tr M0 True, tr M1 True; 47.0 s
+  node14: k = 0.320610737385; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 47.5 s
+  node15: k = 0.314644660941; F inside True (radius 6.78e-8), tr M0 True, tr M1 True; 47.5 s
+  node16: k = 0.309549150281; F inside True (radius 7.32e-8), tr M0 True, tr M1 True; 47.6 s
+  node17: k = 0.305449673791; F inside True (radius 7.57e-8), tr M0 True, tr M1 True; 47.1 s
+  node18: k = 0.302447174185; F inside True (radius 6.31e-8), tr M0 True, tr M1 True; 47.1 s
+  node19: k = 0.30061558297; F inside True (radius 5.73e-8), tr M0 True, tr M1 True; 47.0 s
+  node20: k = 0.3; F inside True (radius 7.14e-8), tr M0 True, tr M1 True; 47.4 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-28 00:05:30]   CERTIFIED [3/10, 2/5]: n = 20, |f| >= 0.001653503  (10082 s)
+[2026-11-28 00:05:30] up chain: segment [2/5, 1/2] (k_c 9/20, depth 0, mode F)
+--- floats k_c 9/20: scripts/_nve_route1_floats.py 9/20
+9/20 F (0.00280978139855157 + 0.00383210063375597j) T0 (1.99645132209918 + 1.44280513581576e-30j) T1 (0.338979394225141 + 3.81712578804115j) geo True 46s
+--- prove v6_9_10_kc9o20h1o20_6a374ff50714e7f5: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [2/5, 1/2]; mode F, tol rel; |F(k_c)| (engine) 4.751828e-03; code 6a374ff50714e7f5
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [2/5, 1/2]; circle 1.2639; code 6a374ff50714e7f5; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.6e-15, |D1 - FD| <= 7.0e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 4.6e-16, |D1 - FD| <= 3.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 3.6e-16, |D1 - FD| <= 2.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 3.4e-16, |D1 - FD| <= 2.6e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 20005 steps, lasso 906 steps; F1 checks so far {'step': 166534, 'series': 0}  [284 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.025E+0   [389 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.030E+1   [394 s]
+  rho = 4.0: M_F <= 2.625E+6, n = 20; coverage {'circle': {'steps': 20005, 'bounds': 20005, 'ksub': 25, 'pairs': 500125}, 'lasso': {'steps': 906, 'bounds': 906, 'ksub': 25, 'pairs': 22650}}; F1 checks {'step': 166534, 'series': 543686}   [1714 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 2108 s, peak rss 58 MB
+--- verdict v6_9_10_kc9o20h1o20_6a374ff50714e7f5: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [2/5, 1/2]; mode F; rho = 4.0, n = 20; code 6a374ff50714e7f5; node records on disk 0; full controls False
+  node0: 275.28 s, steps [19809, 906], radius of F 2.6e-08
+  node1: 275.72 s, steps [19811, 906], radius of F 2.6e-08
+  node2: 274.3 s, steps [19820, 906], radius of F 2.6e-08
+  node3: 274.43 s, steps [19832, 906], radius of F 2.6e-08
+  node4: 275.28 s, steps [19848, 906], radius of F 2.6e-08
+  node5: 275.72 s, steps [19866, 907], radius of F 2.6e-08
+  node6: 277.04 s, steps [19891, 908], radius of F 2.6e-08
+  node7: 276.66 s, steps [19918, 907], radius of F 2.6e-08
+  node8: 276.37 s, steps [19945, 907], radius of F 2.6e-08
+  node9: 276.42 s, steps [19973, 908], radius of F 2.6e-08
+  node10: 278.71 s, steps [20005, 906], radius of F 2.6e-08
+  node11: 279.5 s, steps [20031, 907], radius of F 2.6e-08
+  node12: 279.64 s, steps [20059, 908], radius of F 2.6e-08
+  node13: 279.4 s, steps [20087, 907], radius of F 2.6e-08
+  node14: 280.14 s, steps [20107, 909], radius of F 2.6e-08
+  node15: 278.8 s, steps [20128, 909], radius of F 2.6e-08
+  node16: 276.94 s, steps [20145, 908], radius of F 2.6e-08
+  node17: 278.58 s, steps [20160, 909], radius of F 2.6e-08
+  node18: 279.32 s, steps [20174, 909], radius of F 2.6e-08
+  node19: 279.45 s, steps [20180, 909], radius of F 2.6e-08
+  node20: 280.44 s, steps [20181, 909], radius of F 2.6e-08
+  F: min |p| >= 0.003451016; proved error bound <= 3.184E-6 -> |F| >= 0.003447832; != 0: True
+  tr M0: min |p| >= 1.995581354; bound <= 4.750E-12 -> |tr M0| >= 1.995581354; != 0: True
+  tr M1: min |Im p| >= 3.814648235; bound <= 3.155E-10 -> |Im tr M1| >= 3.814648235; not in [-2, 2]: True
+  held t=1/8: 277.72 s, steps [19978, 908], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 8.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 276.66 s, steps [19614, 904], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 287.79 s, steps [20338, 910], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x3.3e+08, x2.0e+00, x6.8e+01)
+  node balls: largest radius of F 9.11e-08, smallest |F| 3.45e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 32 MB
+--- engine gate v6_9_10_kc9o20h1o20_6a374ff50714e7f5: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 9/20, half 1/20; 21 node records; lasso of 9/20 (53 vertices); 0 done
+  node0: k = 0.5; F inside True (radius 5.52e-8), tr M0 True, tr M1 True; 46.7 s
+  node1: k = 0.49938441703; F inside True (radius 6.58e-8), tr M0 True, tr M1 True; 45.5 s
+  node2: k = 0.497552825815; F inside True (radius 6.78e-8), tr M0 True, tr M1 True; 45.1 s
+  node3: k = 0.494550326209; F inside True (radius 5.36e-8), tr M0 True, tr M1 True; 45.8 s
+  node4: k = 0.490450849719; F inside True (radius 7.22e-8), tr M0 True, tr M1 True; 45.5 s
+  node5: k = 0.485355339059; F inside True (radius 4.15e-8), tr M0 True, tr M1 True; 45.5 s
+  node6: k = 0.479389262615; F inside True (radius 4.44e-8), tr M0 True, tr M1 True; 45.5 s
+  node7: k = 0.472699524987; F inside True (radius 6.21e-8), tr M0 True, tr M1 True; 44.9 s
+  node8: k = 0.465450849719; F inside True (radius 5.37e-8), tr M0 True, tr M1 True; 45.2 s
+  node9: k = 0.457821723252; F inside True (radius 7.61e-8), tr M0 True, tr M1 True; 45.2 s
+  node10: k = 0.45; F inside True (radius 4.5e-8), tr M0 True, tr M1 True; 45.3 s
+  node11: k = 0.442178276748; F inside True (radius 6.17e-8), tr M0 True, tr M1 True; 44.8 s
+  node12: k = 0.434549150281; F inside True (radius 6.92e-8), tr M0 True, tr M1 True; 45.5 s
+  node13: k = 0.427300475013; F inside True (radius 4.9e-8), tr M0 True, tr M1 True; 44.9 s
+  node14: k = 0.420610737385; F inside True (radius 4.96e-8), tr M0 True, tr M1 True; 46.0 s
+  node15: k = 0.414644660941; F inside True (radius 6.98e-8), tr M0 True, tr M1 True; 45.4 s
+  node16: k = 0.409549150281; F inside True (radius 6.29e-8), tr M0 True, tr M1 True; 44.6 s
+  node17: k = 0.405449673791; F inside True (radius 5.94e-8), tr M0 True, tr M1 True; 44.5 s
+  node18: k = 0.402447174185; F inside True (radius 7.02e-8), tr M0 True, tr M1 True; 45.2 s
+  node19: k = 0.40061558297; F inside True (radius 7.55e-8), tr M0 True, tr M1 True; 44.8 s
+  node20: k = 0.4; F inside True (radius 4.03e-8), tr M0 True, tr M1 True; 44.8 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-28 02:48:28]   CERTIFIED [2/5, 1/2]: n = 20, |f| >= 0.003447832  (9779 s)
+[2026-11-28 02:48:28] up chain: segment [1/2, 3/5] (k_c 11/20, depth 0, mode F)
+--- floats k_c 11/20: scripts/_nve_route1_floats.py 11/20
+11/20 F (0.0041536264150523 + 0.00728630780668658j) T0 (1.99460719867737 + 3.63338569016196e-30j) T1 (0.359984981062803 + 3.82201717236772j) geo True 45s
+--- prove v6_9_10_kc11o20h1o20_af65deff3042f179: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1/2, 3/5]; mode F, tol rel; |F(k_c)| (engine) 8.387067e-03; code af65deff3042f179
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/2, 3/5]; circle 1.2639; code af65deff3042f179; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.7e-15, |D1 - FD| <= 7.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 4.9e-16, |D1 - FD| <= 4.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 3.9e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 3.6e-16, |D1 - FD| <= 2.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 19609 steps, lasso 904 steps; F1 checks so far {'step': 162387, 'series': 0}  [272 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.370E+0   [373 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.052E+1   [378 s]
+  rho = 4.0: M_F <= 3.370E+6, n = 18; coverage {'circle': {'steps': 19609, 'bounds': 19609, 'ksub': 25, 'pairs': 490225}, 'lasso': {'steps': 904, 'bounds': 904, 'ksub': 25, 'pairs': 22600}}; F1 checks {'step': 162387, 'series': 533338}   [1647 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 2024 s, peak rss 53 MB
+--- verdict v6_9_10_kc11o20h1o20_af65deff3042f179: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/2, 3/5]; mode F; rho = 4.0, n = 18; code af65deff3042f179; node records on disk 0; full controls False
+  node0: 267.48 s, steps [19373, 904], radius of F 2.6e-08
+  node1: 267.88 s, steps [19378, 904], radius of F 2.6e-08
+  node2: 267.48 s, steps [19388, 904], radius of F 2.6e-08
+  node3: 264.0 s, steps [19405, 905], radius of F 2.6e-08
+  node4: 266.29 s, steps [19432, 906], radius of F 2.6e-08
+  node5: 266.95 s, steps [19462, 907], radius of F 2.6e-08
+  node6: 268.2 s, steps [19498, 906], radius of F 2.6e-08
+  node7: 268.62 s, steps [19530, 905], radius of F 2.6e-08
+  node8: 269.74 s, steps [19569, 904], radius of F 2.6e-08
+  node9: 270.83 s, steps [19609, 904], radius of F 2.6e-08
+  node10: 271.02 s, steps [19646, 906], radius of F 2.6e-08
+  node11: 271.74 s, steps [19680, 907], radius of F 2.6e-08
+  node12: 270.27 s, steps [19712, 906], radius of F 2.6e-08
+  node13: 270.21 s, steps [19740, 908], radius of F 2.6e-08
+  node14: 270.1 s, steps [19763, 907], radius of F 2.6e-08
+  node15: 271.95 s, steps [19782, 907], radius of F 2.6e-08
+  node16: 272.52 s, steps [19796, 907], radius of F 2.6e-08
+  node17: 271.89 s, steps [19805, 907], radius of F 2.6e-08
+  node18: 273.17 s, steps [19809, 907], radius of F 2.6e-08
+  F: min |p| >= 0.006378597; proved error bound <= 6.538E-5 -> |F| >= 0.006313218; != 0: True
+  tr M0: min |p| >= 1.993526048; bound <= 7.930E-11 -> |tr M0| >= 1.993526048; != 0: True
+  tr M1: min |Im p| >= 3.819582356; bound <= 5.546E-9 -> |Im tr M1| >= 3.819582351; not in [-2, 2]: True
+  held t=1/8: 271.33 s, steps [19580, 905], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 7.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 272.89 s, steps [19084, 904], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 280.33 s, steps [19995, 910], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.5e+08, x2.0e+00, x7.4e+01)
+  node balls: largest radius of F 9.53e-08, smallest |F| 6.38e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc11o20h1o20_af65deff3042f179: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 11/20, half 1/20; 19 node records; lasso of 11/20 (53 vertices); 0 done
+  node0: k = 0.6; F inside True (radius 6.27e-8), tr M0 True, tr M1 True; 45.4 s
+  node1: k = 0.599240387651; F inside True (radius 3.56e-8), tr M0 True, tr M1 True; 45.2 s
+  node2: k = 0.596984631039; F inside True (radius 6.12e-8), tr M0 True, tr M1 True; 45.2 s
+  node3: k = 0.593301270189; F inside True (radius 4.04e-8), tr M0 True, tr M1 True; 41.1 s
+  node4: k = 0.588302222156; F inside True (radius 7.39e-8), tr M0 True, tr M1 True; 40.5 s
+  node5: k = 0.582139380484; F inside True (radius 4.73e-8), tr M0 True, tr M1 True; 39.9 s
+  node6: k = 0.575; F inside True (radius 6.91e-8), tr M0 True, tr M1 True; 40.4 s
+  node7: k = 0.567101007166; F inside True (radius 4.07e-8), tr M0 True, tr M1 True; 39.2 s
+  node8: k = 0.558682408883; F inside True (radius 7.21e-8), tr M0 True, tr M1 True; 39.8 s
+  node9: k = 0.55; F inside True (radius 5.24e-8), tr M0 True, tr M1 True; 40.2 s
+  node10: k = 0.541317591117; F inside True (radius 6.19e-8), tr M0 True, tr M1 True; 39.7 s
+  node11: k = 0.532898992834; F inside True (radius 6.81e-8), tr M0 True, tr M1 True; 39.7 s
+  node12: k = 0.525; F inside True (radius 5.02e-8), tr M0 True, tr M1 True; 39.4 s
+  node13: k = 0.517860619516; F inside True (radius 5.43e-8), tr M0 True, tr M1 True; 40.1 s
+  node14: k = 0.511697777844; F inside True (radius 4.38e-8), tr M0 True, tr M1 True; 39.8 s
+  node15: k = 0.506698729811; F inside True (radius 7.24e-8), tr M0 True, tr M1 True; 39.0 s
+  node16: k = 0.503015368961; F inside True (radius 6.33e-8), tr M0 True, tr M1 True; 39.5 s
+  node17: k = 0.500759612349; F inside True (radius 6.83e-8), tr M0 True, tr M1 True; 39.3 s
+  node18: k = 0.5; F inside True (radius 5.52e-8), tr M0 True, tr M1 True; 39.6 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 05:14:59]   CERTIFIED [1/2, 3/5]: n = 18, |f| >= 0.006313218  (8791 s)
+[2026-11-28 05:14:59] up chain: segment [3/5, 7/10] (k_c 13/20, depth 0, mode F)
+--- floats k_c 13/20: scripts/_nve_route1_floats.py 13/20
+13/20 F (0.00579573142327797 + 0.0124602706967966j) T0 (1.99233510298162 + 1.83011683838603e-30j) T1 (0.381200957532266 + 3.82681831247534j) geo True 39s
+--- prove v6_9_10_kc13o20h1o20_c37d372c43a1e9aa: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [3/5, 7/10]; mode F, tol rel; |F(k_c)| (engine) 1.374223e-02; code c37d372c43a1e9aa
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [3/5, 7/10]; circle 1.2639; code c37d372c43a1e9aa; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.7e-15, |D1 - FD| <= 7.6e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 5.3e-16, |D1 - FD| <= 4.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 4.1e-16, |D1 - FD| <= 3.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 3.8e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 18999 steps, lasso 901 steps; F1 checks so far {'step': 155866, 'series': 0}  [230 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 4.843E+0   [316 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.078E+1   [320 s]
+  rho = 4.0: M_F <= 5.002E+6, n = 18; coverage {'circle': {'steps': 18999, 'bounds': 18999, 'ksub': 25, 'pairs': 474975}, 'lasso': {'steps': 901, 'bounds': 901, 'ksub': 25, 'pairs': 22525}}; F1 checks {'step': 155866, 'series': 517400}   [1391 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1711 s, peak rss 58 MB
+--- verdict v6_9_10_kc13o20h1o20_c37d372c43a1e9aa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/5, 7/10]; mode F; rho = 4.0, n = 18; code c37d372c43a1e9aa; node records on disk 0; full controls False
+  node0: 225.09 s, steps [18796, 903], radius of F 2.4e-08
+  node1: 226.18 s, steps [18799, 903], radius of F 2.4e-08
+  node2: 226.06 s, steps [18807, 903], radius of F 2.4e-08
+  node3: 225.24 s, steps [18818, 903], radius of F 2.4e-08
+  node4: 197.19 s, steps [18835, 903], radius of F 2.4e-08
+  node5: 169.86 s, steps [18852, 903], radius of F 2.4e-08
+  node6: 171.05 s, steps [18873, 903], radius of F 2.4e-08
+  node7: 271.43 s, steps [18899, 903], radius of F 2.4e-08
+  node8: 284.81 s, steps [18922, 902], radius of F 2.4e-08
+  node9: 284.66 s, steps [18999, 901], radius of F 2.4e-08
+  node10: 292.29 s, steps [19103, 903], radius of F 2.5e-08
+  node11: 287.65 s, steps [19170, 904], radius of F 2.5e-08
+  node12: 297.54 s, steps [19228, 905], radius of F 2.5e-08
+  node13: 293.95 s, steps [19272, 905], radius of F 2.5e-08
+  node14: 295.54 s, steps [19306, 906], radius of F 2.5e-08
+  node15: 284.5 s, steps [19338, 904], radius of F 2.5e-08
+  node16: 287.98 s, steps [19357, 905], radius of F 2.5e-08
+  node17: 283.61 s, steps [19370, 905], radius of F 2.5e-08
+  node18: 283.57 s, steps [19373, 905], radius of F 2.5e-08
+  F: min |p| >= 0.010821652; proved error bound <= 9.706E-5 -> |F| >= 0.010724598; != 0: True
+  tr M0: min |p| >= 1.991031348; bound <= 8.843E-11 -> |tr M0| >= 1.991031348; != 0: True
+  tr M1: min |Im p| >= 3.824429432; bound <= 6.128E-9 -> |Im tr M1| >= 3.824429426; not in [-2, 2]: True
+  held t=1/8: 279.35 s, steps [18930, 902], radius of F 2.4e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.9e-09] (tr M0), [0.0e+00, 5.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 285.96 s, steps [18599, 900], radius of F 2.4e-08
+  ellipse4/8 rho=4.0: 298.12 s, steps [19593, 907], radius of F 2.5e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+08, x2.3e+00, x8.2e+01)
+  node balls: largest radius of F 1.02e-07, smallest |F| 1.08e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc13o20h1o20_c37d372c43a1e9aa: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 13/20, half 1/20; 19 node records; lasso of 13/20 (53 vertices); 0 done
+  node0: k = 0.7; F inside True (radius 6.91e-8), tr M0 True, tr M1 True; 48.8 s
+  node1: k = 0.699240387651; F inside True (radius 4.82e-8), tr M0 True, tr M1 True; 48.9 s
+  node2: k = 0.696984631039; F inside True (radius 4.48e-8), tr M0 True, tr M1 True; 47.9 s
+  node3: k = 0.693301270189; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 49.9 s
+  node4: k = 0.688302222156; F inside True (radius 6.48e-8), tr M0 True, tr M1 True; 47.9 s
+  node5: k = 0.682139380484; F inside True (radius 7.25e-8), tr M0 True, tr M1 True; 50.7 s
+  node6: k = 0.675; F inside True (radius 7.05e-8), tr M0 True, tr M1 True; 49.2 s
+  node7: k = 0.667101007166; F inside True (radius 5.36e-8), tr M0 True, tr M1 True; 49.6 s
+  node8: k = 0.658682408883; F inside True (radius 3.18e-8), tr M0 True, tr M1 True; 49.0 s
+  node9: k = 0.65; F inside True (radius 5.58e-8), tr M0 True, tr M1 True; 47.9 s
+  node10: k = 0.641317591117; F inside True (radius 6.82e-8), tr M0 True, tr M1 True; 50.1 s
+  node11: k = 0.632898992834; F inside True (radius 7.5e-8), tr M0 True, tr M1 True; 47.7 s
+  node12: k = 0.625; F inside True (radius 6.39e-8), tr M0 True, tr M1 True; 49.6 s
+  node13: k = 0.617860619516; F inside True (radius 7.06e-8), tr M0 True, tr M1 True; 48.6 s
+  node14: k = 0.611697777844; F inside True (radius 5.55e-8), tr M0 True, tr M1 True; 47.9 s
+  node15: k = 0.606698729811; F inside True (radius 5.21e-8), tr M0 True, tr M1 True; 48.5 s
+  node16: k = 0.603015368961; F inside True (radius 5.57e-8), tr M0 True, tr M1 True; 51.9 s
+  node17: k = 0.600759612349; F inside True (radius 6.9e-8), tr M0 True, tr M1 True; 48.7 s
+  node18: k = 0.6; F inside True (radius 6.27e-8), tr M0 True, tr M1 True; 50.5 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 07:35:38]   CERTIFIED [3/5, 7/10]: n = 18, |f| >= 0.010724598  (8439 s)
+[2026-11-28 07:35:38] up chain: segment [7/10, 4/5] (k_c 3/4, depth 0, mode F)
+--- floats k_c 3/4: scripts/_nve_route1_floats.py 3/4
+3/4 F (0.00779102804063657 + 0.0197723015168774j) T0 (1.98961175945802 + 7.72781055457962e-31j) T1 (0.402622407915096 + 3.83152246114699j) geo True 52s
+--- prove v6_9_10_kc3o4h1o20_6326113f89da6c06: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [7/10, 4/5]; mode F, tol rel; |F(k_c)| (engine) 2.125192e-02; code 6326113f89da6c06
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [7/10, 4/5]; circle 1.2639; code 6326113f89da6c06; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.8e-15, |D1 - FD| <= 7.9e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 5.6e-16, |D1 - FD| <= 4.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 4.4e-16, |D1 - FD| <= 3.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 4.1e-16, |D1 - FD| <= 3.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 18607 steps, lasso 901 steps; F1 checks so far {'step': 151792, 'series': 0}  [276 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.017E+0   [379 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.100E+1   [385 s]
+  rho = 4.0: M_F <= 6.931E+6, n = 18; coverage {'circle': {'steps': 18607, 'bounds': 18607, 'ksub': 25, 'pairs': 465175}, 'lasso': {'steps': 901, 'bounds': 901, 'ksub': 25, 'pairs': 22525}}; F1 checks {'step': 151792, 'series': 507208}   [1658 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 2043 s, peak rss 38 MB
+--- verdict v6_9_10_kc3o4h1o20_6326113f89da6c06: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [7/10, 4/5]; mode F; rho = 4.0, n = 18; code 6326113f89da6c06; node records on disk 0; full controls False
+  node0: 271.21 s, steps [18343, 901], radius of F 2.3e-08
+  node1: 270.03 s, steps [18349, 901], radius of F 2.3e-08
+  node2: 276.4 s, steps [18369, 901], radius of F 2.3e-08
+  node3: 273.94 s, steps [18394, 901], radius of F 2.3e-08
+  node4: 279.54 s, steps [18426, 901], radius of F 2.3e-08
+  node5: 276.2 s, steps [18462, 902], radius of F 2.4e-08
+  node6: 281.22 s, steps [18496, 901], radius of F 2.4e-08
+  node7: 276.21 s, steps [18534, 901], radius of F 2.4e-08
+  node8: 276.4 s, steps [18567, 901], radius of F 2.4e-08
+  node9: 276.93 s, steps [18607, 901], radius of F 2.4e-08
+  node10: 281.31 s, steps [18643, 901], radius of F 2.4e-08
+  node11: 283.11 s, steps [18679, 902], radius of F 2.4e-08
+  node12: 280.08 s, steps [18708, 901], radius of F 2.4e-08
+  node13: 281.84 s, steps [18734, 903], radius of F 2.4e-08
+  node14: 283.33 s, steps [18758, 902], radius of F 2.4e-08
+  node15: 285.47 s, steps [18773, 903], radius of F 2.4e-08
+  node16: 281.93 s, steps [18787, 904], radius of F 2.4e-08
+  node17: 277.64 s, steps [18794, 904], radius of F 2.4e-08
+  node18: 286.34 s, steps [18796, 905], radius of F 2.4e-08
+  F: min |p| >= 0.017197626; proved error bound <= 1.345E-4 -> |F| >= 0.017063151; != 0: True
+  tr M0: min |p| >= 1.988073092; bound <= 9.419E-11 -> |tr M0| >= 1.988073092; != 0: True
+  tr M1: min |Im p| >= 3.829182950; bound <= 6.851E-9 -> |Im tr M1| >= 3.829182944; not in [-2, 2]: True
+  held t=1/8: 279.06 s, steps [18579, 902], radius of F 2.4e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.5e-09] (tr M0), [0.0e+00, 5.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 273.77 s, steps [18166, 899], radius of F 2.3e-08
+  ellipse4/8 rho=4.0: 295.35 s, steps [19068, 905], radius of F 2.4e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.2e+08, x2.4e+00, x9.1e+01)
+  node balls: largest radius of F 9.81e-08, smallest |F| 1.72e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc3o4h1o20_6326113f89da6c06: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/4, half 1/20; 19 node records; lasso of 3/4 (53 vertices); 0 done
+  node0: k = 0.8; F inside True (radius 6.86e-8), tr M0 True, tr M1 True; 50.1 s
+  node1: k = 0.799240387651; F inside True (radius 6.82e-8), tr M0 True, tr M1 True; 50.5 s
+  node2: k = 0.796984631039; F inside True (radius 6.29e-8), tr M0 True, tr M1 True; 50.6 s
+  node3: k = 0.793301270189; F inside True (radius 5.89e-8), tr M0 True, tr M1 True; 50.6 s
+  node4: k = 0.788302222156; F inside True (radius 4.42e-8), tr M0 True, tr M1 True; 49.4 s
+  node5: k = 0.782139380484; F inside True (radius 6.12e-8), tr M0 True, tr M1 True; 53.6 s
+  node6: k = 0.775; F inside True (radius 7.31e-8), tr M0 True, tr M1 True; 55.3 s
+  node7: k = 0.767101007166; F inside True (radius 6.89e-8), tr M0 True, tr M1 True; 49.9 s
+  node8: k = 0.758682408883; F inside True (radius 3.48e-8), tr M0 True, tr M1 True; 50.6 s
+  node9: k = 0.75; F inside True (radius 5.19e-8), tr M0 True, tr M1 True; 48.8 s
+  node10: k = 0.741317591117; F inside True (radius 5.28e-8), tr M0 True, tr M1 True; 48.2 s
+  node11: k = 0.732898992834; F inside True (radius 4.45e-8), tr M0 True, tr M1 True; 49.0 s
+  node12: k = 0.725; F inside True (radius 5.19e-8), tr M0 True, tr M1 True; 49.2 s
+  node13: k = 0.717860619516; F inside True (radius 6.78e-8), tr M0 True, tr M1 True; 51.4 s
+  node14: k = 0.711697777844; F inside True (radius 5.83e-8), tr M0 True, tr M1 True; 49.5 s
+  node15: k = 0.706698729811; F inside True (radius 4.03e-8), tr M0 True, tr M1 True; 49.7 s
+  node16: k = 0.703015368961; F inside True (radius 7.29e-8), tr M0 True, tr M1 True; 50.1 s
+  node17: k = 0.700759612349; F inside True (radius 7.37e-8), tr M0 True, tr M1 True; 48.2 s
+  node18: k = 0.7; F inside True (radius 6.91e-8), tr M0 True, tr M1 True; 48.4 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 10:08:57]   CERTIFIED [7/10, 4/5]: n = 18, |f| >= 0.017063151  (9199 s)
+[2026-11-28 10:08:57] up chain: segment [4/5, 9/10] (k_c 17/20, depth 0, mode F)
+--- floats k_c 17/20: scripts/_nve_route1_floats.py 17/20
+17/20 F (0.0102211110740653 + 0.0296781866476359j) T0 (1.98641207626825 + 4.20080719530419e-31j) T1 (0.424243033926433 + 3.8361223702349j) geo True 51s
+--- prove v6_9_10_kc17o20h1o20_60cd6b98207fe1fa: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [4/5, 9/10]; mode F, tol rel; |F(k_c)| (engine) 3.138895e-02; code 60cd6b98207fe1fa
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [4/5, 9/10]; circle 1.2639; code 60cd6b98207fe1fa; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 5.9e-15, |D1 - FD| <= 8.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 6.0e-16, |D1 - FD| <= 5.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 4.8e-16, |D1 - FD| <= 3.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 4.4e-16, |D1 - FD| <= 3.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 18168 steps, lasso 899 steps; F1 checks so far {'step': 147149, 'series': 0}  [280 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.324E+0   [385 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.129E+1   [391 s]
+  rho = 4.0: M_F <= 1.165E+7, n = 18; coverage {'circle': {'steps': 18168, 'bounds': 18168, 'ksub': 25, 'pairs': 454200}, 'lasso': {'steps': 899, 'bounds': 899, 'ksub': 25, 'pairs': 22475}}; F1 checks {'step': 147149, 'series': 495742}   [1670 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 2061 s, peak rss 37 MB
+--- verdict v6_9_10_kc17o20h1o20_60cd6b98207fe1fa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [4/5, 9/10]; mode F; rho = 4.0, n = 18; code 60cd6b98207fe1fa; node records on disk 0; full controls False
+  node0: 280.87 s, steps [18120, 898], radius of F 2.3e-08
+  node1: 271.01 s, steps [18120, 898], radius of F 2.3e-08
+  node2: 268.58 s, steps [18122, 899], radius of F 2.3e-08
+  node3: 267.08 s, steps [18124, 899], radius of F 2.3e-08
+  node4: 267.47 s, steps [18129, 899], radius of F 2.3e-08
+  node5: 268.63 s, steps [18138, 899], radius of F 2.3e-08
+  node6: 268.79 s, steps [18146, 899], radius of F 2.3e-08
+  node7: 260.1 s, steps [18152, 899], radius of F 2.3e-08
+  node8: 262.88 s, steps [18159, 902], radius of F 2.3e-08
+  node9: 266.51 s, steps [18168, 899], radius of F 2.3e-08
+  node10: 266.23 s, steps [18179, 900], radius of F 2.3e-08
+  node11: 273.14 s, steps [18187, 901], radius of F 2.3e-08
+  node12: 264.95 s, steps [18196, 901], radius of F 2.3e-08
+  node13: 263.18 s, steps [18200, 899], radius of F 2.3e-08
+  node14: 262.71 s, steps [18208, 901], radius of F 2.3e-08
+  node15: 262.89 s, steps [18256, 902], radius of F 2.3e-08
+  node16: 265.58 s, steps [18311, 900], radius of F 2.3e-08
+  node17: 263.94 s, steps [18335, 901], radius of F 2.3e-08
+  node18: 261.87 s, steps [18343, 901], radius of F 2.3e-08
+  F: min |p| >= 0.025959379; proved error bound <= 2.260E-4 -> |F| >= 0.025733430; != 0: True
+  tr M0: min |p| >= 1.984625210; bound <= 1.039E-10 -> |tr M0| >= 1.984625210; != 0: True
+  tr M1: min |Im p| >= 3.833835918; bound <= 8.056E-9 -> |Im tr M1| >= 3.833835910; not in [-2, 2]: True
+  held t=1/8: 262.83 s, steps [18162, 899], radius of F 2.3e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.1e-09] (tr M0), [0.0e+00, 5.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 274.36 s, steps [18070, 898], radius of F 2.4e-08
+  ellipse4/8 rho=4.0: 290.91 s, steps [18579, 904], radius of F 2.3e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.6e+08, x2.7e+00, x1.1e+02)
+  node balls: largest radius of F 9.33e-08, smallest |F| 2.60e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc17o20h1o20_60cd6b98207fe1fa: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 17/20, half 1/20; 19 node records; lasso of 17/20 (53 vertices); 0 done
+  node0: k = 0.9; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 50.2 s
+  node1: k = 0.899240387651; F inside True (radius 4.71e-8), tr M0 True, tr M1 True; 51.1 s
+  node2: k = 0.896984631039; F inside True (radius 4.14e-8), tr M0 True, tr M1 True; 49.0 s
+  node3: k = 0.893301270189; F inside True (radius 7.06e-8), tr M0 True, tr M1 True; 49.8 s
+  node4: k = 0.888302222156; F inside True (radius 5.36e-8), tr M0 True, tr M1 True; 48.7 s
+  node5: k = 0.882139380484; F inside True (radius 7.0e-8), tr M0 True, tr M1 True; 49.1 s
+  node6: k = 0.875; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 49.7 s
+  node7: k = 0.867101007166; F inside True (radius 5.95e-8), tr M0 True, tr M1 True; 50.2 s
+  node8: k = 0.858682408883; F inside True (radius 5.88e-8), tr M0 True, tr M1 True; 50.8 s
+  node9: k = 0.85; F inside True (radius 3.63e-8), tr M0 True, tr M1 True; 51.3 s
+  node10: k = 0.841317591117; F inside True (radius 5.83e-8), tr M0 True, tr M1 True; 49.9 s
+  node11: k = 0.832898992834; F inside True (radius 4.86e-8), tr M0 True, tr M1 True; 51.3 s
+  node12: k = 0.825; F inside True (radius 5.7e-8), tr M0 True, tr M1 True; 52.4 s
+  node13: k = 0.817860619516; F inside True (radius 4.53e-8), tr M0 True, tr M1 True; 51.1 s
+  node14: k = 0.811697777844; F inside True (radius 6.8e-8), tr M0 True, tr M1 True; 51.2 s
+  node15: k = 0.806698729811; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 51.9 s
+  node16: k = 0.803015368961; F inside True (radius 6.63e-8), tr M0 True, tr M1 True; 54.9 s
+  node17: k = 0.800759612349; F inside True (radius 7.15e-8), tr M0 True, tr M1 True; 56.2 s
+  node18: k = 0.8; F inside True (radius 6.85e-8), tr M0 True, tr M1 True; 52.0 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 12:38:38]   CERTIFIED [4/5, 9/10]: n = 18, |f| >= 0.025733430  (8981 s)
+[2026-11-28 12:38:38] up chain: segment [9/10, 1] (k_c 19/20, depth 0, mode F)
+--- floats k_c 19/20: scripts/_nve_route1_floats.py 19/20
+19/20 F (0.0131990183466008 + 0.0426743441492256j) T0 (1.98270895477545 + 1.84308893947216e-31j) T1 (0.44605492058109 + 3.84061024343089j) geo True 52s
+--- prove v6_9_10_kc19o20h1o20_63553442710d486d: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [9/10, 1]; mode F, tol rel; |F(k_c)| (engine) 4.466893e-02; code 63553442710d486d
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [9/10, 1]; circle 1.2639; code 63553442710d486d; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 6.1e-15, |D1 - FD| <= 8.7e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 6.5e-16, |D1 - FD| <= 5.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 5.1e-16, |D1 - FD| <= 4.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 4.7e-16, |D1 - FD| <= 3.6e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 18062 steps, lasso 899 steps; F1 checks so far {'step': 146199, 'series': 0}  [281 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 3.859E+0   [385 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.151E+1   [391 s]
+  rho = 4.0: M_F <= 1.198E+7, n = 18; coverage {'circle': {'steps': 18062, 'bounds': 18062, 'ksub': 25, 'pairs': 451550}, 'lasso': {'steps': 899, 'bounds': 899, 'ksub': 25, 'pairs': 22475}}; F1 checks {'step': 146199, 'series': 492986}   [1731 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 2122 s, peak rss 37 MB
+--- verdict v6_9_10_kc19o20h1o20_63553442710d486d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [9/10, 1]; mode F; rho = 4.0, n = 18; code 63553442710d486d; node records on disk 0; full controls False
+  node0: 275.18 s, steps [18008, 895], radius of F 2.4e-08
+  node1: 275.47 s, steps [18009, 895], radius of F 2.4e-08
+  node2: 284.8 s, steps [18011, 896], radius of F 2.4e-08
+  node3: 285.45 s, steps [18018, 897], radius of F 2.4e-08
+  node4: 288.26 s, steps [18023, 897], radius of F 2.4e-08
+  node5: 294.02 s, steps [18030, 897], radius of F 2.4e-08
+  node6: 284.07 s, steps [18036, 897], radius of F 2.4e-08
+  node7: 289.58 s, steps [18046, 899], radius of F 2.4e-08
+  node8: 287.39 s, steps [18054, 899], radius of F 2.4e-08
+  node9: 281.35 s, steps [18062, 899], radius of F 2.4e-08
+  node10: 282.78 s, steps [18074, 899], radius of F 2.4e-08
+  node11: 281.79 s, steps [18082, 897], radius of F 2.4e-08
+  node12: 288.62 s, steps [18090, 898], radius of F 2.4e-08
+  node13: 287.93 s, steps [18097, 899], radius of F 2.3e-08
+  node14: 299.94 s, steps [18105, 900], radius of F 2.3e-08
+  node15: 291.48 s, steps [18108, 899], radius of F 2.3e-08
+  node16: 295.57 s, steps [18115, 899], radius of F 2.3e-08
+  node17: 306.47 s, steps [18119, 899], radius of F 2.3e-08
+  node18: 295.79 s, steps [18120, 899], radius of F 2.3e-08
+  F: min |p| >= 0.037600436; proved error bound <= 2.325E-4 -> |F| >= 0.037367958; != 0: True
+  tr M0: min |p| >= 1.980659523; bound <= 9.834E-11 -> |tr M0| >= 1.980659523; != 0: True
+  tr M1: min |Im p| >= 3.838380820; bound <= 8.690E-9 -> |Im tr M1| >= 3.838380812; not in [-2, 2]: True
+  held t=1/8: 292.58 s, steps [18055, 897], radius of F 2.4e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.2e-09] (tr M0), [0.0e+00, 5.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 299.52 s, steps [17957, 895], radius of F 2.5e-08
+  ellipse4/8 rho=4.0: 248.21 s, steps [18168, 901], radius of F 2.3e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.0e+08, x2.6e+00, x1.2e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 3.76e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc19o20h1o20_63553442710d486d: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 19/20, half 1/20; 19 node records; lasso of 19/20 (53 vertices); 0 done
+  node0: k = 1.0; F inside True (radius 7.37e-8), tr M0 True, tr M1 True; 30.1 s
+  node1: k = 0.999240387651; F inside True (radius 7.38e-8), tr M0 True, tr M1 True; 30.0 s
+  node2: k = 0.996984631039; F inside True (radius 7.17e-8), tr M0 True, tr M1 True; 30.5 s
+  node3: k = 0.993301270189; F inside True (radius 7.05e-8), tr M0 True, tr M1 True; 30.1 s
+  node4: k = 0.988302222156; F inside True (radius 6.53e-8), tr M0 True, tr M1 True; 30.8 s
+  node5: k = 0.982139380484; F inside True (radius 6.29e-8), tr M0 True, tr M1 True; 29.9 s
+  node6: k = 0.975; F inside True (radius 6.91e-8), tr M0 True, tr M1 True; 29.8 s
+  node7: k = 0.967101007166; F inside True (radius 4.21e-8), tr M0 True, tr M1 True; 30.6 s
+  node8: k = 0.958682408883; F inside True (radius 6.27e-8), tr M0 True, tr M1 True; 30.9 s
+  node9: k = 0.95; F inside True (radius 6.8e-8), tr M0 True, tr M1 True; 30.3 s
+  node10: k = 0.941317591117; F inside True (radius 5.56e-8), tr M0 True, tr M1 True; 31.0 s
+  node11: k = 0.932898992834; F inside True (radius 7.36e-8), tr M0 True, tr M1 True; 31.1 s
+  node12: k = 0.925; F inside True (radius 5.72e-8), tr M0 True, tr M1 True; 35.0 s
+  node13: k = 0.917860619516; F inside True (radius 7.08e-8), tr M0 True, tr M1 True; 34.5 s
+  node14: k = 0.911697777844; F inside True (radius 4.62e-8), tr M0 True, tr M1 True; 34.2 s
+  node15: k = 0.906698729811; F inside True (radius 3.13e-8), tr M0 True, tr M1 True; 34.5 s
+  node16: k = 0.903015368961; F inside True (radius 5.72e-8), tr M0 True, tr M1 True; 34.5 s
+  node17: k = 0.900759612349; F inside True (radius 6.09e-8), tr M0 True, tr M1 True; 34.2 s
+  node18: k = 0.9; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 34.5 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 15:10:18]   CERTIFIED [9/10, 1]: n = 18, |f| >= 0.037367958  (9101 s)
+[2026-11-28 15:10:18] up chain: segment [1, 11/10] (k_c 21/20, depth 0, mode F)
+--- floats k_c 21/20: scripts/_nve_route1_floats.py 21/20
+21/20 F (0.0168748386811189 + 0.0593012373838925j) T0 (1.97847307374066 - 2.16935545623396e-33j) T1 (0.468048260260997 + 3.84497768306427j) geo True 35s
+--- prove v6_9_10_kc21o20h1o20_dcb3532516aeb33d: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [1, 11/10]; mode F, tol rel; |F(k_c)| (engine) 6.165547e-02; code dcb3532516aeb33d
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1, 11/10]; circle 1.2639; code dcb3532516aeb33d; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 6.2e-15, |D1 - FD| <= 9.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 7.0e-16, |D1 - FD| <= 5.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 5.5e-16, |D1 - FD| <= 4.3e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 5.1e-16, |D1 - FD| <= 3.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17955 steps, lasso 895 steps; F1 checks so far {'step': 145194, 'series': 0}  [194 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.734E-1   [263 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.179E+1   [267 s]
+  rho = 4.0: M_F <= 1.458E+7, n = 18; coverage {'circle': {'steps': 17955, 'bounds': 17955, 'ksub': 25, 'pairs': 448875}, 'lasso': {'steps': 895, 'bounds': 895, 'ksub': 25, 'pairs': 22375}}; F1 checks {'step': 145194, 'series': 490100}   [1284 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1550 s, peak rss 47 MB
+--- verdict v6_9_10_kc21o20h1o20_dcb3532516aeb33d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1, 11/10]; mode F; rho = 4.0, n = 18; code dcb3532516aeb33d; node records on disk 0; full controls False
+  node0: 204.47 s, steps [17893, 893], radius of F 2.5e-08
+  node1: 215.67 s, steps [17893, 894], radius of F 2.5e-08
+  node2: 245.68 s, steps [17897, 893], radius of F 2.5e-08
+  node3: 241.62 s, steps [17903, 894], radius of F 2.5e-08
+  node4: 211.24 s, steps [17909, 894], radius of F 2.5e-08
+  node5: 210.28 s, steps [17916, 894], radius of F 2.5e-08
+  node6: 248.86 s, steps [17924, 894], radius of F 2.5e-08
+  node7: 248.05 s, steps [17934, 895], radius of F 2.5e-08
+  node8: 196.58 s, steps [17943, 895], radius of F 2.5e-08
+  node9: 191.15 s, steps [17955, 895], radius of F 2.5e-08
+  node10: 203.3 s, steps [17965, 895], radius of F 2.5e-08
+  node11: 249.02 s, steps [17975, 896], radius of F 2.4e-08
+  node12: 248.91 s, steps [17983, 897], radius of F 2.4e-08
+  node13: 249.98 s, steps [17989, 897], radius of F 2.4e-08
+  node14: 248.95 s, steps [17995, 897], radius of F 2.4e-08
+  node15: 254.53 s, steps [18002, 896], radius of F 2.4e-08
+  node16: 255.15 s, steps [18006, 897], radius of F 2.4e-08
+  node17: 255.43 s, steps [18007, 895], radius of F 2.4e-08
+  node18: 252.77 s, steps [18008, 895], radius of F 2.4e-08
+  F: min |p| >= 0.052660105; proved error bound <= 2.830E-4 -> |F| >= 0.052377152; != 0: True
+  tr M0: min |p| >= 1.976145507; bound <= 9.341E-11 -> |tr M0| >= 1.976145507; != 0: True
+  tr M1: min |Im p| >= 3.842809566; bound <= 1.014E-8 -> |Im tr M1| >= 3.842809556; not in [-2, 2]: True
+  held t=1/8: 250.9 s, steps [17946, 895], radius of F 2.5e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 8.1e-09] (tr M0), [0.0e+00, 6.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 259.59 s, steps [17835, 895], radius of F 2.6e-08
+  ellipse4/8 rho=4.0: 258.75 s, steps [18059, 898], radius of F 2.4e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+08, x2.4e+00, x1.3e+02)
+  node balls: largest radius of F 9.84e-08, smallest |F| 5.27e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc21o20h1o20_dcb3532516aeb33d: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 21/20, half 1/20; 19 node records; lasso of 21/20 (53 vertices); 0 done
+  node0: k = 1.1; F inside True (radius 7.38e-8), tr M0 True, tr M1 True; 46.0 s
+  node1: k = 1.09924038765; F inside True (radius 5.94e-8), tr M0 True, tr M1 True; 45.0 s
+  node2: k = 1.09698463104; F inside True (radius 6.03e-8), tr M0 True, tr M1 True; 45.9 s
+  node3: k = 1.09330127019; F inside True (radius 7.03e-8), tr M0 True, tr M1 True; 45.2 s
+  node4: k = 1.08830222216; F inside True (radius 4.98e-8), tr M0 True, tr M1 True; 44.6 s
+  node5: k = 1.08213938048; F inside True (radius 5.14e-8), tr M0 True, tr M1 True; 47.3 s
+  node6: k = 1.075; F inside True (radius 4.36e-8), tr M0 True, tr M1 True; 45.6 s
+  node7: k = 1.06710100717; F inside True (radius 5.81e-8), tr M0 True, tr M1 True; 46.8 s
+  node8: k = 1.05868240888; F inside True (radius 4.11e-8), tr M0 True, tr M1 True; 45.2 s
+  node9: k = 1.05; F inside True (radius 6.34e-8), tr M0 True, tr M1 True; 46.6 s
+  node10: k = 1.04131759112; F inside True (radius 7.17e-8), tr M0 True, tr M1 True; 45.0 s
+  node11: k = 1.03289899283; F inside True (radius 5.19e-8), tr M0 True, tr M1 True; 45.7 s
+  node12: k = 1.025; F inside True (radius 5.07e-8), tr M0 True, tr M1 True; 46.9 s
+  node13: k = 1.01786061952; F inside True (radius 6.37e-8), tr M0 True, tr M1 True; 48.1 s
+  node14: k = 1.01169777784; F inside True (radius 6.41e-8), tr M0 True, tr M1 True; 45.7 s
+  node15: k = 1.00669872981; F inside True (radius 6.97e-8), tr M0 True, tr M1 True; 45.4 s
+  node16: k = 1.00301536896; F inside True (radius 6.8e-8), tr M0 True, tr M1 True; 43.7 s
+  node17: k = 1.00075961235; F inside True (radius 5.19e-8), tr M0 True, tr M1 True; 44.5 s
+  node18: k = 1.0; F inside True (radius 7.37e-8), tr M0 True, tr M1 True; 46.0 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 17:17:57]   CERTIFIED [1, 11/10]: n = 18, |f| >= 0.052377152  (7659 s)
+[2026-11-28 17:17:57] up chain: segment [11/10, 6/5] (k_c 23/20, depth 0, mode F)
+--- floats k_c 23/20: scripts/_nve_route1_floats.py 23/20
+23/20 F (0.021442306232459 + 0.0801470565526148j) T0 (1.97367264413801 - 7.65097168891622e-32j) T1 (0.490211026559221 + 3.84921562989582j) geo True 48s
+--- prove v6_9_10_kc23o20h1o20_d46dfcceb8339bc4: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [11/10, 6/5]; mode F, tol rel; |F(k_c)| (engine) 8.296580e-02; code d46dfcceb8339bc4
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [11/10, 6/5]; circle 1.2639; code d46dfcceb8339bc4; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 6.4e-15, |D1 - FD| <= 9.7e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 7.6e-16, |D1 - FD| <= 6.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 6.0e-16, |D1 - FD| <= 4.6e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 5.5e-16, |D1 - FD| <= 4.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17835 steps, lasso 892 steps; F1 checks so far {'step': 144086, 'series': 0}  [250 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.664E-1   [345 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.208E+1   [351 s]
+  rho = 4.0: M_F <= 3.163E+7, n = 18; coverage {'circle': {'steps': 17835, 'bounds': 17835, 'ksub': 25, 'pairs': 445875}, 'lasso': {'steps': 892, 'bounds': 892, 'ksub': 25, 'pairs': 22300}}; F1 checks {'step': 144086, 'series': 486902}   [1541 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1892 s, peak rss 56 MB
+--- verdict v6_9_10_kc23o20h1o20_d46dfcceb8339bc4: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [11/10, 6/5]; mode F; rho = 4.0, n = 18; code d46dfcceb8339bc4; node records on disk 0; full controls False
+  node0: 255.14 s, steps [17772, 890], radius of F 2.6e-08
+  node1: 253.77 s, steps [17773, 890], radius of F 2.6e-08
+  node2: 250.18 s, steps [17775, 890], radius of F 2.6e-08
+  node3: 244.47 s, steps [17781, 889], radius of F 2.6e-08
+  node4: 247.26 s, steps [17784, 890], radius of F 2.6e-08
+  node5: 248.84 s, steps [17795, 892], radius of F 2.6e-08
+  node6: 249.24 s, steps [17803, 892], radius of F 2.6e-08
+  node7: 257.71 s, steps [17815, 893], radius of F 2.6e-08
+  node8: 248.48 s, steps [17824, 893], radius of F 2.6e-08
+  node9: 256.52 s, steps [17835, 892], radius of F 2.6e-08
+  node10: 253.7 s, steps [17846, 893], radius of F 2.5e-08
+  node11: 249.53 s, steps [17857, 894], radius of F 2.5e-08
+  node12: 251.47 s, steps [17864, 894], radius of F 2.5e-08
+  node13: 252.01 s, steps [17874, 893], radius of F 2.5e-08
+  node14: 249.37 s, steps [17880, 891], radius of F 2.5e-08
+  node15: 249.15 s, steps [17887, 893], radius of F 2.5e-08
+  node16: 249.92 s, steps [17890, 892], radius of F 2.5e-08
+  node17: 246.69 s, steps [17893, 892], radius of F 2.5e-08
+  node18: 252.41 s, steps [17893, 892], radius of F 2.5e-08
+  F: min |p| >= 0.071727759; proved error bound <= 6.138E-4 -> |F| >= 0.071114024; != 0: True
+  tr M0: min |p| >= 1.971050035; bound <= 1.213E-10 -> |tr M0| >= 1.971050034; != 0: True
+  tr M1: min |Im p| >= 3.847113436; bound <= 1.167E-8 -> |Im tr M1| >= 3.847113424; not in [-2, 2]: True
+  held t=1/8: 250.67 s, steps [17825, 890], radius of F 2.6e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.1e-06] (F), [0.0e+00, 9.3e-09] (tr M0), [0.0e+00, 5.4e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 249.15 s, steps [17709, 892], radius of F 2.7e-08
+  ellipse4/8 rho=4.0: 251.94 s, steps [17948, 893], radius of F 2.5e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.9e+08, x3.2e+00, x1.5e+02)
+  node balls: largest radius of F 9.41e-08, smallest |F| 7.17e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 33 MB
+--- engine gate v6_9_10_kc23o20h1o20_d46dfcceb8339bc4: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 23/20, half 1/20; 19 node records; lasso of 23/20 (53 vertices); 0 done
+  node0: k = 1.2; F inside True (radius 5.7e-8), tr M0 True, tr M1 True; 45.2 s
+  node1: k = 1.19924038765; F inside True (radius 5.42e-8), tr M0 True, tr M1 True; 44.8 s
+  node2: k = 1.19698463104; F inside True (radius 6.02e-8), tr M0 True, tr M1 True; 44.5 s
+  node3: k = 1.19330127019; F inside True (radius 7.27e-8), tr M0 True, tr M1 True; 45.9 s
+  node4: k = 1.18830222216; F inside True (radius 5.92e-8), tr M0 True, tr M1 True; 45.2 s
+  node5: k = 1.18213938048; F inside True (radius 6.82e-8), tr M0 True, tr M1 True; 44.0 s
+  node6: k = 1.175; F inside True (radius 5.85e-8), tr M0 True, tr M1 True; 46.7 s
+  node7: k = 1.16710100717; F inside True (radius 4.99e-8), tr M0 True, tr M1 True; 46.1 s
+  node8: k = 1.15868240888; F inside True (radius 6.38e-8), tr M0 True, tr M1 True; 46.4 s
+  node9: k = 1.15; F inside True (radius 6.9e-8), tr M0 True, tr M1 True; 45.9 s
+  node10: k = 1.14131759112; F inside True (radius 4.36e-8), tr M0 True, tr M1 True; 45.0 s
+  node11: k = 1.13289899283; F inside True (radius 6.43e-8), tr M0 True, tr M1 True; 48.3 s
+  node12: k = 1.125; F inside True (radius 3.18e-8), tr M0 True, tr M1 True; 45.2 s
+  node13: k = 1.11786061952; F inside True (radius 3.83e-8), tr M0 True, tr M1 True; 45.2 s
+  node14: k = 1.11169777784; F inside True (radius 5.27e-8), tr M0 True, tr M1 True; 46.7 s
+  node15: k = 1.10669872981; F inside True (radius 6.76e-8), tr M0 True, tr M1 True; 44.1 s
+  node16: k = 1.10301536896; F inside True (radius 4.91e-8), tr M0 True, tr M1 True; 45.6 s
+  node17: k = 1.10075961235; F inside True (radius 7.16e-8), tr M0 True, tr M1 True; 47.0 s
+  node18: k = 1.1; F inside True (radius 7.38e-8), tr M0 True, tr M1 True; 45.3 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-28 19:36:44]   CERTIFIED [11/10, 6/5]: n = 18, |f| >= 0.071114024  (8327 s)
+[2026-11-28 19:36:44] up chain: segment [6/5, 13/10] (k_c 5/4, depth 0, mode F)
+--- floats k_c 5/4: scripts/_nve_route1_floats.py 5/4
+5/4 F (0.0271465737771738 + 0.105851676312389j) T0 (1.9682731297107 - 6.39628848348013e-32j) T1 (0.512528587535927 + 3.85331429463936j) geo True 48s
+--- prove v6_9_10_kc5o4h1o20_25075b156714a017: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [6/5, 13/10]; mode F, tol rel; |F(k_c)| (engine) 1.092772e-01; code 25075b156714a017
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [6/5, 13/10]; circle 1.2639; code 25075b156714a017; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 6.6e-15, |D1 - FD| <= 1.0e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.2e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 8.2e-16, |D1 - FD| <= 6.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 6.5e-16, |D1 - FD| <= 5.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 6.0e-16, |D1 - FD| <= 4.6e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17706 steps, lasso 890 steps; F1 checks so far {'step': 142895, 'series': 0}  [246 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.066E-1   [338 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.238E+1   [343 s]
+  rho = 4.0: M_F <= 1.556E+8, n = 20; coverage {'circle': {'steps': 17706, 'bounds': 17706, 'ksub': 25, 'pairs': 442650}, 'lasso': {'steps': 890, 'bounds': 890, 'ksub': 25, 'pairs': 22250}}; F1 checks {'step': 142895, 'series': 483496}   [1497 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 1839 s, peak rss 56 MB
+--- verdict v6_9_10_kc5o4h1o20_25075b156714a017: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [6/5, 13/10]; mode F; rho = 4.0, n = 20; code 25075b156714a017; node records on disk 0; full controls False
+  node0: 242.23 s, steps [17639, 890], radius of F 2.7e-08
+  node1: 244.43 s, steps [17639, 890], radius of F 2.7e-08
+  node2: 241.62 s, steps [17641, 890], radius of F 2.7e-08
+  node3: 242.82 s, steps [17643, 890], radius of F 2.7e-08
+  node4: 242.16 s, steps [17651, 891], radius of F 2.7e-08
+  node5: 243.24 s, steps [17658, 891], radius of F 2.7e-08
+  node6: 245.69 s, steps [17667, 890], radius of F 2.7e-08
+  node7: 243.16 s, steps [17676, 889], radius of F 2.7e-08
+  node8: 243.44 s, steps [17684, 891], radius of F 2.7e-08
+  node9: 245.4 s, steps [17696, 888], radius of F 2.7e-08
+  node10: 244.11 s, steps [17706, 890], radius of F 2.7e-08
+  node11: 240.34 s, steps [17719, 891], radius of F 2.6e-08
+  node12: 245.85 s, steps [17728, 892], radius of F 2.6e-08
+  node13: 240.63 s, steps [17735, 892], radius of F 2.6e-08
+  node14: 244.15 s, steps [17743, 891], radius of F 2.6e-08
+  node15: 248.92 s, steps [17751, 891], radius of F 2.6e-08
+  node16: 243.27 s, steps [17759, 891], radius of F 2.6e-08
+  node17: 240.31 s, steps [17765, 892], radius of F 2.6e-08
+  node18: 248.12 s, steps [17770, 890], radius of F 2.6e-08
+  node19: 248.27 s, steps [17772, 891], radius of F 2.6e-08
+  node20: 244.87 s, steps [17772, 891], radius of F 2.6e-08
+  F: min |p| >= 0.095449690; proved error bound <= 1.887E-4 -> |F| >= 0.095260997; != 0: True
+  tr M0: min |p| >= 1.965337081; bound <= 1.431E-11 -> |tr M0| >= 1.965337081; != 0: True
+  tr M1: min |Im p| >= 3.851283014; bound <= 8.696E-10 -> |Im tr M1| >= 3.851283013; not in [-2, 2]: True
+  held t=1/8: 244.22 s, steps [17699, 888], radius of F 2.7e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 5.6e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 242.57 s, steps [17572, 889], radius of F 2.8e-08
+  ellipse4/8 rho=4.0: 241.19 s, steps [17832, 890], radius of F 2.6e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.1e+09, x6.0e+00, x1.8e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 9.55e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB
+--- engine gate v6_9_10_kc5o4h1o20_25075b156714a017: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 5/4, half 1/20; 21 node records; lasso of 5/4 (53 vertices); 0 done
+  node0: k = 1.3; F inside True (radius 6.06e-8), tr M0 True, tr M1 True; 45.0 s
+  node1: k = 1.29938441703; F inside True (radius 7.32e-8), tr M0 True, tr M1 True; 46.8 s
+  node2: k = 1.29755282581; F inside True (radius 6.74e-8), tr M0 True, tr M1 True; 43.3 s
+  node3: k = 1.29455032621; F inside True (radius 5.91e-8), tr M0 True, tr M1 True; 46.3 s
+  node4: k = 1.29045084972; F inside True (radius 7.54e-8), tr M0 True, tr M1 True; 44.2 s
+  node5: k = 1.28535533906; F inside True (radius 7.17e-8), tr M0 True, tr M1 True; 43.1 s
+  node6: k = 1.27938926261; F inside True (radius 6.41e-8), tr M0 True, tr M1 True; 44.0 s
+  node7: k = 1.27269952499; F inside True (radius 3.47e-8), tr M0 True, tr M1 True; 44.3 s
+  node8: k = 1.26545084972; F inside True (radius 3.49e-8), tr M0 True, tr M1 True; 45.2 s
+  node9: k = 1.25782172325; F inside True (radius 6.37e-8), tr M0 True, tr M1 True; 43.4 s
+  node10: k = 1.25; F inside True (radius 5.28e-8), tr M0 True, tr M1 True; 44.4 s
+  node11: k = 1.24217827675; F inside True (radius 5.64e-8), tr M0 True, tr M1 True; 43.6 s
+  node12: k = 1.23454915028; F inside True (radius 7.41e-8), tr M0 True, tr M1 True; 42.2 s
+  node13: k = 1.22730047501; F inside True (radius 4.37e-8), tr M0 True, tr M1 True; 43.7 s
+  node14: k = 1.22061073739; F inside True (radius 4.16e-8), tr M0 True, tr M1 True; 44.7 s
+  node15: k = 1.21464466094; F inside True (radius 5.49e-8), tr M0 True, tr M1 True; 44.4 s
+  node16: k = 1.20954915028; F inside True (radius 5.47e-8), tr M0 True, tr M1 True; 45.4 s
+  node17: k = 1.20544967379; F inside True (radius 7.07e-8), tr M0 True, tr M1 True; 42.2 s
+  node18: k = 1.20244717419; F inside True (radius 6.08e-8), tr M0 True, tr M1 True; 43.4 s
+  node19: k = 1.20061558297; F inside True (radius 7.08e-8), tr M0 True, tr M1 True; 43.8 s
+  node20: k = 1.2; F inside True (radius 5.7e-8), tr M0 True, tr M1 True; 44.4 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-28 22:01:14]   CERTIFIED [6/5, 13/10]: n = 20, |f| >= 0.095260997  (8670 s)
+[2026-11-28 22:01:14] up chain: segment [13/10, 7/5] (k_c 27/20, depth 0, mode F)
+--- floats k_c 27/20: scripts/_nve_route1_floats.py 27/20
+27/20 F (0.0342934005951296 + 0.13711089184487j) T0 (1.96223692742643 - 2.633729298928e-32j) T1 (0.534983245572137 + 3.85726307963699j) geo True 43s
+--- prove v6_9_10_kc27o20h1o20_4b3e0c2034961410: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [13/10, 7/5]; mode F, tol rel; |F(k_c)| (engine) 1.413345e-01; code 4b3e0c2034961410
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [13/10, 7/5]; circle 1.2639; code 4b3e0c2034961410; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 6.8e-15, |D1 - FD| <= 1.1e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 8.9e-16, |D1 - FD| <= 7.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 7.0e-16, |D1 - FD| <= 5.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 6.5e-16, |D1 - FD| <= 5.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17566 steps, lasso 890 steps; F1 checks so far {'step': 141606, 'series': 0}  [245 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.036E-1   [334 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.269E+1   [338 s]
+  rho = 4.0: M_F <= 4.332E+7, n = 18; coverage {'circle': {'steps': 17566, 'bounds': 17566, 'ksub': 25, 'pairs': 439150}, 'lasso': {'steps': 890, 'bounds': 890, 'ksub': 25, 'pairs': 22250}}; F1 checks {'step': 141606, 'series': 479856}   [1466 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1805 s, peak rss 56 MB
+--- verdict v6_9_10_kc27o20h1o20_4b3e0c2034961410: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [13/10, 7/5]; mode F; rho = 4.0, n = 18; code 4b3e0c2034961410; node records on disk 0; full controls False
+  node0: 237.56 s, steps [17493, 886], radius of F 2.8e-08
+  node1: 238.16 s, steps [17493, 886], radius of F 2.8e-08
+  node2: 238.08 s, steps [17498, 887], radius of F 2.8e-08
+  node3: 237.5 s, steps [17502, 886], radius of F 2.8e-08
+  node4: 239.2 s, steps [17510, 887], radius of F 2.8e-08
+  node5: 240.19 s, steps [17520, 887], radius of F 2.8e-08
+  node6: 240.59 s, steps [17527, 886], radius of F 2.8e-08
+  node7: 241.58 s, steps [17540, 888], radius of F 2.8e-08
+  node8: 240.19 s, steps [17552, 887], radius of F 2.8e-08
+  node9: 235.47 s, steps [17566, 890], radius of F 2.8e-08
+  node10: 239.75 s, steps [17577, 890], radius of F 2.7e-08
+  node11: 236.35 s, steps [17592, 890], radius of F 2.7e-08
+  node12: 236.41 s, steps [17603, 890], radius of F 2.7e-08
+  node13: 240.4 s, steps [17611, 890], radius of F 2.7e-08
+  node14: 241.63 s, steps [17624, 888], radius of F 2.7e-08
+  node15: 233.63 s, steps [17628, 890], radius of F 2.7e-08
+  node16: 233.62 s, steps [17635, 890], radius of F 2.7e-08
+  node17: 237.23 s, steps [17636, 888], radius of F 2.7e-08
+  node18: 236.98 s, steps [17639, 889], radius of F 2.7e-08
+  F: min |p| >= 0.124536572; proved error bound <= 8.406E-4 -> |F| >= 0.123696072; != 0: True
+  tr M0: min |p| >= 1.958967377; bound <= 9.849E-11 -> |tr M0| >= 1.958967377; != 0: True
+  tr M1: min |Im p| >= 3.855308117; bound <= 1.673E-8 -> |Im tr M1| >= 3.855308101; not in [-2, 2]: True
+  held t=1/8: 235.53 s, steps [17556, 888], radius of F 2.8e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.6e-09] (tr M0), [0.0e+00, 5.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 234.97 s, steps [17415, 887], radius of F 2.9e-08
+  ellipse4/8 rho=4.0: 248.51 s, steps [17705, 889], radius of F 2.7e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+08, x2.6e+00, x2.2e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 1.25e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc27o20h1o20_4b3e0c2034961410: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 27/20, half 1/20; 19 node records; lasso of 27/20 (53 vertices); 0 done
+  node0: k = 1.4; F inside True (radius 6.37e-8), tr M0 True, tr M1 True; 45.1 s
+  node1: k = 1.39924038765; F inside True (radius 5.76e-8), tr M0 True, tr M1 True; 44.1 s
+  node2: k = 1.39698463104; F inside True (radius 7.04e-8), tr M0 True, tr M1 True; 42.8 s
+  node3: k = 1.39330127019; F inside True (radius 4.01e-8), tr M0 True, tr M1 True; 44.3 s
+  node4: k = 1.38830222216; F inside True (radius 7.05e-8), tr M0 True, tr M1 True; 43.6 s
+  node5: k = 1.38213938048; F inside True (radius 5.98e-8), tr M0 True, tr M1 True; 42.3 s
+  node6: k = 1.375; F inside True (radius 5.71e-8), tr M0 True, tr M1 True; 42.6 s
+  node7: k = 1.36710100717; F inside True (radius 6.99e-8), tr M0 True, tr M1 True; 42.8 s
+  node8: k = 1.35868240888; F inside True (radius 6.55e-8), tr M0 True, tr M1 True; 43.2 s
+  node9: k = 1.35; F inside True (radius 3.57e-8), tr M0 True, tr M1 True; 43.0 s
+  node10: k = 1.34131759112; F inside True (radius 7.29e-8), tr M0 True, tr M1 True; 42.8 s
+  node11: k = 1.33289899283; F inside True (radius 7.12e-8), tr M0 True, tr M1 True; 43.7 s
+  node12: k = 1.325; F inside True (radius 6.9e-8), tr M0 True, tr M1 True; 43.2 s
+  node13: k = 1.31786061952; F inside True (radius 5.6e-8), tr M0 True, tr M1 True; 41.9 s
+  node14: k = 1.31169777784; F inside True (radius 7.13e-8), tr M0 True, tr M1 True; 43.4 s
+  node15: k = 1.30669872981; F inside True (radius 7.43e-8), tr M0 True, tr M1 True; 43.0 s
+  node16: k = 1.30301536896; F inside True (radius 5.49e-8), tr M0 True, tr M1 True; 44.1 s
+  node17: k = 1.30075961235; F inside True (radius 7.41e-8), tr M0 True, tr M1 True; 43.5 s
+  node18: k = 1.3; F inside True (radius 6.05e-8), tr M0 True, tr M1 True; 43.0 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-29 00:13:11]   CERTIFIED [13/10, 7/5]: n = 18, |f| >= 0.123696072  (7917 s)
+[2026-11-29 00:13:11] up chain: segment [7/5, 3/2] (k_c 29/20, depth 0, mode F)
+--- floats k_c 29/20: scripts/_nve_route1_floats.py 29/20
+29/20 F (0.0432600446882999 + 0.174680926881471j) T0 (1.95552300080624 - 1.96972424871772e-34j) T1 (0.557553687895951 + 3.86105048871737j) geo True 44s
+--- prove v6_9_10_kc29o20h1o20_04380cccc9c42608: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [7/5, 3/2]; mode F, tol rel; |F(k_c)| (engine) 1.799579e-01; code 04380cccc9c42608
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [7/5, 3/2]; circle 1.2639; code 04380cccc9c42608; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 7.1e-15, |D1 - FD| <= 1.2e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.3e-15, |D1 - FD| <= 3.4e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 9.7e-16, |D1 - FD| <= 8.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 7.6e-16, |D1 - FD| <= 5.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 7.1e-16, |D1 - FD| <= 5.4e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17414 steps, lasso 884 steps; F1 checks so far {'step': 140168, 'series': 0}  [238 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.931E-1   [325 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.298E+1   [331 s]
+  rho = 4.0: M_F <= 3.956E+7, n = 18; coverage {'circle': {'steps': 17414, 'bounds': 17414, 'ksub': 25, 'pairs': 435350}, 'lasso': {'steps': 884, 'bounds': 884, 'ksub': 25, 'pairs': 22100}}; F1 checks {'step': 140168, 'series': 475748}   [1448 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1778 s, peak rss 56 MB
+--- verdict v6_9_10_kc29o20h1o20_04380cccc9c42608: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [7/5, 3/2]; mode F; rho = 4.0, n = 18; code 04380cccc9c42608; node records on disk 0; full controls False
+  node0: 231.27 s, steps [17330, 884], radius of F 2.9e-08
+  node1: 232.13 s, steps [17330, 884], radius of F 2.9e-08
+  node2: 229.85 s, steps [17336, 884], radius of F 2.9e-08
+  node3: 228.19 s, steps [17342, 884], radius of F 2.9e-08
+  node4: 228.67 s, steps [17352, 885], radius of F 2.9e-08
+  node5: 226.27 s, steps [17362, 882], radius of F 2.9e-08
+  node6: 228.78 s, steps [17372, 884], radius of F 2.9e-08
+  node7: 227.45 s, steps [17385, 882], radius of F 2.9e-08
+  node8: 225.9 s, steps [17402, 883], radius of F 2.9e-08
+  node9: 229.81 s, steps [17414, 884], radius of F 2.9e-08
+  node10: 234.04 s, steps [17428, 885], radius of F 2.8e-08
+  node11: 232.68 s, steps [17440, 885], radius of F 2.8e-08
+  node12: 232.05 s, steps [17452, 886], radius of F 2.8e-08
+  node13: 234.7 s, steps [17464, 885], radius of F 2.8e-08
+  node14: 233.0 s, steps [17474, 888], radius of F 2.8e-08
+  node15: 236.22 s, steps [17482, 885], radius of F 2.8e-08
+  node16: 233.02 s, steps [17488, 886], radius of F 2.8e-08
+  node17: 230.37 s, steps [17492, 886], radius of F 2.8e-08
+  node18: 227.33 s, steps [17493, 887], radius of F 2.8e-08
+  F: min |p| >= 0.159769312; proved error bound <= 7.675E-4 -> |F| >= 0.159001841; != 0: True
+  tr M0: min |p| >= 1.951898013; bound <= 7.576E-11 -> |tr M0| >= 1.951898013; != 0: True
+  tr M1: min |Im p| >= 3.859177712; bound <= 2.020E-8 -> |Im tr M1| >= 3.859177691; not in [-2, 2]: True
+  held t=1/8: 227.3 s, steps [17405, 884], radius of F 2.9e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.3e-09] (tr M0), [0.0e+00, 5.2e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 227.56 s, steps [17248, 885], radius of F 3.0e-08
+  ellipse4/8 rho=4.0: 234.26 s, steps [17565, 886], radius of F 2.8e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+08, x2.0e+00, x2.7e+02)
+  node balls: largest radius of F 9.84e-08, smallest |F| 1.60e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 32 MB
+--- engine gate v6_9_10_kc29o20h1o20_04380cccc9c42608: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 29/20, half 1/20; 19 node records; lasso of 29/20 (53 vertices); 0 done
+  node0: k = 1.5; F inside True (radius 4.85e-8), tr M0 True, tr M1 True; 41.5 s
+  node1: k = 1.49924038765; F inside True (radius 7.73e-8), tr M0 True, tr M1 True; 42.8 s
+  node2: k = 1.49698463104; F inside True (radius 6.72e-8), tr M0 True, tr M1 True; 41.7 s
+  node3: k = 1.49330127019; F inside True (radius 6.77e-8), tr M0 True, tr M1 True; 41.9 s
+  node4: k = 1.48830222216; F inside True (radius 7.9e-8), tr M0 True, tr M1 True; 41.3 s
+  node5: k = 1.48213938048; F inside True (radius 6.31e-8), tr M0 True, tr M1 True; 42.0 s
+  node6: k = 1.475; F inside True (radius 7.11e-8), tr M0 True, tr M1 True; 41.7 s
+  node7: k = 1.46710100717; F inside True (radius 6.95e-8), tr M0 True, tr M1 True; 42.7 s
+  node8: k = 1.45868240888; F inside True (radius 4.9e-8), tr M0 True, tr M1 True; 42.8 s
+  node9: k = 1.45; F inside True (radius 7.33e-8), tr M0 True, tr M1 True; 42.0 s
+  node10: k = 1.44131759112; F inside True (radius 7.53e-8), tr M0 True, tr M1 True; 42.1 s
+  node11: k = 1.43289899283; F inside True (radius 4.48e-8), tr M0 True, tr M1 True; 40.9 s
+  node12: k = 1.425; F inside True (radius 4.63e-8), tr M0 True, tr M1 True; 42.7 s
+  node13: k = 1.41786061952; F inside True (radius 7.3e-8), tr M0 True, tr M1 True; 40.6 s
+  node14: k = 1.41169777784; F inside True (radius 5.49e-8), tr M0 True, tr M1 True; 41.7 s
+  node15: k = 1.40669872981; F inside True (radius 4.64e-8), tr M0 True, tr M1 True; 42.3 s
+  node16: k = 1.40301536896; F inside True (radius 6.73e-8), tr M0 True, tr M1 True; 42.9 s
+  node17: k = 1.40075961235; F inside True (radius 6.77e-8), tr M0 True, tr M1 True; 42.8 s
+  node18: k = 1.4; F inside True (radius 6.37e-8), tr M0 True, tr M1 True; 42.7 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-29 02:21:27]   CERTIFIED [7/5, 3/2]: n = 18, |f| >= 0.159001841  (7696 s)
+[2026-11-29 02:21:27] up chain: segment [3/2, 8/5] (k_c 31/20, depth 0, mode F)
+--- floats k_c 31/20: scripts/_nve_route1_floats.py 31/20
+31/20 F (0.0545082175807745 + 0.219383193970879j) T0 (1.94808645763469 + 7.9584639603482e-33j) T1 (0.580214327879606 + 3.86466402274527j) geo True 41s
+--- prove v6_9_10_kc31o20h1o20_04e1c7e28cb4115d: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [3/2, 8/5]; mode F, tol rel; |F(k_c)| (engine) 2.260534e-01; code 04e1c7e28cb4115d
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [3/2, 8/5]; circle 1.2639; code 04e1c7e28cb4115d; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 7.4e-15, |D1 - FD| <= 1.3e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.4e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 1.1e-15, |D1 - FD| <= 8.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 8.4e-16, |D1 - FD| <= 6.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 7.7e-16, |D1 - FD| <= 5.9e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17244 steps, lasso 882 steps; F1 checks so far {'step': 138581, 'series': 0}  [227 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.139E-1   [315 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.332E+1   [320 s]
+  rho = 4.0: M_F <= 6.387E+7, n = 18; coverage {'circle': {'steps': 17244, 'bounds': 17244, 'ksub': 25, 'pairs': 431100}, 'lasso': {'steps': 882, 'bounds': 882, 'ksub': 25, 'pairs': 22050}}; F1 checks {'step': 138581, 'series': 471251}   [1388 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1708 s, peak rss 56 MB
+--- verdict v6_9_10_kc31o20h1o20_04e1c7e28cb4115d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/2, 8/5]; mode F; rho = 4.0, n = 18; code 04e1c7e28cb4115d; node records on disk 0; full controls False
+  node0: 224.92 s, steps [17153, 882], radius of F 3.0e-08
+  node1: 222.1 s, steps [17154, 882], radius of F 3.0e-08
+  node2: 223.06 s, steps [17157, 882], radius of F 3.0e-08
+  node3: 220.09 s, steps [17165, 882], radius of F 3.0e-08
+  node4: 223.46 s, steps [17173, 881], radius of F 3.0e-08
+  node5: 206.91 s, steps [17184, 881], radius of F 3.0e-08
+  node6: 188.26 s, steps [17197, 881], radius of F 3.0e-08
+  node7: 189.25 s, steps [17213, 883], radius of F 3.0e-08
+  node8: 189.19 s, steps [17228, 880], radius of F 3.0e-08
+  node9: 191.41 s, steps [17244, 882], radius of F 3.0e-08
+  node10: 190.11 s, steps [17259, 882], radius of F 2.9e-08
+  node11: 187.71 s, steps [17273, 882], radius of F 2.9e-08
+  node12: 185.35 s, steps [17289, 883], radius of F 2.9e-08
+  node13: 188.47 s, steps [17301, 883], radius of F 2.9e-08
+  node14: 189.3 s, steps [17311, 884], radius of F 2.9e-08
+  node15: 187.33 s, steps [17320, 883], radius of F 2.9e-08
+  node16: 222.57 s, steps [17326, 884], radius of F 2.9e-08
+  node17: 226.01 s, steps [17328, 884], radius of F 2.9e-08
+  node18: 225.93 s, steps [17330, 884], radius of F 2.9e-08
+  F: min |p| >= 0.202009654; proved error bound <= 1.240E-3 -> |F| >= 0.200770355; != 0: True
+  tr M0: min |p| >= 1.944081991; bound <= 7.807E-11 -> |tr M0| >= 1.944081991; != 0: True
+  tr M1: min |Im p| >= 3.862879813; bound <= 2.491E-8 -> |Im tr M1| >= 3.862879788; not in [-2, 2]: True
+  held t=1/8: 218.52 s, steps [17234, 880], radius of F 3.0e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 8.8e-09] (tr M0), [0.0e+00, 4.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 187.95 s, steps [17055, 879], radius of F 3.1e-08
+  ellipse4/8 rho=4.0: 192.59 s, steps [17411, 885], radius of F 2.9e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.3e+08, x2.1e+00, x3.3e+02)
+  node balls: largest radius of F 1.08e-07, smallest |F| 2.02e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 33 MB
+--- engine gate v6_9_10_kc31o20h1o20_04e1c7e28cb4115d: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 31/20, half 1/20; 19 node records; lasso of 31/20 (53 vertices); 0 done
+  node0: k = 1.6; F inside True (radius 7.86e-8), tr M0 True, tr M1 True; 35.4 s
+  node1: k = 1.59924038765; F inside True (radius 6.39e-8), tr M0 True, tr M1 True; 34.8 s
+  node2: k = 1.59698463104; F inside True (radius 6.58e-8), tr M0 True, tr M1 True; 34.5 s
+  node3: k = 1.59330127019; F inside True (radius 5.63e-8), tr M0 True, tr M1 True; 34.8 s
+  node4: k = 1.58830222216; F inside True (radius 7.64e-8), tr M0 True, tr M1 True; 34.5 s
+  node5: k = 1.58213938048; F inside True (radius 7.92e-8), tr M0 True, tr M1 True; 35.2 s
+  node6: k = 1.575; F inside True (radius 6.89e-8), tr M0 True, tr M1 True; 35.1 s
+  node7: k = 1.56710100717; F inside True (radius 6.96e-8), tr M0 True, tr M1 True; 35.8 s
+  node8: k = 1.55868240888; F inside True (radius 7.69e-8), tr M0 True, tr M1 True; 40.9 s
+  node9: k = 1.55; F inside True (radius 4.72e-8), tr M0 True, tr M1 True; 41.4 s
+  node10: k = 1.54131759112; F inside True (radius 4.89e-8), tr M0 True, tr M1 True; 40.8 s
+  node11: k = 1.53289899283; F inside True (radius 6.66e-8), tr M0 True, tr M1 True; 41.0 s
+  node12: k = 1.525; F inside True (radius 6.61e-8), tr M0 True, tr M1 True; 40.5 s
+  node13: k = 1.51786061952; F inside True (radius 7.44e-8), tr M0 True, tr M1 True; 41.9 s
+  node14: k = 1.51169777784; F inside True (radius 6.28e-8), tr M0 True, tr M1 True; 40.9 s
+  node15: k = 1.50669872981; F inside True (radius 5.92e-8), tr M0 True, tr M1 True; 41.0 s
+  node16: k = 1.50301536896; F inside True (radius 5.61e-8), tr M0 True, tr M1 True; 40.6 s
+  node17: k = 1.50075961235; F inside True (radius 4.85e-8), tr M0 True, tr M1 True; 40.6 s
+  node18: k = 1.5; F inside True (radius 4.84e-8), tr M0 True, tr M1 True; 41.5 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-29 04:17:31]   CERTIFIED [3/2, 8/5]: n = 18, |f| >= 0.200770355  (6964 s)
+[2026-11-29 04:17:31] up chain: segment [8/5, 17/10] (k_c 33/20, depth 0, mode F)
+--- floats k_c 33/20: scripts/_nve_route1_floats.py 33/20
+33/20 F (0.0685995472672978 + 0.272109267883104j) T0 (1.93987806173616 + 5.65104739208291e-33j) T1 (0.602934512090407 + 3.8680900576798j) geo True 42s
+--- prove v6_9_10_kc33o20h1o20_f400ec139f75b165: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [8/5, 17/10]; mode F, tol rel; |F(k_c)| (engine) 2.806231e-01; code f400ec139f75b165
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [8/5, 17/10]; circle 1.2639; code f400ec139f75b165; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 7.8e-15, |D1 - FD| <= 1.4e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.4e-15, |D1 - FD| <= 3.5e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 1.2e-15, |D1 - FD| <= 9.6e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 9.2e-16, |D1 - FD| <= 7.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 8.5e-16, |D1 - FD| <= 6.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 17055 steps, lasso 880 steps; F1 checks so far {'step': 136802, 'series': 0}  [216 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.223E-1   [285 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.366E+1   [289 s]
+  rho = 4.0: M_F <= 1.195E+8, n = 18; coverage {'circle': {'steps': 17055, 'bounds': 17055, 'ksub': 25, 'pairs': 426375}, 'lasso': {'steps': 880, 'bounds': 880, 'ksub': 25, 'pairs': 22000}}; F1 checks {'step': 136802, 'series': 466310}   [1153 s]
+  CHOSEN: rho = 4.0, n = 18
+  prove v5: 1442 s, peak rss 54 MB
+--- verdict v6_9_10_kc33o20h1o20_f400ec139f75b165: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [8/5, 17/10]; mode F; rho = 4.0, n = 18; code f400ec139f75b165; node records on disk 0; full controls False
+  node0: 220.72 s, steps [16947, 880], radius of F 3.1e-08
+  node1: 221.67 s, steps [16949, 880], radius of F 3.1e-08
+  node2: 221.33 s, steps [16955, 880], radius of F 3.1e-08
+  node3: 218.81 s, steps [16962, 880], radius of F 3.1e-08
+  node4: 219.09 s, steps [16976, 879], radius of F 3.1e-08
+  node5: 221.19 s, steps [16986, 880], radius of F 3.1e-08
+  node6: 220.58 s, steps [17004, 880], radius of F 3.1e-08
+  node7: 220.2 s, steps [17018, 881], radius of F 3.1e-08
+  node8: 184.07 s, steps [17036, 881], radius of F 3.1e-08
+  node9: 183.77 s, steps [17055, 880], radius of F 3.1e-08
+  node10: 185.81 s, steps [17070, 881], radius of F 3.0e-08
+  node11: 186.27 s, steps [17087, 881], radius of F 3.0e-08
+  node12: 185.38 s, steps [17105, 881], radius of F 3.0e-08
+  node13: 186.18 s, steps [17121, 880], radius of F 3.0e-08
+  node14: 184.67 s, steps [17132, 881], radius of F 3.0e-08
+  node15: 186.58 s, steps [17140, 879], radius of F 3.0e-08
+  node16: 186.81 s, steps [17147, 879], radius of F 3.0e-08
+  node17: 188.59 s, steps [17151, 879], radius of F 3.0e-08
+  node18: 185.56 s, steps [17153, 879], radius of F 3.0e-08
+  F: min |p| >= 0.252210563; proved error bound <= 2.320E-3 -> |F| >= 0.249891401; != 0: True
+  tr M0: min |p| >= 1.935467695; bound <= 8.557E-11 -> |tr M0| >= 1.935467695; != 0: True
+  tr M1: min |Im p| >= 3.866401376; bound <= 3.140E-8 -> |Im tr M1| >= 3.866401344; not in [-2, 2]: True
+  held t=1/8: 183.79 s, steps [17041, 880], radius of F 3.1e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.7e-09] (tr M0), [0.0e+00, 3.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 186.3 s, steps [16802, 879], radius of F 3.2e-08
+  ellipse4/8 rho=4.0: 190.29 s, steps [17242, 883], radius of F 3.0e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x3.5e+08, x2.3e+00, x4.1e+02)
+  node balls: largest radius of F 1.00e-07, smallest |F| 2.52e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 33 MB
+--- engine gate v6_9_10_kc33o20h1o20_f400ec139f75b165: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 33/20, half 1/20; 19 node records; lasso of 33/20 (53 vertices); 0 done
+  node0: k = 1.7; F inside True (radius 4.29e-8), tr M0 True, tr M1 True; 34.8 s
+  node1: k = 1.69924038765; F inside True (radius 5.04e-8), tr M0 True, tr M1 True; 33.7 s
+  node2: k = 1.69698463104; F inside True (radius 6.58e-8), tr M0 True, tr M1 True; 34.2 s
+  node3: k = 1.69330127019; F inside True (radius 7.52e-8), tr M0 True, tr M1 True; 33.9 s
+  node4: k = 1.68830222216; F inside True (radius 6.69e-8), tr M0 True, tr M1 True; 34.4 s
+  node5: k = 1.68213938048; F inside True (radius 5.21e-8), tr M0 True, tr M1 True; 33.9 s
+  node6: k = 1.675; F inside True (radius 4.92e-8), tr M0 True, tr M1 True; 34.7 s
+  node7: k = 1.66710100717; F inside True (radius 6.79e-8), tr M0 True, tr M1 True; 34.9 s
+  node8: k = 1.65868240888; F inside True (radius 5.23e-8), tr M0 True, tr M1 True; 34.0 s
+  node9: k = 1.65; F inside True (radius 7.79e-8), tr M0 True, tr M1 True; 34.6 s
+  node10: k = 1.64131759112; F inside True (radius 5.7e-8), tr M0 True, tr M1 True; 33.9 s
+  node11: k = 1.63289899283; F inside True (radius 6.57e-8), tr M0 True, tr M1 True; 36.8 s
+  node12: k = 1.625; F inside True (radius 5.27e-8), tr M0 True, tr M1 True; 35.0 s
+  node13: k = 1.61786061952; F inside True (radius 8.0e-8), tr M0 True, tr M1 True; 34.3 s
+  node14: k = 1.61169777784; F inside True (radius 7.77e-8), tr M0 True, tr M1 True; 34.3 s
+  node15: k = 1.60669872981; F inside True (radius 6.52e-8), tr M0 True, tr M1 True; 34.9 s
+  node16: k = 1.60301536896; F inside True (radius 4.23e-8), tr M0 True, tr M1 True; 31.9 s
+  node17: k = 1.60075961235; F inside True (radius 4.65e-8), tr M0 True, tr M1 True; 31.9 s
+  node18: k = 1.6; F inside True (radius 7.86e-8), tr M0 True, tr M1 True; 31.5 s
+  ENGINE GATE: 19/19 node values inside their enclosures
+[2026-11-29 06:05:53]   CERTIFIED [8/5, 17/10]: n = 18, |f| >= 0.249891401  (6502 s)
+[2026-11-29 06:05:53] up chain: segment [17/10, 9/5] (k_c 7/4, depth 0, mode F)
+--- floats k_c 7/4: scripts/_nve_route1_floats.py 7/4
+7/4 F (0.0862141070485178 + 0.333826004889598j) T0 (1.93084366622058 + 1.69708165137934e-33j) T1 (0.625677561451554 + 3.87131370103334j) geo True 33s
+--- prove v6_9_10_kc7o4h1o20_d4e34d0006c91257: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [17/10, 9/5]; mode F, tol rel; |F(k_c)| (engine) 3.447792e-01; code d4e34d0006c91257
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [17/10, 9/5]; circle 1.2639; code d4e34d0006c91257; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 8.3e-15, |D1 - FD| <= 1.5e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.6e-15, |D1 - FD| <= 3.6e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 1.3e-15, |D1 - FD| <= 1.1e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 1.0e-15, |D1 - FD| <= 7.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 9.3e-16, |D1 - FD| <= 7.1e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 16794 steps, lasso 876 steps; F1 checks so far {'step': 134296, 'series': 0}  [180 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.259E-1   [247 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.416E+1   [251 s]
+  rho = 4.0: M_F <= 2.466E+8, n = 20; coverage {'circle': {'steps': 16794, 'bounds': 16794, 'ksub': 25, 'pairs': 419850}, 'lasso': {'steps': 876, 'bounds': 876, 'ksub': 25, 'pairs': 21900}}; F1 checks {'step': 134296, 'series': 459395}   [1104 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 1355 s, peak rss 54 MB
+--- verdict v6_9_10_kc7o4h1o20_d4e34d0006c91257: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [17/10, 9/5]; mode F; rho = 4.0, n = 20; code d4e34d0006c91257; node records on disk 0; full controls False
+  node0: 178.64 s, steps [16582, 874], radius of F 3.1e-08
+  node1: 180.37 s, steps [16583, 874], radius of F 3.1e-08
+  node2: 182.11 s, steps [16593, 874], radius of F 3.1e-08
+  node3: 181.53 s, steps [16606, 873], radius of F 3.1e-08
+  node4: 181.31 s, steps [16624, 874], radius of F 3.1e-08
+  node5: 181.75 s, steps [16650, 875], radius of F 3.1e-08
+  node6: 183.21 s, steps [16676, 877], radius of F 3.1e-08
+  node7: 179.26 s, steps [16704, 877], radius of F 3.1e-08
+  node8: 182.39 s, steps [16733, 877], radius of F 3.1e-08
+  node9: 179.26 s, steps [16763, 876], radius of F 3.1e-08
+  node10: 181.3 s, steps [16794, 876], radius of F 3.1e-08
+  node11: 182.16 s, steps [16822, 875], radius of F 3.1e-08
+  node12: 181.1 s, steps [16853, 878], radius of F 3.1e-08
+  node13: 181.85 s, steps [16880, 876], radius of F 3.1e-08
+  node14: 182.67 s, steps [16903, 877], radius of F 3.1e-08
+  node15: 183.88 s, steps [16916, 877], radius of F 3.1e-08
+  node16: 181.04 s, steps [16928, 876], radius of F 3.1e-08
+  node17: 181.74 s, steps [16936, 875], radius of F 3.1e-08
+  node18: 184.74 s, steps [16943, 874], radius of F 3.1e-08
+  node19: 184.13 s, steps [16945, 874], radius of F 3.1e-08
+  node20: 183.35 s, steps [16947, 875], radius of F 3.1e-08
+  F: min |p| >= 0.311426862; proved error bound <= 2.991E-4 -> |F| >= 0.311127853; != 0: True
+  tr M0: min |p| >= 1.925998282; bound <= 5.936E-12 -> |tr M0| >= 1.925998282; != 0: True
+  tr M1: min |Im p| >= 3.869728162; bound <= 2.578E-9 -> |Im tr M1| >= 3.869728160; not in [-2, 2]: True
+  held t=1/8: 179.52 s, steps [16771, 876], radius of F 3.1e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 5.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 179.12 s, steps [16301, 876], radius of F 3.1e-08
+  ellipse4/8 rho=4.0: 187.87 s, steps [17053, 879], radius of F 3.1e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x5.9e+08, x2.5e+00, x5.4e+02)
+  node balls: largest radius of F 9.96e-08, smallest |F| 3.11e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB
+--- engine gate v6_9_10_kc7o4h1o20_d4e34d0006c91257: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 7/4, half 1/20; 21 node records; lasso of 7/4 (53 vertices); 0 done
+  node0: k = 1.8; F inside True (radius 6.12e-8), tr M0 True, tr M1 True; 35.3 s
+  node1: k = 1.79938441703; F inside True (radius 8.0e-8), tr M0 True, tr M1 True; 34.5 s
+  node2: k = 1.79755282581; F inside True (radius 6.09e-8), tr M0 True, tr M1 True; 34.7 s
+  node3: k = 1.79455032621; F inside True (radius 6.51e-8), tr M0 True, tr M1 True; 34.5 s
+  node4: k = 1.79045084972; F inside True (radius 4.4e-8), tr M0 True, tr M1 True; 34.7 s
+  node5: k = 1.78535533906; F inside True (radius 5.8e-8), tr M0 True, tr M1 True; 34.4 s
+  node6: k = 1.77938926261; F inside True (radius 6.47e-8), tr M0 True, tr M1 True; 35.4 s
+  node7: k = 1.77269952499; F inside True (radius 7.7e-8), tr M0 True, tr M1 True; 36.2 s
+  node8: k = 1.76545084972; F inside True (radius 3.21e-8), tr M0 True, tr M1 True; 34.5 s
+  node9: k = 1.75782172325; F inside True (radius 7.13e-8), tr M0 True, tr M1 True; 34.7 s
+  node10: k = 1.75; F inside True (radius 3.84e-8), tr M0 True, tr M1 True; 34.7 s
+  node11: k = 1.74217827675; F inside True (radius 7.74e-8), tr M0 True, tr M1 True; 34.8 s
+  node12: k = 1.73454915028; F inside True (radius 5.21e-8), tr M0 True, tr M1 True; 34.0 s
+  node13: k = 1.72730047501; F inside True (radius 6.26e-8), tr M0 True, tr M1 True; 33.9 s
+  node14: k = 1.72061073739; F inside True (radius 7.41e-8), tr M0 True, tr M1 True; 33.5 s
+  node15: k = 1.71464466094; F inside True (radius 4.67e-8), tr M0 True, tr M1 True; 32.8 s
+  node16: k = 1.70954915028; F inside True (radius 3.82e-8), tr M0 True, tr M1 True; 32.6 s
+  node17: k = 1.70544967379; F inside True (radius 3.89e-8), tr M0 True, tr M1 True; 32.9 s
+  node18: k = 1.70244717419; F inside True (radius 4.32e-8), tr M0 True, tr M1 True; 32.9 s
+  node19: k = 1.70061558297; F inside True (radius 5.32e-8), tr M0 True, tr M1 True; 31.8 s
+  node20: k = 1.7; F inside True (radius 4.28e-8), tr M0 True, tr M1 True; 32.5 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-29 07:53:43]   CERTIFIED [17/10, 9/5]: n = 20, |f| >= 0.311127853  (6470 s)
+[2026-11-29 07:53:43] up chain: segment [9/5, 19/10] (k_c 37/20, depth 0, mode F)
+--- floats k_c 37/20: scripts/_nve_route1_floats.py 37/20
+37/20 F (0.108172713273655 + 0.40558070003198j) T0 (1.92092355272907 + 9.12401623914605e-34j) T1 (0.648399606219494 + 3.87431862137042j) geo True 33s
+--- prove v6_9_10_kc37o20h1o20_4c22e16e53915436: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [9/5, 19/10]; mode F, tol rel; |F(k_c)| (engine) 4.197583e-01; code 4c22e16e53915436
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [9/5, 19/10]; circle 1.2639; code 4c22e16e53915436; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 8.8e-15, |D1 - FD| <= 1.7e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.7e-15, |D1 - FD| <= 3.7e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 1.4e-15, |D1 - FD| <= 1.2e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 1.1e-15, |D1 - FD| <= 8.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 1.0e-15, |D1 - FD| <= 7.8e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 16282 steps, lasso 873 steps; F1 checks so far {'step': 129291, 'series': 0}  [168 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.347E-1   [230 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.441E+1   [233 s]
+  rho = 4.0: M_F <= 5.932E+8, n = 20; coverage {'circle': {'steps': 16282, 'bounds': 16282, 'ksub': 25, 'pairs': 407050}, 'lasso': {'steps': 873, 'bounds': 873, 'ksub': 25, 'pairs': 21825}}; F1 checks {'step': 129291, 'series': 446005}   [1026 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 1259 s, peak rss 54 MB
+--- verdict v6_9_10_kc37o20h1o20_4c22e16e53915436: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [9/5, 19/10]; mode F; rho = 4.0, n = 20; code 4c22e16e53915436; node records on disk 0; full controls False
+  node0: 167.99 s, steps [15987, 872], radius of F 3.1e-08
+  node1: 168.89 s, steps [15990, 872], radius of F 3.1e-08
+  node2: 169.57 s, steps [15999, 871], radius of F 3.1e-08
+  node3: 169.61 s, steps [16009, 871], radius of F 3.1e-08
+  node4: 172.0 s, steps [16025, 872], radius of F 3.1e-08
+  node5: 171.9 s, steps [16043, 872], radius of F 3.1e-08
+  node6: 171.52 s, steps [16064, 871], radius of F 3.1e-08
+  node7: 171.49 s, steps [16086, 872], radius of F 3.1e-08
+  node8: 171.04 s, steps [16110, 872], radius of F 3.1e-08
+  node9: 174.73 s, steps [16203, 873], radius of F 3.1e-08
+  node10: 176.69 s, steps [16282, 873], radius of F 3.1e-08
+  node11: 175.33 s, steps [16340, 874], radius of F 3.1e-08
+  node12: 173.89 s, steps [16394, 874], radius of F 3.1e-08
+  node13: 177.41 s, steps [16433, 873], radius of F 3.1e-08
+  node14: 178.39 s, steps [16474, 874], radius of F 3.1e-08
+  node15: 171.14 s, steps [16507, 872], radius of F 3.1e-08
+  node16: 165.22 s, steps [16534, 872], radius of F 3.1e-08
+  node17: 154.38 s, steps [16554, 872], radius of F 3.1e-08
+  node18: 154.07 s, steps [16568, 873], radius of F 3.1e-08
+  node19: 162.3 s, steps [16577, 874], radius of F 3.1e-08
+  node20: 177.24 s, steps [16582, 874], radius of F 3.1e-08
+  F: min |p| >= 0.380831151; proved error bound <= 7.194E-4 -> |F| >= 0.380111768; != 0: True
+  tr M0: min |p| >= 1.915610964; bound <= 6.942E-12 -> |tr M0| >= 1.915610964; != 0: True
+  tr M1: min |Im p| >= 3.872844583; bound <= 3.496E-9 -> |Im tr M1| >= 3.872844579; not in [-2, 2]: True
+  held t=1/8: 175.89 s, steps [16222, 874], radius of F 3.1e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.5e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 3.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 173.78 s, steps [15710, 872], radius of F 3.1e-08
+  ellipse4/8 rho=4.0: 183.62 s, steps [16793, 877], radius of F 3.1e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.2e+09, x3.0e+00, x7.3e+02)
+  node balls: largest radius of F 1.07e-07, smallest |F| 3.81e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB
+--- engine gate v6_9_10_kc37o20h1o20_4c22e16e53915436: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 37/20, half 1/20; 21 node records; lasso of 37/20 (53 vertices); 0 done
+  node0: k = 1.9; F inside True (radius 7.57e-8), tr M0 True, tr M1 True; 34.3 s
+  node1: k = 1.89938441703; F inside True (radius 7.07e-8), tr M0 True, tr M1 True; 34.1 s
+  node2: k = 1.89755282581; F inside True (radius 7.92e-8), tr M0 True, tr M1 True; 34.4 s
+  node3: k = 1.89455032621; F inside True (radius 7.69e-8), tr M0 True, tr M1 True; 34.1 s
+  node4: k = 1.89045084972; F inside True (radius 7.64e-8), tr M0 True, tr M1 True; 35.1 s
+  node5: k = 1.88535533906; F inside True (radius 5.73e-8), tr M0 True, tr M1 True; 34.4 s
+  node6: k = 1.87938926261; F inside True (radius 5.9e-8), tr M0 True, tr M1 True; 33.9 s
+  node7: k = 1.87269952499; F inside True (radius 4.32e-8), tr M0 True, tr M1 True; 34.5 s
+  node8: k = 1.86545084972; F inside True (radius 6.93e-8), tr M0 True, tr M1 True; 34.7 s
+  node9: k = 1.85782172325; F inside True (radius 7.86e-8), tr M0 True, tr M1 True; 35.2 s
+  node10: k = 1.85; F inside True (radius 4.44e-8), tr M0 True, tr M1 True; 33.9 s
+  node11: k = 1.84217827675; F inside True (radius 5.92e-8), tr M0 True, tr M1 True; 33.9 s
+  node12: k = 1.83454915028; F inside True (radius 7.13e-8), tr M0 True, tr M1 True; 33.7 s
+  node13: k = 1.82730047501; F inside True (radius 5.96e-8), tr M0 True, tr M1 True; 33.5 s
+  node14: k = 1.82061073739; F inside True (radius 5.73e-8), tr M0 True, tr M1 True; 33.9 s
+  node15: k = 1.81464466094; F inside True (radius 7.93e-8), tr M0 True, tr M1 True; 34.7 s
+  node16: k = 1.80954915028; F inside True (radius 7.28e-8), tr M0 True, tr M1 True; 33.7 s
+  node17: k = 1.80544967379; F inside True (radius 7.78e-8), tr M0 True, tr M1 True; 34.5 s
+  node18: k = 1.80244717419; F inside True (radius 8.07e-8), tr M0 True, tr M1 True; 34.7 s
+  node19: k = 1.80061558297; F inside True (radius 4.81e-8), tr M0 True, tr M1 True; 34.3 s
+  node20: k = 1.8; F inside True (radius 6.12e-8), tr M0 True, tr M1 True; 34.6 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-29 09:35:46]   CERTIFIED [9/5, 19/10]: n = 20, |f| >= 0.380111768  (6123 s)
+[2026-11-29 09:35:46] up chain: segment [19/10, 2] (k_c 39/20, depth 0, mode F)
+--- floats k_c 39/20: scripts/_nve_route1_floats.py 39/20
+39/20 F (0.135463884877623 + 0.48850611604395j) T0 (1.91005165756925 + 5.11779796377643e-33j) T1 (0.671048163105426 + 3.87708684377195j) geo True 34s
+--- prove v6_9_10_kc39o20h1o20_cf6cbf851bde4a7a: scripts/_nve_route1_segment_v6.py prove
+== v6 prove == spin 9/10|k in [19/10, 2]; mode F, tol rel; |F(k_c)| (engine) 5.069405e-01; code cf6cbf851bde4a7a
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [19/10, 2]; circle 1.2639; code cf6cbf851bde4a7a; python 3.13.18, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 9.4e-15, |D1 - FD| <= 1.8e-14; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 4.8e-15, |D1 - FD| <= 3.8e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 1.6e-15, |D1 - FD| <= 1.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 1.2e-15, |D1 - FD| <= 9.5e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 1.1e-15, |D1 - FD| <= 8.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 15709 steps, lasso 870 steps; F1 checks so far {'step': 123667, 'series': 0}  [173 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 7.469E-1   [236 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.482E+1   [239 s]
+  rho = 4.0: M_F <= 1.431E+9, n = 20; coverage {'circle': {'steps': 15709, 'bounds': 15709, 'ksub': 25, 'pairs': 392725}, 'lasso': {'steps': 870, 'bounds': 870, 'ksub': 25, 'pairs': 21750}}; F1 checks {'step': 123667, 'series': 431029}   [1034 s]
+  CHOSEN: rho = 4.0, n = 20
+  prove v5: 1273 s, peak rss 54 MB
+--- verdict v6_9_10_kc39o20h1o20_cf6cbf851bde4a7a: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [19/10, 2]; mode F; rho = 4.0, n = 20; code cf6cbf851bde4a7a; node records on disk 0; full controls False
+  node0: 169.25 s, steps [15624, 870], radius of F 3.1e-08
+  node1: 168.01 s, steps [15626, 871], radius of F 3.1e-08
+  node2: 170.64 s, steps [15628, 871], radius of F 3.1e-08
+  node3: 170.16 s, steps [15629, 872], radius of F 3.1e-08
+  node4: 171.76 s, steps [15644, 871], radius of F 3.1e-08
+  node5: 169.73 s, steps [15658, 871], radius of F 3.1e-08
+  node6: 167.87 s, steps [15671, 871], radius of F 3.1e-08
+  node7: 171.48 s, steps [15683, 869], radius of F 3.1e-08
+  node8: 169.56 s, steps [15691, 870], radius of F 3.1e-08
+  node9: 168.69 s, steps [15699, 869], radius of F 3.1e-08
+  node10: 169.94 s, steps [15709, 870], radius of F 3.1e-08
+  node11: 168.99 s, steps [15717, 870], radius of F 3.0e-08
+  node12: 170.68 s, steps [15784, 869], radius of F 3.1e-08
+  node13: 170.25 s, steps [15847, 870], radius of F 3.1e-08
+  node14: 165.22 s, steps [15891, 869], radius of F 3.1e-08
+  node15: 173.61 s, steps [15923, 869], radius of F 3.1e-08
+  node16: 173.23 s, steps [15948, 870], radius of F 3.1e-08
+  node17: 173.74 s, steps [15965, 872], radius of F 3.1e-08
+  node18: 173.26 s, steps [15977, 872], radius of F 3.1e-08
+  node19: 173.63 s, steps [15985, 871], radius of F 3.1e-08
+  node20: 174.72 s, steps [15987, 871], radius of F 3.1e-08
+  F: min |p| >= 0.461729677; proved error bound <= 1.736E-3 -> |F| >= 0.459994473; != 0: True
+  tr M0: min |p| >= 1.904236178; bound <= 7.807E-12 -> |tr M0| >= 1.904236178; != 0: True
+  tr M1: min |Im p| >= 3.875733513; bound <= 4.884E-9 -> |Im tr M1| >= 3.875733508; not in [-2, 2]: True
+  held t=1/8: 173.27 s, steps [15703, 871], radius of F 3.1e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 3.1e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 175.35 s, steps [15558, 871], radius of F 3.2e-08
+  ellipse4/8 rho=4.0: 181.36 s, steps [16269, 878], radius of F 3.1e-08
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+09, x3.4e+00, x1.0e+03)
+  node balls: largest radius of F 1.04e-07, smallest |F| 4.62e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB
+--- engine gate v6_9_10_kc39o20h1o20_cf6cbf851bde4a7a: -u scripts/_nve_route1_engine_gate.py
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 39/20, half 1/20; 21 node records; lasso of 39/20 (53 vertices); 0 done
+  node0: k = 2.0; F inside True (radius 7.09e-8), tr M0 True, tr M1 True; 34.2 s
+  node1: k = 1.99938441703; F inside True (radius 5.99e-8), tr M0 True, tr M1 True; 34.6 s
+  node2: k = 1.99755282581; F inside True (radius 5.18e-8), tr M0 True, tr M1 True; 35.4 s
+  node3: k = 1.99455032621; F inside True (radius 8.02e-8), tr M0 True, tr M1 True; 34.3 s
+  node4: k = 1.99045084972; F inside True (radius 7.91e-8), tr M0 True, tr M1 True; 34.8 s
+  node5: k = 1.98535533906; F inside True (radius 5.84e-8), tr M0 True, tr M1 True; 34.1 s
+  node6: k = 1.97938926261; F inside True (radius 6.02e-8), tr M0 True, tr M1 True; 33.8 s
+  node7: k = 1.97269952499; F inside True (radius 3.57e-8), tr M0 True, tr M1 True; 33.9 s
+  node8: k = 1.96545084972; F inside True (radius 7.38e-8), tr M0 True, tr M1 True; 34.9 s
+  node9: k = 1.95782172325; F inside True (radius 7.82e-8), tr M0 True, tr M1 True; 35.0 s
+  node10: k = 1.95; F inside True (radius 4.67e-8), tr M0 True, tr M1 True; 33.5 s
+  node11: k = 1.94217827675; F inside True (radius 7.54e-8), tr M0 True, tr M1 True; 34.5 s
+  node12: k = 1.93454915028; F inside True (radius 8.03e-8), tr M0 True, tr M1 True; 34.9 s
+  node13: k = 1.92730047501; F inside True (radius 8.04e-8), tr M0 True, tr M1 True; 34.2 s
+  node14: k = 1.92061073739; F inside True (radius 7.88e-8), tr M0 True, tr M1 True; 33.6 s
+  node15: k = 1.91464466094; F inside True (radius 6.44e-8), tr M0 True, tr M1 True; 35.3 s
+  node16: k = 1.90954915028; F inside True (radius 4.88e-8), tr M0 True, tr M1 True; 35.0 s
+  node17: k = 1.90544967379; F inside True (radius 4.11e-8), tr M0 True, tr M1 True; 34.1 s
+  node18: k = 1.90244717419; F inside True (radius 6.73e-8), tr M0 True, tr M1 True; 34.5 s
+  node19: k = 1.90061558297; F inside True (radius 7.86e-8), tr M0 True, tr M1 True; 34.5 s
+  node20: k = 1.9; F inside True (radius 7.56e-8), tr M0 True, tr M1 True; 35.4 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+[2026-11-29 11:18:15]   CERTIFIED [19/10, 2]: n = 20, |f| >= 0.459994473  (6149 s)
+[2026-11-29 11:18:15] chains done: down STOPPED by the stop rule (3 certified), up complete (19 certified)
+[2026-11-29 11:18:15] full controls passed for every mode used: True ({'Fk2': True, 'F': True})
+--- batch rerun v6_9_10_kc3o40h1o40_Fk2_f8735a61a76a7c95: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/20, 1/10]; mode Fk2; rho = 4.0, n = 20; code f8735a61a76a7c95; node records on disk 32; full controls True
+  F/k^2: min |p| >= 0.015107808; proved error bound <= 2.486E-5 -> |F/k^2| >= 0.015082948; != 0: True
+  tr M0: min |p| >= 1.999834551; bound <= 2.835E-12 -> |tr M0| >= 1.999834551; != 0: True
+  tr M1: min |Im p| >= 3.796777457; bound <= 3.017E-11 -> |Im tr M1| >= 3.796777457; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 2.9e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.8e-10] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.0e-09] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.8e-04] (F/k^2), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 9.4e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.2e+09, x1.2e+00, x6.5e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 3.18e-05, smallest |F/k^2| 1.54e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc3o80h1o80_Fk2_88af01eed8786736: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/40, 1/20]; mode Fk2; rho = 4.0, n = 20; code 88af01eed8786736; node records on disk 24; full controls False
+  F/k^2: min |p| >= 0.014396346; proved error bound <= 1.924E-5 -> |F/k^2| >= 0.014377116; != 0: True
+  tr M0: min |p| >= 1.999958953; bound <= 2.572E-12 -> |tr M0| >= 1.999958953; != 0: True
+  tr M1: min |Im p| >= 3.795469101; bound <= 1.459E-11 -> |Im tr M1| >= 3.795469101; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-03] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 8.4e-10] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x9.7e+08, x1.1e+00, x3.2e+00)
+  node balls: largest radius of F/k^2 1.26e-04, smallest |F/k^2| 1.55e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc3o160h1o160_Fk2_01db1ae93cd8ac51: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/80, 1/40]; mode Fk2; rho = 4.0, n = 20; code 01db1ae93cd8ac51; node records on disk 24; full controls False
+  F/k^2: min |p| >= 0.010985698; proved error bound <= 3.909E-5 -> |F/k^2| >= 0.010946614; != 0: True
+  tr M0: min |p| >= 1.999989766; bound <= 2.492E-12 -> |tr M0| >= 1.999989766; != 0: True
+  tr M1: min |Im p| >= 3.794813476; bound <= 1.074E-11 -> |Im tr M1| >= 3.794813476; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 4.5e-03] (F/k^2), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 1.1e-09] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+09, x1.0e+00, x2.3e+00)
+  node balls: largest radius of F/k^2 5.53e-04, smallest |F/k^2| 1.51e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc3o20h1o20_bf7da7e597708fcd: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/10, 1/5]; mode F; rho = 4.0, n = 20; code bf7da7e597708fcd; node records on disk 32; full controls True
+  F: min |p| >= 0.000152984; proved error bound <= 1.808E-6 -> |F| >= 0.000151177; != 0: True
+  tr M0: min |p| >= 1.999327516; bound <= 4.391E-12 -> |tr M0| >= 1.999327516; != 0: True
+  tr M1: min |Im p| >= 3.799382348; bound <= 2.464E-10 -> |Im tr M1| >= 3.799382347; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.7e-10] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 9.3e-10] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.2e-08] (tr M0), [0.0e+00, 8.8e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.3e+09, x1.8e+00, x5.3e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 1.03e-07, smallest |F| 1.54e-04; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc1o4h1o20_04650f8e0774f71e: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/5, 3/10]; mode F; rho = 4.0, n = 20; code 04650f8e0774f71e; node records on disk 24; full controls False
+  F: min |p| >= 0.000650426; proved error bound <= 2.072E-6 -> |F| >= 0.000648355; != 0: True
+  tr M0: min |p| >= 1.998461941; bound <= 4.429E-12 -> |tr M0| >= 1.998461941; != 0: True
+  tr M1: min |Im p| >= 3.804542747; bound <= 2.662E-10 -> |Im tr M1| >= 3.804542747; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 7.4e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x7.5e+08, x1.8e+00, x5.7e+01)
+  node balls: largest radius of F 1.05e-07, smallest |F| 6.52e-04; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc7o20h1o20_b29c21d8b50f55aa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/10, 2/5]; mode F; rho = 4.0, n = 20; code b29c21d8b50f55aa; node records on disk 24; full controls False
+  F: min |p| >= 0.001656209; proved error bound <= 2.707E-6 -> |F| >= 0.001653503; != 0: True
+  tr M0: min |p| >= 1.997219697; bound <= 4.754E-12 -> |tr M0| >= 1.997219697; != 0: True
+  tr M1: min |Im p| >= 3.809633142; bound <= 2.891E-10 -> |Im tr M1| >= 3.809633142; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.5e-06] (F), [0.0e+00, 1.3e-08] (tr M0), [0.0e+00, 9.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x5.0e+08, x2.0e+00, x6.2e+01)
+  node balls: largest radius of F 1.03e-07, smallest |F| 1.66e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc9o20h1o20_6a374ff50714e7f5: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [2/5, 1/2]; mode F; rho = 4.0, n = 20; code 6a374ff50714e7f5; node records on disk 24; full controls False
+  F: min |p| >= 0.003451016; proved error bound <= 3.184E-6 -> |F| >= 0.003447832; != 0: True
+  tr M0: min |p| >= 1.995581354; bound <= 4.750E-12 -> |tr M0| >= 1.995581354; != 0: True
+  tr M1: min |Im p| >= 3.814648235; bound <= 3.155E-10 -> |Im tr M1| >= 3.814648235; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 8.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x3.3e+08, x2.0e+00, x6.8e+01)
+  node balls: largest radius of F 9.11e-08, smallest |F| 3.45e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc11o20h1o20_af65deff3042f179: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1/2, 3/5]; mode F; rho = 4.0, n = 18; code af65deff3042f179; node records on disk 22; full controls False
+  F: min |p| >= 0.006378597; proved error bound <= 6.538E-5 -> |F| >= 0.006313218; != 0: True
+  tr M0: min |p| >= 1.993526048; bound <= 7.930E-11 -> |tr M0| >= 1.993526048; != 0: True
+  tr M1: min |Im p| >= 3.819582356; bound <= 5.546E-9 -> |Im tr M1| >= 3.819582351; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 7.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.5e+08, x2.0e+00, x7.4e+01)
+  node balls: largest radius of F 9.53e-08, smallest |F| 6.38e-03; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc13o20h1o20_c37d372c43a1e9aa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/5, 7/10]; mode F; rho = 4.0, n = 18; code c37d372c43a1e9aa; node records on disk 22; full controls False
+  F: min |p| >= 0.010821652; proved error bound <= 9.706E-5 -> |F| >= 0.010724598; != 0: True
+  tr M0: min |p| >= 1.991031348; bound <= 8.843E-11 -> |tr M0| >= 1.991031348; != 0: True
+  tr M1: min |Im p| >= 3.824429432; bound <= 6.128E-9 -> |Im tr M1| >= 3.824429426; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.9e-09] (tr M0), [0.0e+00, 5.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+08, x2.3e+00, x8.2e+01)
+  node balls: largest radius of F 1.02e-07, smallest |F| 1.08e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc3o4h1o20_6326113f89da6c06: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [7/10, 4/5]; mode F; rho = 4.0, n = 18; code 6326113f89da6c06; node records on disk 22; full controls False
+  F: min |p| >= 0.017197626; proved error bound <= 1.345E-4 -> |F| >= 0.017063151; != 0: True
+  tr M0: min |p| >= 1.988073092; bound <= 9.419E-11 -> |tr M0| >= 1.988073092; != 0: True
+  tr M1: min |Im p| >= 3.829182950; bound <= 6.851E-9 -> |Im tr M1| >= 3.829182944; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.5e-09] (tr M0), [0.0e+00, 5.7e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.2e+08, x2.4e+00, x9.1e+01)
+  node balls: largest radius of F 9.81e-08, smallest |F| 1.72e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc17o20h1o20_60cd6b98207fe1fa: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [4/5, 9/10]; mode F; rho = 4.0, n = 18; code 60cd6b98207fe1fa; node records on disk 22; full controls False
+  F: min |p| >= 0.025959379; proved error bound <= 2.260E-4 -> |F| >= 0.025733430; != 0: True
+  tr M0: min |p| >= 1.984625210; bound <= 1.039E-10 -> |tr M0| >= 1.984625210; != 0: True
+  tr M1: min |Im p| >= 3.833835918; bound <= 8.056E-9 -> |Im tr M1| >= 3.833835910; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.1e-09] (tr M0), [0.0e+00, 5.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.6e+08, x2.7e+00, x1.1e+02)
+  node balls: largest radius of F 9.33e-08, smallest |F| 2.60e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc19o20h1o20_63553442710d486d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [9/10, 1]; mode F; rho = 4.0, n = 18; code 63553442710d486d; node records on disk 22; full controls False
+  F: min |p| >= 0.037600436; proved error bound <= 2.325E-4 -> |F| >= 0.037367958; != 0: True
+  tr M0: min |p| >= 1.980659523; bound <= 9.834E-11 -> |tr M0| >= 1.980659523; != 0: True
+  tr M1: min |Im p| >= 3.838380820; bound <= 8.690E-9 -> |Im tr M1| >= 3.838380812; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 9.2e-09] (tr M0), [0.0e+00, 5.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.0e+08, x2.6e+00, x1.2e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 3.76e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc21o20h1o20_dcb3532516aeb33d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [1, 11/10]; mode F; rho = 4.0, n = 18; code dcb3532516aeb33d; node records on disk 22; full controls False
+  F: min |p| >= 0.052660105; proved error bound <= 2.830E-4 -> |F| >= 0.052377152; != 0: True
+  tr M0: min |p| >= 1.976145507; bound <= 9.341E-11 -> |tr M0| >= 1.976145507; != 0: True
+  tr M1: min |Im p| >= 3.842809566; bound <= 1.014E-8 -> |Im tr M1| >= 3.842809556; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.2e-06] (F), [0.0e+00, 8.1e-09] (tr M0), [0.0e+00, 6.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+08, x2.4e+00, x1.3e+02)
+  node balls: largest radius of F 9.84e-08, smallest |F| 5.27e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc23o20h1o20_d46dfcceb8339bc4: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [11/10, 6/5]; mode F; rho = 4.0, n = 18; code d46dfcceb8339bc4; node records on disk 22; full controls False
+  F: min |p| >= 0.071727759; proved error bound <= 6.138E-4 -> |F| >= 0.071114024; != 0: True
+  tr M0: min |p| >= 1.971050035; bound <= 1.213E-10 -> |tr M0| >= 1.971050034; != 0: True
+  tr M1: min |Im p| >= 3.847113436; bound <= 1.167E-8 -> |Im tr M1| >= 3.847113424; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.1e-06] (F), [0.0e+00, 9.3e-09] (tr M0), [0.0e+00, 5.4e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.9e+08, x3.2e+00, x1.5e+02)
+  node balls: largest radius of F 9.41e-08, smallest |F| 7.17e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc5o4h1o20_25075b156714a017: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [6/5, 13/10]; mode F; rho = 4.0, n = 20; code 25075b156714a017; node records on disk 24; full controls False
+  F: min |p| >= 0.095449690; proved error bound <= 1.887E-4 -> |F| >= 0.095260997; != 0: True
+  tr M0: min |p| >= 1.965337081; bound <= 1.431E-11 -> |tr M0| >= 1.965337081; != 0: True
+  tr M1: min |Im p| >= 3.851283014; bound <= 8.696E-10 -> |Im tr M1| >= 3.851283013; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 5.6e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.1e+09, x6.0e+00, x1.8e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 9.55e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc27o20h1o20_4b3e0c2034961410: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [13/10, 7/5]; mode F; rho = 4.0, n = 18; code 4b3e0c2034961410; node records on disk 22; full controls False
+  F: min |p| >= 0.124536572; proved error bound <= 8.406E-4 -> |F| >= 0.123696072; != 0: True
+  tr M0: min |p| >= 1.958967377; bound <= 9.849E-11 -> |tr M0| >= 1.958967377; != 0: True
+  tr M1: min |Im p| >= 3.855308117; bound <= 1.673E-8 -> |Im tr M1| >= 3.855308101; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.6e-09] (tr M0), [0.0e+00, 5.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+08, x2.6e+00, x2.2e+02)
+  node balls: largest radius of F 1.04e-07, smallest |F| 1.25e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc29o20h1o20_04380cccc9c42608: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [7/5, 3/2]; mode F; rho = 4.0, n = 18; code 04380cccc9c42608; node records on disk 22; full controls False
+  F: min |p| >= 0.159769312; proved error bound <= 7.675E-4 -> |F| >= 0.159001841; != 0: True
+  tr M0: min |p| >= 1.951898013; bound <= 7.576E-11 -> |tr M0| >= 1.951898013; != 0: True
+  tr M1: min |Im p| >= 3.859177712; bound <= 2.020E-8 -> |Im tr M1| >= 3.859177691; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.3e-09] (tr M0), [0.0e+00, 5.2e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.8e+08, x2.0e+00, x2.7e+02)
+  node balls: largest radius of F 9.84e-08, smallest |F| 1.60e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc31o20h1o20_04e1c7e28cb4115d: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [3/2, 8/5]; mode F; rho = 4.0, n = 18; code 04e1c7e28cb4115d; node records on disk 22; full controls False
+  F: min |p| >= 0.202009654; proved error bound <= 1.240E-3 -> |F| >= 0.200770355; != 0: True
+  tr M0: min |p| >= 1.944081991; bound <= 7.807E-11 -> |tr M0| >= 1.944081991; != 0: True
+  tr M1: min |Im p| >= 3.862879813; bound <= 2.491E-8 -> |Im tr M1| >= 3.862879788; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 8.8e-09] (tr M0), [0.0e+00, 4.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.3e+08, x2.1e+00, x3.3e+02)
+  node balls: largest radius of F 1.08e-07, smallest |F| 2.02e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc33o20h1o20_f400ec139f75b165: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [8/5, 17/10]; mode F; rho = 4.0, n = 18; code f400ec139f75b165; node records on disk 22; full controls False
+  F: min |p| >= 0.252210563; proved error bound <= 2.320E-3 -> |F| >= 0.249891401; != 0: True
+  tr M0: min |p| >= 1.935467695; bound <= 8.557E-11 -> |tr M0| >= 1.935467695; != 0: True
+  tr M1: min |Im p| >= 3.866401376; bound <= 3.140E-8 -> |Im tr M1| >= 3.866401344; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 9.7e-09] (tr M0), [0.0e+00, 3.9e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x3.5e+08, x2.3e+00, x4.1e+02)
+  node balls: largest radius of F 1.00e-07, smallest |F| 2.52e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc7o4h1o20_d4e34d0006c91257: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [17/10, 9/5]; mode F; rho = 4.0, n = 20; code d4e34d0006c91257; node records on disk 24; full controls False
+  F: min |p| >= 0.311426862; proved error bound <= 2.991E-4 -> |F| >= 0.311127853; != 0: True
+  tr M0: min |p| >= 1.925998282; bound <= 5.936E-12 -> |tr M0| >= 1.925998282; != 0: True
+  tr M1: min |Im p| >= 3.869728162; bound <= 2.578E-9 -> |Im tr M1| >= 3.869728160; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.3e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 5.0e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x5.9e+08, x2.5e+00, x5.4e+02)
+  node balls: largest radius of F 9.96e-08, smallest |F| 3.11e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc37o20h1o20_4c22e16e53915436: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [9/5, 19/10]; mode F; rho = 4.0, n = 20; code 4c22e16e53915436; node records on disk 24; full controls False
+  F: min |p| >= 0.380831151; proved error bound <= 7.194E-4 -> |F| >= 0.380111768; != 0: True
+  tr M0: min |p| >= 1.915610964; bound <= 6.942E-12 -> |tr M0| >= 1.915610964; != 0: True
+  tr M1: min |Im p| >= 3.872844583; bound <= 3.496E-9 -> |Im tr M1| >= 3.872844579; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.5e-06] (F), [0.0e+00, 1.1e-08] (tr M0), [0.0e+00, 3.5e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.2e+09, x3.0e+00, x7.3e+02)
+  node balls: largest radius of F 1.07e-07, smallest |F| 3.81e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+--- batch rerun v6_9_10_kc39o20h1o20_cf6cbf851bde4a7a: scripts/_nve_route1_segment_v6.py verdict
+== v6 verdict == spin 9/10|k in [19/10, 2]; mode F; rho = 4.0, n = 20; code cf6cbf851bde4a7a; node records on disk 24; full controls False
+  F: min |p| >= 0.461729677; proved error bound <= 1.736E-3 -> |F| >= 0.459994473; != 0: True
+  tr M0: min |p| >= 1.904236178; bound <= 7.807E-12 -> |tr M0| >= 1.904236178; != 0: True
+  tr M1: min |Im p| >= 3.875733513; bound <= 4.884E-9 -> |Im tr M1| >= 3.875733508; not in [-2, 2]: True
+  held-out t = 1/8: |p - f| in [0.0e+00, 1.4e-06] (F), [0.0e+00, 1.0e-08] (tr M0), [0.0e+00, 3.1e-10] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x2.4e+09, x3.4e+00, x1.0e+03)
+  node balls: largest radius of F 1.04e-07, smallest |F| 4.62e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 31 MB
+[2026-11-29 11:18:20] batch rerun of every certified verdict: identical True
+[2026-11-29 11:18:20] REACH (identical reruns only): certified contiguous [1/80, 2] = [1.2500e-02, 2.0]; covers the target [eps_a, 2]: False

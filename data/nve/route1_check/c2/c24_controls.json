@@ -1,0 +1,69 @@
+{
+ "controls": [
+  {
+   "plant": "K1",
+   "box": "P2",
+   "fired": true,
+   "refused": "REFUSED start: (a3) the closed-form root does not match the field's branch at the start",
+   "want": [
+    "(a3)"
+   ]
+  },
+  {
+   "plant": "K1",
+   "box": "P1",
+   "fired": true,
+   "refused": "REFUSED start: (a3) the closed-form root does not match the field's branch at the start",
+   "want": [
+    "(a3)"
+   ]
+  },
+  {
+   "plant": "K2",
+   "box": "P2",
+   "fired": true,
+   "refused": "REFUSED loop 0 edge 0 step 0 (a1) root argument not certified off the cut on this edge",
+   "want": [
+    "(a1) root argument not certified off the cut on this edge"
+   ]
+  },
+  {
+   "plant": "K2s",
+   "box": "P2",
+   "fired": false,
+   "refused": "REFUSED loop 0 edge 0 step 479 capd exception below the minimal step: High Order Enclosure Error: minimal time step reached. Cannot integrate. [K2s: exception text ok False; last step edge 0 t 0.3783, near the crossing True]",
+   "want": [
+    "(a1) root argument not certified off the cut on the whole-step enclosure",
+    "capd exception below the minimal step"
+   ]
+  },
+  {
+   "plant": "K3",
+   "box": "P1",
+   "fired": true,
+   "refused": "REFUSED loop 0 edge 0 step 0 (a2) circle inner argument not certified inside its disc on this edge",
+   "want": [
+    "(a2) circle inner argument not certified inside its disc on this edge"
+   ]
+  },
+  {
+   "plant": "K3s",
+   "box": "P1",
+   "fired": true,
+   "refused": "REFUSED loop 0 edge 0 step 1 (a2) circle inner argument not inside its disc on the whole-step enclosure",
+   "want": [
+    "(a2) circle inner argument not inside its disc on the whole-step enclosure"
+   ]
+  },
+  {
+   "plant": "K4",
+   "box": "P2",
+   "fired": true,
+   "refused": "REFUSED loop 0 edge 0 step 0 (b) no step with an exact time above the minimal step (last time 57896044618658097711785492504343953926634992332820282019728792003956564819968 -295 57896044618710753857619771097692912940476827548979729567429066559583720308736 -295)",
+   "want": [
+    "(b) no step with an exact time above the minimal step"
+   ]
+  }
+ ],
+ "all_fired": false
+}

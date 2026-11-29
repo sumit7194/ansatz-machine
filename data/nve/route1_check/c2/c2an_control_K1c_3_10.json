@@ -1,0 +1,40 @@
+{
+ "control": "K1c",
+ "ok": false,
+ "cells": [
+  {
+   "k": 3.45,
+   "h": 0.005,
+   "level": 0,
+   "ok": false,
+   "where": "walk: the path meets a singular point of c0'' near (8.590219707567892e-09+0.2999999977575131j)",
+   "t": 1.0
+  },
+  {
+   "k": 3.4475,
+   "h": 0.0025,
+   "level": 1,
+   "ok": false,
+   "where": "walk: the path meets a singular point of c0'' near (8.551387263463003e-09+0.29999999776765035j)",
+   "t": 1.0
+  },
+  {
+   "k": 3.44625,
+   "h": 0.00125,
+   "level": 2,
+   "ok": false,
+   "where": "walk: the path meets a singular point of c0'' near (8.531947803558453e-09+0.29999999777272507j)",
+   "t": 0.9
+  },
+  {
+   "k": 3.445625,
+   "h": 0.000625,
+   "level": 3,
+   "ok": false,
+   "where": "walk: the path meets a singular point of c0'' near (8.522222345095839e-09+0.2999999977752639j)",
+   "t": 0.9
+  }
+ ],
+ "expected": "circle (the walk's singular-point guard or (a))",
+ "verdict": "REFUSED (as it must, through the named guard)"
+}

@@ -4786,3 +4786,37 @@ pole-order-1 Carter² survival.
   committed run's packages (numpy 2.5.0: the earlier README's "all versions match" was wrong for numpy). Rerun
   launched; (b), the 50-digit engine at all 44 nodes, runs in parallel (2 cores allowed).
 - **Registration v1 amended:** T1 under the same machine AND the same Python; production pins the Python minor version.
+
+## 2026-11-26 (evening) — Route (i) pilots on the Air: P2, tests51, P3 (branch personal/2026-11-26-route1-check)
+
+- **P2 (v4, k_c = 21/20, spins 3/10 and 4/5):** all 8 rows admissible; 12 of 14 sealed predictions hit
+  (data/nve/route1_check/P2_RESULT.md).
+- **tests51 (v5.1 + B1):** T1 PASS (identical to v4 on the same machine and Python), T2–T4 plus B1 14/14 PASS
+  (T_TESTS.md).
+- **P3 (v5.1, ρ = 4, half-width 1/20, k_c = 1/2, 2, 3, 39/10 at spins 3/5 and 9/10): two stages gave no row, each
+  for a reason the seal did not name** (P3_RESULT.md).
+  - 3/5 at 39/10: the Laurent derivative bound is non-finite at the centre point, where the fixed 400 arcs meet
+    min |1 − kφ| ≈ 0.02 (a spin-independent limit).
+  - 9/10 at k_c = 3: the circle-side dq bounds over the complex k-square grew about 22,000× from k_c = 2, while the
+    point-k control did not. M_F's Arb ball overflowed the float range, and `float(MF)` crashed the n formula. That
+    is a crash, not a rejected row: a fail-closed gap, not unsound, and it stopped the runner before 9/10 at 39/10.
+  - Misses at 3/5, k_c = 3: c1 57.1 and n 20 above range, and the ratio c1(3)/c1(21/20) = 3.6 against 1.3–3.
+  - The method stops between k_c 3 and 3.9 at 3/5, and between 2 and 3 at 9/10.
+- Nothing certified, nothing launched after the crash; the next step is the Bridge's.
+- **Later the same night, on the Bridge's go:**
+  - **9/10 at k_c 39/10, run alone (p3d.sh, dcd7f36):** the same Laurent RuntimeError as 3/5, so the sealed 95%
+    prediction is a hit.
+  - **Probe (a) (577bdcc):** the Laurent derivative bound passes through k = 3.7 and fails from 3.8, identically at
+    both spins. The cause is acb.sqrt's enclosure: s's ball reaches 0 while 1 − kφ's ball contains neither 0 nor the
+    cut. This corrects the seal addendum's "an arc's ball contains 0".
+  - **v5.2 (C1, fa2ba7a):** the n formula fails closed (rows with n > 40 are rejected), with T5 tested both ways. A T5
+    smoke test caught V.hi_sci's float() inside the first draft's own rejection message. Awaiting the Bridge's read,
+    then T1–T5 on the Air.
+  - **tests52 on v5.2 + B2 (Air):** T1 PASS (identical to v4), T2–T5 + T5d + B1 19/19 PASS (T_TESTS.md).
+- **2026-11-27, the P4 build (production for Sumit's measured-reach scope):**
+  - **Build and reads:** v6, the engine gate and the driver (10707e1). The Bridge's two reads found it sound, and the
+    fixes S1–S7 went in at db97d21; registration §5A is on main at d1c24d6.
+  - **T-tests on the Air, all PASS** (T6_RESULT.md): U1 reproduces v5.2, SYNTH sees /d² against /d, U7 is a
+    moved-segment known answer, and both pilots certified.
+  - **P4-r confirmed the 9/10 small-k limit:** the node radius is flat at 2.6e−8, so the chain ends near 1e−3 to 2e−3.
+  - **One checker fault (mine):** `check()` stored a truthy list; it was fixed and the checker rerun.

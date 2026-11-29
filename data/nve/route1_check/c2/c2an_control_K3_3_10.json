@@ -1,0 +1,13 @@
+{
+ "control": "K3",
+ "ok": false,
+ "cells": [
+  {
+   "k": 4.27,
+   "ok": false,
+   "where": "a zero of B is not certified inside |z| < R0 (|w| <= 74.99)"
+  }
+ ],
+ "expected": "closed lift",
+ "verdict": "REFUSED (as it must, through the named guard)"
+}
