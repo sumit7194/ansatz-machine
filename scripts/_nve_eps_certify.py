@@ -440,13 +440,13 @@ def main():
     imtr = mig(trM1.im)
     S2 = iv.mpf(sinh2.absub())
     nM1 = iv.mpf(iv.sqrt(iv.mpf(mu.b) ** 2 + 1).b)            # |M1(0)|_F = sqrt(|m|^2 + |m|^-2) <= sqrt(mu^2 + 1)
-    print(f"  |c2| >= {lb(c2lo):.6e};  |sinh^2| <= {ub(S2):.6f};  mu^2 = exp(2|Re kappa omega|) <= {ub(mu ** 2):.4f};  "
+    print(f"  |c2| >= {(lb(c2lo) if c2lo.a > 0 else 0.0):.6e};  |sinh^2| <= {ub(S2):.6f};  mu^2 = exp(2|Re kappa omega|) <= {ub(mu ** 2):.4f};  "
           f"|Im tr M1(0)| >= {lb(imtr):.4f}")
 
     cb = circle_boxes()
     lbx, delta, dU, wind, nv = lasso_boxes()
     kw = dU * kappa
-    print(f"  lasso: {nv - 1} edges, capsule radius {delta:.4f}, {len(lbx)} pieces, length {float(sum(b['len'] for b in lbx)):.4f}; "
+    print(f"  lasso: {nv - 1} edges, capsule radius {delta:.4f}, {len(lbx)} pieces, length {ub(sum((iv.mpf(b['len']) for b in lbx), iv.mpf(0))):.4f}; "
           f"winding numbers about r+, r-, p+, p- (iv): {', '.join(iv_s(x) for x in wind)}")
     print(f"         kappa * (U increment around the lasso) in {iv_s(kw.re)} + i {iv_s(kw.im)}  (must contain +- kappa*omega)")
     # rigour fix 1: the WHOLE winding enclosure must lie within 1e-2 of the target (Neon (i))
