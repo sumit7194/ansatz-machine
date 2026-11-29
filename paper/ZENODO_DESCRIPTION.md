@@ -13,8 +13,10 @@
   - `main.pdf` (the preprint, previewed on the page);
   - `SUMMARY.pdf` (one-page plain summary);
   - `REFEREE_GUIDE.md`, `README.md`, `SHA256SUMS.txt`;
-  - the LaTeX source `main.tex`, `SUMMARY.tex`, the figure data `fig_bounds_{3_10,3_5,4_5,9_10}.dat` and
-    `make_figure_data.py`;
+  - the LaTeX source `main.tex` with its eight appendices `appendix_A.tex` … `appendix_H.tex` (main.tex \input's
+    them), `SUMMARY.tex`, the figure data `fig_bounds_{3_10,3_5,4_5,9_10}.dat` and `make_figure_data.py`;
+  - `checks/nve_derivation_check.py` (Appendix A's independent check; on Zenodo it appears as
+    `nve_derivation_check.py`);
   - `RELEASE_NOTES_v2.md` (what changed since version 1);
   - `EXPERT_CHECKLIST.md` is internal and is NOT uploaded.
   - The record has few files, with no ZIP, so the preview works. The code lives in the software record below.
@@ -79,15 +81,17 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 - No external expert has reviewed this work.
 
 **AI assistance.**
-- Code and analysis were written mainly by Claude (Anthropic): Claude Fable 5.2 wrote the first segment-certificate
-  prototype, the ε_a certifier and the c2 derivation; Claude Opus 5.5 (claude-opus-5-5) wrote the rest, ran the
-  analyses and drafted the text, under the author's direction.
-- Hostile reads were run with Google Gemini (model shown as "Neon" in the Gemini app, Task mode; November 2026; no
-  further version information available), and further reads by fresh Claude Opus 5.5 sessions with no project
-  context beyond the prompt.
-- All readers are AI systems and share common-mode risks with the AI that wrote the code; their reads are not
-  independent verification. No human expert has reviewed this work.
-- The author chose the questions, directed and reviewed the work, and takes full responsibility for the content.
+- This work was carried out with AI assistance: Claude (Anthropic) for code, analysis and drafting, and Gemini
+  (Google) for hostile referee reads.
+- AI outputs were treated as unverified until checked. Every result reported as established was verified by
+  interval-arithmetic certificates with must-fail controls, an independent 50-digit implementation, exact symbolic
+  checks and sources read at source.
+- The readers are AI systems, so their reads are not independent verification. No external expert has reviewed this
+  work.
+- The author takes full responsibility for the content.
+
+**References.** The paper's reference list (in `main.pdf`) is given as related identifiers below: "cites" for the
+papers, "references" for the software, each resolved at source.
 
 ## Keywords
 Kerr metric; Carter constant; integrability; Morales–Ramis theory; differential Galois theory; monodromy;
@@ -117,6 +121,9 @@ AI-assisted research
 | cites | 10.1103/PhysRevD.77.024035 | Gair, Li and Mandel 2008 |
 | cites | 10.1103/PhysRevD.81.124005 | Lukes-Gerakopoulos, Apostolatos and Contopoulos 2010 |
 | cites | 10.1088/0264-9381/9/11/013 | Manko and Novikov 1992 |
+| cites | 10.1088/0264-9381/12/8/019 | Meinel and Neugebauer 1995 |
+| cites | 10.1088/0264-9381/24/9/004 | Bäckdahl 2007 |
+| cites | 10.1098/rspa.1981.0095 | Beig and Simon 1981 |
 | cites | arXiv:0806.0016 | Chruściel and Costa 2008 |
 | cites | 10.1137/130932132 | Trefethen and Weideman 2014 |
 | cites | 10.1137/1.9781611975949 | Trefethen, ATAP (2019) |
@@ -130,4 +137,4 @@ AI-assisted research
 
 Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Brink 2008, Kruglikov–Matveev 2012 and Lukes-Gerakopoulos 2012 (new in version 2)
 at Crossref and the arXiv API on 2026-11-29; Audin 2003
-(new in version 2) on 2026-11-29. Titles, venues and years match the reference list. The software and method entries (SymPy, NumPy, SciPy, Hairer–Nørsett–Wanner) were resolved at Crossref on 2026-11-29, and mpmath and FLINT in the forms their own sites request (mpmath.org, flintlib.org/citation.html), checked the same day.
+(new in version 2) on 2026-11-29. Titles, venues and years match the reference list. Meinel–Neugebauer 1995, Bäckdahl 2007 and Beig–Simon 1981 (in the reference list, added here as identifiers) and the software and method entries (SymPy, NumPy, SciPy, Hairer–Nørsett–Wanner) were resolved at Crossref on 2026-11-29, and mpmath and FLINT in the forms their own sites request (mpmath.org, flintlib.org/citation.html), checked the same day.

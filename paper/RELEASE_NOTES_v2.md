@@ -38,7 +38,7 @@ chain, and contains its proof (Appendices A–H). It was rewritten after two hos
   verification.
 - AI disclosure names the models (§9).
 - All ten corrections of version 1.1 are carried over.
-- After the final non-author read (Neon, of 08ef78a: minor fixes): §2 now says the end-sliver loops are three loops
+- After the final non-author read (an AI read, of 08ef78a: minor fixes): §2 now says the end-sliver loops are three loops
   in the open half-plane Re z > 0 (no disc); Appendix C's meaning of "the complexified Γ₀" points to its four loop
   domains (the half-plane one had been omitted); file paths and DOIs that ran into the margin now break.
 - The two rigour items that version 1.1 named as open are closed (§5; registration, code f367b95 and results 8e88159 on

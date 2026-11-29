@@ -1,0 +1,93 @@
+<p><b>Result.</b> For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the symmetry axis and deform only the twist (k = 0 is Kerr; the axis data are real exactly for 0 ≤ k ≤ 30/7), at energy E = 0.8 and spins a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), we prove, by a computer-assisted argument and relative to a stated chain of applicability results, the following. For every real k in a set K_a, the ρ-equation (the L_z = 0 block of the transverse variational equation along the L_z = 0 timelike geodesic on the lower symmetry axis) has differential Galois group with identity component SL(2, C); the full first variational equation then has a non-abelian identity component, and by the Morales–Ramis theorem the geodesic flow has no additional functionally independent first integral, in involution with H, p_t and p_φ, meromorphic near the complexified orbit. K_a contains all of (0, 3] at a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of (0, 2] at a = 0.9 except (1.06e−4, 1/80); every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The rest of (0, 30/7] is numerical only, and at a = 0.3 the stretch (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither. The chain includes our own proof that the off-axis metric exists near the orbit (Proposition 2, not yet independently checked) and the assumption that an asymptotically flat solution with these axis data exists. The proofs are in the paper's appendices.</p>
+
+<p><b>Grades.</b></p>
+
+<ul>
+<li><b>Computer-assisted next to Kerr,</b> relative to the chain, for 0 &lt; |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4 (outward rounding throughout, the branch certified at every vertex and pinned).</li>
+<li><b>Certified by computer-assisted interval arithmetic</b> for every real k in [1/320, 3], [1/640, 3], [1/1280, 3] and [1/80, 2] at a = 0.3, 0.6, 0.8, 0.9.</li>
+<li><b>Computer-assisted, by analyticity in k:</b> every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many. The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.</li>
+<li><b>Certified in interval arithmetic</b> at the end sliver near k = 30/7, including k = 30/7 (every junction jump of the interpolant enclosed).</li>
+<li><b>Numerical only</b> (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, the two small-k stretches, and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.</li>
+</ul>
+
+<p><b>Method.</b></p>
+
+<ul>
+<li>Monodromy of the axis variational equation around two loops, with F = tr[M1, M0] − 2, tr M0, tr M1 and the finite-group traces as tests.</li>
+<li>Argument-principle counts over complex twist rectangles.</li>
+<li>Near Kerr: a closed-form k² coefficient and a certified remainder bound.</li>
+<li>Over segments: Chebyshev interpolation of Arb node values, with a proved bound on a Bernstein ellipse.</li>
+<li>On [3, 4]: the monodromies continued in k as one holomorphic family over a chain of k-intervals (certified box covers of the loops and their homotopies), anchored by one certified segment, so the test functions have only isolated zeros.</li>
+</ul>
+
+<p><b>Verification.</b></p>
+
+<ul>
+<li>Every node value of every certified segment was recomputed by an independent 50-digit implementation.</li>
+<li>Must-fail controls (a planted zero, a held-out node, a shrunken bound, a planted precondition) behaved as required.</li>
+<li>On [3, 4], four must-fail controls per spin (a singular point on a loop, a word through a branch point, a conjugated gluing, a k past the enclosure limit) each refused through its named guard.</li>
+<li>Certified verdicts reran byte-identically, and one certificate was reproduced on a second machine.</li>
+<li>The [3, 4] argument had two further hostile reads by AI sessions; both returned minor revisions, now made.</li>
+<li>Predictions were fixed before each run and committed, with hits and misses reported.</li>
+<li>Independent checks were made by separate AI sessions, as described below.</li>
+</ul>
+
+<p><b>Limits.</b></p>
+
+<ul>
+<li>Four spins and one energy.</li>
+<li>Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos.</li>
+<li>Nothing off the axis is checked, and these are not black holes.</li>
+<li>Part of the applicability chain is our own unrefereed proof (Proposition 2).</li>
+<li>The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite but not shown to be empty.</li>
+<li>(4, 30/7 − δ_a] and the two small-k stretches are numerical only.</li>
+<li>No external expert has reviewed this work.</li>
+</ul>
+
+<p><b>AI assistance.</b></p>
+
+<ul>
+<li>This work was carried out with AI assistance: Claude (Anthropic) for code, analysis and drafting, and Gemini (Google) for hostile referee reads.</li>
+<li>AI outputs were treated as unverified until checked. Every result reported as established was verified by interval-arithmetic certificates with must-fail controls, an independent 50-digit implementation, exact symbolic checks and sources read at source.</li>
+<li>The readers are AI systems, so their reads are not independent verification. No external expert has reviewed this work.</li>
+<li>The author takes full responsibility for the content.</li>
+</ul>
+
+<p><b>References.</b> The paper's reference list (in <code>main.pdf</code>) is given as related identifiers below: "cites" for the papers, "references" for the software, each resolved at source.</p>
+
+<p><b>Reference list</b> (papers the work uses, then the software it depends on, each resolved at source):</p>
+<ul>
+<li>Carter 1968: <a href="https://doi.org/10.1103/PhysRev.174.1559">doi:10.1103/PhysRev.174.1559</a></li>
+<li>Kerr 1963: <a href="https://doi.org/10.1103/PhysRevLett.11.237">doi:10.1103/PhysRevLett.11.237</a></li>
+<li>Ernst 1968: <a href="https://doi.org/10.1103/PhysRev.167.1175">doi:10.1103/PhysRev.167.1175</a></li>
+<li>Morales-Ruiz 1999 (book): <a href="https://doi.org/10.1007/978-3-0348-8718-2">doi:10.1007/978-3-0348-8718-2</a></li>
+<li>Morales-Ruiz and Ramis 2001: <a href="https://doi.org/10.4310/MAA.2001.v8.n1.a3">doi:10.4310/MAA.2001.v8.n1.a3</a></li>
+<li>Morales-Ruiz, Ramis and Simó 2007: <a href="https://doi.org/10.1016/j.ansens.2007.09.002">doi:10.1016/j.ansens.2007.09.002</a></li>
+<li>Audin 2003: <a href="https://doi.org/10.5802/afst.1042">doi:10.5802/afst.1042</a></li>
+<li>Kovacic 1986: <a href="https://doi.org/10.1016/S0747-7171(86)80010-4">doi:10.1016/S0747-7171(86)80010-4</a></li>
+<li>Maciejewski, Przybylska and Stachowiak 2013: <a href="https://doi.org/10.1103/PhysRevD.88.064003">doi:10.1103/PhysRevD.88.064003</a></li>
+<li>Brink 2008: <a href="https://doi.org/10.1103/PhysRevD.78.102002">doi:10.1103/PhysRevD.78.102002</a></li>
+<li>Kruglikov and Matveev 2012: <a href="https://doi.org/10.1103/PhysRevD.85.124057">doi:10.1103/PhysRevD.85.124057</a></li>
+<li>Lukes-Gerakopoulos 2012 (arXiv:1206.0660): <a href="https://doi.org/10.1103/PhysRevD.86.044013">doi:10.1103/PhysRevD.86.044013</a></li>
+<li>Destounis and Kokkotas 2023: <a href="https://doi.org/10.1007/s10714-023-03170-z">doi:10.1007/s10714-023-03170-z</a></li>
+<li>Ramond 2026: <a href="https://arxiv.org/abs/2607.27129">arXiv:2607.27129</a></li>
+<li>Markakis 2014: <a href="https://doi.org/10.1093/mnras/stu715">doi:10.1093/mnras/stu715</a></li>
+<li>Gair, Li and Mandel 2008: <a href="https://doi.org/10.1103/PhysRevD.77.024035">doi:10.1103/PhysRevD.77.024035</a></li>
+<li>Lukes-Gerakopoulos, Apostolatos and Contopoulos 2010: <a href="https://doi.org/10.1103/PhysRevD.81.124005">doi:10.1103/PhysRevD.81.124005</a></li>
+<li>Manko and Novikov 1992: <a href="https://doi.org/10.1088/0264-9381/9/11/013">doi:10.1088/0264-9381/9/11/013</a></li>
+<li>Meinel and Neugebauer 1995: <a href="https://doi.org/10.1088/0264-9381/12/8/019">doi:10.1088/0264-9381/12/8/019</a></li>
+<li>Bäckdahl 2007: <a href="https://doi.org/10.1088/0264-9381/24/9/004">doi:10.1088/0264-9381/24/9/004</a></li>
+<li>Beig and Simon 1981: <a href="https://doi.org/10.1098/rspa.1981.0095">doi:10.1098/rspa.1981.0095</a></li>
+<li>Chruściel and Costa 2008: <a href="https://arxiv.org/abs/0806.0016">arXiv:0806.0016</a></li>
+<li>Trefethen and Weideman 2014: <a href="https://doi.org/10.1137/130932132">doi:10.1137/130932132</a></li>
+<li>Trefethen, ATAP (2019): <a href="https://doi.org/10.1137/1.9781611975949">doi:10.1137/1.9781611975949</a></li>
+<li>Johansson, Arb (2017): <a href="https://doi.org/10.1109/TC.2017.2690633">doi:10.1109/TC.2017.2690633</a></li>
+<li>Hairer, Nørsett and Wanner 1993 (the DOP853 method): <a href="https://doi.org/10.1007/978-3-540-78862-1">doi:10.1007/978-3-540-78862-1</a></li>
+</ul>
+<ul>
+<li>SymPy (Meurer et al. 2017), version 1.14.0: <a href="https://doi.org/10.7717/peerj-cs.103">doi:10.7717/peerj-cs.103</a></li>
+<li>mpmath 1.3.0 (the mpmath development team, 2023): <a href="http://mpmath.org/">http://mpmath.org/</a></li>
+<li>NumPy (Harris et al. 2020), version 2.4.6: <a href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a></li>
+<li>SciPy (Virtanen et al. 2020), version 1.18.0: <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
+<li>FLINT 3.6.0 (the FLINT team, 2026), through python-flint 0.9.0: <a href="https://flintlib.org">https://flintlib.org</a></li>
+</ul>

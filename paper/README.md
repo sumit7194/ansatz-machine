@@ -11,7 +11,7 @@ https://github.com/sumit7194/ansatz-machine (tag v1.3.0).
 | `SUMMARY.pdf` | one page for non-specialists, including what we do not claim |
 | `REFEREE_GUIDE.md` | for each claim and each hypothesis of Theorem 1: the file, the command, the expected output and the run time |
 | `RELEASE_NOTES_v2.md` | what changed since version 1.1 |
-| `main.tex`, `SUMMARY.tex` | LaTeX sources (build: `tectonic -X compile main.tex`) |
+| `main.tex`, `appendix_A.tex` … `appendix_H.tex`, `SUMMARY.tex` | LaTeX sources (main.tex \input's the eight appendices; build: `tectonic -X compile main.tex`) |
 | `fig_bounds_{3_10,3_5,4_5,9_10}.dat`, `make_figure_data.py` | Figure 1 data and the script that extracts it from the committed production logs |
 | `SHA256SUMS.txt` | checksums of the files in this bundle |
 
