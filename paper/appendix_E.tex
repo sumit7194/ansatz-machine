@@ -1,0 +1,97 @@
+% Appendix E: Statement A. Sources: data/nve/C2_ANALYTIC.md §2-§3 (checked by a non-author, C2_OFFICE_CHECK.md),
+% data/nve/EPS_EFFECTIVE.md §1-§3, scripts/_nve_c2_certify.py and scripts/_nve_eps_certify.py (on main).
+\section{Statement A: the $k^2$ coefficient and the radius $\varepsilon_a$}\label{app:A}
+
+\paragraph{Kerr's data and solutions.} With $M=\mu=1$, write $D_+=z^2+a^2$, $\Delta=z^2-2z+a^2$,
+$D=(z-2)^2+a^2$, $N=E^2D-\Delta$ and $P=N/D$. On the lower axis Kerr's mass function is $f_0^-=\Delta/D$ (because
+$f_0^2+c_K^2=D/D_+$); its poles are $p_\pm=2\pm ia$ and the turning points $r_\pm$ are the roots of $N$. The equation
+$v''+\tfrac3{16}(P'/P)^2v=0$ has the explicit solutions
+\[
+v_\pm=(ND)^{1/4}e^{\pm\kappa U},\qquad U(z)=\int\frac{dz}{\sqrt{ND}},\qquad \kappa=a\sqrt{1-E^2},
+\]
+with Wronskian $-2\kappa$. Around the lasso (which encloses $r_+$ and $p_+$), $M_1(0)=-\operatorname{diag}(m,1/m)$ in
+the basis $(v_+,v_-)$, with $m=e^{\kappa\omega}$ and $\omega=\oint dz/\sqrt{ND}$ around $r_+$ and $p_+$.
+
+\paragraph{The first-order twist.} From \eqref{eq:family}, $\partial_kc_0''$ at $k=0$ is rational:
+\[
+c_1''(z)=\frac{21u^4-18u^2+1}{5a^3(u^2+1)^3(3u^2-1)},\qquad u=z/a.
+\]
+Integrated twice from $+\infty$ (no NUT term),
+\[
+c_1=\frac1{5a}\Big[\frac{5/4}{u^2+1}-\frac38u\operatorname{arccot}u-\frac{3\sqrt3}{16}u\,\Lambda(u)
+-\frac3{16}\log\frac{u^2+1}{u^2-1/3}\Big],\qquad \Lambda(u)=\log\frac{\sqrt3u-1}{\sqrt3u+1},
+\]
+with principal branches; the cuts are $[-a/\sqrt3,a/\sqrt3]$ and $[-ia,ia]$, a cross inside every circle used. With
+$q=\tfrac3{16}(P'/P)^2$ and $\partial_kf_0^-=4a\Delta c_1/D^2$,
+\[
+\delta q:=\partial_kq\big|_{k=0}=\tfrac38\,(P'/P)\,(g\,c_1)',\qquad g=-4a\Delta/(DN).
+\]
+
+\paragraph{The coefficient.} With $A=\begin{psmallmatrix}0&1\\-q&0\end{psmallmatrix}$ and
+$\Phi_K=(v_+,v_-)$, $\Phi_K^{-1}(\partial_kA)\Phi_K=(\delta q/W)\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-
+\end{psmallmatrix}$ with $W=-2\kappa$. So $M_0(k)=I+kX+O(k^2)$ with
+\[
+x_{12}=-\frac1{2\kappa}I_-,\quad x_{21}=\frac1{2\kappa}I_+,\qquad
+I_\pm=\oint_{|z|=R_0}\delta q\,\sqrt{ND}\,e^{\pm2\kappa U}\,dz,
+\]
+and, since conjugation by $M_1(0)$ multiplies $x_{12}$ by $m^2$ and $x_{21}$ by $m^{-2}$,
+\[
+F=c_2k^2+O(k^3),\qquad c_2=\tr X^2-\tr(M_1XM_1^{-1}X)=-4\sinh^2(\kappa\omega)\,x_{12}x_{21}
+=\frac{\sinh^2(\kappa\omega)\,I_+I_-}{\kappa^2}.
+\]
+The integrand of $I_\pm$ is real on the real axis and the circle is symmetric, so $I_\pm$ are purely imaginary and
+$c_2=-\sinh^2(\kappa\omega)\,(\operatorname{Im}I_+)(\operatorname{Im}I_-)/\kappa^2$; $c_2$ is complex through
+$\sinh^2(\kappa\omega)$. Near $a^*\approx0.908$ (at $E=0.8$) $\operatorname{Im}I_+$ changes sign, so $c_2$ passes
+through zero there; Statement A is therefore stated per spin.
+
+\emph{Status of the formula.} It is hand algebra, checked against the 50-digit monodromy engine at eight points of a
+circle in $k$ per spin (agreement to about 12 digits at $a=0.6$) and symbolically (\texttt{scripts/\_nve\_c2\_sympy\_check.py},
+\texttt{\_nve\_c2\_engine\_check.py}). It is not machine-proved.
+
+\paragraph{The certificate of $c_2\ne0$.} $I_+\ne0$, $I_-\ne0$ and $\operatorname{Re}(\kappa\omega)\ne0$ are each
+certified per spin by the trapezoid rule on the circle with the Trefethen--Weideman error
+bound~\cite{TrefethenWeideman2014}, in \texttt{mpmath.iv} (\texttt{scripts/\_nve\_c2\_certify.py}); a planted
+case whose true integral is $0$ is refused.
+
+\paragraph{The radius.} Write $M_0=I+N$. Since $\det M_0=1$, Cayley--Hamilton gives the exact identity
+\[
+F=\tr(N^2)-\tr(M_1NM_1^{-1}N)\qquad\text{for every }k.
+\]
+In Kerr's basis, $Y=\Phi_KZ$ gives $Z'=BZ$ with $B=(\Delta q/W)\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-
+\end{psmallmatrix}$, $\Delta q=q(z;k)-q(z;0)$ and $\|B\|_F=|\Delta q|\,\psi$,
+$\psi=|\sqrt{ND}|\cosh(2\kappa(\operatorname{Re}U-u_0))/\kappa$. On the circle $\Phi_K$ is single-valued, so
+$N=\oint_CB+R_2$ with $\|R_2\|_F\le\ell^2e^\ell/2$, $\ell=\oint_C\|B\|_F|dz|$ (Dyson). On the lasso, $M_1(k)=M_1(0)Z_1$
+with $\|Z_1^{\pm1}-I\|_F\le\eta=e^{\ell_L}-1$. On $|z|\ge a\nu_0$, $c_0''=c_K''\sqrt{1-k\varphi(w)}$ with
+$\varphi=(21w^2-18w+1)/(10(3w-1)^2)$; integrating from $\infty$ along the radial ray and using
+$|\sqrt{1-x}-1+x/2|\le|x|^2/(8(1-|x|))$,
+\[
+c_0=c_K+kc_1+\epsilon_2,\qquad |\epsilon_2|\le A_0(\nu_0)\,\bar\Phi(\nu_0)\,|k|^2/\big(8(1-|k|\bar\Phi)\big),
+\]
+and likewise for $c_0'$, with explicit decreasing majorants $\bar\Phi\ge|\varphi|$ and $A_0,A_1$. With these,
+$N=kX+\mathcal E$, $\|\mathcal E\|_F\le C_E|k|^2$, and
+\[
+|F-c_2k^2|\le4|\sinh^2\kappa\omega|\big(|k|^3\sqrt{|x_{12}|^2+|x_{21}|^2}\,C_E+C_E^2|k|^4\big)
++\mu^2\eta(2+\eta)\|N\|_F^2,\qquad \mu^2=e^{2|\operatorname{Re}\kappa\omega|}.
+\]
+The certifier finds the largest $r$ with:
+(Z1) $|c_2|r^2$ exceeding this bound at $|k|=r$ (the bound's ratio to $|k|^2$ increases with $|k|$, so $|k|=r$
+covers all smaller $|k|$);
+(Z2) $\sqrt2\|N\|_F<2$, so $|\tr N|<2$ and $\tr M_0=2+\tr N\ne0$;
+(Z3) $\|M_1(0)\|_F\,\eta<|\operatorname{Im}\tr M_1(0)|$, so $\operatorname{Im}\tr M_1(k)\ne0$, hence
+$\tr M_1\notin[-2,2]$ and $\tr M_1\ne0$.
+Every quantity is enclosed on interval boxes covering both loops; a box on which $G_1$ or $G_2$ could vanish raises,
+so a returned $r$ also certifies that the coefficient is holomorphic in $k$ on both loops for $|k|\le r$. Each
+tabulated $\varepsilon_a$ is $r$ rounded down to three significant figures, and passes the test itself.
+
+\paragraph{Closed lifts near $k=0$.} At $k=0$, $B=10(3w-1)^2$ has a double root, which splits for $k\ne0$. The
+certifier requires every path point to satisfy $|z|/a\ge1.2$, and $|k\varphi|<1/2$ along each point's radial ray to
+$\infty$ (otherwise it raises). On $|z|\ge1.2a$, $|w|\ge1.44$, so $|3w-1|\ge3.32$: the split roots near $w=1/3$ lie
+inside, and $c_0''=c_K''\sqrt{1-k\varphi}$ is single-valued and holomorphic on the region of both loops, with
+$c_0''=O(z^{-4})$. As in Lemma~\ref{lem:Lfull}, $c_0$ and $c_0'$ then return round every loop in that region, so the
+lifts close.
+
+\paragraph{Open rigour item 1.} The certifier's interval arithmetic is \texttt{mpmath.iv} at 40 digits, but some
+steps pass through floats: endpoints are converted with round-to-nearest (\texttt{lb}, \texttt{ub}), the constant
+$\sqrt2$ in (Z2) is a float, some elementary functions act on floats with small relative inflations, and the branch
+of a logarithm is tracked in floats. The planned fix uses outward rounding throughout and tracks the branch in
+interval arithmetic; until it runs, Statement A is computer-assisted subject to this item.

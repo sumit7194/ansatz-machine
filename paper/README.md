@@ -6,7 +6,8 @@ https://github.com/sumit7194/ansatz-machine.
 
 | file | what it is |
 |---|---|
-| `main.pdf` | the preprint (10 pages): Theorem 1 with its hypotheses, the pieces, verification, limits, reproducibility, AI assistance |
+| `main.pdf` | the preprint (19 pages): Theorem 1 with its hypotheses, the pieces, arithmetic and open rigour items, limits, reproducibility, process, AI assistance; Appendices A–H with the proofs |
+| `checks/nve_derivation_check.py` | the independent symbolic check of Appendix A (36 identities, PASS/FAIL) |
 | `SUMMARY.pdf` | one page for non-specialists, including what we do not claim |
 | `REFEREE_GUIDE.md` | for each claim and each hypothesis of Theorem 1: the file, the command, the expected output and the run time |
 | `RELEASE_NOTES_v2.md` | what changed since version 1 |

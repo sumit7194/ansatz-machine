@@ -20,10 +20,10 @@ For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relat
 |---|---|---|---|
 | counts on (0, 4.05], spin 0.6 | `.venv/bin/python scripts/_nve_lower_kc_count.py` (resumable; finite-group case `_nve_lower_kc_finite.py`) | `data/nve/gapb.out`, `gapb_verdict.json`: F has Kerr's double zero at 0, and everything else is zero-free | hours |
 | counts on [3.95, 30/7 − 10⁻¹²], spin 0.6 | `.venv/bin/python scripts/_nve_lower_hp_count.py` | `data/nve/window.out`, `window_verdict.json`: zero-free | hours |
-| endpoint k = 30/7, spin 0.6 | `.venv/bin/python scripts/_nve_lower_k307.py` | `data/nve/k307_A1.out`, `k307_A1_verdict.json` | minutes |
+| endpoint k = 30/7, spin 0.6 | `.venv/bin/python scripts/_nve_lower_k307.py` | `data/nve/k307_A1r2.out`, `k307_A1_verdict.json`: verdict under post-unblinding amendment A1 (`K307_PREREGISTRATION.md`); `k307_A1.out` is the first A1 run, which crashed. The certified grade at k = 30/7 rests on the end sliver (Appendix H) | minutes |
 | counts and endpoint at spins 0.3, 0.8, 0.9 | `NVE_SPIN=4/5 .venv/bin/python scripts/_nve_spin_scan.py run` (and 3/10, 9/10) | `data/nve/spin_run_*.out/.json` | up to a few hours per spin |
 | end sliver, spin 0.6 (E 0.8 and 1.5) | `data/nve/t48b_fixed/sliver_closure_iv_fixed.py` | `data/nve/t48b_fixed/out_fixed.txt`: δ0 = 1.37e−11 (E 0.8), 1.9e−9 (E 1.5) | 3–15 min |
-| end sliver, spins 0.8, 0.9 and 0.3 | `T48_GEO=data/nve/t48b_spin/geo_<spin>.json python data/nve/t48b_spin/sliver_spin.py`; `data/nve/t48b_s4/sliver_s4.py` | `data/nve/t48b_spin/out_*.txt` (δ0 2.4e−10, 3.6e−10); `data/nve/t48b_s4/out_3_10.txt` (7.4e−15) | 3–15 min each |
+| end sliver, spins 0.8, 0.9 and 0.3 | `T48_GEO=data/nve/t48b_spin/geo_<spin>.json python data/nve/t48b_spin/sliver_spin.py`; `data/nve/t48b_s4/sliver_s4.py` | `data/nve/t48b_spin/out_*.txt` (δ0 2.4e−10, 3.6e−10); `data/nve/t48b_s4/out_3_10.txt` (7.37e−15; 7.3719242e−15 in the file) | 3–15 min each |
 | degenerate cases (post hoc) | `scripts/_nve_spin_locate.py`, `_nve_spin_kstar.py`, `_nve_spin_locateA.py`, `_nve_ac.py` | `data/nve/spin_locate_4_5.out`, `spin_kstar_4_5.out`, `spin_locateA_9_10.out`, `ac_secant.out`, `ac_circle.out` | minutes |
 
 ## 2. Statement A (§4.2)
@@ -57,7 +57,7 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 
 | claim | where | expected output | run time |
 |---|---|---|---|
-| the lemmas (Lemmas 1–3 and Corollary 1 of the paper) | `[branch]` `data/nve/MRS_SECTION.md` §5f (Lemmas G, L, P, H and Corollary F, with full proofs; the paper gives sketches) | hand proofs; read by two hostile readers (verdicts recorded in §5f's status lines) | read |
+| the lemmas (Appendix F: Lemmas F.1–F.3, Corollary F.4) | the paper's Appendix F, in full; working record `[branch]` `data/nve/MRS_SECTION.md` §5f | hand proofs; read by two hostile readers (verdicts recorded in §5f's status lines) | read |
 | the design, its hostile reads and the registered checks | `[branch]` `data/nve/route1_check/C2_ANALYTICITY_DESIGN.md`, `C2_AN_REGISTRATION.md` (addenda C2-AN-1 … C2-AN-5), `C2_AN_READ.md` | the checks (a)–(f) and the controls K1, K1c, K2, K3, fixed before each run | read |
 | the chain at spin 0.6 | `[branch]` `NVE_SPIN=3/5 R1_R0=1.35 .venv313/bin/python -I -u scripts/_nve_c2an.py run`; record `C2_AN_RESULT.md`; output `data/nve/route1_check/c2/c2an_chain_3_5.json` | `CHAIN CERTIFIED`: 11 links, 121 cells, 10 gluings, no refinement | about 12 min |
 | the chain at 0.3, 0.8, 0.9 | the same with `NVE_SPIN=3/10 R1_R0=1.1492`, `4/5 R1_R0=1.3382`, `9/10 R1_R0=1.2639`; records `C2_AN_3_10_RESULT.md`, `C2_AN_4_5_RESULT.md`, `C2_AN_9_10_RESULT.md`; outputs `c2/c2an_chain_{3_10,4_5,9_10}.json` | `CHAIN CERTIFIED` at each; at 0.9, 21 links with 7 cells of the top link refined (deepest level 2 of 3) | 11–30 min |
@@ -66,16 +66,25 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 
 ## 5. Where each hypothesis of Theorem 1 is proved or cited (§3, "The hypotheses")
 
-| # | hypothesis | proved or cited at | status |
-|---|---|---|---|
-| 1a | Proposition 2: the off-axis metric exists near the orbit and is single-valued | `[branch]` `data/nve/MRS_SECTION.md` §4 and §4b (our majorant-series proof), §5c (loops and the zeros of f0); sources §6 | **our own proof, not independently checked** |
-| 1b | e₋ = 1/e₊ on the lower axis | `[branch]` `data/nve/MRS_SECTION.md` §5 | derived for asymptotically flat data, or taken as the definition |
-| 1c | the covering and gauge step (Lemma C) | `[branch]` `data/nve/MRS_SECTION.md` §1 (Lemma C), §6 (citation status) | Morales-Ruiz–Ramis 2001 Thm 5 cited secondhand; the double-cover case verified at source in Audin 2003, p. 7 |
-| 2 | the density criterion (Lemma 1 of the paper) | the paper §2; `[branch]` `data/nve/MRS_SECTION.md` §5f, Lemma G | proof by hand (short; standard classification) |
-| 3 | the pointwise pieces (Arb, Chebyshev with ATAP Thm 8.2, Dyson bound for M, holomorphy boxes, engine gate, controls) | `[branch]` `scripts/_nve_route1_segment_v6.py` (the certificate), `_nve_route1_production.py` (the driver), `_nve_route1_engine_gate.py` (the 50-digit check); §3 of this guide | computer-assisted; code read by a non-author AI session |
-| 4 | the [3, 4] piece | `[branch]` `data/nve/MRS_SECTION.md` §5f; `scripts/_nve_c2an.py`; §4 of this guide | analyticity hypothesis certified by box covers; lemmas by hand, **not machine-checked** |
-| 5 | Statement A | `main` `data/nve/CLAIM_FAMILY_II.md`; §2 of this guide | c2 certified nonzero; remainder bound certified |
-| 6 | scope | the paper §6 (Limits) | stated limits |
+The paper now contains every proof (Appendices A–H). The repo sources are the working records they came from.
+
+| # | hypothesis | proved in the paper | repo source / check | status |
+|---|---|---|---|---|
+| 0 | equation (2) is the L_z = 0 block of the first variational equation | Appendix A | `paper/checks/nve_derivation_check.py` (independent re-derivation; 36 identities, PASS/FAIL, ~25 s) | derived independently; symbolic check |
+| 1a | Proposition 2: the off-axis Ernst potentials near the orbit | Appendix B, Prop. B.1 | `[branch]` `data/nve/MRS_SECTION.md` §4b; control `scripts/_nve_prop2_majorant_control.py` | **our own proof, not independently checked** |
+| 1b | ω, γ = O(ρ²), holomorphic in ρ²; metric and H_E holomorphic in (x, y) | Appendix B, Lemma B.2 | — | **new, by hand, unread** |
+| 1c | e₋ = 1/e₊ on the lower axis | Appendix D, Lemma D.1, under Assumption (A) | `[branch]` `data/nve/MRS_SECTION.md` §5; `scripts/_nve_t51_axis_check.py` | (A) assumed, not established |
+| 1d | the reduction by t, the covering and gauge | Appendix C, Lemma C.2 | `[branch]` `MRS_SECTION.md` §1, §6 | Morales-Ruiz–Ramis 2001, Thm 5 |
+| 2 | density criterion; the full transverse block | §2, Lemma 2.1; Appendix C, Lemma C.1 | `[branch]` `MRS_SECTION.md` §5b, §5f | proofs by hand |
+| 3a | Statement A | Appendix E | `main` `scripts/_nve_c2_certify.py`, `_nve_eps_certify.py`; §2 of this guide | computer-assisted, subject to open rigour item 1 |
+| 3b | the segment certificates | Appendix G | `[branch]` `scripts/_nve_route1_segment_v6.py`, `_nve_route1_production.py`, `_nve_route1_engine_gate.py`; §3 of this guide | computer-assisted (Arb) |
+| 3c | the end sliver and k = 30/7 | Appendix H | `main` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` | certified, subject to open rigour item 2 |
+| 4 | the [3, 4] piece | Appendix F | `[branch]` `scripts/_nve_c2an.py`; §4 of this guide | inputs certified by box covers; lemmas by hand, **not machine-checked** |
+| 5 | scope | §6 (Limits) | — | stated limits |
+
+**Literature check (F13).** The Zipoy–Voorhees references were read at source (abstracts via the arXiv API, DOIs at
+Crossref, 2026-11-29). A reader's suggested arXiv:1311.6281 is "Adjusting chaotic indicators to curved spacetimes",
+which does not concern ZV in its abstract; the ZV paper cited is arXiv:1206.0660 (PRD 86, 044013).
 
 ## 6. Not in the paper's results (in progress, or out of scope)
 - **(4, 30/7 − δ_a] at spin 0.6:** interval certificates are running (the same segment method in the half-plane

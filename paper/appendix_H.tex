@@ -1,0 +1,40 @@
+% Appendix H: the end sliver and k = 30/7. Sources: data/nve/t48b_fixed/sliver_closure_iv_fixed.py (spin 0.6),
+% data/nve/t48b_spin/sliver_spin.py (spins 0.8, 0.9), data/nve/t48b_s4/sliver_s4.py (spin 0.3), on main; outputs
+% out_fixed.txt, out_4_5.txt, out_9_10.txt, out_3_10.txt.
+\section{The end sliver and $k=30/7$}\label{app:sliver}
+
+Near $k=30/7$ the circle picture fails (the leading coefficient $\alpha(k)=90-21k$ of $B$ vanishes at $30/7$), and
+the ``half-plane'' picture is used: three loops $M_1,M_2,M_3$, based in a disc $\mathcal D$ in $\operatorname{Re}z>0$
+that is free of $c_0$'s singular points, so $c_0$ is single-valued along them. Write $L=\alpha(k)=21(30/7-k)\ge0$.
+
+\paragraph{Endpoint enclosures.} At $k=30/7$ the monodromies are enclosed in \texttt{mpmath.iv} (30 digits at
+$a=0.3$). A floating-point DOP853 solution only \emph{seeds} a $C^1$ quintic Hermite polynomial $\tilde\Phi$ on each
+subinterval of each edge; the a-posteriori defect $\tilde\Phi'-A\tilde\Phi$ is enclosed over the whole subinterval
+box (the coefficient and its derivatives at the midpoint, plus a Taylor remainder bounded over the box), and a
+Gronwall bound turns the defect into an enclosure of the true fundamental matrix on that edge.
+
+\paragraph{Perturbation to $k<30/7$.} On the loops, $\sup|c_0^{(m)}(u;k)-c_0^{(m)}(u;30/7)|\le C_mL$ ($m=0,1,2$),
+with explicit constants from a rationalised expansion in $L$. Variation-of-constants and Gronwall bounds propagate
+these to every monodromy matrix, product and trace, uniformly for $L\in[0,L_0]$.
+
+\paragraph{The classifier.} At $a=0.6,0.8,0.9$, with $A=M_2M_1$ and $B=M_3M_2$, the certificate checks, for every
+$L\in[0,L_0]$: (Z1) $\tau(M_1,M_3)=\tr[M_1,M_3]-2\ne0$ (irreducible); (Z2) $[A,B]\ne0$; (Z3) $\tr A$, $\tr B$,
+$\tr AB$ nonzero (with (Z2), not imprimitive); (Z4) $|\tr A|>2$ or $\operatorname{Im}\tr B\ne0$ (not finite, since
+every finite-order element of $\mathrm{SL}(2,\mathbb C)$ has real trace in $[-2,2]$). At $a=0.3$ (``S4'') the pair is
+$X=M_3M_1$, $Y=M_2M_3M_1$, with $\tau(X,Y)\ne0$ and $\tr X$, $\tr Y$, $\tr XY$ checked the same way. Together these
+give Zariski density, as in Lemma~\ref{lem:G}. $\delta_a=L_0/21$ is the largest $L_0$ for which all inequalities hold
+(Table~\ref{tab:Ka}); by construction the margin is small near $k=30/7-\delta_a$ and large at $k=30/7$ itself (at
+$a=0.6$, $E=0.8$: $|\tau(M_1,M_3)|\ge2.86$, $|\operatorname{Im}\tr B|\ge0.71$; at $a=0.3$: $|\tr Y|\ge2.0\times10^{-5}$
+at the endpoint).
+
+\paragraph{Controls.} At $k=0$ (Kerr) the interval enclosure of the corresponding commutator contains $0$, and its
+upper bound is below the endpoint's lower bound; a planted wrong tail exponent ($O(L^{1/2})$ in place of $O(L)$)
+shrinks $\delta_a$ by more than $10^7$.
+
+\paragraph{Open rigour item 2.} Within an edge the Hermite pieces join exactly (both ends come from the same dense
+output). Across a polygon vertex the next edge starts from the solver's end value \texttt{sol.y[:,-1]}, while the last
+piece ends at the dense-output value \texttt{sol.sol(1.0)}; the difference is not enclosed in the Gronwall bound.
+We expect it at round-off size, but $\delta_a$ is defined where the margin runs out, so this is not a margin argument.
+The fix (enclose each hand-off, or restart each edge from the previous edge's enclosed end, and recompute
+$\delta_a$) is registered for a later version. The 50-digit direct classification at $k=30/7$
+(\S\ref{sec:num}) is separate and numerical; the certified grade at $30/7$ rests on this appendix.

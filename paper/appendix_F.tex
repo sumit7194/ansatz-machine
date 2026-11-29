@@ -1,0 +1,151 @@
+% Appendix F: the analyticity-in-k argument of Section 4.4, in full.
+% Source: data/nve/MRS_SECTION.md §5f (v-final b40ca9d, read by two hostile readers), on the certificate branch at
+% d0cab6c; restated here with Lemma L restricted to the axis-aligned square actually used (a reader's counterexample
+% shows the general-convex form is false), and with every hypothesis explicit.
+\section{The argument on $[3,4]$ in full}\label{app:analytic}
+
+Fix the energy $E=4/5$ and one spin $a\in\{3/10,3/5,4/5,9/10\}$; everything below is at that spin. Write
+$\alpha(k)=90-21k$, $B(w,k)=\alpha(k)w^2-(60-18k)w+(10-k)$ with $w=z^2/a^2$, and
+\[
+c_0''=-\sqrt{8/5}\,a^3\sqrt{B}\,/(z^2+a^2)^3 ,
+\]
+normalised by $c_0,c_0'\to0$ as $z\to+\infty$ and $\sqrt B>0$ at $+\infty$. Let $G_1=E^2(f_0^2+c_0^2)-f_0$ and
+$G_2=f_0^2+c_0^2$, so that $P=E^2-f_0/(f_0^2+c_0^2)=G_1/G_2$ and the equation is $v''+q\,v=0$ with
+$q=\tfrac3{16}(P'/P)^2$. Its system form $Y'=\begin{psmallmatrix}0&1\\-q&0\end{psmallmatrix}Y$ is trace-free, so
+every monodromy matrix lies in $\mathrm{SL}(2,\mathbb C)$.
+
+\paragraph{The words.} $M_0$ is the monodromy along the 96-gon $C$ inscribed in $|z|=R_0$ (the circle of
+\S\ref{sec:segments}), and $M_1$ along a capsule lasso $L$; both start and end at the base point $R_0$, which is
+also the normalisation point of $c_0$ when $c_0$ is continued from $+\infty$ along $[R_0,\infty)$. Let
+$F=\tr[M_1,M_0]-2$, $T_0=\tr M_0$, $T_1=\tr M_1$, and let $P_{\rm fin}$ be the monic polynomial whose roots are the
+traces $T_{\rm fin}$ of the binary tetrahedral, octahedral and icosahedral groups; $T_{\rm fin}\subset[-2,2]$ and
+$0\in T_{\rm fin}$.
+
+\paragraph{The square.} $S=\{z:\ |\operatorname{Re}z-2|<1.15,\ |\operatorname{Im}z|<1.15\}$, an open axis-aligned
+square in $\operatorname{Re}z>0$ that contains $R_0$ at every spin used. Let
+$\rho(k)=\max\big(a,\ a\max|w_\pm(k)|^{1/2}\big)$ over the two roots $w_\pm(k)$ of $B(\cdot,k)$, and
+$\Omega_k=\{|z|>\rho(k)\}$.
+
+\begin{lemma}[closed lifts]\label{lem:Lfull}
+Suppose $\alpha(k)\ne0$, the closure of $S$ contains no singular point of $c_0''$ (that is, no $\pm ia$ and no zero of
+$B$), and $\rho(k)<R_0$. Let
+\[
+\Gamma_k=(\Omega_k\cup S)\setminus\{G_1=0\ \text{or}\ G_2=0\}.
+\]
+Then $c_0$ and $c_0'$, normalised at $+\infty$, continue to single-valued holomorphic functions on $\Omega_k\cup S$;
+$q$ is holomorphic on $\Gamma_k$; and every loop in $\Gamma_k$ based at $R_0$ lifts to a closed loop.
+\end{lemma}
+\begin{proof}
+\emph{On $\Omega_k$.} Since $\alpha\ne0$, $B$ has four zeros in $z$, all in $|z|\le\rho(k)$, and $\pm ia$ also lie in
+$|z|\le a\le\rho(k)$. So $c_0''$ is holomorphic on $\Omega_k$, and single-valued there because $\sqrt B$ returns
+round the even number of its zeros inside any circle $|z|=r>\rho(k)$. As $c_0''=O(z^{-4})$ at infinity,
+$\oint c_0''\,dz=\oint s\,c_0''(s)\,ds=0$ round such a circle (no $z^{-1}$ term), so $c_0$ and $c_0'$ return too.
+
+\emph{On $S$.} $S$ is convex and its closure contains no singular point of $c_0''$, so the continuation into $S$ along
+any path in $S$ is single-valued.
+
+\emph{Agreement on $S\cap\Omega_k$.} Let $z\in S\cap\Omega_k$. The horizontal segment from $z$ to
+$z+(3.15-\operatorname{Re}z)$, i.e.\ to the right edge of $S$, stays in $S$ (because $S$ is an axis-aligned square)
+and along it $|z|$ increases (because $\operatorname{Re}z>0$), so it stays in $\Omega_k$. Its end lies in
+$S\cap\{\operatorname{Re}z>\rho(k)\}$, which is convex and contained in $\Omega_k$ since $|z|\ge\operatorname{Re}z$.
+And $R_0$ is real with $\rho(k)<R_0$, so $R_0$ lies in that convex set. Hence $S\cap\Omega_k$ is path-connected and
+contains $R_0$, and the two continuations, which agree near $R_0$, agree on all of it by the identity theorem.
+
+\emph{The coefficient.} $f_0=1-2z/(z^2+a^2)$ is holomorphic off $\pm ia$, which are not in $\Omega_k\cup S$. Where
+$G_1G_2\ne0$, $P=G_1/G_2$ is holomorphic and nonzero, so $q$ is holomorphic on $\Gamma_k$, and a solution continued
+round a loop in $\Gamma_k$ returns to a solution of the same equation.
+\end{proof}
+
+\paragraph{Remark (the square is needed).} The connectedness step uses that the horizontal segment to the right
+stays in $S$. For a general open convex $S\subset\{\operatorname{Re}z>0\}$ it fails: a thin neighbourhood of the
+segment from $0.2+1.2i$ to $1.1$ with $\rho=1$ meets $\Omega_k$ in two pieces. We use only the axis-aligned square
+above.
+
+\paragraph{The rod ends.} $f_0=0$ at $z=1\pm\sqrt{1-a^2}$. The inner root is less than $a\le\rho(k)$, so it is not
+in $\Omega_k$, and it is not in $S$ at any spin used. The outer root lies in $S$ at every spin used ($1.9539$,
+$1.8$, $1.6$, $1.4359$ at $a=0.3,0.6,0.8,0.9$). There $G_2=c_0^2\ne0$, $G_1=E^2c_0^2\ne0$ and $P=E^2$, so it is an
+ordinary point of the equation and stays in $\Gamma_k$. It is removed only where Proposition~2 needs $f_0\ne0$
+(Appendix~\ref{app:prop2}): removing finitely many points $p_j$ from the surface $\Gamma_k$ gives a surjection
+$\pi_1(\Gamma_k\setminus\{p_j\},R_0)\to\pi_1(\Gamma_k,R_0)$ (a loop can be moved off finitely many points by a
+small homotopy), so every element of $\pi_1(\Gamma_k,R_0)$ is realised by a loop in
+$W=\Gamma_k\setminus\{f_0=0\}$ with the same monodromy matrix.
+
+\paragraph{From monodromy to the Galois group.} The differential Galois group of the equation over
+$K=\mathcal M(\Gamma_k)$ contains the monodromy group of loops in $\Gamma_k$. So under the conditions of
+Lemma~\ref{lem:G} its identity component is $\SL$. The passage from $K$ to the base field of Morales--Ramis (the
+meromorphic functions on $\Gamma_0$ in its time parameter) is by a finite covering and an algebraic gauge
+(Appendix~\ref{app:reduction}), neither of which changes the identity component.
+
+\begin{lemma}[the based pair continues]\label{lem:Pfull}
+Let $J_0,\dots,J_n$ be compact real $k$-intervals, consecutive ones overlapping on intervals $O_i=J_i\cap J_{i+1}$ of
+positive length and non-consecutive ones disjoint. Suppose that:
+\begin{enumerate}
+\item[(a)] $C$ and each lasso $L_i$ are covered by boxes on which $G_1$, $G_2$, $B$ and $z^2+a^2$ are certified
+nonzero for every $k\in J_i$, with $c_0$ continued along the word from $R_0$;
+\item[(b)] for every $k\in J_i$: $\rho(k)<R_0\cos(\pi/96)$ (the inradius of $C$); $\alpha(k)>0$; the closure of $S$
+is certified free of $\pm ia$ and of the zeros of $B$ by a box cover; and $L_i\subset S$;
+\item[(c)] for every $k\in O_i$, the vertex-to-vertex straight-line homotopy $L_i\to L_{i+1}$ (equal vertex counts,
+common first and last vertex $R_0$) is nonsingular on box covers; its image lies in
+$\operatorname{conv}(L_i\cup L_{i+1})\subset S$.
+\end{enumerate}
+Then for each $k\in O_i$ the based pairs $(C,L_i)$ and $(C,L_{i+1})$ are equal in $\pi_1(\Gamma_k,R_0)$, so the pair
+$(M_0,M_1)$ is the same pair of matrices for both links: $F$, $T_0$ and $T_1$ agree on $O_i$, not only up to
+conjugacy.
+\end{lemma}
+\begin{proof}
+By (a)--(b) every word lies in $\Gamma_k$ and Lemma~\ref{lem:Lfull}'s hypotheses hold ($\rho<R_0\cos(\pi/96)\le R_0$).
+By (c) the homotopy is a based homotopy in $\Gamma_k$, and the circle is common to both pairs.
+\end{proof}
+
+\begin{lemma}[holomorphy on one connected neighbourhood]\label{lem:Hfull}
+Under (a)--(c) there is $\varepsilon>0$ such that, on $U=\{k\in\mathbb C:\operatorname{dist}(k,J)<\varepsilon\}$
+with $J=\bigcup J_i$, the continued $M_0$ and $M_1$, and hence $F$, $T_0$, $T_1$ and $P_{\rm fin}(T_1)$, are
+holomorphic. $U$ is convex, hence connected.
+\end{lemma}
+\begin{proof}
+\emph{Step 1, the normalisation.} $c_0(R_0)$ and $c_0'(R_0)$ are holomorphic in $k$ near $J$. In $s=1/z$ the start
+integrals run over $[0,1/R_0]$ with the start polynomial
+\[
+\tilde B(s)=B(w)/w^2=\alpha(k)-(60-18k)a^2s^2+(10-k)a^4s^4,\qquad w=1/(a^2s^2).
+\]
+For real $k$, $\tilde B>0$ on $[0,1/R_0]$ (certified per cell) is exactly $B\ne0$ on $[R_0,\infty)$; for complex $k$
+near $J$, (b) and compactness on $[R_0,R_1]$ give it; and on $[R_1,\infty)$,
+$\sqrt B=(z^2/a^2)\sqrt{\alpha}\,(1+\beta a^2/z^2+\gamma a^4/z^4)^{1/2}$ with $|c_0''|\le C_K|z|^{-4}$ uniformly for
+$k$ in compact sets, so the integrals converge uniformly (Weierstrass).
+
+\emph{Step 2, $\varepsilon$ per link and per overlap.} For each $i$, every nonvanishing condition of (a)--(b) holds on
+the compact set $(C\cup L_i\cup\overline S)\times J_i$, hence on the same set times
+$\{\operatorname{dist}(k,J_i)<\varepsilon_i\}$ for some $\varepsilon_i>0$. Likewise (c) holds on the compact homotopy
+image times $O_i$, hence times $\{\operatorname{dist}(k,O_i)<\varepsilon_i'\}$. Take $\varepsilon$ below every
+$\varepsilon_i,\varepsilon_i'$ and below half the gap between $J_i$ and $J_{i+2}$ ($0.09$ for our links), so the
+$U_i=\{\operatorname{dist}(k,J_i)<\varepsilon\}$ have no triple overlaps.
+
+\emph{Step 3, the links.} On each $U_i$ the coefficient is holomorphic in $(z,k)$ along the words, so Picard
+iteration makes the link's monodromies holomorphic in $k$.
+
+\emph{Step 4, gluing.} $U_i\cap U_{i+1}$ is convex, contains $O_i$, and lies in
+$\{\operatorname{dist}(k,O_i)<\varepsilon\}$: for $k$ there with $\operatorname{Re}k$ left of $O_i$, the nearest
+point of $J_{i+1}$ is the left end of $O_i$, so $\operatorname{dist}(k,O_i)=\operatorname{dist}(k,J_{i+1})<
+\varepsilon$, and likewise on the right. So the homotopy of (c) is nonsingular on all of $U_i\cap U_{i+1}$;
+Lemma~\ref{lem:Pfull} on the real $O_i$ and the identity theorem on this connected overlap give agreement there. The
+$U_i$ cover $U$, consecutive ones overlap on connected sets and non-consecutive ones are disjoint, so the glued
+functions are well defined on $U$.
+\end{proof}
+
+\begin{corollary}[finiteness]\label{cor:Ffull}
+Let $I$ be a compact interval in the interior of $J$. If $F$, $T_0$ and $P_{\rm fin}(T_1)$ are each nonzero at some
+point of $J$ (possibly different points), then
+$D_I=\{k\in I:\ F=0\ \text{or}\ T_0=0\ \text{or}\ P_{\rm fin}(T_1)=0\}$ is finite, and Lemma~\ref{lem:G} applies on
+$I\setminus D_I$.
+\end{corollary}
+\begin{proof}
+Each function is holomorphic on the connected $U\supset I$ and not identically zero, so its zeros are isolated, and
+$I$ is compact.
+\end{proof}
+
+\paragraph{The applications.} At each spin the inputs (a)--(c) and the cover of $\overline S$ were certified in Arb
+over real $k$-cells of width $0.01$ (Table~\ref{tab:analytic}). The anchor is a segment certificate of
+\S\ref{sec:segments} on $[2.9,3]$ ($[1.9,2]$ at $a=0.9$), whose lasso equals the chain's first lasso vertex for
+vertex, with the same circle, base point and normalisation; it certifies $F\ne0$, $T_0\ne0$ and $T_1\notin[-2,2]$
+(so $P_{\rm fin}(T_1)\ne0$) there. Corollary~\ref{cor:Ffull} then gives the theorem on $I=[3,4]$ ($[2,4]$ at
+$a=0.9$), which lies in the interior of $J=[2.895,4.005]$ ($[1.895,4.005]$).

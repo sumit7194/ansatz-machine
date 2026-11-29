@@ -1,5 +1,12 @@
 # Field-expert checklist for preprint version 2 (fleet rule 7; internal, for the Bridge's read)
 
+**Updated for the restructured v2 (after the reads of ba5b0be):** every proof is now in the paper (Appendices A–H).
+New since the first v2 checklist: Appendix A (equation (2) re-derived independently, `checks/nve_derivation_check.py`,
+36/36 PASS, rerun by the author session); Lemma B.2 (ω, γ and H_E in regular coordinates; **new, unread**);
+Assumption (A) stated (Appendix D); Lemma L restricted to the axis-aligned square (Appendix F); the end sliver in
+Appendix H; MR 2001 Thm 5 cited directly (read at source by a reader); the two open rigour items (§5). AI reads are
+stated as common-mode with the authoring AI, not as verification.
+
 What an expert in integrability and differential Galois theory, computer-assisted proof, and exact solutions in GR
 would check first, with our status. **Done** means checked here, with where; an outside check is named where one
 exists. **Open** means not yet checked. Paths with `[branch]` are on `personal/2026-11-26-route1-check` at `d0cab6c`.

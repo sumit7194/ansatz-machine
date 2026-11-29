@@ -1,39 +1,50 @@
-# Preprint version 2: what changed since version 1 (29 November 2026)
+# Preprint version 2 (DRAFT for reading, 29 November 2026): what changed since version 1.1
 
-Version 1 (2026-11-28, doi:10.5281/zenodo.24623411) was **numerical** over the whole twist range, with
-computer-assisted certificates near Kerr, at the end sliver near k = 30/7, and over (0, 3] at spins 0.3 and 0.6.
-Version 2 upgrades most of the range to a **computer-assisted theorem** (Theorem 1), relative to the same
-applicability chain, and names exactly what it does not cover.
+Version 1.1 (24fe74b; doi:10.5281/zenodo.24623411, new version) corrected version 1 and made no new claim. Version 2
+adds a **computer-assisted theorem** over most of the twist range (Theorem 1), relative to a stated applicability
+chain, and contains its proof (Appendices A–H). It was rewritten after two hostile reads of an earlier v2 draft
+(ba5b0be), which found the core mathematics sound where they checked it but the paper not self-contained.
 
 ## New
-1. **Theorem 1** (§3): for every real k in K_a, the identity component of the Galois group is SL(2, C), at all four
-   spins. K_a and its complement are stated in the theorem itself:
-   - covered: (0, ε_a], the certified segments, [3, 4] except a finite set D_a ([2, 4] at 0.9), and the end sliver;
-   - **not covered**: (2.79e−3, 1/320) at 0.3; (1.06e−4, 1/80) at 0.9; (4, 30/7 − δ_a] at every spin; D_a.
-2. **Segment certificates at spins 0.8 and 0.9** (§4.3): [1/1280, 3] at 0.8 (36 segments, 36.2 h) and [1/80, 2] at
-   0.9 (22 segments, 54.5 h). At 0.9 the downward chain stopped radius-limited at [1/160, 1/80], above the predicted
-   window, which is reported as a missed prediction.
-3. **[3, 4] by analyticity in k** (§4.4, new): the monodromies continue as one holomorphic family over a chain of
-   k-intervals, certified by box covers at all four spins, with one certified segment as the anchor. So the test
-   functions have only finitely many zeros on [3, 4]. The lemmas are proofs by hand, read by two hostile AI readers,
-   not machine-checked.
-4. **Lemma 1** (the density criterion) is now stated and proved in the paper (§2).
-5. **Figure 1** shows all four spins, with the [3, 4] and (4, 30/7) bands marked.
-6. **Audin 2003** (doi:10.5802/afst.1042) is cited for the double-cover step.
+1. **Theorem 1** names the object exactly: the ρ-equation (the L_z = 0 block of the transverse variational equation)
+   has Galois identity component SL(2, C) over the meromorphic functions on the complexified Γ0, for every k in K_a;
+   the full first variational equation then has a non-abelian identity component (Lemma C.1, the full-block lemma);
+   Morales–Ramis 2001 then excludes an additional functionally independent first integral, in involution,
+   meromorphic near the complexified orbit. K_a and everything it does not cover are named in the statement.
+2. **The proofs are in the paper:**
+   - A: the derivation of equation (2) from the geodesic Hamiltonian, re-derived independently and checked by
+     `paper/checks/nve_derivation_check.py` (36/36 PASS, including a Kerr control and two sabotage controls);
+   - B: Proposition 2 (our majorant proof for the Ernst potentials; not yet independently checked) and a **new**
+     Lemma B.2 (ω, γ = O(ρ²) and holomorphic in ρ²; the metric and H_E holomorphic in regular coordinates);
+   - C: the reduction by t, the full transverse block, Lemma C (covering and gauge), and "the complexified Γ0"
+     defined per piece;
+   - D: e₋ = 1/e₊ under an explicitly stated Assumption (A), and the k → 0⁺ real-axis caveat;
+   - E: Statement A (c2, the ε bound, the closed lift near k = 0);
+   - F: [3, 4] by analyticity in k in full, with Lemma L restricted to the axis-aligned square used (a reader's
+     counterexample shows the general-convex form is false);
+   - G: the segment certificates (why the words are genuine monodromies, node balls, the θ-tiling);
+   - H: the end sliver and k = 30/7.
+3. **Segment certificates at spins 0.8 and 0.9**, and the [3, 4] argument at all four spins (as in the earlier
+   draft).
+4. **Literature:** the Zipoy–Voorhees line (Brink 2008; Kruglikov–Matveev 2012; Lukes-Gerakopoulos 2012, PRD 86
+   044013, arXiv:1206.0660; Maciejewski–Przybylska–Stachowiak 2013).
 
 ## Changed
-- Title and abstract: "numerical results, with certificates" becomes "a computer-assisted proof for most of the twist
-  range (finitely many possible exceptions), numerical on the rest". The sentence "Carter's constant does not survive
-  the twist" now appears only with "for every k in K_a (computer-assisted)" and "at the numerical grade on the rest".
-- The abstract now says that the chain includes our own unchecked proof (Proposition 2).
-- The referee guide maps each hypothesis of Theorem 1 to where it is proved or cited (§5 of the guide).
+- Title: "non-integrability of geodesics along the symmetry axis" (the earlier "axial geodesic flow" was ambiguous).
+- Morales–Ruiz–Ramis 2001, Theorem 5, is cited for the covering step without the earlier "secondhand" caveat (read
+  at source by a reader of the earlier draft: pp. 51–52, proved as Theorem 13 in Appendix B there).
+- Process material (predictions fixed before the data, AI reads, corrections) is in its own section (§8), out of the
+  proof sections; AI reads are stated as sharing common-mode risks with the AI that wrote the code, not as
+  verification.
+- AI disclosure names the models (§9).
+- All ten corrections of version 1.1 are carried over, including the two open rigour items (§5).
 
-## Unchanged
-- The applicability chain (Proposition 2; e₋ = 1/e₊; the secondhand theorem number).
-- Statement A and the ε_a values; the end-sliver certificates; the numerical counts.
-- Scope: one energy, four spins, axis orbit only; not black holes; meromorphic integrals only.
+## Not changed
+- Statement A's ε_a, the segment certificates, the end-sliver δ_a and the numerical counts.
 - No external expert has reviewed this work.
 
-## In progress, not in version 2
-- (4, 30/7 − δ_a] at spin 0.6 by interval certificates (running). If it completes, it would go into a later version as
-  one row at that spin.
+## Open
+- The two rigour fixes (Statement A outward rounding with the branch in interval arithmetic; the sliver vertex
+  hand-off) are registered and wait for their reads and runs.
+- (4, 30/7 − δ_a] at spin 0.6 by interval certificates is running; not part of version 2.
+- One archive holding the paper, code and certificates (Ansatz Machine v1.3.0) is to be released with this version.

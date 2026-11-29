@@ -1,7 +1,7 @@
 # Zenodo record, version 2 (a NEW VERSION of 10.5281/zenodo.24623411; NOT published; for the Bridge's read)
 
 - **Resource type:** Publication / Preprint
-- **Title:** Twisted Kerr-mass vacuum fields: non-integrability of the axial geodesic flow. A computer-assisted proof
+- **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof
   for most of the twist range (finitely many possible exceptions), numerical on the rest (AI-assisted)
 - **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
 - **Publication date:** at publication
@@ -21,28 +21,31 @@
 ## Description (sections as they will appear)
 
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
-symmetry axis and deform only the twist (k = 0 is Kerr; physical range 0 ≤ k ≤ 30/7), at energy E = 0.8 and spins
-a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), we prove, by a computer-assisted argument and relative to a stated chain of
-applicability results, the following. For every real k in a set K_a, the first-order normal variational equation
-along the L_z = 0 timelike geodesic on the lower symmetry axis has differential Galois group with identity component
-SL(2, C). K_a contains all of (0, 3] at a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of
-(0, 2] at a = 0.9 except (1.06e−4, 1/80); every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and
-the end sliver (30/7 − δ_a, 30/7]. By the Morales–Ramis–Simó theorem the geodesic flow then has no first integral
-beyond H, p_t and p_φ that is in involution with them and meromorphic near the complexified orbit. So, for every k
-in K_a (computer-assisted), Carter's constant does not survive the twist; on the rest of (0, 30/7], namely
-(4, 30/7 − δ_a], the two stretches above and the finite exceptional sets, it does not survive at the numerical grade
-only. The applicability chain includes our own proof that the off-axis metric exists near the orbit
-("Proposition 2"), which has not yet been independently checked.
+symmetry axis and deform only the twist (k = 0 is Kerr; the axis data are real exactly for 0 ≤ k ≤ 30/7), at energy
+E = 0.8 and spins a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), we prove, by a computer-assisted argument and relative to a stated
+chain of applicability results, the following. For every real k in a set K_a, the ρ-equation (the L_z = 0 block of
+the transverse variational equation along the L_z = 0 timelike geodesic on the lower symmetry axis) has differential
+Galois group with identity component SL(2, C); the full first variational equation then has a non-abelian identity
+component, and by the Morales–Ramis theorem the geodesic flow has no additional functionally independent first
+integral, in involution with H, p_t and p_φ, meromorphic near the complexified orbit. K_a contains all of (0, 3] at
+a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of (0, 2] at a = 0.9 except (1.06e−4, 1/80);
+every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The
+near-Kerr piece and the end sliver each carry one open rigour item. The rest of (0, 30/7] is numerical only, and at
+a = 0.3 the stretch (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither. The chain includes our own proof that
+the off-axis metric exists near the orbit (Proposition 2, not yet independently checked) and the assumption that an
+asymptotically flat solution with these axis data exists. The proofs are in the paper's appendices.
 
 **Grades.**
-- **Proved next to Kerr,** relative to the chain, for 0 < |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4.
+- **Computer-assisted next to Kerr,** relative to the chain, for 0 < |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4,
+  1.06e−4 (subject to open rigour item 1: float rounding in the certifier).
 - **Certified by computer-assisted interval arithmetic** for every real k in [1/320, 3], [1/640, 3], [1/1280, 3] and
   [1/80, 2] at a = 0.3, 0.6, 0.8, 0.9.
 - **Computer-assisted, by analyticity in k:** every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many.
   The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.
-- **Certified in interval arithmetic** at the end sliver near k = 30/7.
+- **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (subject to open rigour
+  item 2: an unenclosed vertex hand-off).
 - **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, the two small-k stretches,
-  and the finite exceptional sets.
+  and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
 
 **Method.**
 - Monodromy of the axis variational equation around two loops, with
@@ -75,9 +78,14 @@ only. The applicability chain includes our own proof that the off-axis metric ex
 - No external expert has reviewed this work.
 
 **AI assistance.**
-- This work was carried out with AI assistance: Claude (Anthropic) for code, analysis and drafting, and Gemini
-  (Google) for hostile referee reads.
-- The independent checks were done by separate AI sessions, not by human peer review.
+- Code and analysis were written mainly by Claude (Anthropic): Claude Fable 5.2 wrote the first segment-certificate
+  prototype, the ε_a certifier and the c2 derivation; Claude Opus 5.5 (claude-opus-5-5) wrote the rest, ran the
+  analyses and drafted the text, under the author's direction.
+- Hostile reads were run with Google Gemini (model shown as "Neon" in the Gemini app, Task mode; November 2026; no
+  further version information available), and further reads by fresh Claude Opus 5.5 sessions with no project
+  context beyond the prompt.
+- All readers are AI systems and share common-mode risks with the AI that wrote the code; their reads are not
+  independent verification. No human expert has reviewed this work.
 - The author chose the questions, directed and reviewed the work, and takes full responsibility for the content.
 
 ## Keywords
@@ -99,6 +107,9 @@ AI-assisted research
 | cites | 10.5802/afst.1042 | Audin 2003 |
 | cites | 10.1016/S0747-7171(86)80010-4 | Kovacic 1986 |
 | cites | 10.1103/PhysRevD.88.064003 | Maciejewski, Przybylska and Stachowiak 2013 |
+| cites | 10.1103/PhysRevD.78.102002 | Brink 2008 |
+| cites | 10.1103/PhysRevD.85.124057 | Kruglikov and Matveev 2012 |
+| cites | 10.1103/PhysRevD.86.044013 | Lukes-Gerakopoulos 2012 (arXiv:1206.0660) |
 | cites | 10.1007/s10714-023-03170-z | Destounis and Kokkotas 2023 |
 | cites | arXiv:2607.27129 | Ramond 2026 |
 | cites | 10.1093/mnras/stu715 | Markakis 2014 |
@@ -110,5 +121,6 @@ AI-assisted research
 | cites | 10.1137/1.9781611975949 | Trefethen, ATAP (2019) |
 | cites | 10.1109/TC.2017.2690633 | Johansson, Arb (2017) |
 
-Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Audin 2003
+Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Brink 2008, Kruglikov–Matveev 2012 and Lukes-Gerakopoulos 2012 (new in version 2)
+at Crossref and the arXiv API on 2026-11-29; Audin 2003
 (new in version 2) on 2026-11-29. Titles, venues and years match the reference list.
