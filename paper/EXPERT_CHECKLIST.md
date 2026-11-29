@@ -4,7 +4,8 @@
 New since the first v2 checklist: Appendix A (equation (2) re-derived independently, `checks/nve_derivation_check.py`,
 36/36 PASS, rerun by the author session); Lemma B.2 (ω, γ and H_E in regular coordinates; **new, unread**);
 Assumption (A) stated (Appendix D); Lemma L restricted to the axis-aligned square (Appendix F); the end sliver in
-Appendix H; MR 2001 Thm 5 cited directly (read at source by a reader); the two open rigour items (§5). AI reads are
+Appendix H; MR 2001 Thm 5 cited directly (read at source by a reader); the two rigour items of v1.1 closed (§5; code f367b95,
+results 8e88159, controls all exact; non-author read of the registration by Neon, not of the code). AI reads are
 stated as common-mode with the authoring AI, not as verification.
 
 What an expert in integrability and differential Galois theory, computer-assisted proof, and exact solutions in GR

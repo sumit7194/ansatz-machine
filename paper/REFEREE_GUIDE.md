@@ -3,11 +3,14 @@
 For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
 - The software release is v1.2.0, doi:10.5281/zenodo.24593416.
-- **Two places hold the files:**
+- **Three places hold the files** (one tree in the v1.3.0 archive):
   - the counts, the end sliver and Statement A are on `main` (and in the v1.2.0 archive);
   - the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4 are on the public branch
     `personal/2026-11-26-route1-check` (written `[branch]` below). **Every `[branch]` path below exists at commit
     `d0cab6c`**, the commit the paper cites; the commits named per row are where each record was first written.
+  - the rigour fixes of 2026-11-29 (Statement A's outward rounding and branch certificate; the sliver's junction
+    jumps), with their reruns of ε_a and δ_a and the controls, are on `personal/2026-11-29-rigour-fixes` (written
+    `[rigour]` below), code at `f367b95`, results at `8e88159`.
 - **Environment:**
   - counts and Statement A: Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6
     (`ENVIRONMENT/requirements-lock.txt`);
@@ -33,8 +36,8 @@ For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relat
 | c2 formula and value | `NVE_SPIN=3/5 .venv/bin/python scripts/_nve_c2_analytic.py` | `data/nve/c2/analytic_3_5.out`: c2 ≈ 0.1935 + 0.0985i, \|c2\| ≈ 0.217 | seconds |
 | c2 ≠ 0, interval-certified | `NVE_SPIN=3/5 .venv/bin/python scripts/_nve_c2_certify.py` | `data/nve/c2/certify_3_5.out`: VERDICT c2 != 0 CERTIFIED | about 10 s |
 | must-fail control | `NVE_SPIN=3/5 C2_PLANT=holo .venv/bin/python scripts/_nve_c2_certify.py` | `certify_3_5_PLANTED_mustfail.out`: refused | about 10 s |
-| ε_a, interval-certified | `NVE_SPIN=3/5 EPS_R0=1.35 .venv/bin/python scripts/_nve_eps_certify.py` | `data/nve/eps/eps_3_5.out`: VERDICT ... epsilon = r = 1.925557e-03 (tabulated, rounded down: 1.92e−3) | about 80 s |
-| ε_a refusal control | as documented in `data/nve/EPS_OFFICE_CHECK.md` | `data/nve/eps/eps_3_5_REFUSE_CONTROL.out`: refused | about 80 s |
+| ε_a, interval-certified | `NVE_SPIN=3/5 EPS_TAG=_r2 .venv/bin/python scripts/_nve_eps_certify.py` (`[rigour]`) | `data/nve/eps/eps_3_5_r2.out`: VERDICT ... epsilon = r = 1.925558e-03 (tabulated, rounded down: 1.92e−3) | 2–3 min |
+| ε_a and sliver controls | `zsh data/nve/rigour/controls.sh` (`[rigour]`) | `data/nve/rigour/logs/controls.log`: ALL CONTROLS EXACT: YES (refusal, branch, pin, inward, two planted jumps) | about 4 min |
 | independent checks | `scripts/_nve_c2_sympy_check.py`, `_nve_c2_engine_check.py`, `_nve_eps_office_tailcheck.py`, `_nve_eps_office_polycheck.py` | `data/nve/c2_sympy_check.out`, `c2_engine_check.out`, `eps_office_*.out` | minutes |
 
 The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R0` = 1.1492, 1.3382, 1.2639.
@@ -76,9 +79,9 @@ The paper now contains every proof (Appendices A–H). The repo sources are the 
 | 1c | e₋ = 1/e₊ on the lower axis | Appendix D, Lemma D.1, under Assumption (A) | `[branch]` `data/nve/MRS_SECTION.md` §5; `scripts/_nve_t51_axis_check.py` | (A) assumed, not established |
 | 1d | the reduction by t, the covering and gauge | Appendix C, Lemma C.2 | `[branch]` `MRS_SECTION.md` §1, §6 | Morales-Ruiz–Ramis 2001, Thm 5 |
 | 2 | density criterion; the full transverse block | §2, Lemma 2.1; Appendix C, Lemma C.1 | `[branch]` `MRS_SECTION.md` §5b, §5f | proofs by hand |
-| 3a | Statement A | Appendix E | `main` `scripts/_nve_c2_certify.py`, `_nve_eps_certify.py`; §2 of this guide | computer-assisted, subject to open rigour item 1 |
+| 3a | Statement A | Appendix E | `main` `scripts/_nve_c2_certify.py`, `_nve_eps_certify.py`; §2 of this guide | computer-assisted (outward rounding, branch certified; `[rigour]` `data/nve/rigour/RIGOUR_FIXES_RESULT.md`) |
 | 3b | the segment certificates | Appendix G | `[branch]` `scripts/_nve_route1_segment_v6.py`, `_nve_route1_production.py`, `_nve_route1_engine_gate.py`; §3 of this guide | computer-assisted (Arb) |
-| 3c | the end sliver and k = 30/7 | Appendix H | `main` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` | certified, subject to open rigour item 2 |
+| 3c | the end sliver and k = 30/7 | Appendix H | `[rigour]` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` (`*_r2.txt`) | certified (junction jumps enclosed) |
 | 4 | the [3, 4] piece | Appendix F | `[branch]` `scripts/_nve_c2an.py`; §4 of this guide | inputs certified by box covers; lemmas by hand, **not machine-checked** |
 | 5 | scope | §6 (Limits) | — | stated limits |
 

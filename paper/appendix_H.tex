@@ -50,10 +50,14 @@ at the endpoint).
 upper bound is below the endpoint's lower bound; a planted wrong tail exponent ($O(L^{1/2})$ in place of $O(L)$)
 shrinks $\delta_a$ by more than $10^7$.
 
-\paragraph{Open rigour item 2.} Within an edge the Hermite pieces join exactly (both ends come from the same dense
-output). Across a polygon vertex the next edge starts from the solver's end value \texttt{sol.y[:,-1]}, while the last
-piece ends at the dense-output value \texttt{sol.sol(1.0)}; the difference is not enclosed in the Gronwall bound.
-We expect it at round-off size, but $\delta_a$ is defined where the margin runs out, so this is not a margin argument.
-The fix (enclose each hand-off, or restart each edge from the previous edge's enclosed end, and recompute
-$\delta_a$) is registered for a later version. The 50-digit direct classification at $k=30/7$
+\paragraph{Junctions.} Within an edge the Hermite pieces join exactly (both ends come from the same dense
+output). At each junction the interpolant may jump: at the start ($S$ against the first piece's start), at each
+polygon vertex (the last piece's end against the next edge's first piece start), and at the end, where
+$\tilde\Phi_{\rm end}$ is taken as the last piece's end value. With $W=\tilde\Phi^{-1}\Phi$ and $\Phi$ continuous, a
+jump $J=\tilde\Phi_{\rm right}-\tilde\Phi_{\rm left}$ gives $W_{\rm right}=(I-\tilde\Phi_{\rm right}^{-1}J)W_{\rm left}$, so
+$\beta=\|\tilde\Phi_{\rm right}^{-1}J\|_\infty$, enclosed in interval arithmetic at every junction, is added to
+$\rho_{\rm total}$ (as $1+\beta\le e^\beta$). The largest $\beta$ at any spin and energy is $1.7\times10^{-13}$, seven to
+nine orders below $\rho_{\rm total}$, and every $\delta_a$ is unchanged to eight digits. Controls: a planted jump of
+$10^{-6}$ raises $\rho_{\rm total}$ by at least $10^{-6}$; a planted jump of $0.15$ is refused by $\eta<0.1$. (Version~1.1
+named the unenclosed hand-off as open; it was closed on 2026-11-29.) The 50-digit direct classification at $k=30/7$
 (\S\ref{sec:num}) is separate and numerical; the certified grade at $30/7$ rests on this appendix.

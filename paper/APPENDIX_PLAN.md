@@ -22,7 +22,7 @@ segments at 0.6: one is the pilot's duplicate), title ("axial geodesic flow" amb
 versions; common-mode risk; not a verification pillar), one Zenodo archive with the certificates, the lab-log material
 out of the proof section.
 
-Rigour fixes (each: registration addendum + non-author read + Bridge GO before code or runs):
+Rigour fixes (DONE 2026-11-29: code f367b95, results 8e88159; no number changed):
 1. Statement A: outward rounding in lb/ub, the float √2 in z2, interval branch tracking; rerun four spins.
 2. End sliver: enclose the vertex hand-off; recompute δ0 at four spins.
 Stale script headers: only after production (A) finishes.

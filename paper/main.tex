@@ -37,7 +37,7 @@ Morales--Ramis theorem the geodesic flow has no additional functionally independ
 with $H$, $p_t$ and $p_\phi$, meromorphic near the complexified orbit. $K_a$ contains every $k$ in $(0,3]$ at
 $a=0.6$ and $0.8$; in $(0,3]$ at $a=0.3$ except $(2.79\times10^{-3},1/320)$; in $(0,2]$ at $a=0.9$ except
 $(1.06\times10^{-4},1/80)$; every $k\in[3,4]$ ($[2,4]$ at $a=0.9$) except possibly finitely many; and the end sliver
-$(30/7-\delta_a,30/7]$. Two pieces (near Kerr, and the end sliver) carry one open rigour item each. The rest of the
+$(30/7-\delta_a,30/7]$. The rest of the
 range is numerical only (50-digit counts), and at $a=0.3$ a stretch just below $30/7$ is covered by neither. The
 chain includes our own proof that the off-axis metric exists near the orbit (Proposition~\ref{prop:2}, not yet
 independently checked) and the assumption that an asymptotically flat solution with these axis data exists. The
@@ -74,7 +74,7 @@ on a short stretch of the real lower axis the real-axis data do not tend to Kerr
 
 We state each result at its grade: \emph{computer-assisted} (a proof, relative to stated inputs, whose inequalities
 are checked in interval arithmetic), \emph{certified} (by interval arithmetic), or \emph{numerical} (50-digit floating
-point, with controls). Where a piece has an open rigour item, its grade is stated as subject to it (\S\ref{sec:methods}).
+point, with controls). The arithmetic of each piece is in \S\ref{sec:methods}.
 The proofs are in Appendices~\ref{app:nve}--\ref{app:sliver}; the body states results.
 
 \section{Setting}
@@ -139,8 +139,7 @@ K_a=(0,\varepsilon_a]\cup[k_a,3]\cup\big([3,4]\setminus D_a\big)\cup(30/7-\delta
 \[
 K_{0.9}=(0,\varepsilon_{0.9}]\cup[1/80,2]\cup\big([2,4]\setminus D_{0.9}\big)\cup(30/7-\delta_{0.9},30/7],
 \]
-with the constants of Table~\ref{tab:Ka}, and each $D_a$ a finite set, not shown to be empty. The pieces
-$(0,\varepsilon_a]$ and $(30/7-\delta_a,30/7]$ are each subject to one open rigour item (\S\ref{sec:methods}).
+with the constants of Table~\ref{tab:Ka}, and each $D_a$ a finite set, not shown to be empty.
 \textbf{Not covered:} $(2.79\times10^{-3},1/320)$ at $a=0.3$; $(1.06\times10^{-4},1/80)$ at $a=0.9$;
 $(4,30/7-\delta_a]$ at every spin; and the points of $D_a$. On these, Zariski density holds only at the numerical grade,
 except at $a=0.3$ on $(30/7-10^{-12},30/7-7.37\times10^{-15}]$, which the counts do not reach either.
@@ -172,8 +171,8 @@ holomorphic in regular coordinates; new, by hand); Assumption (A) for $e_-=1/e_+
 Morales--Ruiz--Ramis 2001, Theorem~5, for the covering step (Appendix~\ref{app:reduction}).
 \item \textbf{The density criterion} (Lemma~\ref{lem:G}) and the full-block lemma (Lemma~\ref{lem:block}).
 \item \textbf{The pointwise pieces} are computer-assisted: Statement A (Appendix~\ref{app:A}), the segment
-certificates (Appendix~\ref{app:segments}) and the end sliver (Appendix~\ref{app:sliver}), with the arithmetic and
-open items of \S\ref{sec:methods}.
+certificates (Appendix~\ref{app:segments}) and the end sliver (Appendix~\ref{app:sliver}), with the arithmetic of
+\S\ref{sec:methods}.
 \item \textbf{The piece on $[3,4]$} (Appendix~\ref{app:analytic}): its analyticity inputs are certified by box covers
 at all four spins; its lemmas are proofs by hand, read by two AI readers, \textbf{not machine-checked}.
 \item \textbf{Scope:} one energy and four spins; only integrals meromorphic near the complexified orbit are excluded;
@@ -187,11 +186,11 @@ nothing off the axis is checked; these are not black holes; non-integrability is
 range of real $k$ & method & grade\\
 \midrule
 $(0,\varepsilon_a]$ (Statement A) & closed-form $c_2$ plus a certified remainder bound & computer-assisted, relative to
-the chain, subject to open item 1\\
+the chain\\
 $[k_a,3]$ ($[1/80,2]$ at $a=0.9$) & segment certificates (Chebyshev and Arb) & certified, computer-assisted\\
 $[3,4]$ ($[2,4]$ at $a=0.9$), except finitely many $k$ & analyticity in $k$, certified box covers, one anchor segment
 & computer-assisted; lemmas by hand\\
-$(30/7-\delta_a,30/7]$, including $k=30/7$ & Zariski-density certificate & certified, subject to open item 2\\
+$(30/7-\delta_a,30/7]$, including $k=30/7$ & Zariski-density certificate & certified\\
 $(0,30/7-10^{-12}]$ & argument-principle counts over complex $k$-rectangles & numerical (50-digit)\\
 three degenerate cases & independent loop pairs, located & numerical, post hoc\\
 \bottomrule
@@ -306,23 +305,27 @@ $\Omega_k$, and the union of Lemma~\ref{lem:Lfull} is used; the bound $\rho<R_0$
 \label{tab:analytic}
 \end{table}
 
-\section{Arithmetic per piece, and two open rigour items}\label{sec:methods}
+\section{Arithmetic per piece}\label{sec:methods}
 \begin{itemize}
 \item \textbf{Counts:} mpmath floating point at 50 digits, with controls. Numerical.
 \item \textbf{Segment certificates and the $[3,4]$ inputs:} Arb ball arithmetic (python-flint), throughout.
-\item \textbf{Statement A:} \texttt{mpmath.iv} at 40 digits, with floating-point glue: endpoints converted with
-round-to-nearest, the constant $\sqrt2$ of (Z2) as a float, some elementary functions on floats with small relative
-inflations, and a logarithm's branch tracked in floats. \textbf{Open rigour item 1:} this is not outward rounding.
-We expect the rounding effect at about $10^{-16}$ relative against a margin of about $10^{-3}$ (each $\varepsilon_a$
-is the certified radius rounded down); the branch tracking is either right or wrong by a whole branch and is not
-bounded by that estimate.
+\item \textbf{Statement A:} \texttt{mpmath.iv} at 40 digits with outward rounding throughout: every constant of
+the assembly is an interval; box-level and table-level bounds are stored as doubles rounded outward, so they remain
+upper bounds. The branch of $\sqrt{ND}$ along the lasso is certified, not tracked in floats: at every shared vertex
+of two pieces the two branch enclosures have a sum excluding $0$ (so they are the same branch, not opposite ones),
+and the first branch is pinned at the base point against the reference branch. The winding numbers are enclosed
+in interval arithmetic. Must-fail controls (a flipped branch on one piece, a global sign flip, an inward-rounded
+bound) are each refused by their own check (Appendix~\ref{app:A}).
 \item \textbf{End sliver:} \texttt{mpmath.iv}, seeded by a floating-point ODE solution through Hermite interpolants
-with an a-posteriori defect bound. \textbf{Open rigour item 2:} at each polygon vertex the next edge starts from the
-solver's endpoint value while the last interpolant ends at the dense-output value; the difference is not enclosed.
-We expect it at round-off size, but this is not a margin argument: $\delta_a$ is defined where the margin runs out.
+with an a-posteriori defect bound. At every junction (the start, each polygon vertex, the end) the jump $J$ of the
+piecewise interpolant is enclosed, and $\|\tilde\Phi_{\rm right}^{-1}J\|_\infty$ is added to the defect bound
+(Appendix~\ref{app:sliver}). A planted jump of $10^{-6}$ raises the bound by at least $10^{-6}$, and a planted jump of
+$0.15$ is refused.
 \end{itemize}
-Fixes for both (outward rounding with the branch in interval arithmetic; the hand-off enclosed and $\delta_a$
-recomputed) are registered for a later version.
+\textbf{History.} Version~1.1 named these two items as open (floating-point glue in Statement A's certifier; an
+unenclosed vertex hand-off in the sliver). They were closed on 2026-11-29 (code \texttt{f367b95}, results \texttt{8e88159});
+no number changed: each $\varepsilon_a$ rose by about $3\times10^{-7}$ relative and is unchanged as tabulated, and
+each $\delta_a$ is unchanged to eight digits (the largest junction jump is $1.7\times10^{-13}$).
 
 \section{Limits}
 \begin{itemize}
@@ -349,7 +352,7 @@ All code, logs, certificates and records are archived together with this paper a
 each claim and each hypothesis to its proof or script, expected output and run time. Environment: Python 3.14.5 with
 mpmath 1.3.0, sympy 1.14.0 and numpy 2.4.6 for the counts; Python 3.13 with python-flint 0.9.0 (Arb) for the
 interval certificates. Run times on one laptop core: counts minutes to hours; end sliver 3--15\,min; $\varepsilon_a$
-about 80\,s; segment productions 14--55\,h; chains 11--30\,min; peaks below 100\,MB.
+about 2--3\,min; segment productions 14--55\,h; chains 11--30\,min; peaks below 100\,MB.
 
 \section{Process, checks and corrections}\label{sec:process}
 \paragraph{Second implementation.} Every node value of every certified segment was recomputed by an independent

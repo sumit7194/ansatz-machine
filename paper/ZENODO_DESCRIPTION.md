@@ -30,20 +30,20 @@ component, and by the Morales–Ramis theorem the geodesic flow has no additiona
 integral, in involution with H, p_t and p_φ, meromorphic near the complexified orbit. K_a contains all of (0, 3] at
 a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of (0, 2] at a = 0.9 except (1.06e−4, 1/80);
 every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The
-near-Kerr piece and the end sliver each carry one open rigour item. The rest of (0, 30/7] is numerical only, and at
+rest of (0, 30/7] is numerical only, and at
 a = 0.3 the stretch (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither. The chain includes our own proof that
 the off-axis metric exists near the orbit (Proposition 2, not yet independently checked) and the assumption that an
 asymptotically flat solution with these axis data exists. The proofs are in the paper's appendices.
 
 **Grades.**
 - **Computer-assisted next to Kerr,** relative to the chain, for 0 < |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4,
-  1.06e−4 (subject to open rigour item 1: float rounding in the certifier).
+  1.06e−4 (outward rounding throughout, the branch certified at every vertex and pinned).
 - **Certified by computer-assisted interval arithmetic** for every real k in [1/320, 3], [1/640, 3], [1/1280, 3] and
   [1/80, 2] at a = 0.3, 0.6, 0.8, 0.9.
 - **Computer-assisted, by analyticity in k:** every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many.
   The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.
-- **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (subject to open rigour
-  item 2: an unenclosed vertex hand-off).
+- **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (every junction jump of
+  the interpolant enclosed).
 - **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, the two small-k stretches,
   and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
 

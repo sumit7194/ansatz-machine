@@ -37,14 +37,16 @@ chain, and contains its proof (Appendices A–H). It was rewritten after two hos
   proof sections; AI reads are stated as sharing common-mode risks with the AI that wrote the code, not as
   verification.
 - AI disclosure names the models (§9).
-- All ten corrections of version 1.1 are carried over, including the two open rigour items (§5).
+- All ten corrections of version 1.1 are carried over.
+- The two rigour items that version 1.1 named as open are closed (§5; registration, code f367b95 and results 8e88159 on
+  `personal/2026-11-29-rigour-fixes`): Statement A's certifier rounds outward throughout and certifies its branch (vertex test, pin at the
+  base point); the end sliver encloses every junction jump. No number changed: ε_a rose by about 3e-7 relative and is
+  unchanged as tabulated, δ_a is unchanged to eight digits; all six new controls behave as required.
 
 ## Not changed
 - Statement A's ε_a, the segment certificates, the end-sliver δ_a and the numerical counts.
 - No external expert has reviewed this work.
 
 ## Open
-- The two rigour fixes (Statement A outward rounding with the branch in interval arithmetic; the sliver vertex
-  hand-off) are registered and wait for their reads and runs.
 - (4, 30/7 − δ_a] at spin 0.6 by interval certificates is running; not part of version 2.
 - One archive holding the paper, code and certificates (Ansatz Machine v1.3.0) is to be released with this version.

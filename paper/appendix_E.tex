@@ -90,8 +90,20 @@ inside, and $c_0''=c_K''\sqrt{1-k\varphi}$ is single-valued and holomorphic on t
 $c_0''=O(z^{-4})$. As in Lemma~\ref{lem:Lfull}, $c_0$ and $c_0'$ then return round every loop in that region, so the
 lifts close.
 
-\paragraph{Open rigour item 1.} The certifier's interval arithmetic is \texttt{mpmath.iv} at 40 digits, but some
-steps pass through floats: endpoints are converted with round-to-nearest (\texttt{lb}, \texttt{ub}), the constant
-$\sqrt2$ in (Z2) is a float, some elementary functions act on floats with small relative inflations, and the branch
-of a logarithm is tracked in floats. The planned fix uses outward rounding throughout and tracks the branch in
-interval arithmetic; until it runs, Statement A is computer-assisted subject to this item.
+\paragraph{Arithmetic and the branch.} The certifier works in \texttt{mpmath.iv} at 40 digits with outward
+rounding throughout: the constants of the assembly, including $\mu$, $\mu^2_{\rm lo}$, $\|M_1(0)\|_F$, $\psi$, the
+path sums, $c_L$ and the $\sqrt2$ of (Z2), are intervals end to end, and the box-level and table-level bounds are
+stored as doubles rounded outward (\texttt{nextafter}), so they remain upper bounds. The lasso's pieces share their
+vertices exactly, and the base point is the circle's own (an exact double). Along the lasso the branch of $\sqrt{ND}$
+on each piece is the principal root of the factor rotated by a tracked angle; the interval square root refuses any
+box whose rotated argument meets $\operatorname{Re}\le0$, so on each accepted box it is one holomorphic, nonvanishing
+branch. At each shared vertex $z^*$ the two pieces' branches $s_k$, $s_{k+1}$, evaluated at $z^*$ in interval
+arithmetic, satisfy $0\notin s_k(z^*)+s_{k+1}(z^*)$: the same branch gives $2s\neq0$, opposite branches give $0$.
+The first branch is pinned at the base point $b$ by $0\notin s_0(b)+\sqrt{ND}(b)$, with $\sqrt{ND}$ the reference
+branch that defines $U$ and $\omega$; then $\kappa$ times the $U$ increment around the lasso must contain $+\kappa\omega$
+and exclude $-\kappa\omega$. The winding numbers about $r_\pm$, $p_\pm$ are enclosed from the exact argument increments
+of the pieces; at all four spins the enclosures are $[1,1]$, $\approx0$, $[1,1]$, $\approx0$ (width below
+$10^{-38}$). Controls: a branch flipped on one interior piece is refused at its vertex; a global sign flip is refused
+by the pin; a bound moved inward by $10^{-6}$ relative is caught against an independent recomputation; the
+\texttt{EPS\_REFUSE} control still reports no radius. (This replaces the floating-point glue of version~1.1; the
+values of $\varepsilon_a$ are unchanged as tabulated.)
