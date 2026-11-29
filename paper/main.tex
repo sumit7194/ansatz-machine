@@ -25,20 +25,21 @@ symmetry axis and deform only the twist (parameter $k$, with $k=0$ Kerr and the 
 $0\le k\le 30/7$),
 the first-order normal variational equation along the $L_z=0$ timelike geodesic on the lower symmetry axis has a
 Zariski-dense monodromy group in $\SL$ for every real $k\in(0,30/7]$, at energy $E=0.8$ and spins
-$a\in\{0.3,0.6,0.8,0.9\}$ ($M=1$), except at $a=0.3$ on $(30/7-10^{-12},\,30/7-7.4\times10^{-15}]$, which neither
+$a\in\{0.3,0.6,0.8,0.9\}$ ($M=1$), except at $a=0.3$ on $(30/7-10^{-12},\,30/7-7.37\times10^{-15}]$, which neither
 the counts nor the end-sliver certificate covers. This is a \emph{numerical} result: it rests on 50-digit
 floating-point argument-principle counts. By the Morales--Ramis theorem it rules out, at this numerical grade, any
-first integral beyond $H$, $p_t$ and $p_\phi$ that is in involution with them and meromorphic near the complexified
+functionally independent first integral beyond $H$, $p_t$ and $p_\phi$ that is in involution with them and meromorphic near the complexified
 orbit. Three pieces are stronger. (i) Next to Kerr, for $0<|k|\le\varepsilon_a$ with
 $\varepsilon_a = 2.79\times10^{-3},\,1.92\times10^{-3},\,8.39\times10^{-4},\,1.06\times10^{-4}$, the statement is
 established by a computer-assisted argument, relative to a stated chain of applicability results, from a closed-form
-$k^2$ coefficient and a certified remainder bound. (ii) The end sliver $(30/7-\delta_0,30/7]$, including $k=30/7$, is
-certified in interval arithmetic.
+$k^2$ coefficient and a certified remainder bound, subject to an open rigour item (\S\ref{sec:methods}). (ii) The
+end sliver $(30/7-\delta_0,30/7]$, including $k=30/7$, is certified in interval arithmetic, subject to an open rigour
+item (\S\ref{sec:methods}).
 (iii) Computer-assisted interval-arithmetic certificates cover every real $k\in[1/640,3]$ at $a=0.6$ (so, with (i),
 all of $0<k\le3$) and $k\in[1/320,3]$ at $a=0.3$. Each node value was confirmed by an independent
 50-digit implementation. The work is AI-assisted: the code, analysis and checks were done by AI sessions under
-the author's direction, and no external expert has yet reviewed it. Version 1.1 corrects six statements of
-version 1 and names two open rigour items (\S\ref{sec:corr}); it makes no new claim.
+the author's direction, and no external expert has yet reviewed it. Version 1.1 corrects errors of version 1
+(listed in \S\ref{sec:corr}) and names two open rigour items; it makes no new claim.
 \end{abstract}
 
 \section{Introduction}
@@ -63,7 +64,8 @@ coordinate. The family is not reflection-symmetric about the equatorial plane, a
 member with $k\neq0$ is a regular vacuum black hole~\cite{ChruscielCosta2008}.
 
 We state each result at exactly its grade: \emph{computer-assisted} (a proof, relative to stated inputs, whose
-inequalities are checked in interval arithmetic), \emph{certified} (by interval arithmetic), \emph{numerical}
+inequalities are checked in interval arithmetic), \emph{certified} (by interval arithmetic); for Statement A and the
+end sliver both grades are subject to the open rigour items of \S\ref{sec:methods}; \emph{numerical}
 (50-digit floating point, with controls), or \emph{unverified}. The arithmetic used by each piece, and its open
 rigour items, are in \S\ref{sec:methods}.
 
@@ -119,24 +121,26 @@ range of real $k$ (each tested spin) & method & grade\\
 \midrule
 $(0,30/7-10^{-12}]$ & argument-principle counts over complex $k$-rectangles & numerical (50-digit)\\
 $k=30/7$ & direct classification (50-digit); also inside the end-sliver certificate & numerical; certified via
-the sliver\\
-$(30/7-\delta_0,30/7]$ & Zariski-density certificate & certified (interval arithmetic)\\
+the sliver\ (subject to the open rigour items of \S\ref{sec:methods})\\
+$(30/7-\delta_0,30/7]$ & Zariski-density certificate & certified (interval arithmetic)\ (subject to the open rigour items of \S\ref{sec:methods})\\
 $(0,\varepsilon_a]$ (Statement A) & closed-form $c_2$ plus a certified remainder bound & computer-assisted,
-relative to the chain of \S3.2\\
+relative to the chain of \S3.2\ (subject to the open rigour items of \S\ref{sec:methods})\\
 $[1/640,3]$ at $a=0.6$; $[1/320,3]$ at $a=0.3$ & segment certificates (Chebyshev and Arb) & certified, computer-assisted\\
-$a=0.8$ ($[\varepsilon_a,3]$), $a=0.9$ ($[\varepsilon_a,2]$) & the same & finished after version 1; reported in version 2\\
+$a=0.8$ ($[\varepsilon_a,3]$), $a=0.9$ ($[\varepsilon_a,2]$) & the same & in progress at version 1; not reported here\\
 three degenerate cases & independent loop pairs, located & numerical, post hoc\\
 \bottomrule
 \end{tabular}
-\caption{What is established, and at what grade. $\delta_0=7.4\times10^{-15},\,1.37\times10^{-11},\,
-2.4\times10^{-10},\,3.6\times10^{-10}$ at $a=0.3,0.6,0.8,0.9$. At $a=0.3$, $\delta_0<10^{-12}$, so
+\caption{What is established, and at what grade. $\delta_0=7.37\times10^{-15},\,1.37\times10^{-11},\,
+2.4\times10^{-10},\,3.6\times10^{-10}$ at $a=0.3,0.6,0.8,0.9$, each rounded down from its certificate (at $a=0.6$ the
+T48b certificate, \texttt{data/nve/t48b\_fixed/out\_fixed.txt}, $1.3728776\times10^{-11}$; a later spin-general run
+gives $1.32\times10^{-11}$). At $a=0.3$, $\delta_0<10^{-12}$, so
 $(30/7-10^{-12},30/7-\delta_0]$ is covered by neither the counts nor the sliver certificate.}
 \label{tab:grades}
 \end{table}
 
 \subsection{The numerical result over the whole range}
 At each tested spin, the counts show that $F$ has exactly Kerr's double zero at $k=0$ in the near-Kerr rectangle,
-and that $F$, $\tr M_0$, $\tr M_1$ and $\tr M_1-s$ for every finite-subgroup trace $s$ are zero-free elsewhere. The
+and that $F$, $\tr M_0$, $\tr M_1$ and $\tr M_1-s$ for every finite-subgroup trace $s$ are zero-free elsewhere, except the two cases noted below. The
 rectangles are $[-1/2,\,\approx4]\times[-1/2,1/2]\,i$ in the circle picture and $[3.95,\,30/7-10^{-12}]\times
 [-1/4,1/4]\,i$ in the half-plane picture ($[3.8,\dots]\times[-0.15,0.15]\,i$ at $a=0.9$). The endpoint $k=30/7$ is
 classified directly. Three degenerate cases were resolved after the counts, in floating point:
@@ -147,7 +151,7 @@ classified directly. Three degenerate cases were resolved after the counts, in f
 implementations settles it.
 \end{itemize}
 
-\subsection{Statement A: next to Kerr, computer-assisted, relative to the chain}
+\subsection{Statement A: next to Kerr, computer-assisted, relative to the chain (subject to open rigour item 1)}
 For $0<|k|\le\varepsilon_a$ the monodromy group is Zariski-dense. The $k^2$ coefficient of $F$ has the closed form
 $c_2=\sinh^2(\kappa\omega)\,I_+I_-/\kappa^2$, with $\kappa=a\sqrt{1-E^2}$, built from Kerr's explicit solutions.
 Its nonvanishing is certified per spin in interval arithmetic (mpmath; see \S\ref{sec:methods}), by a trapezoid
@@ -180,10 +184,11 @@ ellipse.
 \item \textbf{$a=0.6$.} Every real $k\in[1/640,3]$ is certified, in 35 segments (6 dyadic, 29 of width 0.1), with
 no splits. With Statement A, whose interval overlaps it, all of $0<k\le3$ is covered. Production took 15.9\,h on
 one core.
-\item \textbf{$a=0.3$.} Every real $k\in[1/320,3]$ is certified, in 34 segments. Below $1/320$ the Arb node radii
-alone exceed $|F/k^2|$, so the segment $[1/640,1/320]$ cannot be certified at any width. A sliver
+\item \textbf{$a=0.3$.} Every real $k\in[1/320,3]$ is certified, in 34 segments. On $[1/640,1/320]$ the node radii,
+propagated through the interpolant, defeat the condition even with zero interpolation error (largest node radius
+$3.0\times10^{-2}$ against smallest $|F/k^2|$ of $4.2\times10^{-2}$), so the registered stop rule ended the chain. A sliver
 $[2.79\times10^{-3},3.125\times10^{-3}]$ above Statement A stays numerical. Production took 14.1\,h.
-\item \textbf{$a=0.8$ and $a=0.9$.} Runs over $[\varepsilon_a,3]$ and $[\varepsilon_a,2]$ were in progress at version 1. They have since finished; no
+\item \textbf{$a=0.8$ and $a=0.9$.} Runs over $[\varepsilon_a,3]$ and $[\varepsilon_a,2]$ were in progress at version 1; no
 result is reported here. At $a=0.9$ the same floor is reached at $k=1/80$, so a larger gap above Statement A will
 remain there.
 \item \textbf{Earlier.} The stretches $k\in[1,1.1]$ were certified at $a=0.6$, then independently rechecked, and at
@@ -191,7 +196,8 @@ $a=0.9$, then reproduced byte for byte on a second machine.
 \end{itemize}
 The method stops before the top of the range. Segment centres above $k\approx3.7$--$3.8$ fail, because the
 Laurent-series evaluation of $c_0$ used in the circle picture cannot be enclosed tightly enough there. So
-$[3,\,30/7-\delta_0]$ remains numerical at every spin.
+$[3,\,30/7-\delta_0]$ remains numerical at every spin, except at $a=0.3$ on $(30/7-10^{-12},30/7-\delta_0]$, which is
+covered by neither the counts nor a certificate.
 
 \begin{figure}[t]
 \centering
@@ -216,8 +222,8 @@ $[3,\,30/7-\delta_0]$ remains numerical at every spin.
 \caption{Certified lower bounds on $|F|=|\tr[M_1,M_0]-2|$, one horizontal step per certified segment. On dyadic
 segments the certified bound $|F/k^2|\ge b$ is drawn as $|F|\ge b\,k_{\rm lo}^2$. Green: Statement A's interval at
 $a=0.6$, $k\le\varepsilon_{0.6}=1.92\times10^{-3}$. Dashed red: $\varepsilon_{0.3}=2.79\times10^{-3}$, below the
-first certified $a=0.3$ segment at $1/320$. Grey: $[3,30/7]$, covered numerically (and by the end-sliver
-certificate), except at $a=0.3$ on $(30/7-10^{-12},30/7-7.4\times10^{-15}]$. Near $k=0$, $|F|\approx|c_2|k^2$. Data: \texttt{paper/make\_figure\_data.py}, from the committed
+first certified $a=0.3$ segment at $1/320$. Grey: $[3,30/7]$, covered numerically (the end sliver
+$(30/7-\delta_0,30/7]$ is certified), except at $a=0.3$ on $(30/7-10^{-12},30/7-7.37\times10^{-15}]$. Near $k=0$, $|F|\approx|c_2|k^2$. Data: \texttt{paper/make\_figure\_data.py}, from the committed
 production logs.}
 \label{fig:bounds}
 \end{figure}
@@ -244,10 +250,15 @@ byte-identical. The $[1,1.1]$ certificate at $a=0.9$ was reproduced on a second 
 \item \textbf{Predictions fixed before the data were examined.} Each run's predictions were committed before it ran,
 and hits and misses are recorded.
   \begin{itemize}
-  \item At $a=0.3$ all nine predictions hit, including the gap.
+  \item At $a=0.3$ seven predictions hit, including the gap; the two alternative outcomes (given 25\% and 15\%) did not
+occur.
   \item At $a=0.6$ every prediction hit except the wall time, which came in under its range.
   \item At $a=0.9$ the predicted lower end of the reach was missed: the floor came at $1/80$, not in
 $[7.8\times10^{-4},3.1\times10^{-3}]$.
+  \item \textbf{One exception to ``fixed before'':} the direct classification at $k=30/7$, $a=0.6$, was reached
+under an amendment (A1) made after the first run's endpoint values had been seen; the record labels it ``verdict
+under post-unblinding amendment A1''. Its first A1 run crashed; the complete run is \texttt{k307\_A1r2.out}. The
+certified grade at $k=30/7$ rests on the end-sliver certificate, not on this verdict.
   \end{itemize}
 \item \textbf{Reading.} The interval code was read by an AI session that did not write it, and so were the
 derivation of $c_2$ and the $\varepsilon_a$ certificate. Two hostile referee rounds on the argument were run by a
@@ -263,14 +274,16 @@ exactly while it encloses all of $c_0$'s branch points. Past that point it acqui
 \item \textbf{Statement A:} mpmath interval arithmetic (\texttt{mpmath.iv}, 40 digits), \emph{with floating-point glue}:
 interval endpoints are converted to floats with round-to-nearest, a few constants enter as floats, some elementary
 functions act on floats with small relative inflations, and the branch of a logarithm is tracked in floats.
-\textbf{Open rigour item 1:} this glue is not directed (outward) rounding. Its effect is of relative size
-$10^{-16}$, against a margin of about $10^{-3}$ relative (each $\varepsilon_a$ is the certified radius rounded down to
-three significant figures), but as written the certificate is not a proof by outward rounding. A fix (outward
-rounding, then a rerun) is planned for version 2.
+\textbf{Open rigour item 1:} this glue is not directed (outward) rounding. We \emph{expect} its rounding
+effect to be of relative size $10^{-16}$, against a margin of about $10^{-3}$ relative (each $\varepsilon_a$ is the certified radius rounded down to
+three significant figures), but as written the certificate is not a proof by outward rounding. The float branch
+tracking is different in kind: it is either right or wrong by a whole branch, and this estimate does not bound it. A
+fix (outward rounding, and the branch tracked in interval arithmetic, then a rerun) is planned for version 2.
 \item \textbf{End sliver:} mpmath interval arithmetic, seeded by a floating-point ODE solution (DOP853) through
 piecewise Hermite interpolants with an a-posteriori defect bound. \textbf{Open rigour item 2:} at each polygon
 vertex, the next edge starts from the solver's endpoint value while the last interpolant ends at the dense-output
-value at the same point; the difference (expected at round-off) is not enclosed in the error bound. At $k=30/7$ the
+value at the same point; the difference is not enclosed in the error bound. We expect it at round-off size, but this is not a
+margin argument: near $30/7-\delta_0$ the margin is small by construction. At $k=30/7$ the
 certified margins are far larger (for example $|\operatorname{Im}\tr B|\ge0.71$ at $a=0.6$), but $\delta_0$ is
 defined where the margin runs out, so $\delta_0$ must be recomputed with the hand-off enclosed. Planned for
 version 2.
@@ -287,7 +300,7 @@ black holes. Null geodesics are untested.
 \item The chain of \S3.2 includes our own unrefereed proof, which covers the Ernst potentials; the step to the
 full metric near the axis is a stated hypothesis. The numerical part rests on floating-point counts.
 \item Two open rigour items, in Statement A and the end sliver (\S\ref{sec:methods}).
-\item At $a=0.3$, $(30/7-10^{-12},\,30/7-7.4\times10^{-15}]$ is covered by neither the counts nor the sliver
+\item At $a=0.3$, $(30/7-10^{-12},\,30/7-7.37\times10^{-15}]$ is covered by neither the counts nor the sliver
 certificate.
 \item No professional physicist or mathematician has reviewed this work.
 \end{itemize}
@@ -321,23 +334,34 @@ These are \emph{not} human peer review, and no external expert has read this wor
 questions, directed and reviewed the work, and takes full responsibility for the content.
 
 \section{Corrections to version 1}\label{sec:corr}
-Version 1 (28 November 2026, doi:10.5281/zenodo.24623411) contained the following errors. Each is corrected above.
+Version 1 (28 November 2026, doi:10.5281/zenodo.24623411) contained the following errors. Each is corrected above;
+the same list is in the release notes and, in short, on the summary page.
 \begin{enumerate}
 \item \textbf{The one-page summary said} that every number in the certified parts was recomputed by a second,
-independent program. That is false: the second implementation covers the segment certificates only (\S4).
-\item \textbf{``Numerical over $(0,30/7]$'' was false at $a=0.3$} on $(30/7-10^{-12},\,30/7-7.4\times10^{-15}]$: the
-counts stop at $30/7-10^{-12}$, and the sliver certificate at $a=0.3$ reaches only $\delta_0=7.4\times10^{-15}$.
-\item \textbf{Statement A was graded ``proved''.} It is computer-assisted, relative to the chain.
+independent program, and that every rounding error was bounded. False: the second implementation covers the segment
+certificates only (\S4), and two certificates have open rigour items (\S\ref{sec:methods}).
+\item \textbf{``Numerical over $(0,30/7]$'' was false at $a=0.3$} on $(30/7-10^{-12},\,30/7-7.37\times10^{-15}]$:
+the counts stop at $30/7-10^{-12}$, and the sliver certificate at $a=0.3$ reaches only $\delta_0=7.37\times10^{-15}$.
+The same was false in \S3.3 (``$[3,30/7-\delta_0]$ remains numerical at every spin'') and in the figure caption.
+\item \textbf{Statement A was graded ``proved''.} It is computer-assisted, relative to the chain, subject to open
+rigour item 1.
 \item \textbf{``$c_2$ changes sign at $a^*$''} was loose: $c_2$ is complex; it passes through zero near $a^*$ because
 $I_+$ does.
 \item \textbf{$k=30/7$ was listed as ``direct classification, certified (interval arithmetic)''.} The direct
-classification is 50-digit floating point. $k=30/7$ is certified because it lies in the closed interval of the
-end-sliver certificate.
+classification is 50-digit floating point, reached under a post-unblinding amendment that version 1 did not
+disclose (\S4). $k=30/7$ is certified because it lies in the closed interval of the end-sliver certificate.
+\item \textbf{\S3.1 said the test functions are zero-free} outside Kerr's double zero, contradicted by the two
+degenerate cases it lists; now ``except the two cases noted below''.
+\item \textbf{\S3.3 said that below $1/320$ the Arb node radii alone exceed $|F/k^2|$.} False: the largest node
+radius was $3.0\times10^{-2}$ against $|F/k^2|\ge4.2\times10^{-2}$; the propagated radii defeat the condition.
+\item \textbf{``At $a=0.3$ all nine predictions hit''} miscounted: seven hit; two alternative outcomes did not occur.
 \item \textbf{The arithmetic was not described per piece,} and two open rigour items were not named
-(\S\ref{sec:methods}). Also: version 1's sentence that Carter's constant does not survive the twist is replaced by the
-precise statement (no additional first integral meromorphic near the complexified orbit); ``physical range'' by
-``range with real axis data''; the derivation of $e_-=1/e_+$ is now stated with its assumption (\S2); and
-Proposition~2's scope is stated (\S3.2).
+(\S\ref{sec:methods}).
+\item \textbf{Wording and framing.} Version 1's sentence that Carter's constant does not survive the twist is replaced
+by the precise statement (no additional functionally independent first integral meromorphic near the complexified
+orbit), citing Morales--Ramis for first order; ``physical range'' by ``range with real axis data''; $e_-=1/e_+$ is
+stated with its assumption, and ``$k=0$ is Kerr'' is qualified (\S2); Proposition~2's scope is stated (\S3.2); the
+status of the $a=0.8$ and $0.9$ runs is stated neutrally.
 \end{enumerate}
 Version 1.1 makes no new claim. Results obtained since version 1 will appear in version 2.
 

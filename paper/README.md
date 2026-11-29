@@ -6,7 +6,7 @@ https://github.com/sumit7194/ansatz-machine.
 
 | file | what it is |
 |---|---|
-| `main.pdf` | the preprint (8 pages): result, setting, grades, method, verification and arithmetic per piece, limits, reproducibility, AI assistance, corrections to version 1 |
+| `main.pdf` | the preprint (9 pages): result, setting, grades, method, verification and arithmetic per piece, limits, reproducibility, AI assistance, corrections to version 1 |
 | `RELEASE_NOTES_v1.1.md` | the corrections to version 1, and what is unchanged |
 | `SUMMARY.pdf` | one page for non-specialists, including what we do not claim |
 | `REFEREE_GUIDE.md` | for each claim: the file, the command, the expected output and the run time |

@@ -25,17 +25,17 @@ by a second, independent program; that was false (it holds for the segment certi
 symmetry axis and deform only the twist (k = 0 is Kerr; the range with real axis data is 0 ≤ k ≤ 30/7), we find the
 following. The first-order normal variational equation along the L_z = 0 timelike geodesic on the lower symmetry
 axis has a Zariski-dense monodromy group in SL(2, C) for every real k in (0, 30/7], at energy E = 0.8 and spins
-a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), except at a = 0.3 on (30/7 − 1e−12, 30/7 − 7.4e−15], which neither the counts nor
-the end-sliver certificate covers. By the Morales–Ramis theorem this rules out, at this numerical grade, any first
-integral beyond H, p_t and p_φ that is in involution with them and meromorphic near the complexified orbit.
+a ∈ {0.3, 0.6, 0.8, 0.9} (M = 1), except at a = 0.3 on (30/7 − 1e−12, 30/7 − 7.37e−15], which neither the counts nor
+the end-sliver certificate covers. By the Morales–Ramis theorem this rules out, at this numerical grade, any functionally independent
+first integral beyond H, p_t and p_φ that is in involution with them and meromorphic near the complexified orbit.
 
 **Grades.**
 - **Numerical over the whole range** (except the stretch above): 50-digit argument-principle counts.
 - **Computer-assisted next to Kerr,** relative to a stated chain of applicability results, for 0 < |k| ≤ ε_a, with
-  ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4 (mpmath interval arithmetic with floating-point glue; one open rigour
+  ε_a = 2.79e−3, 1.92e−3, 8.39e−4, 1.06e−4 (mpmath interval arithmetic with floating-point glue; subject to one open rigour
   item).
 - **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (mpmath interval
-  arithmetic seeded by a floating-point solution; one open rigour item).
+  arithmetic seeded by a floating-point solution; subject to one open rigour item).
 - **Certified by computer-assisted interval arithmetic (Arb)** for every real k in [1/640, 3] at a = 0.6 (with the
   above, all of 0 < k ≤ 3) and in [1/320, 3] at a = 0.3.
 
@@ -60,8 +60,10 @@ integral beyond H, p_t and p_φ that is in involution with them and meromorphic 
 - Nothing off the axis is checked, and these are not black holes.
 - Part of the applicability chain is our own unrefereed proof, which covers the Ernst potentials; the step to the
   full metric near the axis is a stated hypothesis.
-- Two open rigour items (rounding in the near-Kerr and end-sliver certificates), to be fixed in version 2.
-- The twist range [3, 30/7 − δ0] is numerical only.
+- Two open rigour items, to be fixed in version 2: float rounding (and a float-tracked branch) in the near-Kerr
+  certificate, and an unenclosed vertex hand-off in the end-sliver certificate.
+- The twist range [3, 30/7 − δ0] is numerical only, except at a = 0.3 on (30/7 − 1e−12, 30/7 − 7.37e−15], which is
+  covered by neither the counts nor a certificate.
 - No external expert has reviewed this work.
 
 **AI assistance.**

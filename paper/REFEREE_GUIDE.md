@@ -20,10 +20,10 @@ items, are in §4.1 of the paper. Paths are relative to the repository root
 |---|---|---|---|
 | counts on (0, 4.05], spin 0.6 | `.venv/bin/python scripts/_nve_lower_kc_count.py` (resumable; finite-group case `_nve_lower_kc_finite.py`) | `data/nve/gapb.out`, `gapb_verdict.json`: F has Kerr's double zero at 0, and everything else is zero-free | hours |
 | counts on [3.95, 30/7 − 10⁻¹²], spin 0.6 | `.venv/bin/python scripts/_nve_lower_hp_count.py` | `data/nve/window.out`, `window_verdict.json`: zero-free | hours |
-| endpoint k = 30/7, spin 0.6 | `.venv/bin/python scripts/_nve_lower_k307.py` | `data/nve/k307_A1.out`, `k307_A1_verdict.json` | minutes |
+| endpoint k = 30/7, spin 0.6 | `.venv/bin/python scripts/_nve_lower_k307.py` | `data/nve/k307_A1r2.out`, `k307_A1_verdict.json`: verdict under post-unblinding amendment A1 (`K307_PREREGISTRATION.md`); `k307_A1.out` is the first A1 run, which crashed. The certified grade at k = 30/7 rests on the end sliver | minutes |
 | counts and endpoint at spins 0.3, 0.8, 0.9 | `NVE_SPIN=4/5 .venv/bin/python scripts/_nve_spin_scan.py run` (and 3/10, 9/10) | `data/nve/spin_run_*.out/.json` | up to a few hours per spin |
 | end sliver, spin 0.6 (E 0.8 and 1.5) | `data/nve/t48b_fixed/sliver_closure_iv_fixed.py` | `data/nve/t48b_fixed/out_fixed.txt`: δ0 = 1.37e−11 (E 0.8), 1.9e−9 (E 1.5) | 3–15 min |
-| end sliver, spins 0.8, 0.9 and 0.3 | `T48_GEO=data/nve/t48b_spin/geo_<spin>.json python data/nve/t48b_spin/sliver_spin.py`; `data/nve/t48b_s4/sliver_s4.py` | `data/nve/t48b_spin/out_*.txt` (δ0 2.4e−10, 3.6e−10); `data/nve/t48b_s4/out_3_10.txt` (7.4e−15) | 3–15 min each |
+| end sliver, spins 0.8, 0.9 and 0.3 | `T48_GEO=data/nve/t48b_spin/geo_<spin>.json python data/nve/t48b_spin/sliver_spin.py`; `data/nve/t48b_s4/sliver_s4.py` | `data/nve/t48b_spin/out_*.txt` (δ0 2.4e−10, 3.6e−10); `data/nve/t48b_s4/out_3_10.txt` (7.37e−15; 7.3719242e−15 in the file) | 3–15 min each |
 | degenerate cases (post hoc) | `scripts/_nve_spin_locate.py`, `_nve_spin_kstar.py`, `_nve_spin_locateA.py`, `_nve_ac.py` | `data/nve/spin_locate_4_5.out`, `spin_kstar_4_5.out`, `spin_locateA_9_10.out`, `ac_secant.out`, `ac_circle.out` | minutes |
 
 ## 2. Statement A (§3.2)
@@ -51,6 +51,6 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 | loop validity (circle closes while it encloses all branch points) | `[branch]` `NVE_SPIN=<a> python scripts/_closure_check.py`; record `CLOSURE_STOPC_RESULT.md` (06a256a) | `closure_stopc/closure_*.out`: CLOSES up to k_cross, DOES NOT CLOSE beyond | 74 s per spin |
 
 ## 4. Not in the paper's results (in progress, or out of scope)
-- **Spins 0.8 and 0.9:** the route-(i) productions finished after version 1. Their results are not part of version 1.1;
-  they will appear in version 2.
-- **The top of the range [3, 30/7 − δ0]:** numerical only. A plan to certify it exists but is not approved.
+- **Spins 0.8 and 0.9:** the route-(i) productions were in progress at version 1. They are not reported in version 1.1.
+- **The top of the range [3, 30/7 − δ0]:** numerical only, except at spin 0.3 on (30/7 − 1e−12, 30/7 − 7.37e−15],
+  which is covered by neither the counts nor a certificate.
