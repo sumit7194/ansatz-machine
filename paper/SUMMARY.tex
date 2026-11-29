@@ -1,5 +1,5 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2cm]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
@@ -8,9 +8,9 @@
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
 \begin{document}
-{\Large\bfseries Twisted Kerr-mass spacetimes: evidence that orbits along the axis lose Kerr's hidden symmetry}\\[2pt]
-{\small Plain-language summary of a draft preprint by Sumit Pal (independent researcher). AI-assisted; not yet
-reviewed by an outside expert. 28 November 2026.}
+{\Large\bfseries Twisted Kerr-mass spacetimes: a computer-assisted proof of no additional conserved quantity for orbits along the axis, over most of the twist range}\\[2pt]
+{\small Plain-language summary of a preprint (version 2) by Sumit Pal (independent researcher).
+AI-assisted; not yet reviewed by an outside expert. 29 November 2026.}
 
 \textbf{The question.} Orbits around a spinning (Kerr) black hole are unusually orderly. Besides energy and angular
 momentum, they conserve a hidden quantity, Carter's constant, so they never become chaotic. Is that orderliness
@@ -25,18 +25,28 @@ well-behaved conserved quantities.
 
 \textbf{What we found.}
 \begin{itemize}\itemsep2pt
-\item \textbf{Numerically,} for every twist in the physical range ($0<k\le30/7$), at four spin values and one
-energy: the group is as large as possible. So, at this numerical grade, Carter's constant does not survive any amount of this twist.
-\item \textbf{Proved,} with explicit, computer-checked margins, very close to Kerr ($0<k\le$ a few
-thousandths), given three stated assumptions (one of them our own unrefereed proof).
-\item \textbf{Certified by computer-assisted interval arithmetic} (every rounding error bounded) over most of the
-range at two spins: $0<k\le3$ at spin $0.6$; $0.003\le k\le3$ at spin $0.3$. The very end, near $k=30/7$, is also
-certified. Two more spins are being computed now.
+\item \textbf{A computer-assisted proof over most of the range,} at four spin values ($0.3$, $0.6$, $0.8$, $0.9$) and
+one energy: the group is as large as possible, so no additional well-behaved (``meromorphic'') conserved quantity
+exists near this orbit. It covers every $k$
+from just above Kerr up to $k=3$ (up to $2$ at spin $0.9$), and every $k$ from $3$ to $4$ (from $2$ at spin $0.9$)
+except possibly finitely many, plus the very end near $k=30/7$. (The two rigour items that version~1.1 named,
+float rounding near Kerr and an unenclosed vertex hand-off at the end, are closed; no number changed.)
+\item \textbf{Not covered by the proof} (numerical only): the stretch from $k=4$ to just below $30/7$ at every spin;
+a small stretch near Kerr at two spins ($0.0028$--$0.0031$ at spin $0.3$; $0.0001$--$0.0125$ at spin $0.9$); and the
+possible finitely many exceptions. Careful 50-digit numerics say the result holds there too, except a tiny
+stretch just below $30/7$ at spin $0.3$ that the numerics do not reach either.
+\item \textbf{The proof rests on stated assumptions.} One of them is our own proof that the spacetime away from the
+axis exists near the orbit; nobody else has checked it yet. Another is that a spacetime with these axis data
+exists at all; we assume it.
 \end{itemize}
 
 \textbf{How we checked it.}
 \begin{itemize}\itemsep2pt
-\item Every number in the certified parts was recomputed by a second, independent program.
+\item Every node value of the interval certificates over $k$-segments was recomputed by a second, independent
+program. (The near-Kerr and end-of-range certificates have no second program.)
+\item The step from the geodesics to the equation we test was re-derived independently and checked symbolically.
+\item The step from 3 to 4 uses a classical fact (a well-behaved function that is not zero everywhere has only
+isolated zeros), with every condition it needs checked by computer and one certified value as an anchor.
 \item Built-in ``must-fail'' tests showed the checks can say no.
 \item Predictions were written down and committed before each long run, and every hit and miss is reported.
 \item All code, outputs and logs are public.
@@ -44,7 +54,8 @@ certified. Two more spins are being computed now.
 
 \textbf{What we do \emph{not} claim.}
 \begin{itemize}\itemsep2pt
-\item That the whole range is a mathematical proof. Most of it is careful 50-digit numerics.
+\item That the whole range is proved. The pieces listed above as not covered are numerical only.
+\item That the finitely many possible exceptions do not exist. The numerics say there are none, but that is not proved.
 \item Anything about real astrophysical black holes. These spacetimes are not black holes, and nothing away from the
 axis was checked.
 \item Anything about other spins, other energies, or light rays (only four spins and one energy were tested).
@@ -55,6 +66,6 @@ axis was checked.
 \textbf{How it was made.} AI assistance (Claude by Anthropic for code, analysis and drafting; Gemini by Google for
 critical reads) under the author's direction. The author takes full responsibility.
 
-\textbf{Where to look.} Code and data: \href{https://doi.org/10.5281/zenodo.24593416}{doi:10.5281/zenodo.24593416};
-\url{https://github.com/sumit7194/ansatz-machine}.
+\textbf{Where to look.} Code, certificates and data: Ansatz Machine v1.3.0 (the archive of this paper);
+\url{https://github.com/sumit7194/ansatz-machine}, tag v1.3.0.
 \end{document}

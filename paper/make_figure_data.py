@@ -3,7 +3,7 @@
 
 Reads the committed production logs straight from git (branch personal/2026-11-26-route1-check), so the figure is
 reproducible from the repository alone:
-    python3 paper/make_figure_data.py            # writes paper/fig_bounds_3_5.dat and paper/fig_bounds_3_10.dat
+    python3 paper/make_figure_data.py            # writes paper/fig_bounds_<spin>.dat for 3_10, 3_5, 4_5, 9_10
 Dyadic (F/k^2) segments certify |F/k^2| >= b on [k_lo, k_hi]; they are plotted as |F| >= b * k_lo^2 (a valid, slightly
 weaker bound). Each segment is a horizontal step; blank lines separate the steps.
 """
@@ -13,8 +13,8 @@ import subprocess
 from fractions import Fraction
 
 BRANCH = "personal/2026-11-26-route1-check"
-SRC = {"3_5": "data/nve/route1_check/air_prod_3_5/data/nve/eps/route1_prod_3_5.out",
-       "3_10": "data/nve/route1_check/air_prod_3_10/data/nve/eps/route1_prod_3_10.out"}
+SRC = {tag: f"data/nve/route1_check/air_prod_{tag}/data/nve/eps/route1_prod_{tag}.out"
+       for tag in ("3_10", "3_5", "4_5", "9_10")}     # v2: all four spins (4/5 at c7a3b6b, 9/10 at 64d24f0)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAT = re.compile(r"CERTIFIED \[([0-9/]+), ([0-9/]+)\]: n = (\d+), \|f\| >= ([0-9.]+)")
 

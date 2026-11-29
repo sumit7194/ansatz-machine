@@ -1,0 +1,63 @@
+% Appendix H: the end sliver and k = 30/7. Sources: data/nve/t48b_fixed/sliver_closure_iv_fixed.py (spin 0.6),
+% data/nve/t48b_spin/sliver_spin.py (spins 0.8, 0.9), data/nve/t48b_s4/sliver_s4.py (spin 0.3), on main; outputs
+% out_fixed.txt, out_4_5.txt, out_9_10.txt, out_3_10.txt.
+\section{The end sliver and $k=30/7$}\label{app:sliver}
+
+Near $k=30/7$ the circle picture fails (the leading coefficient $\alpha(k)=90-21k$ of $B$ vanishes at $30/7$), and
+the ``half-plane'' picture is used. Write $L=\alpha(k)=21(30/7-k)\ge0$.
+
+\paragraph{The domain.} For $4\le k\le30/7$ every singular point of $c_0''$ lies on the imaginary axis: for
+$4\le k<30/7$ both roots $w_\pm$ of $B(\cdot,k)$ are real (discriminant $240k(k-4)\ge0$), with negative sum
+$(60-18k)/\alpha$ and positive product $(10-k)/\alpha$, so both are negative and the zeros of $B$ in $z=a\sqrt w$ are
+at $\pm ia\sqrt{|w_\pm|}$;
+at $k=30/7$, $B$ is linear with its root at $w=-1/3$; and $\pm ia$ are imaginary. On the real axis $B>0$ for $k>10/3$
+(all coefficients of $B$ in $w\ge0$ are positive). So the open half-plane $H=\{\operatorname{Re}z>0\}$ contains no
+singular point of $c_0''$; it is simply connected, and $c_0$, $c_0'$, normalised by integration from $+\infty$ along
+paths in $H$, are single-valued and holomorphic on $H$. $H$ contains the piece $(0,1-\sqrt{1-a^2})$ of the real lower
+outer axis, so the domain $H\setminus\{G_1G_2=0\}$ is connected, contains a piece of $\Gamma_0$, and contains the loops.
+
+\paragraph{The loops.} In $u=z/a$, all loops are based at a real point $u_0$ and lie in $\operatorname{Re}u>0$: two
+squares around the poles $u_{p,\pm}$ of the equation (mirror images) and a rectangle around the turning point
+$u_{\rm tp}$, with vertices fixed per spin from the endpoint geometry (\texttt{data/nve/t48b\_spin/geo\_<spin>.json}).
+At $a=0.6$, $E=0.8$: $u_0=3.25$; squares of half-side $0.044$ about $3.005534\pm0.089019\,i$; the rectangle
+$[2.90,3.10]\times[-0.04,0.04]$. At the other spins: squares of half-side $0.49\operatorname{Im}u_{p,+}$ about
+$u_{p,\pm}$, and $u_0=\max(\operatorname{Re}u_{p,+},u_{\rm tp})+\max(0.25,2\operatorname{Im}u_{p,+})$. Every box on
+which the coefficient is enclosed lies in $\operatorname{Re}u>0$ (at $a=0.6$, in $\operatorname{Re}u\ge2.9$); a box
+meeting a singular point of the coefficient
+cannot be enclosed, so the enclosures also certify that the loops avoid them.
+
+\paragraph{Endpoint enclosures.} At $k=30/7$ the monodromies are enclosed in \texttt{mpmath.iv} (30 digits at
+$a=0.3$). A floating-point DOP853 solution only \emph{seeds} a $C^1$ quintic Hermite polynomial $\tilde\Phi$ on each
+subinterval of each edge; the a-posteriori defect $\tilde\Phi'-A\tilde\Phi$ is enclosed over the whole subinterval
+box (the coefficient and its derivatives at the midpoint, plus a Taylor remainder bounded over the box), and a
+Gronwall bound turns the defect into an enclosure of the true fundamental matrix on that edge.
+
+\paragraph{Perturbation to $k<30/7$.} On the loops, $\sup|c_0^{(m)}(u;k)-c_0^{(m)}(u;30/7)|\le C_mL$ ($m=0,1,2$),
+with explicit constants from a rationalised expansion in $L$. Variation-of-constants and Gronwall bounds propagate
+these to every monodromy matrix, product and trace, uniformly for $L\in[0,L_0]$.
+
+\paragraph{The classifier.} At $a=0.6,0.8,0.9$, with $A=M_2M_1$ and $B=M_3M_2$, the certificate checks, for every
+$L\in[0,L_0]$: (Z1) $\tau(M_1,M_3)=\tr[M_1,M_3]-2\ne0$ (irreducible); (Z2) $[A,B]\ne0$; (Z3) $\tr A$, $\tr B$,
+$\tr AB$ nonzero (with (Z2), not imprimitive); (Z4) $|\tr A|>2$ or $\operatorname{Im}\tr B\ne0$ (not finite, since
+every finite-order element of $\mathrm{SL}(2,\mathbb C)$ has real trace in $[-2,2]$). At $a=0.3$ (``S4'') the pair is
+$X=M_3M_1$, $Y=M_2M_3M_1$, with $\tau(X,Y)\ne0$ and $\tr X$, $\tr Y$, $\tr XY$ checked the same way. Together these
+give Zariski density, as in Lemma~\ref{lem:G}. $\delta_a=L_0/21$ is the largest $L_0$ for which all inequalities hold
+(Table~\ref{tab:Ka}); by construction the margin is small near $k=30/7-\delta_a$ and large at $k=30/7$ itself (at
+$a=0.6$, $E=0.8$: $|\tau(M_1,M_3)|\ge2.86$, $|\operatorname{Im}\tr B|\ge0.71$; at $a=0.3$: $|\tr Y|\ge2.0\times10^{-5}$
+at the endpoint).
+
+\paragraph{Controls.} At $k=0$ (Kerr) the interval enclosure of the corresponding commutator contains $0$, and its
+upper bound is below the endpoint's lower bound; a planted wrong tail exponent ($O(L^{1/2})$ in place of $O(L)$)
+shrinks $\delta_a$ by more than $10^7$.
+
+\paragraph{Junctions.} Within an edge the Hermite pieces join exactly (both ends come from the same dense
+output). At each junction the interpolant may jump: at the start ($S$ against the first piece's start), at each
+polygon vertex (the last piece's end against the next edge's first piece start), and at the end, where
+$\tilde\Phi_{\rm end}$ is taken as the last piece's end value. With $W=\tilde\Phi^{-1}\Phi$ and $\Phi$ continuous, a
+jump $J=\tilde\Phi_{\rm right}-\tilde\Phi_{\rm left}$ gives $W_{\rm right}=(I-\tilde\Phi_{\rm right}^{-1}J)W_{\rm left}$, so
+$\beta=\|\tilde\Phi_{\rm right}^{-1}J\|_\infty$, enclosed in interval arithmetic at every junction, is added to
+$\rho_{\rm total}$ (as $1+\beta\le e^\beta$). The largest $\beta$ at any spin and energy is $1.7\times10^{-13}$, seven to
+nine orders below $\rho_{\rm total}$, and every $\delta_a$ is unchanged to eight digits. Controls: a planted jump of
+$10^{-6}$ raises $\rho_{\rm total}$ by at least $10^{-6}$; a planted jump of $0.15$ is refused by $\eta<0.1$. (Version~1.1
+named the unenclosed hand-off as open; it was closed on 2026-11-29.) The 50-digit direct classification at $k=30/7$
+(\S\ref{sec:num}) is separate and numerical; the certified grade at $30/7$ rests on this appendix.

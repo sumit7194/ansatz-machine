@@ -1,0 +1,58 @@
+% Appendix G: the segment certificates. Source: scripts/_nve_route1_segment_v2.py (precondition, laurent, walk,
+% interp, conditions, coverage_asserts), _v5.py (row_for), _v6.py (verdict), on the certificate branch at d0cab6c.
+\section{The segment certificates}\label{app:segments}
+
+Fix a spin and a segment $[k_{\rm lo},k_{\rm hi}]=k_c+h[-1,1]$. All arithmetic is Arb ball arithmetic
+(python-flint); a comparison passes only when it holds for the whole ball.
+
+\paragraph{The words are genuine monodromies (the Laurent precondition).} In $\omega=1/z$,
+$c_0''=c_K''\sqrt{1-k\varphi}$ is expanded as a Laurent series on $|\omega|\le0.9/a$, i.e.\ $|z|\ge a/0.9$. The
+segment's Bernstein ellipse $E_\rho$ in $k$ ($\rho=4$) has semi-major axis $R=h(\rho+\rho^{-1})/2$, and the
+precondition is checked on the closed complex square $\mathcal K=k_c+R[-1,1]^2\supset E_\rho$: for every
+$k\in\mathcal K$, every singular point of $c_0''$ in $w=z^2/a^2$ (the zeros of $1-k\varphi$, i.e.\ of $B$; the pole
+$w=1/3$ of $\varphi$; the pole $w=-1$ of $c_K''$) has $|w|<1/0.81$, i.e.\ lies in $|z|<a/0.9$. A segment whose
+precondition fails is rejected. So for every $k$ in the ellipse, $c_0''$ is single-valued and holomorphic on
+$|z|\ge a/0.9$ with $c_0''=O(z^{-4})$, and $c_0$, $c_0'$ (normalised at $+\infty$) return round every loop there. The
+path walk keeps every step box outside $|z|=\mathrm{LIMZ}\ge a/0.9$, so both the circle and the lasso lie in that
+region, and their lifts close. Since $a/0.9\le1.0<R_0\cos(\pi/96)$ at every spin used, this also implies the ring
+condition $\rho(k)<R_0\cos(\pi/96)$ of Appendix~\ref{app:analytic}.
+
+\paragraph{Node values.} At the $n+1$ Chebyshev nodes $k_j=k_c+h\cos(\pi j/n)$ (balls of radius $r_j$), $F$ (or
+$F/k^2$ on dyadic segments), $T_0$ and $T_1$ are computed at the ball's midpoint by validated integration of the
+equation along the words: each step expands the coefficient in Arb ball power series about the step centre to order
+70, propagates both solutions by the recurrence, and bounds the tail by a majorant $|v_j|\le K\mu^j$, $\mu=2/\rho$,
+valid once $Q\rho^2\le2\cdot70\cdot71$, with step length $\rho/4$ (so the tail is at most $K2^{-70}$); $c_0$ comes
+from its Laurent series at infinity to order 190 with a Cauchy tail bound. The value is widened by
+$(M/\mathrm{dist})\cdot\mathrm{diam}(k_j)$, with $M$ the proved bound on $E_\rho$ and $\mathrm{dist}$ the distance
+from the segment to the edge of the $k$-disc. This is a valid Cauchy bound for the variation over the node ball when
+$r_j\le\mathrm{dist}/2$ (then $\sup|f'|\le M/(\mathrm{dist}-r_j)\le2M/\mathrm{dist}$ on the ball); the node radii are
+at round-off size ($\sim10^{-70}$), far below $\mathrm{dist}/2$. The Chebyshev degree $n$ is chosen per segment by the
+error target ($n=16$--$22$ on most segments, at most $38$ in the productions; recorded per segment in the logs).
+
+\paragraph{The interpolant and its error.} The Chebyshev coefficients
+$c_m=\tfrac2n\sum_j{}''f_j\cos(\pi mj/n)$ are summed in ball arithmetic directly from the ball-valued $f_j$, so the
+computed coefficients enclose those of the interpolant $p^*$ of the exact values, which is linear in the values;
+the node radii are thereby propagated rigorously (no separate Lebesgue-constant term is needed). The interpolation
+error is bounded by ATAP Theorem~8.2~\cite{ATAP}, $|f-p^*|\le4M\rho^{-n}/(\rho-1)$ on $[-1,1]$, with $M$ a proved
+bound of $|f|$ on $E_\rho$ (a Dyson bound on the monodromy over the ellipse). The bound $R$, the three error bounds
+and $M$ are recomputed in balls from $\rho$, $n$, $h$ and the stored $M$ at verdict time; an inconsistency with the
+stored values is an alarm.
+
+\paragraph{The minimum over the continuum.} $[0,\pi]$ in $\theta$ ($k=k_c+h\cos\theta$) is tiled by 256 closed
+$\theta$-balls; an assertion checks that each ball contains both ends of its piece and that there are 256 of them.
+$p(\theta)=\sum''c_m\cos(m\theta)$ is evaluated on each whole ball. The conditions are, on every ball,
+$|p_F|>e_F$, $|p_{T_0}|>e_{T_0}$, and $|\operatorname{Im}p_{T_1}|>e_{T_1}$ (or $|\operatorname{Re}p_{T_1}|>2+e_{T_1}$);
+the last gives $\operatorname{Im}T_1\ne0$, hence $T_1\notin[-2,2]$ and $T_1\ne0$. A non-finite enclosure is an
+assertion error.
+
+\paragraph{Controls, per mode.} A zero planted between nodes must be refused; a held-out node must lie within the
+interpolant $\pm$ the bound; $M$ shrunk by $10^{12}$ must be caught by a sampled-maximum check; a planted
+precondition failure must fire. Each segment's node values were also recomputed by an independent 50-digit engine
+(mpmath) and had to lie inside their Arb enclosures. Every certified verdict was rerun from its stored node data,
+byte-identically. At $a=0.6$ there are 36 gate runs for 35 segments: the segment $[1/640,1/320]$ resumed from the
+pilot's checkpoint and its gate ran twice, once in the pilot and once in production.
+
+\paragraph{Stop rules.} A segment that does not certify is halved at most twice; a segment that would fail even with
+zero interpolation error (``radius-limited'') stops its chain at once. At $a=0.3$ the chain stopped at
+$[1/640,1/320]$ (largest node radius $3.0\times10^{-2}$ against smallest $|F/k^2|$ of $4.2\times10^{-2}$), and at
+$a=0.9$ at $[1/160,1/80]$; these are the two small-$k$ stretches not covered by Theorem~\ref{thm:main}.

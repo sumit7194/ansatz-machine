@@ -1,0 +1,82 @@
+% Appendix A: the normal variational equation along the axis. An independent derivation (a session that did not see
+% our earlier notes), every displayed identity checked by paper/checks/nve_derivation_check.py: 36/36 PASS, rerun
+% by the author session. Check labels in brackets.
+\section{The variational equation along the axis}\label{app:nve}
+The bracketed tags [1a]--[6h] below are the names of the 36 checks printed by
+\nolinkurl{paper/checks/nve_derivation_check.py}; that script is their key (each prints PASS or FAIL with its tag).
+
+\paragraph{Hamiltonian.} In Weyl--Papapetrou form,
+$ds^2=-f(dt-\omega\,d\phi)^2+f^{-1}[e^{2\gamma}(d\rho^2+dz^2)+\rho^2d\phi^2]$, the geodesic Hamiltonian
+$H=\tfrac12g^{ab}p_ap_b$ is [1a, 1b]
+\[
+H=\tfrac12\Big[fe^{-2\gamma}(p_\rho^2+p_z^2)-\frac{p_t^2}{f}+\frac{f}{\rho^2}(p_\phi+\omega p_t)^2\Big],\qquad
+H=-\tfrac12\mu^2,
+\]
+with $p_t=-E$ and $p_\phi=L_z=0$; for $\mu=1$ the parameter is proper time $\tau$. Near a regular, elementarily flat
+axis segment, $f=f_0(z)+f_2\rho^2+O(\rho^4)$, $\omega=\omega_2\rho^2+O(\rho^4)$, $\gamma=\gamma_2\rho^2+O(\rho^4)$
+(Lemma~\ref{lem:omgam}).
+
+\paragraph{Vacuum relations on the axis.} With the twist potential $\chi$ defined by $f^2\omega_\rho=\rho\chi_z$,
+$f^2\omega_z=-\rho\chi_\rho$, the real part of the Ernst equation is $f\Delta f=(\nabla f)^2-(\nabla\chi)^2$ (it is
+$2e^{2\gamma}R_{tt}=0$ [2h]; $R_{t\phi}+\omega R_{tt}$ is proportional to the twist equation [2i]). At $\rho=0$ these
+give
+\[
+\chi_0'=2f_0^2\omega_2,\qquad
+f_2=\frac{f_0'^2-f_0f_0''}{4f_0}-f_0^3\omega_2^2,\qquad
+\gamma_2=-\frac{f_0'^2}{8f_0^2}-\frac{f_0^2\omega_2^2}{2},
+\]
+the last from the $\rho$-quadrature for $\gamma$. Independently, $R_{tt}|_{\rho=0}=0$ gives $f_2$ and $R_{zz}|_{\rho=0}=0$
+gives $\gamma_2$ [2b, 2c]; $R_{\rho\rho}$, $R_{\phi\phi}$ repeat the first and $R_{\rho z}$ at $O(\rho)$ then holds
+identically [2d, 2e]; both routes agree [2f, 2g]; no Ricci component is singular on the axis [2a]. $\omega_2$ is
+free axis data at this order.
+
+\paragraph{The transverse block.} In $x=\rho\cos\phi$, $y=\rho\sin\phi$ every coefficient is regular in
+$\rho^2=x^2+y^2$ [3a]; the axis $x=y=p_x=p_y=0$ is invariant [3b]; $\gamma$ enters the quadratic part only through
+$fe^{-2\gamma}p_z^2$ [3e]; and [3c, 3d]
+\[
+H_2=H_A+c\,L_z,\quad H_A=\tfrac12f_0(p_x^2+p_y^2)+\tfrac12\Omega\,(x^2+y^2),\qquad
+c=f_0\omega_2p_t=-Ef_0\omega_2,\qquad\{H_A,L_z\}=0,
+\]
+\[
+\Omega=(f_2-2f_0\gamma_2)p_z^2+\frac{E^2f_2}{f_0^2}+f_0\omega_2^2E^2.
+\]
+The $L_z$ term is a rigid rotation of the transverse plane at rate $d\vartheta/d\tau=c$, which factors out
+(Lemma~\ref{lem:block}).
+
+\paragraph{The axis orbit.} On $\rho=0$ the constraint gives $p_z^2=P/f_0^2$ and $\dot z=g^{zz}p_z=f_0p_z$, so
+[4a, 5e]
+\[
+\dot z^2=P(z),\qquad P=E^2-\mu^2f_0(z),\qquad \ddot z=\tfrac12P'(z).
+\]
+
+\paragraph{The $\rho$-equation.} With the vacuum relations and $p_z^2=P/f_0^2$, the twist cancels from $\Omega$ term by
+term [5a]: the $\chi_0'^2$ of $f_2$ cancels that of $\gamma_2$ in the $p_z^2$ coefficient, and the frame-dragging term
+$f_0\omega_2^2E^2$ cancels the $\chi_0'^2$ of $f_2$ in the energy terms. So [5b]
+\[
+\Omega=\frac{P(2f_0'^2-f_0f_0'')+E^2(f_0'^2-f_0f_0'')}{4f_0^3},
+\]
+and from $H_A$, $\ddot x-(\dot f_0/f_0)\dot x+f_0\Omega x=0$, and the same for $y$ [5c]. Away from turning points
+($P\ne0$), $d/d\tau=\dot z\,d/dz$ gives $d^2/d\tau^2=P\,d^2/dz^2+\tfrac12P'\,d/dz$ [5d] and
+\[
+x''+\Big(\frac{P'}{2P}-\frac{f_0'}{f_0}\Big)x'+\frac{f_0\Omega}{P}\,x=0.
+\]
+The gauge removing the first-derivative term is derived, not assumed [5f, 5g]: $x=f_0^{1/2}P^{-1/4}v$. Then [5h]
+\[
+v''+\frac3{16}\Big(\frac{P'}{P}\Big)^2v=0,\qquad P=E^2-\mu^2f_0(z),
+\]
+exactly, for any axis data, $E$ and $\mu$. The vacuum relations are essential: with generic $f_2,\gamma_2,\omega_2$
+the identity fails, with residual $(f_0/P)(\Omega_{\rm generic}-\Omega_{\rm vac})$ [5i, 5j]. On exact Kerr ($M=1$,
+$a=1/2$; the transcription checked Ricci-flat, and the check fails when the metric is perturbed [6a, 6a$'$]), the
+relations hold at $z=3$ [6b--6f], and $\Omega$ built from Kerr's own expansion coefficients reproduces the equation
+at $z=3$, $E=19/20$ [6g]; dropping the frame-dragging term breaks it [6h].
+
+\paragraph{On the lower axis.} The derivation holds on any regular, elementarily flat axis segment with axis data
+$f_0$. On the lower outer segment the axis mass function is $f_0^-=f_0/(f_0^2+c_0^2)$ (Appendix~\ref{app:lower}),
+which gives \eqref{eq:nve} with $P=E^2-f_0^-$ ($\mu=1$). The twist enters \eqref{eq:nve} only through $f_0^-$.
+
+\paragraph{Remarks and assumptions.} At a simple zero of $P$ (a turning point, $\dot z=0$) the $z$-form has a regular
+singular point with exponents $\tfrac14,\tfrac34$; the $\tau$-form is regular there, and the change of variable is
+part of the finite covering of Lemma~\ref{lem:C}. The derivation needs $f_0\ne0$ on the segment, $\omega=O(\rho^2)$
+and $\gamma=O(\rho^2)$ with $f,\omega,\gamma$ analytic in $\rho^2$ (Lemma~\ref{lem:omgam}), and $P\ne0$ away from
+turning points; the sign of $c$ written via $\chi_0'$ depends on the twist convention, as $-Ef_0\omega_2$ it does not.
+\emph{Limits of the check:} the Kerr checks are at one point; the turning-point exponents are by hand.

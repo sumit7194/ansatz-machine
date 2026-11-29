@@ -1,0 +1,51 @@
+% Appendix D: the lower-axis data. Source: data/nve/MRS_SECTION.md §5(a) (rewritten 2026-11-22 for a hostile read),
+% with the assumption made explicit (reader F9) and the k -> 0 caveat (reader F11, checked here).
+\section{The lower-axis data}\label{app:lower}
+
+\paragraph{Conventions.} $M=\mu=1$; $z=z_{\rm Weyl}+M$, so Kerr's upper-axis data are $e_+=(z-ia-2)/(z-ia)$ and
+$f_0=1-2z/(z^2+a^2)$, and the lower outer axis is $z<1-\sqrt{1-a^2}$ (which contains every $z\le0$). $c_0$ is fixed
+by $c_0,c_0'\to0$ as $z\to+\infty$; the branch of $\sqrt B$ is the one analytic on $U_a$ and positive as
+$u\to+\infty$. At $k=0$ this gives Kerr's $c_0=-2a/(z^2+a^2)$.
+
+\paragraph{Assumption (A).} \emph{There is a stationary, axisymmetric, asymptotically flat vacuum solution whose
+upper-axis Ernst potential is $e_+$.} We do not establish (A). The derivation below uses it; if (A) fails, we
+\emph{define} the lower-axis data by $e_-=1/e_+$, and Theorem~\ref{thm:main} is then a statement about the equation
+built from that definition, not about a known spacetime.
+
+\begin{lemma}\label{lem:eminus}
+Under (A), $e_-=1/e_+$, where $e_+$ is continued through $z=\infty$ (analytically in $1/z$) to the lower axis. No
+reflection symmetry is used.
+\end{lemma}
+\begin{proof}
+Write $\xi=(1-\mathcal E)/(1+\mathcal E)$; the claim is $\xi_-=-\xi_+$. Compactify near spatial infinity with
+$\bar r=1/r$ and conformal factor $\Omega=\bar r^2$: the rescaled potential $\tilde\xi=\Omega^{-1/2}\xi=\xi/\bar r$ is
+analytic in compactified Cartesian coordinates at the point $\Lambda$ added at infinity (Beig--Simon~\cite{BeigSimon1981}; in compactified
+Weyl coordinates $\bar\rho=\rho/(\rho^2+z^2)$, $\bar z=z/(\rho^2+z^2)$). Both outer axis segments end at $\Lambda$,
+and on the axis $\bar z=1/z$ on both, so $\tilde\xi|_{\rm axis}=\mathcal F(1/z)$ for one function $\mathcal F$
+analytic at $0$. Undoing the rescaling, $\xi=\bar r\tilde\xi$ with $\bar r=1/|z|$ on the axis: $\xi_+(z)=\mathcal
+F(1/z)/z$ ($z>0$) and $\xi_-(z)=\mathcal F(1/z)/(-z)$ ($z<0$). So $\xi_-=-\xi_+$ as analytic functions of $1/z$, i.e.
+$e_-=1/e_+$ near $z=-\infty$. Along the lower outer segment $e_-$ is real-analytic and $1/e_+$, continued along the
+real line from $-\infty$, is meromorphic, because for $0\le k\le30/7$ no branch point of $c_0$ lies on the real line
+($B>0$ there for $0<k<4$; the roots are on the imaginary axis for $4\le k\le30/7$; the logarithms sit at $\pm ia$).
+Two analytic functions that agree near $-\infty$ agree on the whole segment.
+\end{proof}
+\emph{Checks.} For Kerr, from its closed-form Ernst potential, $e_-e_+-1=0$ identically; for two unequal Curzon
+particles (a static solution with no plane of reflection symmetry), $\psi_-+\psi_+=0$ identically
+(\nolinkurl{scripts/_nve_t51_axis_check.py}). The same identity is derived from asymptotic flatness in
+Meinel--Neugebauer~\cite{MeinelNeugebauer1995} (Eq.~35, \S III), who then combine it with reflection symmetry. Our family with
+$k\ne0$ is not reflection-symmetric about any plane (exact; \nolinkurl{scripts/_nve_family2_reflection.py}).
+
+So the lower-axis mass function is $f_0^-=f_0/(f_0^2+c_0^2)$ and the lower-axis twist
+$c_0^-=-c_0/(f_0^2+c_0^2)$.
+
+\paragraph{The limit $k\to0^+$ on the real axis.} For $0<k<4$, $B$ has negative discriminant $240k(k-4)$ and positive
+leading coefficient, so $B>0$ on the whole real $u$-axis and the real-axis branch of $\sqrt B$ is positive there. As
+$k\to0^+$ it tends to $\sqrt{10}\,|3w-1|$, which equals Kerr's analytic $\sqrt{10}\,(3w-1)$ only where $3w>1$,
+i.e.\ $|z|>a/\sqrt3$. The lower-axis data are continued from $z=-\infty$ along the real line; $c_0$ is a double
+integral, so once the path enters $(-a/\sqrt3,a/\sqrt3)$ the difference accumulates. Hence on the whole stretch
+$(-a/\sqrt3,\,1-\sqrt{1-a^2})$ of the lower outer axis the real-axis data do not tend to Kerr's (at $a=0.9$,
+$a/\sqrt3=0.5196<1-\sqrt{1-a^2}=0.5641$, so the stretch extends past $a/\sqrt3$); ``$k=0$ is Kerr'' refers to the
+analytic continuation. Since $1-\sqrt{1-a^2}<a$ for $0<a<1$ (equivalently $1-a<1+a$), the stretch lies inside
+$|z|<a\le\rho(k)$, outside every domain $\Omega_k$, $S$, $\{|z|\ge1.2a\}$ and $\{|z|\ge a/0.9\}$ that our loops use;
+there the coefficient is the analytic continuation and does tend to Kerr's. The caveat therefore concerns only the description of the family as a
+deformation of Kerr, not the loops or the theorem.
