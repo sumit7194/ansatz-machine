@@ -172,3 +172,77 @@ while at the two Γ points on the real axis e2's imaginary part is a point (radi
 it. Corrected to contain the whole FD ball in e2 widened by 1e−8 (`(e2 + 1e−8·UNIT).contains(f2)`), with every ball
 finite. This still rejects an indeterminate FD ball (Neon's concern) and is valid where e2 is thin. The controls are
 rerun at the corrected commit; the failed run is kept in `v7/b22_ctl.log`.
+
+## Addendum B2-3 (DRAFT, 2026-11-29; for the Bridge's read; no code changed, nothing deployed)
+**What was seen (production (A), check worktree, code d0cab6c, which is NOT changed).** In U27 and U28, the segments
+nearest 30/7, 20 cells' glue (`_nve_c2_capd.py drive`) crashed with a Traceback instead of refusing. In U1–U26 there
+were none. They follow two paths, classified from every `rc None` cell's output (`scratchpad classify_crash.py`):
+- **(P1) 11 cells:** `initial()` returned an initial set whose radius vector `r` holds a non-exact or non-finite ball.
+  `write_input` → `me()` → `arb.man_exp` then raises `ValueError: man_exp requires an exact, finite value`
+  (`_nve_c2_capd.py:202 → :105`).
+- **(P2) 9 cells:** `V7.C0.start()` raises `AssertionError("start: the d/dk start integrals are not finite")`
+  (`_nve_v7_c0.py:117`). `initial()` lets it escape (`_nve_c2_capd.py:137`) because `drive()` catches only RuntimeError.
+
+**Why no crash can count toward a certificate (checked in b2fix 664aa5d, `scripts/_nve_c2m.py`, the same file as at
+d0cab6c).**
+- `run_cells` deletes any earlier record before it launches a cell (l. 179), and it reads the record only if the file
+  exists, else `None` (l. 191).
+- `accept(None)` returns `ok=False, "no record (the glue crashed)"` (l. 122–123). A record from another run fails the
+  nonce check (l. 124–125).
+- `cover` makes a leaf only when `acc["ok"]` (l. 220–221). Any other cell is split while its level is below 2, and at
+  level 2 the cover STOPS (l. 222–226).
+- `cover_gate` asserts `stop is None` (l. 339) and asserts `ok` and H1–H4 for every leaf (l. 346). l. 270 also asserts
+  `stop is None`.
+- So a crash can only cost a segment, never certify one. The cost is real: near 30/7 a crash at level 2 stops the
+  cover, and in the B2-2 lanes any unexpected Traceback stops the LANE (`c2m_log_check.py`).
+
+**Fix (b2fix only).** In `scripts/_nve_c2_capd.py` `initial()`:
+1. (P2) Around `c.start(acb(ZB))`, catch `AssertionError` ONLY when its message is exactly the named start message, and
+   re-raise it as `RuntimeError("start: the d/dk start integrals are not finite")`. Every other AssertionError still
+   propagates unchanged.
+2. (P1) Before `initial()` returns, if any component of `x`, `C` or `r` is not finite or not exact, raise
+   `RuntimeError("initial set not finite/exact: <which vector, index>")`.
+3. `drive()` already turns RuntimeError into `rc 2`, `refused = ["REFUSED start: …"]`, with no Traceback (l. 278–284).
+   Nothing else changes. Note: b2fix already has `d2kc0`'s finiteness refusal (l. 145–146, base2 read item 7), which
+   d0cab6c lacks, so some (P1) cells may already be refused under b2fix. The new check covers every component anyway.
+
+**Controls.**
+- **Must-fail (2):** with `C2_PLANT=R_INF` (r[0] set to +inf just before the check) and `C2_PLANT=START_NF` (the named
+  AssertionError raised in place of `start()`), one cell's `drive` must end with:
+  - rc 2,
+  - `refused` holding the named message,
+  - and NO "Traceback" in its output.
+  The harness `scripts/c2m_initial_ctl.py` exits 0 PASS or 3 FAIL. `C2_PLANT` cannot reach a cover cell, because
+  `base_env()` pops it (`_nve_c2m.py` l. 103).
+- **No-regression:** E1 (CERTIFIED under 664aa5d) is rerun under the new code. Its cover JSON (cells, accept records,
+  leaves, M), its verdict JSONs and its outcome lines must be identical. The comparison excludes only `code`, `base`,
+  file names, `run_id`/nonces, `t_capd`, `wall` and timestamps, and it is a full-record diff (rule 127).
+- `c2m_log_check.py` is unchanged: any OTHER Traceback still stops the lane.
+
+**Deploy.** Commit before any run, then run the controls, then the no-regression rerun. Then deploy at a segment
+boundary for each lane:
+- Mac lane M: pause its loop while a segment runs; after `C2M_SEGMENT_DONE`, update the files; resume.
+- Air lane A: the same, with a hash-checked copy from git objects.
+The code hash (F2) changes, so later E-segments carry a new code hash. Segments already certified keep theirs.
+
+**Stop rules.** Any control fails, or the no-regression diff is not empty: halt. No lane gets the new code.
+
+**B2-3, approved by the Bridge (2026-11-29), with one addition: real-case replays.** One actual crashed U28 cell of each
+path is replayed with the cover's own geometry and environment, under the new code, in the b23 worktree (branch
+`personal/2026-11-29-b23-fix`), outside both production trees (`scripts/c2m_initial_ctl.py`,
+`data/nve/route1_check/b23_run_ctl.sh`).
+
+**Baseline before the fix (code 664aa5d unchanged; the harness was not yet committed; diagnostic only;
+`v7/b23_ctl.log` [before-fix-664aa5d]).**
+- Both plants were ignored by the old code (rc 0, a full CAPD run). So the plant controls can fail.
+- P2 replay (U28 L0_21): CRASHES under b2fix too, with `AssertionError: start: the d/dk start integrals are not finite`.
+- P1 replay (U28 L0_11): does NOT crash under b2fix. The glue completes, with rc 0 and F ≈ ±8e11, which is not
+  certifiable and is judged by accept(). b2fix's earlier base2 fix (2469380, d2kc0 and the glue refuse non-finite)
+  already keeps r finite there. So the P1 path is not reproducible in b2fix. Its guard is checked by the R_INF plant,
+  and the P1 replay under the new code must give the SAME rc 0 record as the baseline: no new refusal, no crash.
+
+**Required after the fix:**
+- plant R_INF: rc 2, "initial set not finite/exact", no Traceback;
+- plant START_NF: rc 2, the named start message, no Traceback;
+- P2 replay: rc 2, the named start message, no Traceback;
+- P1 replay: rc 0, as in the baseline, no Traceback.

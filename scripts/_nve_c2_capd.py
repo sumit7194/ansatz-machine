@@ -134,7 +134,14 @@ def s_formula(z, k):
 
 def initial():
     c = V7.C0(V.SPIN, kc0, deriv=True)
-    st = c.start(acb(ZB))
+    try:                                       # Addendum B2-3 (P2): this named AssertionError, and ONLY it, is a refusal
+        if PLANT == "START_NF":                # must-fail control only (C2_PLANT never reaches a cover cell)
+            raise AssertionError("start: the d/dk start integrals are not finite")
+        st = c.start(acb(ZB))
+    except AssertionError as e:
+        if str(e) != "start: the d/dk start integrals are not finite":
+            raise
+        raise RuntimeError("start: the d/dk start integrals are not finite") from None
     zb = acb(ZB)
     dB = c.dB(zb)
     s0 = st["s"]
@@ -180,6 +187,13 @@ def initial():
     x += [kc0.real.mid(), kc0.imag.mid()]
     C += [(arb(1), arb(0)), (arb(0), arb(1))]
     r += [arb(0), arb(0)]
+    if PLANT == "R_INF":                       # must-fail control only
+        r[0] = arb("inf")
+    # Addendum B2-3 (P1): every component written to the driver must be an exact, finite point (me() needs it)
+    for name, vec in (("x", x), ("r", r), ("C", [v for pq in C for v in pq])):
+        for i, v in enumerate(vec):
+            if not (v.is_finite() and v.is_exact()):
+                raise RuntimeError(f"initial set not finite/exact: {name}[{i}] = {v.str(5)}")
     info.update(zb=[ZB.real, ZB.imag], s0=s0.str(12), c0=st["c0"].str(12), c0p=st["c0p"].str(12), E_s=float(Es),
                 E0=float(E0), E1=float(E1), rem_max=float(max(Es, E0, E1) * h2), r_max=float(max(r)))
     return x, C, r, info
