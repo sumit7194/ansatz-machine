@@ -1,4 +1,4 @@
-# Ansatz Machine v1.3.0: release notes (2026-11-29; DRAFT until approved)
+# Ansatz Machine v1.3.0: release notes (2026-11-29)
 
 **Status: changed in kind.** v1.3.0 is the archive of preprint version 2 (`paper/main.pdf`), which states a
 computer-assisted theorem. Relative to a stated chain of applicability results, the theorem covers most of the twist
