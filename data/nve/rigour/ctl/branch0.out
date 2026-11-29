@@ -1,0 +1,10 @@
+spin a = 3/5, E = 4/5, circle R0 = 1.35; 720 circle boxes, lasso piece length 0.003
+  float gate, closed form of Delta q against the definition: relative error 5.1e-15
+  first-order certificate: boundary bounds M = ['7.825e+00', '3.663e+00', '3.942e+00'], trapezoid errors <= ['1.5e-09', '6.9e-10', '7.4e-10']   [5 s]
+  X (Kerr basis): x11 = [-1.029096507838e-09, 1.029096507838e-09] + i [-0.1509905223777, -0.1509905203195]
+                  x12 = [-7.671455982397e-09, 7.671455982397e-09] + i [-0.2446377916865, -0.2446377761611]
+                  x21 = [-4.710825260046e-09, 4.710825260046e-09] + i [0.07363402168727, 0.07363403110892]
+  kappa*omega = -+([1.164684969344, 1.164684969344] + i [-1.287130173951, -1.287130173951]);  tr M1(0) = [-0.9843095042906, -0.9843095042906] + i [2.77728007332, 2.77728007332]
+  c2 = [0.1935463442992, 0.1935464001255] + i [0.09848799864635, 0.0984880544018]
+  |c2| >= 2.171637e-01;  |sinh^2| <= 3.013875;  mu^2 = exp(2|Re kappa omega|) <= 10.2715;  |Im tr M1(0)| >= 2.7773
+VERDICT spin 3/5: GATE FAILED (branch certificate: the first branch at b is not pinned to sqND (0 in s_0(b) + sqND(b))) [PLANT branch0]

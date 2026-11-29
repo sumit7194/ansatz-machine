@@ -1,0 +1,9 @@
+=== rigour controls at f367b95 2026-11-29 14:28:38
+2026-11-29 14:30:23 control refuse: rc 0 (required 0); message [VERDICT spin 3/5: NO r] found YES
+2026-11-29 14:30:33 control branch: rc 6 (required 6); message [GATE FAILED (branch certificate: vertex] found YES
+2026-11-29 14:30:42 control branch0: rc 6 (required 6); message [GATE FAILED (branch certificate: the first branch at b is not pinned] found YES
+2026-11-29 14:30:57 control inward: rc 7 (required 7); message [GATE FAILED (inward check: the circle remainder and its independent recomputation are disjoint] found YES
+2026-11-29 14:31:58 control jump6: rc 0 (required 0); message [CONTROL jump6:] found YES
+2026-11-29 14:32:30 control jump15: rc 0 (required 0); message [CONTROL jump15: refused as required (Defect too large] found YES
+ALL CONTROLS EXACT: YES
+JOB_EXIT 0
