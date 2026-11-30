@@ -1,0 +1,9 @@
+must-fail: Air E20, permission denied, never ran: rc 4 (required 4) -> ok
+must-fail: Mac E21 truncated before its DONE line: rc 4 (required 4) -> ok
+must-fail: Mac E23 original (M2 Tracebacks after the ALARM; the old check's case): rc 4 (required 4) -> ok
+must-pass: Mac E19: rc 0 (required 0) -> ok
+must-pass: Mac E21: rc 0 (required 0) -> ok
+must-pass: Air E18: rc 0 (required 0) -> ok
+old check on the E20 log, for the record: data/nve/route1_check/b26/c2m_E20_permdenied_20261130_0704.log: ok
+rc 0
+B2-6 LOG CHECK TESTS: ALL AS REQUIRED
