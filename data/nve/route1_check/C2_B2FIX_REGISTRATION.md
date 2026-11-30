@@ -413,3 +413,22 @@ is the lane runner from E25.
 
 **Stop rules.** (i), (ii) or (iii) not as required: halt, no regrade, no resume, report. Any ALARM in the regrade or in
 a resumed segment: the lane stops as before; report.
+
+**B2-5 results (2026-11-30; `b25/`).**
+- **Run history on E21.**
+  - Run 1, at add20dc, failed closed: c2m_b25.py had missed cover_gate's per-cell nonce check ("its record is not
+    this code's run"). No evaluation was done. Fixed in 2f32ee1.
+  - Run 2 was launched before 2f32ee1 was committed, because the commit chain broke on an ignored log. It was stopped
+    after 20 s, and its log and partial files are kept aside, unused (`b25/run2_uncommitted/`).
+  - Run 3, at 2f32ee1, counts.
+- **Controls on E21 (run 3): ALL AS REQUIRED.**
+  - (i) The verdict lines (25 of 25) and node records (5 of 5) are identical to 993c9e6, and the ellipse check is True
+    (`b25_noreg_E21.out`). The harness's first diff run mis-aligned on the new `nt140:` lines and was fixed before the
+    counted run.
+  - (ii) ELL: the check is False, ALARM, rc 3.
+  - (iii) M2F/M2T0/M2T1 ALARM (rc 3); M4 rc 1. Engine gate B 5/5.
+- **E23, POST-RESULT regrade of the verdict stage from the saved cover (b232b2c): CERTIFIED.**
+  - The ellipse check is True. ELL plant: ALARM (rc 3, margin 3.65e-8). M2F/M2T0/M2T1: ALARM. M4: trips. Gate B: 5/5.
+  - Against the original run, the ONLY differing line is the OUTCOME (ALARM → CERTIFIED). Every node record and every
+    other verdict line is identical (`b25_E23_vs_original.out`).
+  - **E23's grade: verdict CERTIFIED (post-result, B2-5). Still NOT PASSED until B2-4's new M1 passes on it.**
