@@ -7,7 +7,5 @@ F unstaged change to another code file: rc 7 (required 7), command ran: no -> ok
 G untracked code file in scripts/: rc 7 (required 7), command ran: no -> ok
 H HEAD moved past the launch hash: rc 7 (required 7), command ran: no -> ok
 I clean again, new hash: rc 0 (required 0), command ran: yes -> ok
-J an untracked .venv* interpreter, code clean: rc 0 (required 0), command ran: yes -> ok
-K a .venv* interpreter, but untracked code in scripts/: rc 7 (required 7), command ran: no -> ok
-guard log lines:       11
+guard log lines:        9
 LAUNCH GUARD TESTS: ALL AS REQUIRED
