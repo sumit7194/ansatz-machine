@@ -4,7 +4,8 @@ A segment counts only if its log shows the full bar (CERTIFIED with verdict rc 0
 n/n, M1 PASS -- the old M1 for segments graded by it, the new M1 for E19+ per m1hp/fullbar_chain_E1_E27.out).
 The end sliver (30/7 - delta0, 30/7] is taken from the rigour-fix result (delta0 = 1.3728776e-11 at 3/5, E = 0.8),
 and checked again with the independent S2 cross-check value 1.32869e-11.
-    coverage_audit.py  V7_DIR  V7_DIR  B25_DIR  V7_DIR  FULLBAR_CHAIN   (all inside this tree)"""
+    coverage_audit.py  V7_DIR  V7_DIR  B25_DIR  V7_DIR  FULLBAR_CHAIN  [FULLBAR_U28]   (all inside this tree)
+v1.4.1: with the optional FULLBAR_U28 table, the B2-7 segments F3, F2, F1 (which split U28) are read the same way."""
 import re
 import sys
 from fractions import Fraction as Fr
@@ -38,6 +39,13 @@ for i in range(0, 28):
         segs.append((L, None, None, False, f"no certificate ({e.__class__.__name__})")); continue
     segs.append((L, lo, hi, bar and m1 == "PASS" and sp == "3/5", f"spin {sp}, bar {bar}, M1 {m1}"))
 segs.append(("U28", None, None, False, "STOPPED (cover not accepted): no verdict"))
+# v1.4.1 (B2-7): F3, F2, F1 split U28; each counts only with its full-bar PASSED line (new M1) in the 6th argument
+if len(sys.argv) > 6:
+    passed_f = {ln.split(":")[0] for ln in open(sys.argv[6]) if re.match(r"F\d: PASSED", ln)}
+    for L in ("F3", "F2", "F1"):
+        sp, lo, hi, bar, m1 = verdict_interval(f"{air}/c2m_{L}.log")
+        segs.append((L, lo, hi, bar and sp == "3/5" and L in passed_f,
+                     f"spin {sp}, verdict-bar {bar}, full-bar table {'PASSED' if L in passed_f else 'NOT'} (B2-7)"))
 sp, lo, hi, bar, m1 = verdict_interval(f"{b2_v7}/b2_B5.log")
 segs.append(("P3 (B5, fixed code)", lo, hi, bar and m1 == "PASS" and sp == "3/5", f"spin {sp}, bar {bar}, M1 {m1}"))
 for j in range(1, 28):

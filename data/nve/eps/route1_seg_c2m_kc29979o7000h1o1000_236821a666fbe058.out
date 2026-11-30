@@ -1,0 +1,149 @@
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 14, M = 5.445E+5, 2.072E-1, 2.030E+2; precondition True; self-test True
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 14; code 236821a666fbe058; node records on disk 0; full controls True
+  node0: 21.47 s, steps [674, 640], radius of F 1.3e-07
+  node1: 20.92 s, steps [674, 640], radius of F 1.3e-07
+  node2: 21.02 s, steps [674, 639], radius of F 1.3e-07
+  node3: 21.38 s, steps [674, 636], radius of F 1.3e-07
+  node4: 20.84 s, steps [674, 635], radius of F 1.3e-07
+  node5: 21.29 s, steps [674, 636], radius of F 1.3e-07
+  node6: 20.91 s, steps [674, 632], radius of F 1.3e-07
+  node7: 20.75 s, steps [674, 633], radius of F 1.3e-07
+  node8: 20.87 s, steps [674, 632], radius of F 1.3e-07
+  node9: 20.93 s, steps [675, 631], radius of F 1.3e-07
+  node10: 20.98 s, steps [677, 631], radius of F 1.3e-07
+  node11: 20.91 s, steps [677, 631], radius of F 1.3e-07
+  node12: 21.26 s, steps [677, 630], radius of F 1.3e-07
+  node13: 20.71 s, steps [677, 631], radius of F 1.3e-07
+  node14: 20.82 s, steps [677, 631], radius of F 1.3e-07
+  F: min |p| >= 2.864460225; proved error bound <= 2.705E-3 -> |F| >= 2.861755802; != 0: True
+  tr M0: min |p| >= 0.003469208; bound <= 1.030E-9 -> |tr M0| >= 0.003469207; != 0: True
+  tr M1: min |Im p| >= 0.712692659; bound <= 1.009E-6 -> |Im tr M1| >= 0.712691651; not in [-2, 2]: True
+  held t=-5/8: 20.96 s, steps [677, 631], radius of F 1.3e-07
+  held-out t = -5/8: |p - f| in [0.0e+00, 7.9e-06] (F), [0.0e+00, 6.4e-12] (tr M0), [0.0e+00, 9.2e-11] (tr M1)
+  held t=1/8: 20.97 s, steps [674, 632], radius of F 1.3e-07
+  held-out t = 1/8: |p - f| in [0.0e+00, 7.5e-06] (F), [0.0e+00, 6.1e-12] (tr M0), [0.0e+00, 8.3e-11] (tr M1)
+  held t=3/4: 20.93 s, steps [674, 636], radius of F 1.3e-07
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.2e-06] (F), [0.0e+00, 6.5e-12] (tr M0), [0.0e+00, 8.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  nt140: 40.31 s, steps [657, 626], radius of F 2.1e-28
+  nt140: 40.4 s, steps [658, 623], radius of F 2.1e-28
+  nt140: 40.23 s, steps [656, 618], radius of F 2.1e-28
+  nt140: 39.78 s, steps [656, 611], radius of F 2.1e-28
+  nt140: 39.68 s, steps [658, 606], radius of F 2.1e-28
+  nt140: 40.19 s, steps [657, 610], radius of F 2.1e-28
+  nt140: 39.79 s, steps [658, 618], radius of F 2.1e-28
+  nt140: 40.31 s, steps [655, 625], radius of F 2.1e-28
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.9e+05, x5.3e+01, x9.8e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.73e-07, smallest |F| 2.86e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 26; peak rss 86 MB
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140, PLANT M2F
+C2-M control M2F: planting M[0] = 0.5 x sampled max = 1.440E+0
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 4, M = 1.440E+0, 2.072E-1, 2.030E+2; precondition True; self-test True; PLANT M2F
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 4; code 236821a666fbe058; node records on disk 26; full controls True
+  node0: 20.96 s, steps [674, 640], radius of F 1.3e-07
+  node1: 20.96 s, steps [674, 636], radius of F 1.3e-07
+  node2: 20.82 s, steps [674, 633], radius of F 1.3e-07
+  node3: 20.73 s, steps [677, 630], radius of F 1.3e-07
+  node4: 20.74 s, steps [677, 631], radius of F 1.3e-07
+  F: min |p| >= 2.864467462; proved error bound <= 7.496E-3 -> |F| >= 2.856972143; != 0: True
+  tr M0: min |p| >= 0.003469208; bound <= 1.080E-3 -> |tr M0| >= 0.002390077; != 0: True
+  tr M1: min |Im p| >= 0.712692659; bound <= 1.057E+0 -> |Im tr M1| >= -0.344291083; not in [-2, 2]: False
+  held t=-5/8: 20.71 s, steps [677, 631], radius of F 1.3e-07
+  held-out t = -5/8: |p - f| in [0.0e+00, 2.4e-06] (F), [2.6e-10, 2.6e-10] (tr M0), [1.7e-08, 1.8e-08] (tr M1)
+  held t=1/8: 20.61 s, steps [674, 632], radius of F 1.3e-07
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.3e-06] (F), [4.3e-10, 4.3e-10] (tr M0), [2.9e-08, 2.9e-08] (tr M1)
+  held t=3/4: 20.88 s, steps [674, 636], radius of F 1.3e-07
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.6e-06] (F), [1.7e-10, 1.7e-10] (tr M0), [1.1e-08, 1.2e-08] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  nt140: 39.75 s, steps [657, 626], radius of F 2.1e-28
+  nt140: 39.75 s, steps [658, 623], radius of F 2.1e-28
+  nt140: 39.34 s, steps [656, 618], radius of F 2.1e-28
+  nt140: 39.34 s, steps [656, 611], radius of F 2.1e-28
+  nt140: 39.03 s, steps [658, 606], radius of F 2.1e-28
+  nt140: 39.14 s, steps [657, 610], radius of F 2.1e-28
+  nt140: 39.24 s, steps [658, 618], radius of F 2.1e-28
+  nt140: 39.53 s, steps [655, 625], radius of F 2.1e-28
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x5.0e-01, x5.3e+01, x9.8e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks [('-5/8', 'tr M0'), ('-5/8', 'tr M1'), ('1/8', 'tr M0'), ('1/8', 'tr M1'), ('3/4', 'tr M0'), ('3/4', 'tr M1')]; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.59e-07, smallest |F| 2.86e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 16; peak rss 68 MB
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140, PLANT M2T0
+C2-M control M2T0: planting M[1] = 0.5 x sampled max = 1.969E-3
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 14, M = 5.445E+5, 1.969E-3, 2.030E+2; precondition True; self-test True; PLANT M2T0
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 14; code 236821a666fbe058; node records on disk 42; full controls True
+  F: min |p| >= 2.864460225; proved error bound <= 2.705E-3 -> |F| >= 2.861755802; != 0: True
+  tr M0: min |p| >= 0.003469208; bound <= 9.779E-12 -> |tr M0| >= 0.003469208; != 0: True
+  tr M1: min |Im p| >= 0.712692659; bound <= 1.009E-6 -> |Im tr M1| >= 0.712691651; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 7.9e-06] (F), [0.0e+00, 6.4e-12] (tr M0), [0.0e+00, 9.2e-11] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 7.5e-06] (F), [0.0e+00, 6.1e-12] (tr M0), [0.0e+00, 8.3e-11] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.2e-06] (F), [0.0e+00, 6.5e-12] (tr M0), [0.0e+00, 8.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x1.9e+05, x5.0e-01, x9.8e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.73e-07, smallest |F| 2.86e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 46 MB
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140, PLANT M2T1
+C2-M control M2T1: planting M[2] = 0.5 x sampled max = 1.036E+0
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 14, M = 5.445E+5, 2.072E-1, 1.036E+0; precondition True; self-test True; PLANT M2T1
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 14; code 236821a666fbe058; node records on disk 42; full controls True
+  F: min |p| >= 2.864460225; proved error bound <= 2.705E-3 -> |F| >= 2.861755802; != 0: True
+  tr M0: min |p| >= 0.003469208; bound <= 1.030E-9 -> |tr M0| >= 0.003469207; != 0: True
+  tr M1: min |Im p| >= 0.712692659; bound <= 5.144E-9 -> |Im tr M1| >= 0.712692654; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 7.9e-06] (F), [0.0e+00, 6.4e-12] (tr M0), [0.0e+00, 9.2e-11] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 7.5e-06] (F), [0.0e+00, 6.1e-12] (tr M0), [0.0e+00, 8.3e-11] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.2e-06] (F), [0.0e+00, 6.5e-12] (tr M0), [0.0e+00, 8.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x1.9e+05, x5.3e+01, x5.0e-01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.73e-07, smallest |F| 2.86e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 46 MB
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140, PLANT M4
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 14, M = 5.445E+5, 2.072E-1, 2.030E+2; precondition True; self-test True; PLANT M4
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 14; code 236821a666fbe058; node records on disk 42; full controls True
+B2-5 verdict: cover code 883e1e6ee553ee08, verdict code 236821a666fbe058, ellipse order 140, PLANT ELL
+    z = (1.5949027131748104+0j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292-0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.010599800899286+4.201432746691248e-52j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 2.09e-11], |D1 - FD| <= [1.3e-10 +/- 3.79e-12]; |FD dq/dk| / sup <= [1.00000000167 +/- 1.37e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891573118625292+0.20740352417508437j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 9.12e-12], |D1 - FD| <= [1.3e-10 +/- 4.85e-12]; |FD dq/dk| / sup <= [1.00000000131 +/- 2.44e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5949027131748104-1.7412754181617657e-51j): step [1.00e-6 +/- 3e-13]: |D0 - FD| <= [1.2e-9 +/- 3.52e-11], |D1 - FD| <= [1.4e-10 +/- 4.62e-12]; |FD dq/dk| / sup <= [1.00000000171 +/- 4.03e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 14, M = 5.445E+5, 2.072E-1, 2.030E+2; precondition True; self-test True; PLANT ELL
+== v6 verdict == spin 3/5|k in [7493/1750, 14993/3500]; mode F; rho = 4.0, n = 14; code 236821a666fbe058; node records on disk 42; full controls True
+  F: min |p| >= 2.864460225; proved error bound <= 2.705E-3 -> |F| >= 2.861755802; != 0: True
+  tr M0: min |p| >= 0.003469208; bound <= 1.030E-9 -> |tr M0| >= 0.003469207; != 0: True
+  tr M1: min |Im p| >= 0.712692659; bound <= 1.009E-6 -> |Im tr M1| >= 0.712691651; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 7.9e-06] (F), [0.0e+00, 6.4e-12] (tr M0), [0.0e+00, 9.2e-11] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 7.5e-06] (F), [0.0e+00, 6.1e-12] (tr M0), [0.0e+00, 8.3e-11] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.2e-06] (F), [0.0e+00, 6.5e-12] (tr M0), [0.0e+00, 8.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  B2-5 control ELL: sample 0's F planted at |F'| = M_F + 10 x margin 5.44e+05 (in memory)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x9.1e-02, x5.3e+01, x9.8e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.73e-07, smallest |F| 2.86e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 46 MB

@@ -1,0 +1,13 @@
+2026-11-30 23:29:38 lane Z (Air): manifest data/nve/route1_check/C2_U28_MANIFEST.txt (B2-7, the U28 split)
+2026-11-30 23:29:39 control old-step-E8: rc 3 (required 3)
+2026-11-30 23:29:39 control scaled-P3: rc 0 (required 0)
+2026-11-30 23:29:40 control scaled-E27: rc 0 (required 0)
+2026-11-30 23:29:40 control plantD0-E8: rc 3 (required 3)
+2026-11-30 23:29:41 control plantD0-E27: rc 3 (required 3)
+2026-11-30 23:29:41 control plantsup-E27: rc 3 (required 3)
+2026-11-30 23:29:42 control plante2-E8: rc 3 (required 3)
+2026-11-30 23:29:42 lane Z: start F3 (59869/14000, half 19/14000)
+2026-12-01 01:33:32 lane Z: F3 exited rc 0
+data/nve/route1_check/v7/c2m_F3.log: ok (complete segment)
+2026-12-01 01:33:32 lane Z: C2M_PROD_LANE_DONE
+JOB_EXIT 0

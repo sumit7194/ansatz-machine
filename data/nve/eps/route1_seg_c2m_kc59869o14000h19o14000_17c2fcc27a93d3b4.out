@@ -1,0 +1,32 @@
+C2-M cover F3: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover F3: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover F3: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover F3: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover F3: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover F3: 30 leaves of 33 cells; stop cell L0_12.0.0 (R/20) not accepted: no record (the glue crashed); M None; CAPD 0 s total, wall 0.0 s
+  cell L0_0: rc 0 [409 s]
+  cell L0_1: rc 0 [411 s]
+  cell L0_2: rc 0 [421 s]
+  cell L0_3: rc 0 [421 s]
+  cell L0_4: rc 0 [421 s]
+  cell L0_5: rc 0 [425 s]
+  cell L0_6: rc 0 [426 s]
+  cell L0_7: rc 0 [426 s]
+  cell L0_8: rc 0 [429 s]
+  cell L0_9: rc 0 [429 s]
+  cell L0_10: rc 0 [431 s]
+  cell L0_11: rc 0 [429 s]
+  cell L0_13: rc 0 [429 s]
+  cell L0_12: rc 0 [437 s]
+  cell L0_14: rc 0 [433 s]
+  cell L0_15: rc 0 [433 s]
+  cell L0_16: rc 0 [429 s]
+  cell L0_17: rc 0 [431 s]
+  cell L0_18: rc 0 [442 s]
+  cell L0_19: rc 0 [444 s]
+  cell L0_20: rc 0 [407 s]
+  cell L0_21: rc 0 [405 s]
+  cell L0_22: rc 0 [403 s]
+  cell L0_23: rc 0 [403 s]
+  cell L0_24: rc 0 [301 s]
+C2-M cover F3: 25 leaves of 25 cells; stop None; M ['2.517E+5', '2.094E-1', '1.367E+2']; CAPD 10448 s total, wall 5388.5 s

@@ -1,0 +1,2 @@
+usage: c2m_lane_air_b25.sh LANE FROM_LABEL
+JOB_EXIT 1
