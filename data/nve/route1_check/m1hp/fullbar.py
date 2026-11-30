@@ -44,7 +44,8 @@ def grade(label, vlog=None):
     p = os.path.join(m1_dir, f"m1hp_{label}_nt140.json")
     new = json.load(open(p))["verdict"] if os.path.exists(p) else "NONE"
     r["newM1"] = new
-    m1ok = new == "PASS" if int(label[1:]) >= 19 else r["oldM1"] == "PASS"
+    # B2-7: the U28-split segments (labels F1-F3) are graded by the NEW M1, as registered; E19+ likewise
+    m1ok = new == "PASS" if (label.startswith("F") or int(label[1:]) >= 19) else r["oldM1"] == "PASS"
     keys = ["done", "M3", "verdict", "M2F", "M2T0", "M2T1", "M4", "gateB"] + (["ELL"] if b25 else [])
     passed = all(r[k] for k in keys) and m1ok
     tag = " (verdict stage POST-RESULT, B2-5)" if vlog else (" (B2-5 verdict)" if b25 else "")

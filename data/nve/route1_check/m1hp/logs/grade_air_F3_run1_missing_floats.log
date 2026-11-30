@@ -1,0 +1,18 @@
+2026-12-01 01:35:16 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-m1hp HEAD b749cb142189 launch-hash b749cb1 files ['data/nve/route1_check/m1hp/run.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh data/nve/route1_check/m1hp/run.sh air F3 grade
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-m1hp/scripts/c2m_m1hp.py", line 32, in <module>
+    import _nve_c2m as M                          # noqa: E402  (setup only: the segment's environment, S6.REF, V)
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-m1hp/scripts/_nve_c2m.py", line 35, in <module>
+    import _nve_route1_segment_v7B as L        # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-m1hp/scripts/_nve_route1_segment_v7B.py", line 22, in <module>
+    import _nve_route1_segment_v7 as S7           # noqa: E402  (v6 + the circle-picture field; patched below for region B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-m1hp/scripts/_nve_route1_segment_v7.py", line 26, in <module>
+    import _nve_route1_segment_v6 as S6           # noqa: E402  (v6's import-time setup; runs nothing)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-m1hp/scripts/_nve_route1_segment_v6.py", line 54, in <module>
+    REF = json.load(open(os.path.join(V.OUTD, V.FLOATS)))[S5.KREF]
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: '59869/14000'
