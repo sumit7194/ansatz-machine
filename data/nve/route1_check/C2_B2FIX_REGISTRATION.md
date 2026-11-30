@@ -443,3 +443,41 @@ a resumed segment: the lane stops as before; report.
     E27.
 - **Full bar (`m1hp/fullbar.py`, `fullbar_E19_E23.out`): E19 PASSED, E21 PASSED, E23 PASSED (verdict stage POST-RESULT,
   B2-5).**
+
+## Addendum B2-6 (2026-11-30, the Bridge's GO; committed BEFORE it is built): a log check that sees a segment that never ran, and the Air resume
+**What happened.** The B2-5 Air deploy (b232b2c) matched sha256 on all 4 files and resumed the Air loop at 07:04:50.
+- But the deploy wrote files with `git show > file`, which drops the mode. git stores the runners as 100755; they
+  landed as 644.
+- The loop calls `b2air/c2m_segment_air.sh` directly, so E20, E22, E24 and E26 failed at exec ("permission denied"),
+  within one second, and the lane ended.
+- **Recorded as: E20, E22, E24, E26 NOT RUN (deploy mode defect), not as failures of the work.** No cover, verdict or
+  record exists for them, and no outcome was produced.
+- The mode was restored (chmod 755; content hashes unchanged). The four error-only logs are kept as
+  `v7/c2m_E2x_permdenied_20261130_0704.log` on the Air (a copy of E20's is in `b26/`).
+- **The gap:** B2-2 item 4's `scripts/c2m_log_check.py` looks only for a refusal or an unexpected Traceback, so it
+  passed those logs ("ok", exit 0): a vacuous pass. **And a content hash does not see the file mode.**
+
+**1. `scripts/c2m_log_check2.py` (a NEW file; `c2m_log_check.py` is untouched, because Mac lane M calls it).** It keeps
+every check of the old one and also REQUIRES, in the segment log:
+- "=== C2M_SEGMENT_DONE <label>" not followed by STOPPED or NOT_RUN;
+- a "cover rc 0" line;
+- a "verdict rc" line.
+Otherwise exit 4.
+- **Must-fail tests:** the E20 permission-denied log → 4; the Mac E21 log truncated just before its DONE line → 4.
+- **Must-pass:** Mac E19 and E21, and Air E18 → 0.
+- **Mac lane M** keeps the old check in its running runner. **My watcher runs `c2m_log_check2.py` (read-only) on each
+  finished Mac segment log (E25, E27) and reports its exit code**, which closes the silent-death exposure without
+  touching a running script.
+
+**2. Air resume at E20.**
+- `b2air/c2m_lane_air_b25.sh`: a copy of `c2m_lane_air_b22.sh` that resumes FROM a label (as `air/c2m_prod_b25.sh`)
+  and calls `c2m_log_check2.py`. It reruns the seven self-test controls first, as before.
+- `tools/air_deploy.sh COMMIT files…`: writes each file from its git blob, SETS its mode from git
+  (`git ls-files -s`), and verifies content (sha256) AND mode at both ends.
+- `tools/air_verify.sh COMMIT files…`: run immediately before the Air launch. It checks every Air code file the lane
+  runs against the blob and mode at the deploy commit. Any mismatch refuses the launch. The Air copy is not a git
+  checkout, so this replaces the launch guard there.
+- The lane is launched under `b2air/job_air.sh` (pause-only guard) as `b25air_A`.
+
+**Stop rules.** A must-fail test that passes, or a must-pass that fails: halt and report, no resume. A refused verify: no
+launch; report.
