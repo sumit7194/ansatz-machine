@@ -1,2 +1,3 @@
 2026-11-30 05:52:35 launched c2m_verdict_b25.sh E21 at add20dc, PID 
 2026-11-30 05:54:02 stopped my run 2 (PIDs 50251 50260, argv checked): launched before its code was committed (the commit chain broke on an ignored log); restarted after the commit
+2026-11-30 05:54:25 launched c2m_verdict_b25.sh E21 run 3 at 2f32ee1 (clean scripts tree), PIDs 51331 

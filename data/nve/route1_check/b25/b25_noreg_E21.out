@@ -1,0 +1,4 @@
+verdict lines compared: 25 old, 25 new; differing: 0
+node records compared: 5 old, 5 new; differing: 0 []
+ellipse check in the new run: proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.0e+00, x1.0e+00, x1.0e+00) -> True
+B2-5 CONTROL (i): IDENTICAL (as required)

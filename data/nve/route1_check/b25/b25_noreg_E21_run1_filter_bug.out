@@ -1,0 +1,13 @@
+verdict lines compared: 25 old, 33 new; differing: 3
+  line 22:
+    old   shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+    new   nt140: <t> s, steps [659, 620], radius of F 2.5e-28
+  line 23:
+    old   node balls: largest radius of F 7.32e-07, smallest |F| 2.87e+00; conditions failing even at e = 0 (splitting cannot cure): none
+    new   nt140: <t> s, steps [659, 620], radius of F 2.5e-28
+  line 24:
+    old   OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 16; peak rss <m> MB
+    new   nt140: <t> s, steps [659, 620], radius of F 2.5e-28
+node records compared: 5 old, 5 new; differing: 0 []
+ellipse check in the new run: proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.0e+00, x1.0e+00, x1.0e+00) -> True
+B2-5 CONTROL (i): NOT AS REQUIRED
