@@ -1,0 +1,3 @@
+2026-11-30 04:10:21 launched ctl c (E19 nt70) and ctl b (E17 plant) at 4fe4a56
+PIDs 44502 44503 (c2m_m1hp.py grade; mine, launched 04:10:25)
+2026-11-30 04:23:03 launched agree queues Q1 Q2 at fac6a38: PIDs 59200 59201 
