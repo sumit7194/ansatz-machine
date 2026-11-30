@@ -1,0 +1,8 @@
+2026-11-29 11:47:49 lane A (Air): split = Air lane A (D8 D10 ... D26), Mac lane B (D9 D11 ... D27) after B5
+2026-11-29 11:47:49 lane A: start D8 (15359979/3584000, half 1/512000)
+2026-11-29 13:35:05 lane A: D8 exited rc 0
+2026-11-29 13:35:05 lane A: start D10 (61439979/14336000, half 1/2048000)
+2026-11-29 15:28:35 lane A: D10 exited rc 0
+2026-11-29 15:28:35 lane A: STOP_LANE present, stopping before D12
+2026-11-29 15:28:35 lane A: C2M_PROD_LANE_DONE
+JOB_EXIT 0

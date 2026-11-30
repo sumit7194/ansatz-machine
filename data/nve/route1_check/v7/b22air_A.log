@@ -1,0 +1,49 @@
+2026-11-29 15:34:46 lane A (Air): split = Mac lane M (E1 E3 ... E27), Air lane A (E2 E4 ... E26)
+2026-11-29 15:34:47 control old-step-E8: rc 3 (required 3)
+2026-11-29 15:34:48 control scaled-P3: rc 0 (required 0)
+2026-11-29 15:34:49 control scaled-E27: rc 0 (required 0)
+2026-11-29 15:34:49 control plantD0-E8: rc 3 (required 3)
+2026-11-29 15:34:50 control plantD0-E27: rc 3 (required 3)
+2026-11-29 15:34:51 control plantsup-E27: rc 3 (required 3)
+2026-11-29 15:34:51 control plante2-E8: rc 3 (required 3)
+2026-11-29 15:34:51 lane A: start E2 (239979/56000, half 1/8000)
+2026-11-29 17:38:19 lane A: E2 exited rc 0
+data/nve/route1_check/v7/c2m_E2.log: ok
+2026-11-29 17:38:19 lane A: start E4 (959979/224000, half 1/32000)
+2026-11-29 19:36:17 lane A: E4 exited rc 0
+data/nve/route1_check/v7/c2m_E4.log: ok
+2026-11-29 19:36:17 lane A: start E6 (3839979/896000, half 1/128000)
+2026-11-29 21:17:29 lane A: E6 exited rc 0
+data/nve/route1_check/v7/c2m_E6.log: ok
+2026-11-29 21:17:29 lane A: start E8 (15359979/3584000, half 1/512000)
+2026-11-29 23:12:26 lane A: E8 exited rc 0
+data/nve/route1_check/v7/c2m_E8.log: ok
+2026-11-29 23:12:26 lane A: start E10 (61439979/14336000, half 1/2048000)
+2026-11-30 01:07:57 lane A: E10 exited rc 0
+data/nve/route1_check/v7/c2m_E10.log: ok
+2026-11-30 01:07:57 lane A: start E12 (245759979/57344000, half 1/8192000)
+2026-11-30 03:01:50 lane A: E12 exited rc 0
+data/nve/route1_check/v7/c2m_E12.log: ok
+2026-11-30 03:01:50 lane A: start E14 (983039979/229376000, half 1/32768000)
+2026-11-30 04:31:28 lane A: E14 exited rc 0
+data/nve/route1_check/v7/c2m_E14.log: ok
+2026-11-30 04:31:28 lane A: start E16 (3932159979/917504000, half 1/131072000)
+2026-11-30 05:47:17 lane A: E16 exited rc 0
+data/nve/route1_check/v7/c2m_E16.log: ok
+2026-11-30 05:47:17 lane A: start E18 (15728639979/3670016000, half 1/524288000)
+2026-11-30 07:04:50 lane A: E18 exited rc 0
+data/nve/route1_check/v7/c2m_E18.log: ok
+2026-11-30 07:04:50 lane A: start E20 (62914559979/14680064000, half 1/2097152000)
+2026-11-30 07:04:50 lane A: E20 exited rc 0
+data/nve/route1_check/v7/c2m_E20.log: ok
+2026-11-30 07:04:50 lane A: start E22 (251658239979/58720256000, half 1/8388608000)
+2026-11-30 07:04:50 lane A: E22 exited rc 0
+data/nve/route1_check/v7/c2m_E22.log: ok
+2026-11-30 07:04:50 lane A: start E24 (1006632959979/234881024000, half 1/33554432000)
+2026-11-30 07:04:50 lane A: E24 exited rc 0
+data/nve/route1_check/v7/c2m_E24.log: ok
+2026-11-30 07:04:50 lane A: start E26 (4026531839979/939524096000, half 1/134217728000)
+2026-11-30 07:04:50 lane A: E26 exited rc 0
+data/nve/route1_check/v7/c2m_E26.log: ok
+2026-11-30 07:04:50 lane A: C2M_PROD_LANE_DONE
+JOB_EXIT 145

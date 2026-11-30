@@ -1,0 +1,51 @@
+{
+ "M": [
+  "2.384E+0",
+  "5.822E-1",
+  "1.208E+1"
+ ],
+ "abs_Im_trM1_ge": "1.084891064",
+ "abs_f_ge": "4.640978901",
+ "abs_trM0_ge": "0.020100978",
+ "alarm": [
+  "proved M below a sample"
+ ],
+ "code": "5b2485d99e824ae1",
+ "conditions": {
+  "f": true,
+  "precondition": true,
+  "selftest": true,
+  "trM0": true,
+  "trM1": true
+ },
+ "err": [
+  "1.242E-2",
+  "3.033E-3",
+  "6.289E-2"
+ ],
+ "held_out_consistent": true,
+ "mode": "F",
+ "n": 4,
+ "n_ellipse": 8,
+ "n_held": 3,
+ "n_nodes": 5,
+ "node_abs_min": "4.653e+00",
+ "node_radius_max": "7.243e-08",
+ "outcome": "ALARM",
+ "planted_precondition_fires": true,
+ "planted_zero_refused": true,
+ "proved_M_ge_sampled": false,
+ "radius_limited": false,
+ "rho": 4.0,
+ "s3_inconsistent": [],
+ "seg": "spin 3/5|k in [813/200, 163/40]",
+ "shrunk_M_below_sampled": [
+  "f",
+  "tr M0",
+  "tr M1"
+ ],
+ "shrunk_heldout_breaks": [],
+ "shrunk_verdict_passes": true,
+ "tolmode": "rel",
+ "unsplittable": []
+}

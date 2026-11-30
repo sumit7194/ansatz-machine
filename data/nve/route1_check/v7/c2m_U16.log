@@ -1,0 +1,229 @@
+=== C2-M segment U16 k_c 104/25 half 1/200 code c7d72e0cb80b355e base c2m_kc104o25h1o200_c7d72e0cb80b355e HEAD b40ca9d 2026-11-29 09:58:03
+=== M3 (dry)
+C2-M cover U16: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover U16: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover U16: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover U16: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover U16: 28 leaves of 29 cells; stop None; M ['1.000E+0', '1.000E+0', '1.000E+0']; CAPD 0 s total, wall 0.0 s
+C2-M cover U16: 30 leaves of 33 cells; stop cell L0_12.0.0 (R/20) not accepted: no record (the glue crashed); M None; CAPD 0 s total, wall 0.0 s
+C2-M control M3 U16: refinement path FIRED; R/20 STOP FIRED
+M3 rc 0
+=== cover 2026-11-29 09:58:04
+  cell L0_0: rc 0 [253 s]
+  cell L0_1: rc 0 [253 s]
+  cell L0_2: rc 0 [269 s]
+  cell L0_3: rc 0 [269 s]
+  cell L0_4: rc 0 [271 s]
+  cell L0_5: rc 0 [277 s]
+  cell L0_6: rc 0 [271 s]
+  cell L0_7: rc 0 [271 s]
+  cell L0_8: rc 0 [267 s]
+  cell L0_9: rc 0 [267 s]
+  cell L0_10: rc 0 [267 s]
+  cell L0_11: rc 0 [267 s]
+  cell L0_12: rc 0 [239 s]
+  cell L0_13: rc 0 [239 s]
+  cell L0_14: rc 0 [231 s]
+  cell L0_15: rc 0 [233 s]
+  cell L0_16: rc 0 [235 s]
+  cell L0_17: rc 0 [233 s]
+  cell L0_18: rc 0 [233 s]
+  cell L0_19: rc 0 [231 s]
+  cell L0_20: rc 0 [233 s]
+  cell L0_21: rc 0 [231 s]
+  cell L0_22: rc 0 [231 s]
+  cell L0_23: rc 0 [231 s]
+  cell L0_24: rc 0 [207 s]
+C2-M cover U16: 25 leaves of 25 cells; stop None; M ['2.291E+4', '7.872E-1', '3.699E+1']; CAPD 6175 s total, wall 3205.4 s
+cover rc 0
+=== M1 2026-11-29 10:51:29
+M1 L0_0: contained [True, True, True] [14.89 s]
+M1 L0_1: contained [True, True, True] [14.87 s]
+M1 L0_2: contained [True, True, True] [15.17 s]
+M1 L0_3: contained [True, True, True] [14.77 s]
+M1 L0_4: contained [True, True, True] [14.73 s]
+M1 L0_5: contained [True, True, True] [14.01 s]
+M1 L0_6: contained [True, True, True] [14.14 s]
+M1 L0_7: contained [True, True, True] [13.98 s]
+M1 L0_8: contained [True, True, True] [13.86 s]
+M1 L0_9: contained [True, True, True] [13.98 s]
+M1 L0_10: contained [True, True, True] [13.69 s]
+M1 L0_11: contained [True, True, True] [14.32 s]
+M1 L0_12: contained [True, True, True] [13.79 s]
+M1 L0_13: contained [True, True, True] [13.98 s]
+M1 L0_14: contained [True, True, True] [13.91 s]
+M1 L0_15: contained [True, True, True] [14.07 s]
+M1 L0_16: contained [True, True, True] [14.18 s]
+M1 L0_17: contained [True, True, True] [13.98 s]
+M1 L0_18: contained [True, True, True] [13.65 s]
+M1 L0_19: contained [True, True, True] [13.69 s]
+M1 L0_20: contained [True, True, True] [12.32 s]
+M1 L0_21: contained [True, True, True] [11.74 s]
+M1 L0_22: contained [True, True, True] [11.65 s]
+M1 L0_23: contained [True, True, True] [11.66 s]
+M1 L0_24: contained [True, True, True] [11.67 s]
+C2-M control M1 U16: PASS (25 values)
+M1 rc 0
+=== verdict (full controls) 2026-11-29 10:57:12
+    z = (1.5226983151701674+0j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012-0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (2.099049290754282+5.825154743473974e-52j): |D0 - FD| <= 9.8e-13, |D1 - FD| <= 6.2e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012+0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.5226983151701674-2.4142237596895265e-51j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+C2-M proof file: n = 10, M = 2.291E+4, 7.872E-1, 3.699E+1; precondition True; self-test True
+== v6 verdict == spin 3/5|k in [831/200, 833/200]; mode F; rho = 4.0, n = 10; code c7d72e0cb80b355e; node records on disk 0; full controls True
+  node0: 11.62 s, steps [681, 630], radius of F 1.8e-08
+  node1: 11.48 s, steps [681, 630], radius of F 1.8e-08
+  node2: 11.57 s, steps [682, 630], radius of F 1.8e-08
+  node3: 11.5 s, steps [681, 630], radius of F 1.8e-08
+  node4: 11.49 s, steps [681, 630], radius of F 1.8e-08
+  node5: 11.5 s, steps [680, 629], radius of F 1.8e-08
+  node6: 11.44 s, steps [680, 627], radius of F 1.8e-08
+  node7: 11.43 s, steps [679, 627], radius of F 1.8e-08
+  node8: 11.46 s, steps [680, 626], radius of F 1.8e-08
+  node9: 11.41 s, steps [680, 624], radius of F 1.7e-08
+  node10: 11.52 s, steps [680, 624], radius of F 1.7e-08
+  F: min |p| >= 3.954698642; proved error bound <= 2.914E-2 -> |F| >= 3.925566740; != 0: True
+  tr M0: min |p| >= 0.016563864; bound <= 1.001E-6 -> |tr M0| >= 0.016562863; != 0: True
+  tr M1: min |Im p| >= 0.979076081; bound <= 4.704E-5 -> |Im tr M1| >= 0.979029049; not in [-2, 2]: True
+  held t=-5/8: 11.49 s, steps [680, 627], radius of F 1.8e-08
+  held-out t = -5/8: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 5.8e-11] (tr M1)
+  held t=1/8: 11.4 s, steps [681, 628], radius of F 1.8e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 6.5e-07] (F), [0.0e+00, 4.4e-12] (tr M0), [0.0e+00, 5.2e-11] (tr M1)
+  held t=3/4: 11.49 s, steps [682, 630], radius of F 1.8e-08
+  held-out t = 3/4: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 4.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 11.6 s, steps [683, 629], radius of F 1.7e-08
+  ellipse1/8 rho=4.0: 11.57 s, steps [683, 622], radius of F 1.7e-08
+  ellipse2/8 rho=4.0: 11.47 s, steps [680, 617], radius of F 1.7e-08
+  ellipse3/8 rho=4.0: 11.43 s, steps [679, 620], radius of F 1.7e-08
+  ellipse4/8 rho=4.0: 11.66 s, steps [677, 637], radius of F 1.8e-08
+  ellipse5/8 rho=4.0: 11.46 s, steps [680, 623], radius of F 1.8e-08
+  ellipse6/8 rho=4.0: 11.55 s, steps [681, 623], radius of F 1.8e-08
+  ellipse7/8 rho=4.0: 11.58 s, steps [685, 624], radius of F 1.7e-08
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x5.6e+03, x4.4e+01, x1.7e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.89e-08, smallest |F| 3.95e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 22; peak rss 79 MB
+verdict rc 0
+=== control M2F 2026-11-29 11:01:25
+C2-M control M2F: planting M[0] = 0.5 x sampled max = 2.045E+0
+    z = (1.5226983151701674+0j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012-0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (2.099049290754282+5.825154743473974e-52j): |D0 - FD| <= 9.8e-13, |D1 - FD| <= 6.2e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012+0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.5226983151701674-2.4142237596895265e-51j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+C2-M proof file: n = 4, M = 2.045E+0, 7.872E-1, 3.699E+1; precondition True; self-test True; PLANT M2F
+== v6 verdict == spin 3/5|k in [831/200, 833/200]; mode F; rho = 4.0, n = 4; code c7d72e0cb80b355e; node records on disk 22; full controls True
+  node0: 11.59 s, steps [681, 630], radius of F 1.8e-08
+  node1: 11.46 s, steps [682, 630], radius of F 1.8e-08
+  node2: 11.46 s, steps [680, 629], radius of F 1.8e-08
+  node3: 11.41 s, steps [680, 625], radius of F 1.8e-08
+  node4: 11.37 s, steps [680, 624], radius of F 1.7e-08
+  F: min |p| >= 3.954699130; proved error bound <= 1.066E-2 -> |F| >= 3.944048657; != 0: True
+  tr M0: min |p| >= 0.016563864; bound <= 4.100E-3 -> |tr M0| >= 0.012464376; != 0: True
+  tr M1: min |Im p| >= 0.979076081; bound <= 1.927E-1 -> |Im tr M1| >= 0.786434622; not in [-2, 2]: True
+  held t=-5/8: 11.42 s, steps [680, 627], radius of F 1.8e-08
+  held-out t = -5/8: |p - f| in [0.0e+00, 3.1e-07] (F), [0.0e+00, 2.6e-12] (tr M0), [0.0e+00, 3.4e-11] (tr M1)
+  held t=1/8: 11.42 s, steps [681, 628], radius of F 1.8e-08
+  held-out t = 1/8: |p - f| in [0.0e+00, 3.4e-07] (F), [0.0e+00, 2.2e-12] (tr M0), [0.0e+00, 2.7e-11] (tr M1)
+  held t=3/4: 11.47 s, steps [682, 630], radius of F 1.8e-08
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.8e-07] (F), [0.0e+00, 2.2e-12] (tr M0), [0.0e+00, 2.2e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 11.59 s, steps [683, 629], radius of F 1.7e-08
+  ellipse1/8 rho=4.0: 11.5 s, steps [683, 622], radius of F 1.7e-08
+  ellipse2/8 rho=4.0: 11.48 s, steps [680, 617], radius of F 1.7e-08
+  ellipse3/8 rho=4.0: 11.59 s, steps [679, 620], radius of F 1.7e-08
+  ellipse4/8 rho=4.0: 11.65 s, steps [677, 637], radius of F 1.8e-08
+  ellipse5/8 rho=4.0: 11.5 s, steps [680, 623], radius of F 1.8e-08
+  ellipse6/8 rho=4.0: 11.77 s, steps [681, 623], radius of F 1.8e-08
+  ellipse7/8 rho=4.0: 11.78 s, steps [685, 624], radius of F 1.7e-08
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x5.0e-01, x4.4e+01, x1.7e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.89e-08, smallest |F| 3.95e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 16; peak rss 68 MB
+control M2F rc 3
+=== control M2T0 2026-11-29 11:04:30
+C2-M control M2T0: planting M[1] = 0.5 x sampled max = 8.904E-3
+    z = (1.5226983151701674+0j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012-0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (2.099049290754282+5.825154743473974e-52j): |D0 - FD| <= 9.8e-13, |D1 - FD| <= 6.2e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012+0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.5226983151701674-2.4142237596895265e-51j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+C2-M proof file: n = 10, M = 2.291E+4, 8.904E-3, 3.699E+1; precondition True; self-test True; PLANT M2T0
+== v6 verdict == spin 3/5|k in [831/200, 833/200]; mode F; rho = 4.0, n = 10; code c7d72e0cb80b355e; node records on disk 38; full controls True
+  F: min |p| >= 3.954698642; proved error bound <= 2.914E-2 -> |F| >= 3.925566740; != 0: True
+  tr M0: min |p| >= 0.016563864; bound <= 1.133E-8 -> |tr M0| >= 0.016563852; != 0: True
+  tr M1: min |Im p| >= 0.979076081; bound <= 4.704E-5 -> |Im tr M1| >= 0.979029049; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 5.8e-11] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 6.5e-07] (F), [0.0e+00, 4.4e-12] (tr M0), [0.0e+00, 5.2e-11] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 4.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x5.6e+03, x5.0e-01, x1.7e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.89e-08, smallest |F| 3.95e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 46 MB
+control M2T0 rc 3
+=== control M2T1 2026-11-29 11:04:31
+C2-M control M2T1: planting M[2] = 0.5 x sampled max = 1.078E+0
+    z = (1.5226983151701674+0j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012-0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (2.099049290754282+5.825154743473974e-52j): |D0 - FD| <= 9.8e-13, |D1 - FD| <= 6.2e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012+0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.5226983151701674-2.4142237596895265e-51j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+C2-M proof file: n = 10, M = 2.291E+4, 7.872E-1, 1.078E+0; precondition True; self-test True; PLANT M2T1
+== v6 verdict == spin 3/5|k in [831/200, 833/200]; mode F; rho = 4.0, n = 10; code c7d72e0cb80b355e; node records on disk 38; full controls True
+  F: min |p| >= 3.954698642; proved error bound <= 2.914E-2 -> |F| >= 3.925566740; != 0: True
+  tr M0: min |p| >= 0.016563864; bound <= 1.001E-6 -> |tr M0| >= 0.016562863; != 0: True
+  tr M1: min |Im p| >= 0.979076081; bound <= 1.371E-6 -> |Im tr M1| >= 0.979074710; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 5.8e-11] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 6.5e-07] (F), [0.0e+00, 4.4e-12] (tr M0), [0.0e+00, 5.2e-11] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 6.0e-07] (F), [0.0e+00, 4.9e-12] (tr M0), [0.0e+00, 4.6e-11] (tr M1)
+  control, planted zero (F - F(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): False (overestimate x5.6e+03, x4.4e+01, x5.0e-01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F 7.89e-08, smallest |F| 3.95e+00; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 46 MB
+control M2T1 rc 3
+=== control M4 2026-11-29 11:04:31
+    z = (1.5226983151701674+0j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012-0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (2.099049290754282+5.825154743473974e-52j): |D0 - FD| <= 9.8e-13, |D1 - FD| <= 6.2e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.7920262242932012+0.28755848195194167j): |D0 - FD| <= 1.2e-12, |D1 - FD| <= 7.9e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+    z = (1.5226983151701674-2.4142237596895265e-51j): |D0 - FD| <= 1.4e-12, |D1 - FD| <= 9.4e-13; |FD dq/dk| / sup = 1.000000; second derivatives E0, E1 (addendum 5) overlap their FD: True  -> ok
+C2-M proof file: n = 10, M = 2.291E+4, 7.872E-1, 3.699E+1; precondition True; self-test True; PLANT M4
+== v6 verdict == spin 3/5|k in [831/200, 833/200]; mode F; rho = 4.0, n = 10; code c7d72e0cb80b355e; node records on disk 38; full controls True
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-check/scripts/_nve_c2m.py", line 468, in <module>
+    {"cover": cover, "m1": m1, "verdict": verdict, "m3": m3}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-check/scripts/_nve_c2m.py", line 464, in verdict
+    verdict_c2m()()
+    ~~~~~~~~~~~~~^^
+  File "<v6 verdict, C2-M substituted>", line 49, in _verdict_c2m
+  File "/Users/sumit/Github/conjecture_machine-check/scripts/_nve_c2m.py", line 377, in node_precision
+    assert bool(2 * rmax <= eF / 1000), f"node precision: 2 x max F-node radius {float(rmax):.2e} > 1e-3 x F's ATAP " \
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: node precision: 2 x max F-node radius 1.00e-02 > 1e-3 x F's ATAP term 2.91e-02
+control M4 rc 1
+=== engine gate B 2026-11-29 11:04:31
+== engine gate B == spin 3/5; segment k_c 104/25, half 1/200; 16 node records; lasso 53 / Gamma 99 vertices; 0 done
+  node0: F in, trG in, T1 in  [10.3 s]
+  node1: F in, trG in, T1 in  [10.1 s]
+  node2: F in, trG in, T1 in  [10.2 s]
+  node3: F in, trG in, T1 in  [10.3 s]
+  node4: F in, trG in, T1 in  [10.2 s]
+  node5: F in, trG in, T1 in  [9.4 s]
+  node6: F in, trG in, T1 in  [10.1 s]
+  node7: F in, trG in, T1 in  [10.1 s]
+  node8: F in, trG in, T1 in  [10.1 s]
+  node9: F in, trG in, T1 in  [10.0 s]
+  node10: F in, trG in, T1 in  [10.1 s]
+  node0: F in, trG in, T1 in  [10.1 s]
+  node1: F in, trG in, T1 in  [10.1 s]
+  node2: F in, trG in, T1 in  [9.4 s]
+  node3: F in, trG in, T1 in  [10.1 s]
+  node4: F in, trG in, T1 in  [10.1 s]
+  ENGINE GATE B: 16/16 node values inside their enclosures
+engine gate rc 0
+=== C2M_SEGMENT_DONE U16 2026-11-29 11:07:13

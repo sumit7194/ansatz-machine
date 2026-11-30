@@ -1,0 +1,29 @@
+# Full-bar grades of the registered E1-E27 chain (C2_B2FIX_REGISTRATION.md, B2-2 to B2-6), 2026-11-30 12:16:28, fullbar.py at 21aaec1
+# Mac lane M (inputs: b2fix v7/)
+E1: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E3: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E5: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E7: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E9: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E11: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E13: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E15: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E17: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E19: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 FAIL; new M1 PASS
+E21: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 FAIL; new M1 PASS
+E23: PASSED (verdict stage POST-RESULT, B2-5); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E25: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E27: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+# Air lane A (inputs: m1hp/air_inputs/, sha256-matched copies)
+E2: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E4: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E6: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E8: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E10: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E12: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E16: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E18: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E20: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E22: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E24: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E26: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
