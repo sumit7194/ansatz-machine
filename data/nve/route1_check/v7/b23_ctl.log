@@ -1,0 +1,20 @@
+=== B2-3 controls [before-fix-664aa5d] at 664aa5d 2026-11-29 19:49:09
+FAIL CTL_R_INF: cell L0_0 rc 0; refused []; Traceback in output: False; last line: step 0' P2: CAPD 335 s, steps [706, 527]; F over the sub-box ['[+/- 1.20e+3]', '[+/- 1.20e+3]'] (hull form ['[+/- 1.21e+3]', '[+/- 1.21e+3]']); tr M0 ['[+/- 0.0
+2026-11-29 19:54:44 control plant-R_INF: rc 3 (required 0)
+FAIL CTL_START_NF: cell L0_0 rc 0; refused []; Traceback in output: False; last line: step 0' P2: CAPD 336 s, steps [706, 527]; F over the sub-box ['[+/- 1.20e+3]', '[+/- 1.20e+3]'] (hull form ['[+/- 1.21e+3]', '[+/- 1.21e+3]']); tr M0 ['[+/- 0.0
+2026-11-29 20:00:21 control plant-START_NF: rc 3 (required 0)
+FAIL RPLbefore-fix-664aa5d_L0_11: cell L0_11 rc 0; refused []; Traceback in output: False; last line: step 0' P2: CAPD 337 s, steps [705, 533]; F over the sub-box ['[+/- 8.01e+11]', '[+/- 8.01e+11]'] (hull form ['[+/- 1.07e+12]', '[+/- 1.07e+12]']); tr M0 ['[+/-
+2026-11-29 20:05:58 control replay-P1-U28-L0_11: rc 3 (required 0)
+FAIL RPLbefore-fix-664aa5d_L0_21: cell L0_21 rc None; refused []; Traceback in output: True; last line: AssertionError: start: the d/dk start integrals are not finite
+2026-11-29 20:06:05 control replay-P2-U28-L0_21: rc 3 (required 0)
+=== end [before-fix-664aa5d]
+=== B2-3 controls [after-fix] at 5f8a855 2026-11-29 20:06:50
+PASS CTL_R_INF: cell L0_0 rc 2; refused ['REFUSED start: initial set not finite/exact: r[0] = [+/- inf]']; Traceback in output: False; last line: c2m P2: REFUSED at the start: initial set not finite/exact: r[0] = [+/- inf]
+2026-11-29 20:06:51 control plant-R_INF: rc 0 (required 0)
+PASS CTL_START_NF: cell L0_0 rc 2; refused ['REFUSED start: start: the d/dk start integrals are not finite']; Traceback in output: False; last line: c2m P2: REFUSED at the start: start: the d/dk start integrals are not finite
+2026-11-29 20:06:51 control plant-START_NF: rc 0 (required 0)
+FAIL RPLafter-fix_L0_11: cell L0_11 rc 0; refused []; Traceback in output: False; last line: step 0' P2: CAPD 297 s, steps [705, 533]; F over the sub-box ['[+/- 8.01e+11]', '[+/- 8.01e+11]'] (hull form ['[+/- 1.07e+12]', '[+/- 1.07e+12]']); tr M0 ['[+/-
+2026-11-29 20:11:48 control replay-P1-U28-L0_11: rc 3 (required 3)
+PASS RPLafter-fix_L0_21: cell L0_21 rc 2; refused ['REFUSED start: start: the d/dk start integrals are not finite']; Traceback in output: False; last line: c2m P2: REFUSED at the start: start: the d/dk start integrals are not finite
+2026-11-29 20:11:55 control replay-P2-U28-L0_21: rc 0 (required 0)
+=== end [after-fix]

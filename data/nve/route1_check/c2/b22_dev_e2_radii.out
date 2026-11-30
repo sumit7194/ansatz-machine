@@ -1,0 +1,5 @@
+# output of b22_dev_e2_radii.py (isolated copy, 2026-11-29): e2 = d2kc0 radii vs the FD second derivative
+P3: rad e2 7.32e+00 / 8.98e-01 (two Gamma points: 7.70e+00 / 9.22e-01); rad FD ~1e-66..1e-44; |mid diff| 8.2e-02, 7.2e-02
+E8: rad e2 1.25e+03 / 1.93e+01; |mid diff| 2.2e+02
+E27: rad e2 1.36e+06 / 1.52e+02; |mid diff| 3.1e+05
+dq_sup: type arb, radius 0 (a point upper bound); |FD dq/dk| upper/sup: P3 1.0000000048, E8 1.0000000003, E27 1+4e-13

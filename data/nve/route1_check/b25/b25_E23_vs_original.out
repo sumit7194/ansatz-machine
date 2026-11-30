@@ -1,0 +1,8 @@
+# NOTE: comparison of E23's POST-RESULT B2-5 verdict with its original 993c9e6 run. The harness's last line is its control-(i) label (expects NO difference) and does not apply here: the one differing line is the OUTCOME, ALARM -> CERTIFIED, as the regrade is meant to show; all other verdict lines and all node records are identical.
+verdict lines compared: 25 old, 25 new; differing: 1
+  line 24:
+    old   OUTCOME: ALARM  proved M below a sample  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 16; peak rss <m> MB
+    new   OUTCOME: CERTIFIED  (F != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 16; peak rss <m> MB
+node records compared: 5 old, 5 new; differing: 0 []
+ellipse check in the new run: proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.0e+00, x1.0e+00, x1.0e+00) -> True
+B2-5 CONTROL (i): NOT AS REQUIRED

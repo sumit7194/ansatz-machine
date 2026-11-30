@@ -363,8 +363,30 @@ def Rd_for(K):
 _BASE2 = {}
 
 
+B2_DEPTH = 40      # the base2 fix: the deepest halving of an s-piece; deeper means refused
+B2_GEO = 60        # the first cell's geometric pieces (see base2)
+B2_BUDGET = 4096   # and at most this many pieces in all per call (fail closed: refused), so splitting cannot explode
+
+
+def _sq_up(lo, hi):
+    """the exact range of x -> x^2 on [lo, hi] with 0 <= lo <= hi, as a ball (monotone: from the endpoints)"""
+    return arb((lo * lo).lower()).union(arb((hi * hi).upper()))
+
+
 def base2(K):
-    """(d2 c0'/dk2 (bB), d2 c0/dk2 (bB)) enclosed over K; None if Re P > 0 is not certified on some s-ball x K."""
+    """(d2 c0'/dk2 (bB), d2 c0/dk2 (bB)) enclosed over K; None if Re P > 0 is not certified on some s-piece x K.
+    The base2 fix (C2 ruling (B), 2026-11-29). The integral over s in [0, 1/bB] is the old rectangle rule on SM cells,
+    with three changes:
+      (1) s >= 0, and s -> a^2 s^2, a^4 s^4 are monotone there, so both are enclosed from each piece's endpoints.
+          Midpoint-radius squaring gave s.s a NEGATIVE lower bound on the first cell, so Re P > 0 could not be
+          certified for 30/7 - k below about 7.1e-6 (predicted), 7.08e-6 measured: probe Pend's refusal.
+      (2) P^(-3/2) = exp(-(3/2) log P), the principal branch (Re P > 0 is certified first). The old 1/(P sqrt P) is
+          a midpoint-radius product of two balls; near 30/7, P varies several-fold across a cell, the product's ball
+          contains 0, and the old code returned NaN, not a refusal, for d in about (7.08e-6, 1e-5).
+      (3) A piece whose Re P > 0 or finiteness is not certified is halved, up to B2_DEPTH levels and B2_BUDGET pieces
+          in all; beyond either, refused. Each piece contributes its enclosure times its width. (The endpoints are
+          balls, not exact: SM = 96 is not a power of 2. Each piece's s-range is taken outward from its endpoint balls
+          and its width is a ball containing the true width, so the sum encloses the integral; read, item 3.)"""
     key = _kkey(K)
     if key in _BASE2:
         return _BASE2[key]
@@ -372,21 +394,55 @@ def base2(K):
         _BASE2[key] = None
         return None
     lim = 1 / BB
+    a2 = A * A
+    c2k, c1k, c0k = 90 - 21 * K, -(60 - 18 * K), 10 - K
+    count = [0]
+
+    def piece(u0, u1, depth):
+        """the contributions of s/lim in [u0, u1] (ball endpoints; outward), or None (refused)"""
+        count[0] += 1
+        if count[0] > B2_BUDGET:
+            return None
+        lo = arb(0) if (u0 * lim).lower() < 0 else arb((u0 * lim).lower())
+        hi = arb((u1 * lim).upper())
+        s = lo.union(hi)
+        s2 = _sq_up(lo, hi)
+        a2s2 = a2 * s2
+        a2s2 = arb(0).union(arb(a2s2.upper())) if a2s2.lower() < 0 else a2s2
+        a4s4 = _sq_up(arb(a2s2.lower()), arb(a2s2.upper()))
+        Pv = c2k + c1k * a2s2 + c0k * a4s4
+        if Pv.real > 0:
+            dP = -21 + 18 * a2s2 - a4s4
+            d2 = -(dP * dP) * (Pv.log() * (-arb(3) / 2)).exp() / 4
+            den = (1 + a2s2) ** 3
+            t1, t0 = s2 * d2 / den, (s - BB * s2) * d2 / den
+            if t1.is_finite() and t0.is_finite():
+                wd = u1 - u0
+                return t1 * wd, t0 * wd
+        if depth == 0:
+            return None
+        um = (u0 + u1) / 2
+        a = piece(u0, um, depth - 1)
+        if a is None:
+            return None
+        b = piece(um, u1, depth - 1)
+        return None if b is None else (a[0] + b[0], a[1] + b[1])
+
+    # the first cell [0, 1/SM] in geometric pieces [2^-(m+1), 2^-m]/SM (m < B2_GEO) and [0, 2^-B2_GEO]/SM: the integrand
+    # peaks at s = 0 like (90 - 21k)^(-3/2), and one rectangle over the whole cell over-estimates that peak's integral
+    # by up to about 1e8 at 30/7 - k = 1e-11 (measured against Arb quadrature; it was still a valid enclosure)
+    cells = [(arb(0), arb(1) / (SM * arb(2) ** B2_GEO))]
+    cells += [(arb(1) / (SM * arb(2) ** (m + 1)), arb(1) / (SM * arb(2) ** m)) for m in range(B2_GEO - 1, -1, -1)]
+    cells += [(arb(j) / SM, arb(j + 1) / SM) for j in range(1, SM)]
     i1, i0 = acb(0), acb(0)
-    for S in SB:
-        s = S * lim
-        a2s2 = A * A * s * s
-        Pv = (90 - 21 * K) - (60 - 18 * K) * a2s2 + (10 - K) * a2s2 * a2s2
-        if not (Pv.real > 0):
+    for u0, u1 in cells:
+        r = piece(u0, u1, B2_DEPTH)
+        if r is None:
             _BASE2[key] = None
             return None
-        dP = -21 + 18 * a2s2 - a2s2 * a2s2
-        d2 = -(dP * dP) / (4 * Pv * Pv.sqrt())
-        den = (1 + a2s2) ** 3
-        i1 += s * s * d2 / den
-        i0 += (s - BB * s * s) * d2 / den
-    w = lim / SM
-    _BASE2[key] = (K8 * i1 * w, -K8 * i0 * w)
+        i1 += r[0]
+        i0 += r[1]
+    _BASE2[key] = (K8 * i1 * lim, -K8 * i0 * lim)
     return _BASE2[key]
 
 
@@ -424,6 +480,12 @@ def d2kc0_B(Z, K):
         j1 += g
         j0 += (1 - T) * g
     j1, j0 = j1 / SM, j0 / SM
+    if not (j1.is_finite() and j0.is_finite() and e0b.is_finite() and e1b.is_finite()):
+        # read item 7: 4 Bv sqrt(Bv) is a midpoint-radius product whose ball can contain 0 even when Bv passes both
+        # guards; the NaN used to fail closed only by crashing the glue's writer. Now refused by design.
+        NAT["d2k_none"] += 1
+        LAST["refused"] = "nonfinite"
+        return None
     return e0b + e1b * dz + dz * dz * j0, e1b + dz * j1
 
 
@@ -462,10 +524,38 @@ V.precondition = precondition_B
 
 
 # ------------------------------------------------------------------------------------------------ self-test (region B points)
+def selftest_step(kc=None):
+    """Addendum B2-2: the central-difference step, min(1e-6, (30/7 - k_hi)/1024), exact in fmpq (k_hi = k_c + half,
+    from R1_KC and R1_HALF). Amendment 1: asserts that R1_KC agrees with the k_c the self-test is called with.
+    B22_OLDSTEP=1 restores the old fixed 1e-6 (the must-fail control only)."""
+    from flint import fmpq
+    q = lambda t: fmpq(*[int(x) for x in t.split("/")]) if "/" in t else fmpq(int(t))
+    if kc is not None:
+        assert kc.overlaps(arb(q(S5.KCS))), "B2-2 amendment 1: R1_KC disagrees with the self-test's k_c"
+    if os.environ.get("B22_OLDSTEP") == "1":
+        return arb(1) / 10 ** 6
+    khi = q(S5.KCS) + q(S5.HALFS)
+    st = min(fmpq(1, 10 ** 6), (fmpq(30, 7) - khi) / 1024)
+    assert st > 0, "B2-2: k_hi >= 30/7"
+    return arb(st)
+
+
 def selftest_B(kc, lau_c, laud_c):
     """v2's self-test at five points of the Gamma loop (inside the disc): dc0/dk and d2c0/dk2 (addendum 5) against
-    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check)."""
-    h = arb(1) / 10 ** 6
+    central differences in k, and |FD dq/dk| <= sup |dq/dk| (addendum 5's positive check).
+    Addendum B2-2: the step scales with the distance to 30/7 (selftest_step); 1024 was calibrated on the target
+    segments, so this is a calibrated internal-consistency gate, not an out-of-sample test. A step proportional to
+    (30/7 - k_hi) only reduces the finite difference's truncation error; it cannot make a wrong derivative pass.
+    Amendment 1 (Neon's read): every comparison in Arb (no float casts); the ratio tests use |FD| upper against sup's
+    lower and |FD| lower against sup's upper; the second-derivative check is CONTAINMENT of the whole FD ball in the
+    finite enclosure e2 widened by 1e-8 (e2 is a loose enclosure by design, radius 7 to 1e6, so a |e2 - FD| < 1e-8
+    test would fail everywhere; widening e2, not the FD value, keeps the test valid where e2 is thin, e.g. a point
+    imaginary part on the real axis; containment rejects an indeterminate FD ball, which the old overlap did not);
+    ctx.prec >= 256 is asserted. B22_PLANT in {D0, sup, e2} plants a bug for the must-fail controls only."""
+    assert ctx.prec >= 256, f"B2-2 amendment 1: the self-test needs ctx.prec >= 256, have {ctx.prec}"
+    h = selftest_step(kc)
+    plant = os.environ.get("B22_PLANT", "")
+    tol = arb(1) / 10 ** 8
     lp, lm = V.laurent(acb(kc + h)), V.laurent(acb(kc - h))
     ldp, ldm = V.laurent(acb(kc + h), True), V.laurent(acb(kc - h), True)
     ok = True
@@ -473,22 +563,30 @@ def selftest_B(kc, lau_c, laud_c):
     for zz in pts:
         Z = acb(zz.real, zz.imag)
         D0, D1 = V.c0_at(Z, laud_c)
+        if plant == "D0":
+            D0 = D0 + arb(1) / 10 ** 6
         cp, cm = V.c0_at(Z, lp), V.c0_at(Z, lm)
         fd0, fd1 = (cp[0] - cm[0]) / (2 * h), (cp[1] - cm[1]) / (2 * h)
         fdq = (V.q_ball(Z, acb(kc + h), lp) - V.q_ball(Z, acb(kc - h), lm)) / (2 * h)
         sup = V.dq_sup(Z, acb(kc), None, lau_c, laud_c)[0]
-        e0 = float((D0 - fd0).abs_upper())
-        e1 = float((D1 - fd1).abs_upper())
-        rq = float(fdq.abs_lower()) / float(sup)
+        if plant == "sup":
+            sup = sup * arb("0.999")
+        e0, e1 = (D0 - fd0).abs_upper(), (D1 - fd1).abs_upper()
+        ok01 = bool(e0 < tol) and bool(e1 < tol)
+        okr = bool(fdq.abs_lower() > arb(sup).upper() / 2) and bool(fdq.abs_upper() <= arb("1.0000001") * arb(sup).lower())
         e2 = V.d2kc0(Z, acb(kc))                    # looked up at call time, so a control can replace it
+        if plant == "e2" and e2 is not None:
+            e2 = (e2[0] + 10 * e2[0].rad() + 1, e2[1])
         dp, dm = V.c0_at(Z, ldp), V.c0_at(Z, ldm)
         f2, f2p = (dp[0] - dm[0]) / (2 * h), (dp[1] - dm[1]) / (2 * h)
-        o2 = e2 is not None and bool(e2[0].overlaps(f2 + arb("1e-8") * V.UNIT)) and \
-            bool(e2[1].overlaps(f2p + arb("1e-8") * V.UNIT))          # E0 AND E1 (reader item 4)
-        good = e0 < 1e-8 and e1 < 1e-8 and 0.5 < rq <= 1.0000001 and o2
+        o2 = (e2 is not None and e2[0].is_finite() and e2[1].is_finite() and f2.is_finite() and f2p.is_finite()
+              and bool((e2[0] + tol * V.UNIT).contains(f2)) and bool((e2[1] + tol * V.UNIT).contains(f2p)))
+        good = ok01 and okr and o2
         ok &= good
-        say(f"    z = {zz}: |D0 - FD| <= {e0:.1e}, |D1 - FD| <= {e1:.1e}; |FD dq/dk| / sup = {rq:.6f}; "
-            f"second derivatives E0, E1 (addendum 5) overlap their FD: {o2}  -> {'ok' if good else 'FAIL'}")
+        rq = fdq.abs_upper() / arb(sup).lower()
+        say(f"    z = {zz}: step {h.mid().str(3)}: |D0 - FD| <= {e0.str(2)}, |D1 - FD| <= {e1.str(2)}; |FD dq/dk| / sup "
+            f"<= {rq.upper().str(12)}; ratio tests {okr}; FD second derivatives contained in E0, E1 (+-1e-8): {o2}"
+            f"{' [PLANT ' + plant + ']' if plant else ''}  -> {'ok' if good else 'FAIL'}")
     return ok
 
 

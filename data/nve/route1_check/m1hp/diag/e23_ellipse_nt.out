@@ -1,0 +1,33 @@
+# 2026-11-30 05:42:01 m1hp worktree fac6a38 (diag script uncommitted at run time)
+ellipse0/8 rho=4.0 [25.08 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.32e-07, |X|up - M 7.86e-07); NT 140 below (M - |X|lo 3.65e-08, |X|up - M -3.65e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.41e-10, |X|up - M -1.40e-10); NT 140 below (M - |X|lo 1.40e-10, |X|up - M -1.40e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.18e-09, |X|up - M -1.17e-09); NT 140 below (M - |X|lo 1.18e-09, |X|up - M -1.18e-09); NT 140 inside NT 70: True
+ellipse1/8 rho=4.0 [26.09 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.33e-07, |X|up - M 7.87e-07); NT 140 below (M - |X|lo 3.69e-08, |X|up - M -3.69e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.26e-10, |X|up - M -1.25e-10); NT 140 below (M - |X|lo 1.26e-10, |X|up - M -1.26e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.07e-09, |X|up - M -1.05e-09); NT 140 below (M - |X|lo 1.06e-09, |X|up - M -1.06e-09); NT 140 inside NT 70: True
+ellipse2/8 rho=4.0 [26.01 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.33e-07, |X|up - M 7.87e-07); NT 140 below (M - |X|lo 3.78e-08, |X|up - M -3.78e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.06e-10, |X|up - M -1.05e-10); NT 140 below (M - |X|lo 1.05e-10, |X|up - M -1.05e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.10e-09, |X|up - M -1.09e-09); NT 140 below (M - |X|lo 1.09e-09, |X|up - M -1.09e-09); NT 140 inside NT 70: True
+ellipse3/8 rho=4.0 [25.92 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.34e-07, |X|up - M 7.88e-07); NT 140 below (M - |X|lo 3.86e-08, |X|up - M -3.86e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 9.14e-11, |X|up - M -9.10e-11); NT 140 below (M - |X|lo 9.12e-11, |X|up - M -9.12e-11); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.26e-09, |X|up - M -1.25e-09); NT 140 below (M - |X|lo 1.25e-09, |X|up - M -1.25e-09); NT 140 inside NT 70: True
+ellipse4/8 rho=4.0 [26.09 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.35e-07, |X|up - M 7.89e-07); NT 140 below (M - |X|lo 3.88e-08, |X|up - M -3.88e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 9.14e-11, |X|up - M -9.10e-11); NT 140 below (M - |X|lo 9.12e-11, |X|up - M -9.12e-11); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.45e-09, |X|up - M -1.44e-09); NT 140 below (M - |X|lo 1.45e-09, |X|up - M -1.45e-09); NT 140 inside NT 70: True
+ellipse5/8 rho=4.0 [26.67 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.34e-07, |X|up - M 7.87e-07); NT 140 below (M - |X|lo 3.84e-08, |X|up - M -3.84e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.06e-10, |X|up - M -1.05e-10); NT 140 below (M - |X|lo 1.05e-10, |X|up - M -1.05e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.57e-09, |X|up - M -1.56e-09); NT 140 below (M - |X|lo 1.56e-09, |X|up - M -1.56e-09); NT 140 inside NT 70: True
+ellipse6/8 rho=4.0 [26.73 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.34e-07, |X|up - M 7.87e-07); NT 140 below (M - |X|lo 3.75e-08, |X|up - M -3.75e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.26e-10, |X|up - M -1.25e-10); NT 140 below (M - |X|lo 1.26e-10, |X|up - M -1.26e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.54e-09, |X|up - M -1.53e-09); NT 140 below (M - |X|lo 1.53e-09, |X|up - M -1.53e-09); NT 140 inside NT 70: True
+ellipse7/8 rho=4.0 [26.82 s]
+   F: NT 70 OVERLAP (M - |X|lo 2.33e-07, |X|up - M 7.86e-07); NT 140 below (M - |X|lo 3.67e-08, |X|up - M -3.67e-08); NT 140 inside NT 70: True
+   T0: NT 70 below (M - |X|lo 1.41e-10, |X|up - M -1.40e-10); NT 140 below (M - |X|lo 1.40e-10, |X|up - M -1.40e-10); NT 140 inside NT 70: True
+   T1: NT 70 below (M - |X|lo 1.38e-09, |X|up - M -1.36e-09); NT 140 below (M - |X|lo 1.37e-09, |X|up - M -1.37e-09); NT 140 inside NT 70: True

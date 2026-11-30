@@ -1,0 +1,6 @@
+compared 12 record files and 9 outcome/gate/control lines
+E1 NO-REGRESSION: IDENTICAL
+# audit of the exclusion list: of the excluded key names, only these occur in E1's records, and all of them differ
+# between the runs: code (74), run_id (25), t_capd (25), t_capd_total (1), wall (1), sec (54, the per-node timing).
+# All are code hash, nonce or timing. Run 1 of this diff (b23_e1_diff_run1.txt) lacked `sec` in the list and
+# reported exactly its 54 per-node timing values and nothing else.
