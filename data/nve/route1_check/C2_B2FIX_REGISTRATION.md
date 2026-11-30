@@ -481,3 +481,13 @@ Otherwise exit 4.
 
 **Stop rules.** A must-fail test that passes, or a must-pass that fails: halt and report, no resume. A refused verify: no
 launch; report.
+
+**Chain result (2026-11-30, m1hp 6b09262; `m1hp/fullbar_chain_E1_E27.out`): all 27 segments E1–E27 PASS the full bar.**
+- Mac lane M: 14 of 14. Air lane A: 13 of 13.
+- E1–E18 pass with the old M1. Control (a) shows the new reference agrees with the old on all 18.
+- E19–E27 pass with the new M1 (B2-4). Worst point/(enc/100): 5.8e-16 (E19) rising to 1.4e-13 (E27), against the
+  rule's 1.
+- E20–E27 pass with B2-5's ellipse samples at order 140 (in lane). E23's verdict stage is POST-RESULT.
+- E20, E22, E24 and E26's first attempts are recorded NOT RUN (deploy mode defect, B2-6); they then ran and passed.
+- **Not established here:** anything beyond this registration's segments. In particular, where the chain meets the 3/5
+  end sliver (erratum E-δ0) is as stated in the D8–D27 section, not re-derived.
