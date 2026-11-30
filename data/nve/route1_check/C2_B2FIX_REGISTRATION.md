@@ -576,3 +576,10 @@ F3, F2 and F1. The prediction (65%) held.
     in `b27_false_start/` on the Air);
   - F3's first new-M1 grade failed closed on a missing floats entry in the grading tree (no result; fixed in eceff05).
 - **Not decided here:** a release (v1.4.1 or a dataset amendment) is a separate decision.
+
+**Erratum B2-7-a (2026-12-01, found by the independent cold read of the v1.4.1 candidate).** The "Why U28 failed"
+paragraph above says U28's k-box radius is "17/16 of its half-width". **That is wrong: the radius is 17/8 × half**,
+R = half·(ρ + 1/ρ)/2 with ρ = 4, which is 17/16 of the full width. For U28, R = 17/8 × 61/14000 ≈ 9.26e−3, so its
+k-box reaches 2.9e−3 past 30/7. The explanation stands; only the stated factor was wrong.
+- The table's k-box tops for F1–F3 and the cover files already use 17/8 × half.
+- No number, run or result is affected. The original sentence is left as written.
