@@ -62,8 +62,10 @@ What is covered, and the one piece that is not, is in `data/nve/route1_check/rel
 - Every segment's log, cover, M1 and verdict records are at their usual paths, copied from the three working copies
   with sha256 checked (`release/EVIDENCE_MANIFEST.sha256`, 1022 files). That includes the superseded D-runs, the
   lane and control logs, and the four NOT RUN logs.
-- The raw per-cell CAPD outputs (about 266 MB) are not in git; see the draft Zenodo description for how they are
-  provided.
+- The raw per-cell CAPD outputs (6108 files, 269.7 MB) are not in git. They are attached to the Zenodo record as
+  `ansatz-machine-v1.4.0-raw-cell-outputs.tar.gz` (84.8 MB, sha256 1be2df01ef09482366c96bd3e31759887bed1b849bc59505b13dd323e3d793bc). Every file inside matches
+  `release/RAW_EVIDENCE_MANIFEST.sha256`; this was checked by unpacking the archive into a fresh directory (0 mismatches).
+- `verify.sh` on the prep commit 64855f1: ALL GREEN, 117 batteries (`release/verify_64855f1.log`).
 
 ## Not changed
 - The preprint, its theorem and its numbers. ε_a and δ_a as tabulated.

@@ -34,7 +34,7 @@
 <li>The result covers one energy and four spins; the new certificates are at one spin. It excludes only integrals meromorphic near the complexified orbit. It relies on the author's own unrefereed Proposition 2 and on an assumption (A) that an asymptotically flat solution with these axis data exists. Away from the certified pieces it is numerical only.</li>
 <li>The containment control is independent of the CAPD enclosures in its integrator, arithmetic and error control, but not in the problem statement (the equation, the start integrals, the geometry), which both share.</li>
 <li>Verify battery 122 needs its signature cache (<code>data/s122_cache</code>) to finish inside <code>--quick</code>'s 900 s. On a cold tree it reports UNDECIDED, which fails closed; run <code>python scripts/122_ck_order2.py</code> (no <code>--quick</code>, about 80 min) once to build the cache.</li>
-<li>The raw per-cell CAPD outputs of the new segments (about 266 MB) are not in the git tree. [DRAFT: how they are provided is pending a decision.]</li>
+<li>The raw per-cell CAPD outputs of the new segments (6108 files, 269.7 MB) are not in the git tree. They are attached to this record as <code>ansatz-machine-v1.4.0-raw-cell-outputs.tar.gz</code> (84.8 MB, sha256 <code>1be2df01ef09482366c96bd3e31759887bed1b849bc59505b13dd323e3d793bc</code>). Each file inside is checked against <code>data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST.sha256</code>; the archive carries that manifest and the command.</li>
 </ul>
 
 <p><b>References and software.</b> Papers whose methods or results the code implements or relies on:</p>
