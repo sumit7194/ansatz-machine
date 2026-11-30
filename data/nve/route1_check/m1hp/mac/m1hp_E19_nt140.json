@@ -1,0 +1,18 @@
+{
+ "cover": "/Users/sumit/Github/conjecture_machine-b2fix/data/nve/route1_check/c2/c2m_E19_cover.json",
+ "cover_sha256": "1f0a6166b5c47ffa6ca8902ee1cf6eaf746dd26a279a8c6d2f41b433219cbd3b",
+ "cover_code": "ca7326772a48a891",
+ "label": "E19",
+ "host": "Sumits-Mac-mini.local",
+ "ctx_prec": 256,
+ "engine": "V.evaluate (v2 walk, v7B step_native + FieldB), python-flint Arb",
+ "mode": "grade",
+ "nt": 140,
+ "plant": "",
+ "n_cells": 25,
+ "verdict": "PASS",
+ "disjoint": [],
+ "not_contained": [],
+ "rule_broken": [],
+ "worst_ratio": 5.829457361092472e-16
+}

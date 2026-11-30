@@ -1,0 +1,1 @@
+2026-11-30 12:03:58 load gate OK: load1 4.45 + 1 <= 7.5; launching: zsh /Users/sumit/Github/conjecture_machine-b2fix/tools/guarded_launch.sh /Users/sumit/Github/conjecture_machine-m1hp 21aaec1 /Users/sumit/Github/conjecture_machine-m1hp/data/nve/route1_check/m1hp/logs/launch_guard.log -- zsh data/nve/route1_check/m1hp/run.sh air E26 grade

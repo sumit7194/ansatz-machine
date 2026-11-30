@@ -1,0 +1,16 @@
+{
+ "cover": "data/nve/route1_check/m1hp/air_inputs/c2m_E6_cover.json",
+ "cover_sha256": "87744b92788fb11f9f5264e146566258b4e62c2f6fdb4776183654f648155a90",
+ "cover_code": "a638fe7e5a80fbd0",
+ "label": "E6",
+ "host": "Sumits-Mac-mini.local",
+ "ctx_prec": 256,
+ "engine": "V.evaluate (v2 walk, v7B step_native + FieldB), python-flint Arb",
+ "mode": "agree",
+ "n_cells": 25,
+ "verdict": "AGREE",
+ "not_reproduced": [],
+ "new_outside_old": [],
+ "old_m1": "data/nve/route1_check/m1hp/air_inputs/c2m_E6_M1.jsonl",
+ "old_m1_sha256": "7d522302f5f1e3ec54d88a6476c58291c3652f14bdd408ee62ee18f9f49c13c4"
+}

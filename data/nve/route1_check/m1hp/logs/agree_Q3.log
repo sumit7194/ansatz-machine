@@ -1,0 +1,6 @@
+2026-11-30 08:44:06 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-m1hp HEAD 15c55c794b38 launch-hash 15c55c7 files ['data/nve/route1_check/m1hp/agree_queue.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh data/nve/route1_check/m1hp/agree_queue.sh Q3 air:E14 air:E16
+2026-11-30 08:44:06 Q3: start air E14
+2026-11-30 09:02:08 Q3: air E14 rc 0 verdict AGREE
+2026-11-30 09:02:08 Q3: start air E16
+2026-11-30 09:18:26 Q3: air E16 rc 0 verdict AGREE
+2026-11-30 09:18:26 Q3: QUEUE_DONE

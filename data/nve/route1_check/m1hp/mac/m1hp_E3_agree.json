@@ -1,0 +1,16 @@
+{
+ "cover": "/Users/sumit/Github/conjecture_machine-b2fix/data/nve/route1_check/c2/c2m_E3_cover.json",
+ "cover_sha256": "39b34981850b875350730f9b2ea889894931bf1c2e2a4418b9817e9377d4c7d9",
+ "cover_code": "a5bb50d0d07c1b3f",
+ "label": "E3",
+ "host": "Sumits-Mac-mini.local",
+ "ctx_prec": 256,
+ "engine": "V.evaluate (v2 walk, v7B step_native + FieldB), python-flint Arb",
+ "mode": "agree",
+ "n_cells": 25,
+ "verdict": "AGREE",
+ "not_reproduced": [],
+ "new_outside_old": [],
+ "old_m1": "/Users/sumit/Github/conjecture_machine-b2fix/data/nve/route1_check/c2/c2m_E3_M1.jsonl",
+ "old_m1_sha256": "28e4c94e714fd81e2e14ab686a21a1a0a9c28a7da7ee3c508e30d631cb4728c9"
+}

@@ -1,0 +1,14 @@
+E1: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E3: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E5: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E7: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E9: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E11: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E13: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E15: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E17: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 PASS; new M1 NONE
+E19: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 FAIL; new M1 PASS
+E21: PASSED; done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True; old M1 FAIL; new M1 PASS
+E23: PASSED (verdict stage POST-RESULT, B2-5); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E25: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
+E27: PASSED (B2-5 verdict); done True, M3 True, verdict True, M2F True, M2T0 True, M2T1 True, M4 True, gateB True, ELL True; old M1 FAIL; new M1 PASS
