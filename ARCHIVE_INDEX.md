@@ -20,7 +20,7 @@ paper governs.
 | [3, 4] by analyticity in k | Appendix F | `scripts/_nve_c2an.py` | `data/nve/route1_check/C2_AN_*_RESULT.md` |
 | the end sliver and k = 30/7 | Appendix H | `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` | `*_r2.txt` there; `data/nve/rigour/` |
 | the numerical result over (0, 30/7] | §4.1 | (as in v1.2.0) | (as in v1.2.0) |
-| **new in v1.4.0, not in the paper:** spin 0.6, [4, 4.275] and [30/7 − 1/500, 30/7] (U28 = [4.275, 30/7 − 1/500] is NOT covered) | (the paper's segment conditions; registrations `C2_PROD_REGISTRATION.md`, `C2_B2FIX_REGISTRATION.md`) | `scripts/_nve_c2m.py`, `scripts/c2m_b25.py`, `scripts/c2m_m1hp.py`, `scripts/_nve_c2_capd.py` | `data/nve/route1_check/release/` (coverage audit, evidence manifest); `v7/c2m_<label>.log`; `m1hp/fullbar_chain_E1_E27.out` |
+| **new in v1.4.0, not in the paper:** spin 0.6, [4, 4.275] and [30/7 − 1/500, 30/7] (U28 = [4.275, 30/7 − 1/500] is NOT covered) | (the paper's segment conditions; registrations `C2_PROD_REGISTRATION.md`, `C2_B2FIX_REGISTRATION.md`) | `scripts/_nve_c2m.py`, `scripts/c2m_b25.py`, `scripts/c2m_m1hp.py`, `scripts/_nve_c2_capd.py` | `data/nve/route1_check/release/` (coverage audit, evidence manifest); `v7/c2m_<label>.log`; `m1hp/fullbar_chain_E1_E27.out`; raw per-cell outputs: dataset doi:10.5281/zenodo.24679069 |
 
 ## How the tree was made
 The tree is `main` (v1.2.0 and preprint v1 at 348744b) with three branches merged in, in this order:

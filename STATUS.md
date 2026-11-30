@@ -25,6 +25,10 @@
 | spin 4/5 production | [ε_a, 3] | bottom certified to 1/1280 (no gap); upward chain running; check-in passed (projected 45–50 h) | about 2026-11-29 13:00 (08:00–20:00) |
 
 ## The next decision, and who makes it
+- **v1.4.0 is released** (2026-11-30, GitHub release on e35c9b5; Sumit's go via the Bridge): version DOI 10.5281/zenodo.24678955, verified
+  on Zenodo by the Bridge. It adds interval certificates at spin 0.6 on [4, 30/7] except [4.275, 30/7 − 1/500]
+  (`data/nve/route1_check/release/COVERAGE_3_5_REGION_B.md`). The raw per-cell outputs are the dataset 10.5281/zenodo.24679069.
+  The table above is from before v1.3.0 and is not current.
 - **v1.3.0 is released** (2026-11-29, tag on 7d62be1; Sumit's go via the Bridge): the archive of preprint version 2,
   version DOI 10.5281/zenodo.24658556, verified on Zenodo by the Bridge. v1.2.0: 10.5281/zenodo.24593416.
 - **Preprint published** (concept DOI 10.5281/zenodo.24623410): version 1, 2026-11-28, doi:10.5281/zenodo.24623411

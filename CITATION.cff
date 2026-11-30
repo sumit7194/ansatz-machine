@@ -25,8 +25,14 @@ authors:
     orcid: "https://orcid.org/0009-0000-9541-2793"
     alias: sumit7194
 version: 1.4.0
-doi: "10.5281/zenodo.24431694"
+doi: "10.5281/zenodo.24678955"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24678955"
+    description: "Ansatz Machine v1.4.0 (this version)"
+  - type: doi
+    value: "10.5281/zenodo.24679069"
+    description: "Dataset: the raw per-cell CAPD outputs of v1.4.0's spin-0.6 segments (6108 files, checked against data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST.sha256)"
   - type: doi
     value: "10.5281/zenodo.24623410"
     description: "The preprint (all versions; version 2 is the paper archived here), Publication/Preprint record"
