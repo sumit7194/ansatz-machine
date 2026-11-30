@@ -1,0 +1,19 @@
+2026-11-30 23:29:46 start {'F1': '67437', 'F2': '67438', 'F3': '67439'} every 15.0 s (rss in KiB, whole tree)
+2026-11-30 23:29:46 F1 new peak 163.0 MiB
+2026-11-30 23:29:46 F2 new peak 163.2 MiB
+2026-11-30 23:29:46 F3 new peak 163.0 MiB
+2026-11-30 23:30:01 F1 new peak 163.1 MiB
+2026-11-30 23:30:01 F2 new peak 163.2 MiB
+2026-11-30 23:30:01 F3 new peak 163.0 MiB
+2026-11-30 23:33:47 F1 new peak 163.2 MiB
+2026-11-30 23:33:47 F2 new peak 163.4 MiB
+2026-11-30 23:33:47 F3 new peak 163.2 MiB
+2026-11-30 23:36:48 F1 new peak 164.0 MiB
+2026-11-30 23:36:48 F2 new peak 163.8 MiB
+2026-11-30 23:36:48 F3 new peak 163.5 MiB
+2026-11-30 23:37:03 F2 new peak 163.9 MiB
+2026-11-30 23:37:33 F3 new peak 163.5 MiB
+2026-11-30 23:40:48 F1 new peak 164.1 MiB
+2026-11-30 23:40:48 F2 new peak 164.0 MiB
+2026-11-30 23:40:48 F3 new peak 163.7 MiB
+2026-12-01 01:36:40 RSS_SAMPLER_DONE peaks MiB: F1 164.1, F2 164.0, F3 163.7

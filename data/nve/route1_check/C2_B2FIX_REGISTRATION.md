@@ -555,3 +555,24 @@ are not touched.
 
 **The guard (B2-7 condition 2):** af8ebe7's `.venv*` skip is REVERTED (a754b5b), because `.venv313` is not gitignored.
 A Mac launch needing a venv interpreter uses one outside the repo.
+
+**B2-7 RESULT (2026-12-01).** **All three certify: by the pre-stated reading, the U28 gap is closed, and [4, 30/7] at spin
+0.6 is fully certified by interval certificates.** That is v1.4.0's [4, 4.275] and [30/7 − 1/500, 30/7], plus
+F3, F2 and F1. The prediction (65%) held.
+
+| segment | in-lane outcome | gate B | new M1 (worst point/(enc/100)) | full bar | peak RSS, whole lane tree | wall time |
+|---|---|---|---|---|---|---|
+| F1 | CERTIFIED (B2-5 verdict; ELL, M2, M4 as required) | 20/20 | PASS (7.5e−25) | PASSED | 164.1 MiB | 2 h 05 min |
+| F2 | CERTIFIED (the same) | 22/22 | PASS (2.0e−25) | PASSED | 164.0 MiB | 2 h 07 min |
+| F3 | CERTIFIED (the same) | 18/18 | PASS (5.3e−25) | PASSED | 163.7 MiB | 2 h 04 min |
+
+- **Joins** (`m1hp/u28_join_check.py`, exact rationals, read from each segment's own verdict line): F3 starts at U27's
+  top 171/40; consecutive endpoints are equal; F1 ends at P3's bottom, 30/7 − 1/500.
+- **Pace:** the cells ran about 1.5× slower than the single-lane E runs, because all three lanes and tabula's S1 leg
+  shared the Air's 8 cores.
+- **Peak RSS** (`b27/u28_rss.log`) is sampled every 15 s over each whole lane tree.
+- **Run history:**
+  - a false start at 23:28:30: a shell loop passed one argument, the runners exited with "usage", and nothing ran (logs
+    in `b27_false_start/` on the Air);
+  - F3's first new-M1 grade failed closed on a missing floats entry in the grading tree (no result; fixed in eceff05).
+- **Not decided here:** a release (v1.4.1 or a dataset amendment) is a separate decision.
