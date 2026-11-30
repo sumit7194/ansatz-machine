@@ -8,7 +8,7 @@ changed and does not use these certificates.
 
 ## Changelog since v1.4.0
 1. **U28 closed (Addendum B2-7 of `data/nve/route1_check/C2_B2FIX_REGISTRATION.md`)**, registered before anything ran.
-   - **Why U28 had failed:** its k-box (17/16 of its half-width 61/14000) reached past 30/7, where the start integrals
+   - **Why U28 had failed:** its k-box (radius 17/8 of its half-width 61/14000, about 9.26e−3) reached 2.9e−3 past 30/7, where the start integrals
      stop being finite. Several top cells' glue crashed, and the cover stopped at R/20.
    - **The fix:** three segments in the geometry of P3 and the E chain, whose k-boxes stay below 30/7:
      - F3 = [4.275, 30/7 − 8/1000];
