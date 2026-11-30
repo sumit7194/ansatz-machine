@@ -327,3 +327,89 @@ Plants run only under `M1HP_PLANT`, are written to separately named files, and a
   production (A)); paused, never killed, under pressure.
 
 **Stop rules.** (a), (b) or (c) not as required: halt, no regrade, report. Any ALARM in the regrade: report at once.
+
+**B2-4 limits (the Bridge's line, 2026-11-30).** The new M1 is independent of the CAPD cover in its integrator,
+arithmetic and error control. The shared inputs (the equation, the c0 start integrals at the base point, the segment
+geometry) are common-mode, as with the old M1. So M1 checks the CAPD enclosure against an independent integration of the
+SAME problem statement. It does not check the statement itself.
+
+**B2-4 controls (b) and (c), results (2026-11-30, code 4fe4a56; `m1hp/mac/`, `m1hp/logs/`).**
+- **(c), coarse reference (NT 70) on E19: AS REQUIRED.** FAIL; not contained in exactly the old 14 cells (the same
+  set as `c2/c2m_E19_M1.json`); none disjoint; rule broken in all 25 (worst point/(enc/100) 5.8e5).
+- **(b), planted shift (E17 L0_0, T0 real part + 10x its enclosure radius): caught (ALARM). The registration's
+  wording "FAIL" was imprecise (Bridge).** The control needs the plant NOT to pass. The 10x shift makes the planted
+  point disjoint from its enclosure, and the verdict ranks that as ALARM, above FAIL. Only L0_0 is flagged. The other
+  24 cells are contained with the rule holding (worst point/(enc/100) 1.3e-16).
+- **Coverage.** Together the two controls exercise both failure branches: disjoint → ALARM by (b), overlap but not
+  contained → FAIL by (c). No sub-radius shift is run (Bridge).
+
+## Addendum B2-5 (2026-11-30, the Bridge's GO for option 1; committed BEFORE it is built): the ellipse samples at order 140
+**What happened, recorded as it happened.** Mac lane M, E23 (HEAD 993c9e6), outcome **ALARM (ellipse control
+undecidable at order 70; lane stopped fail-closed).**
+- The cover was accepted. The certificate conditions held: |F| ≥ 2.8506, |tr M0| ≥ 0.0031, |Im tr M1| ≥ 0.7022.
+- But v6's control "proved M ≥ sampled on the ellipse" returned False, so OUTCOME is ALARM, verdict rc 3.
+- The M2 plants then asserted "M2 needs a completed real verdict", as designed. Those Tracebacks stopped the lane
+  (B2-2 item 4) after E23; E25 and E27 did not run.
+- M4 tripped. The old M1 FAILed in all 25 cells (B2-4).
+
+**Diagnosis (`m1hp/diag/e23_ellipse_nt.py` and `.out`; read-only).**
+- All 8 ellipse samples OVERLAP the cover's proved M in F. |F| lower is 2.3e-7 below M, upper is 7.9e-7 above.
+  None lies above M. T0 and T1 are decided below M.
+- At order 140 all 24 comparisons are decided below M, with F's margin about 3.7e-8. Every order-140 value lies
+  inside its order-70 ball.
+- So the order-70 sample ball (about 7e-7) became wider than the true gap between M and |F|: the same resolution
+  failure as B2-4's M1.
+
+**1. Scope.** ONLY the 8 ellipse samples of v6's "proved M ≥ sampled" control are evaluated at Taylor order
+V.NT = 140 (B2-4's derivation), under node-file keys with the suffix `|nt140`.
+- The nodes, the held-out points, the interpolation, the conditions, engine gate B and M4's real node-precision check
+  stay at order 70, unchanged. Gate B compares the 50-digit HP engine (accurate to about 1e-23) with the node balls, so
+  order-140 node balls would break the two-implementation rule (option 3, rejected for now).
+- Same comparison (`samp ≤ M` on balls' upper ends), still fail-closed: an undecidable sample still ALARMs.
+- The M2 plants read the ellipse samples the real verdict used, which are now the order-140 ones.
+
+**Implementation.** `scripts/_nve_c2m.py` is NOT edited. It stays byte-identical at 993c9e6, so the code hash that
+made every saved cover is unchanged and the cover checks keep testing what they tested. A NEW file,
+`scripts/c2m_b25.py`:
+- imports `_nve_c2m` as it is;
+- adds a THIRD asserted-text substitution to the v6 verdict source (the `get(…ellipse…)` line), the same mechanism as
+  C2-M's two;
+- stamps the verdict records with **CODE_B25** = sha256(cover code, c2m_b25.py's bytes)[:16], with BASE, proof file,
+  node file, verdict JSON and log named from it. So no B2-5 record can be mistaken for, or overwrite, a 993c9e6 one,
+  and the original E23 records stay as they are;
+- substitutes the two cover-code asserts (`make_proof`, `cover_gate`) to compare with the COVER code computed from the
+  unchanged files, asserted to find their text.
+New runners: `air/c2m_segment_b25.sh` and `air/b2air/c2m_segment_air_b25.sh`. Each is the existing segment runner
+with its verdict, M2 and M4 stages calling `c2m_b25.py`, plus a per-segment ELL plant (control ii, below), with gate B
+on the B2-5 node file. `air/c2m_verdict_b25.sh` runs the verdict stage alone from a saved cover. `air/c2m_prod_b25.sh`
+is the lane runner from E25.
+
+**2. Controls (each can fail; run before the E23 regrade and the lane resume).**
+- **(i) No-regression on E21** (CERTIFIED at 993c9e6), verdict stage alone from its saved cover:
+  - identical OUTCOME line;
+  - identical F, tr M0 and tr M1 condition lines, held-out lines, planted-zero line and node-balls line;
+  - the node values identical (order 70, recomputed);
+  - the ellipse check True.
+  Only timings, file names, code stamps and the ellipse overestimate factors may differ.
+- **(ii) Must-fail plant on the ellipse check (`C2M_PLANT=ELL`).** Sample j = 0's F is rescaled IN MEMORY, never in the
+  node file, so its |F| lies 10× the decided margin ABOVE M_F: |F'| = M_F + 10·(M_F − |F|upper). The check must
+  return False and the verdict ALARM (rc 3), with no Traceback.
+  - Run on E21 and on E23. It is also run on every later segment, as a per-segment control.
+  - Without it, a check that always said True would pass (i).
+- **(iii)** M2F, M2T0 and M2T1 must still ALARM (rc 3), and M4 must still trip (rc 1), under c2m_b25.py, on E21 and
+  E23.
+
+**3. E23's record.**
+- E23 stays recorded as above.
+- The order-140 regrade of E23's verdict from the saved cover is labelled **post-result** (run after the ALARM was
+  seen, under a mechanism registered after it).
+- E23 also needs B2-4's new M1 to PASS before it can pass the full bar.
+
+**4. Resume and deploy.**
+- **Mac:** after (i)–(iii) are as required, the E23 regrade runs, then lane M resumes at E25 with
+  `air/c2m_prod_b25.sh`. It reruns the seven self-test controls first, as before.
+- **Air:** deploy at a segment boundary before its E22, with the loop paused while no segment runs, and sha256 matched
+  at both ends against git objects.
+
+**Stop rules.** (i), (ii) or (iii) not as required: halt, no regrade, no resume, report. Any ALARM in the regrade or in
+a resumed segment: the lane stops as before; report.
