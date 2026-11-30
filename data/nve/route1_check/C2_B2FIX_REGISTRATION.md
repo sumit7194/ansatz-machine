@@ -491,3 +491,88 @@ launch; report.
 - E20, E22, E24 and E26's first attempts are recorded NOT RUN (deploy mode defect, B2-6); they then ran and passed.
 - **Not established here:** anything beyond this registration's segments. In particular, where the chain meets the 3/5
   end sliver (erratum E-δ0) is as stated in the D8–D27 section, not re-derived.
+
+## Addendum B2-7 (2026-11-30 late evening, the Bridge's GO; committed BEFORE any deploy or run): closing the U28 gap at spin 0.6
+**Why U28 failed** (read-only, `v7/c2m_U28.log`).
+- It ran at d0cab6c, before B2-3. Several of its top cells' glue crashed (rc None), and the cover stopped at R/20, so
+  there was no verdict.
+- Its k-box radius (17/16 of its half-width 61/14000) reaches past 30/7, where the start integrals stop being finite.
+  The failure is geometric, not chance.
+
+**The split** (the P3/E-chain geometry; exact rationals checked):
+
+| label | interval | k_c | half | k-box top |
+|---|---|---|---|---|
+| F1 | [7493/1750, 14993/3500] = [30/7 − 4/1000, 30/7 − 2/1000] | 29979/7000 | 1/1000 | 30/7 − 8.75e−4 |
+| F2 | [3743/875, 7493/1750] = [30/7 − 8/1000, 30/7 − 4/1000] | 14979/3500 | 1/500 | 30/7 − 1.75e−3 |
+| F3 | [171/40, 3743/875] = [4.275, 30/7 − 8/1000] | 59869/14000 | 19/14000 | 30/7 − 6.47e−3 |
+
+- Together they cover [4.275, 30/7 − 2/1000] = U28 exactly (checked by the Bridge as well): F3 starts at U27's top,
+  F1 ends at P3's bottom, and consecutive endpoints are equal.
+- **Floats entries:** from the committed geometry rule `scripts/_nve_v7_floatsB.py`, generated at a754b5b through the
+  launch guard. All three have `geometry_ok` True; they are committed here, in `data/nve/eps/route1_floats_v7B_3_5.json`.
+
+**How it runs.** The certified pipeline, unchanged:
+- the cover (refinement rule, R/20 STOP);
+- the B2-5 verdict, with M2F/M2T0/M2T1, M4 and the ELL plant;
+- engine gate B;
+- `c2m_log_check2.py`, via `b2air/c2m_segment_air_b25.sh`.
+Lanes:
+- `b2air/c2m_lane_air_u28.sh LANE FROM`, a copy of the B2-6 runner whose manifest comes from `C2_MANIFEST`
+  (`C2_U28_MANIFEST.txt`).
+- Three lanes X/Y/Z, one segment each, all three in parallel, with 2 cover workers each, so 6 Air cores. Each runs
+  the seven self-test controls first.
+- Under `b2air/job_air.sh` (pause-only).
+Launch:
+- deployed at THIS commit with `tools/air_deploy.sh` (content and mode);
+- `tools/air_verify.sh` over every Air code file gates the launch (the Air copy is not a git checkout, so this stands
+  in for the launch guard);
+- a `memory_pressure` check on the Air at launch.
+The new M1 (B2-4) grades each segment on the Mac afterwards, from the copied cover.
+
+**Measured resources:**
+- one CAPD cell: peak RSS 42.6 MB, 235 s CPU (a real E25 cell, `/usr/bin/time -l`, at af8ebe7 through the guard);
+- verdict stages: at most 117 MB (U/E logs);
+- `tools/rss_sampler.py` (read-only) samples each lane's whole process tree every 15 s and reports the peak per segment.
+
+**Prediction:** about 65% that all three certify. The new risk is F1's top cells, nearer 30/7 than any U cell (though
+farther than P3's, which certified).
+
+**Pre-stated readings** (the Bridge's):
+- **All three certify** (full bar, with the new M1 PASS): the gap is closed, and [4, 30/7 − 1/500] at spin 0.6 is fully
+  certified. Together with v1.4.0's pieces, the whole of [4, 30/7] is certified at spin 0.6.
+- **Some certify:** exactly which sub-stretches are certified and which stay numerical-only is reported. Nothing is
+  generalised.
+- **A glue crash or a stopped cover:** no reading for that segment, with the cause from its log, and no in-run patch.
+- **A control that misbehaves** (ELL not ALARM, M2 not ALARM, M4 not tripping, a gate miss, the new M1 not PASS): NO
+  READING for that segment.
+
+**Stop date: Tue 1 Dec 2026 03:30 IST**, pause-only. Check-in at 25% of wall time against the E20–E26 per-segment
+rate (66–79 min).
+
+**Not decided here:** whether this becomes a release (v1.4.1, or an amendment to the dataset record). Zenodo and tags
+are not touched.
+
+**The guard (B2-7 condition 2):** af8ebe7's `.venv*` skip is REVERTED (a754b5b), because `.venv313` is not gitignored.
+A Mac launch needing a venv interpreter uses one outside the repo.
+
+**B2-7 RESULT (2026-12-01).** **All three certify: by the pre-stated reading, the U28 gap is closed, and [4, 30/7] at spin
+0.6 is fully certified by interval certificates.** That is v1.4.0's [4, 4.275] and [30/7 − 1/500, 30/7], plus
+F3, F2 and F1. The prediction (65%) held.
+
+| segment | in-lane outcome | gate B | new M1 (worst point/(enc/100)) | full bar | peak RSS, whole lane tree | wall time |
+|---|---|---|---|---|---|---|
+| F1 | CERTIFIED (B2-5 verdict; ELL, M2, M4 as required) | 20/20 | PASS (7.5e−25) | PASSED | 164.1 MiB | 2 h 05 min |
+| F2 | CERTIFIED (the same) | 22/22 | PASS (2.0e−25) | PASSED | 164.0 MiB | 2 h 07 min |
+| F3 | CERTIFIED (the same) | 18/18 | PASS (5.3e−25) | PASSED | 163.7 MiB | 2 h 04 min |
+
+- **Joins** (`m1hp/u28_join_check.py`, exact rationals, read from each segment's own verdict line): F3 starts at U27's
+  top 171/40; consecutive endpoints are equal; F1 ends at P3's bottom, 30/7 − 1/500.
+- **Pace:** the cells ran about 1.5× slower than the single-lane E runs, because all three lanes and tabula's S1 leg
+  shared the Air's 8 cores.
+- **Peak RSS** (`b27/u28_rss.log`) is sampled every 15 s over each whole lane tree.
+- **Run history:**
+  - a false start at 23:28:30: a shell loop passed one argument, the runners exited with "usage", and nothing ran (logs
+    in `b27_false_start/` on the Air);
+  - F3's first new-M1 grade failed closed on a missing floats entry in the grading tree (no result; fixed in eceff05).
+- **Not decided here:** a release (v1.4.1 or a dataset amendment) is a separate decision.
