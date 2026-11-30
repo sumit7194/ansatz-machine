@@ -432,3 +432,14 @@ a resumed segment: the lane stops as before; report.
   - Against the original run, the ONLY differing line is the OUTCOME (ALARM → CERTIFIED). Every node record and every
     other verdict line is identical (`b25_E23_vs_original.out`).
   - **E23's grade: verdict CERTIFIED (post-result, B2-5). Still NOT PASSED until B2-4's new M1 passes on it.**
+
+**B2-4 results (2026-11-30; branch personal/2026-11-30-m1hp, `m1hp/`).**
+- **Control (a), agreement: AGREE on all 15 segments** (Mac E1–E17, Air E2–E12), 25 cells each. In every cell the
+  recomputed order-70 reference reproduced the original M1 record, and the order-140 value lies inside the old ball for
+  F, T0 and T1.
+- **Regrade with the new M1** (order 140; launched through `tools/guarded_launch.sh`): **PASS on E19, E21 and E23.**
+  - In all 25 cells of each: none disjoint, all contained, the rule held.
+  - Worst point/(enc/100): 5.8e-16, 2.7e-15 and 1.1e-14. It grows about 5x per segment, still about 1e-11 or less by
+    E27.
+- **Full bar (`m1hp/fullbar.py`, `fullbar_E19_E23.out`): E19 PASSED, E21 PASSED, E23 PASSED (verdict stage POST-RESULT,
+  B2-5).**
