@@ -24,21 +24,21 @@ authors:
     affiliation: Independent researcher
     orcid: "https://orcid.org/0009-0000-9541-2793"
     alias: sumit7194
-version: 1.3.0
-doi: "10.5281/zenodo.24658556"
+version: 1.4.0
+doi: "10.5281/zenodo.24431694"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24623410"
     description: "The preprint (all versions; version 2 is the paper archived here), Publication/Preprint record"
   - type: doi
     value: "10.5281/zenodo.24659299"
-    description: "The preprint, version 2 (the paper archived in v1.3.0)"
+    description: "The preprint, version 2 (the paper archived in v1.3.0 and, unchanged, in v1.4.0)"
   - type: doi
     value: "10.5281/zenodo.24658556"
-    description: "Ansatz Machine v1.3.0 (this version)"
+    description: "Ansatz Machine v1.3.0 (previous version)"
   - type: doi
     value: "10.5281/zenodo.24593416"
-    description: "Ansatz Machine v1.2.0 (previous version)"
+    description: "Ansatz Machine v1.2.0"
   - type: doi
     value: "10.5281/zenodo.24431694"
     description: "All versions (resolves to the latest)"
@@ -48,7 +48,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24431695"
     description: "Ansatz Machine v1.0.0"
-date-released: "2026-11-29"
+date-released: "2026-11-30"
 type: software
 repository-code: "https://github.com/sumit7194/ansatz-machine"
 license: MIT

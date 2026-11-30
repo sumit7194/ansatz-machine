@@ -1,4 +1,4 @@
-# Spin 0.6 (a = 3/5), E = 0.8, k ∈ [4, 30/7]: what the interval certificates cover (v1.4.0, DRAFT)
+# Spin 0.6 (a = 3/5), E = 0.8, k ∈ [4, 30/7]: what the interval certificates cover (v1.4.0)
 
 **Derived 2026-11-30, read-only, from this tree's committed evidence**, by `coverage_audit.py`. Its output is in
 `coverage_audit.out`. The audit reads each segment's certified interval from that segment's OWN verdict line

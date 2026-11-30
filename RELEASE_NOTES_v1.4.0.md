@@ -1,4 +1,4 @@
-# Ansatz Machine v1.4.0: release notes (DRAFT, 2026-11-30; prepared, not released)
+# Ansatz Machine v1.4.0: release notes (2026-11-30)
 
 **Status: software and certificates only; the paper is unchanged.** v1.4.0 adds interval certificates at spin 0.6
 (E = 0.8) over most of the twist range k ∈ [4, 30/7], the range preprint version 2 treats numerically only. The
