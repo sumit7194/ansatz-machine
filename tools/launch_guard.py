@@ -6,7 +6,8 @@ Refuses a launch unless, in the git tree REPO:
   (2) every code file the launch runs is COMMITTED: tracked by git (an untracked file passes `git diff --quiet`, so
       tracking is checked separately), with no staged and no unstaged change (`git diff --quiet HEAD -- <paths>`).
 The paths checked are the --paths given, plus every argument of the command that names an existing file in REPO, plus
-the default code directories that exist in REPO (scripts/, tools/, data/nve/route1_check/air/).
+the default code directories that exist in REPO (scripts/, tools/, data/nve/route1_check/air/). Arguments under a
+top-level .venv* directory (virtualenv interpreters, untracked by design) are environments, not code, and are skipped.
 Both checks and their result are logged (one line, appended to --log and printed), then:
     exit 0  -> launch allowed;   exit 7 -> refused (the reason is in the log line).
     python3 tools/launch_guard.py --repo R --head H [--paths a,b] [--log F] -- <command ...>
@@ -45,7 +46,10 @@ def main():
     for x in cmd:
         p = x if os.path.isabs(x) else os.path.join(repo, x)
         if os.path.isfile(p) and os.path.abspath(p).startswith(repo + os.sep):
-            paths.append(os.path.relpath(os.path.abspath(p), repo))
+            rel = os.path.relpath(os.path.abspath(p), repo)
+            if rel.split(os.sep)[0].startswith(".venv"):
+                continue                 # a virtualenv interpreter: an environment, untracked by design, not code
+            paths.append(rel)
     files = [p for p in paths if os.path.isfile(os.path.join(repo, p))]
     missing = [p for p in paths if not os.path.exists(os.path.join(repo, p))]
     if missing:
