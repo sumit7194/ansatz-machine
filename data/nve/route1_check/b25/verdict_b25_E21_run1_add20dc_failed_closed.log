@@ -1,0 +1,102 @@
+=== B2-5 verdict stage E21 k_c 125829119979/29360128000 half 1/4194304000 verdict code 98e321ccf62601f7 cover code 9f85c7364191f4fd base c2m_kc125829119979o29360128000h1o4194304000_98e321ccf62601f7 HEAD add20dc 2026-11-30 05:52:33
+=== verdict (full controls) 2026-11-30 05:52:33
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140
+    z = (1.5990689480336886+0j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593-0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.0059052616557698+4.1118772805256784e-52j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.41e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.54e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593+0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5990689480336886-1.704159333911951e-51j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 4, M = 2.866E+0, 3.117E-3, 2.069E+0; precondition True; self-test True
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 464, in verdict
+    verdict_c2m()()
+    ~~~~~~~~~~~~~^^
+  File "<v6 verdict, C2-M + B2-5 substituted>", line 8, in _verdict_c2m
+  File "<cover_gate, B2-5 cover code>", line 20, in cover_gate
+AssertionError: cell L0_0: its record is not this code's run
+verdict rc 1
+=== control M2F 2026-11-30 05:52:33
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140, PLANT M2F
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 447, in verdict
+    real = json.load(open(real_vjson))
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/sumit/Github/conjecture_machine-b2fix/data/nve/eps/route1_seg_verdict_c2m_kc125829119979o29360128000h1o4194304000_98e321ccf62601f7.json'
+control M2F rc 1
+=== control M2T0 2026-11-30 05:52:33
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140, PLANT M2T0
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 447, in verdict
+    real = json.load(open(real_vjson))
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/sumit/Github/conjecture_machine-b2fix/data/nve/eps/route1_seg_verdict_c2m_kc125829119979o29360128000h1o4194304000_98e321ccf62601f7.json'
+control M2T0 rc 1
+=== control M2T1 2026-11-30 05:52:34
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140, PLANT M2T1
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 447, in verdict
+    real = json.load(open(real_vjson))
+                     ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/sumit/Github/conjecture_machine-b2fix/data/nve/eps/route1_seg_verdict_c2m_kc125829119979o29360128000h1o4194304000_98e321ccf62601f7.json'
+control M2T1 rc 1
+=== control M4 2026-11-30 05:52:34
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140, PLANT M4
+    z = (1.5990689480336886+0j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593-0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.0059052616557698+4.1118772805256784e-52j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.41e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.54e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593+0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5990689480336886-1.704159333911951e-51j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 4, M = 2.866E+0, 3.117E-3, 2.069E+0; precondition True; self-test True; PLANT M4
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 464, in verdict
+    verdict_c2m()()
+    ~~~~~~~~~~~~~^^
+  File "<v6 verdict, C2-M + B2-5 substituted>", line 8, in _verdict_c2m
+  File "<cover_gate, B2-5 cover code>", line 20, in cover_gate
+AssertionError: cell L0_0: its record is not this code's run
+control M4 rc 1
+=== control ELL 2026-11-30 05:52:34
+B2-5 verdict: cover code 9f85c7364191f4fd, verdict code 98e321ccf62601f7, ellipse order 140, PLANT ELL
+    z = (1.5990689480336886+0j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593-0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (2.0059052616557698+4.1118772805256784e-52j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.41e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.54e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.7891829208470593+0.20298262292264635j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.38e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.35e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+    z = (1.5990689480336886-1.704159333911951e-51j): step [4.66e-13 +/- 3.39e-16]: |D0 - FD| <= [2.8e-12 +/- 5.36e-15], |D1 - FD| <= [1.4e-16 +/- 2.12e-18]; |FD dq/dk| / sup <= [1.00000000000 +/- 3.24e-12]; ratio tests True; FD second derivatives contained in E0, E1 (+-1e-8): True  -> ok
+C2-M proof file: n = 4, M = 2.866E+0, 3.117E-3, 2.069E+0; precondition True; self-test True; PLANT ELL
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/c2m_b25.py", line 107, in <module>
+    M.verdict()
+    ~~~~~~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_c2m.py", line 464, in verdict
+    verdict_c2m()()
+    ~~~~~~~~~~~~~^^
+  File "<v6 verdict, C2-M + B2-5 substituted>", line 8, in _verdict_c2m
+  File "<cover_gate, B2-5 cover code>", line 20, in cover_gate
+AssertionError: cell L0_0: its record is not this code's run
+control ELL rc 1
+=== engine gate B 2026-11-30 05:52:34
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_v7_engine_gate_B.py", line 92, in <module>
+    main()
+    ~~~~^^
+  File "/Users/sumit/Github/conjecture_machine-b2fix/scripts/_nve_v7_engine_gate_B.py", line 39, in main
+    recs = [json.loads(l) for l in open(NODES) if l.strip()]
+                                   ~~~~^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/nve/eps/route1_seg_nodes_c2m_kc125829119979o29360128000h1o4194304000_98e321ccf62601f7.jsonl'
+engine gate rc 1
+=== B25_VERDICT_DONE E21 2026-11-30 05:52:35

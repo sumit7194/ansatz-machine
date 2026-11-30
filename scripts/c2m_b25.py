@@ -45,11 +45,16 @@ S6.NODEF = os.path.join(V.OUTD, f"route1_seg_nodes_{BASE}.jsonl")
 S6.VJSON = os.path.join(V.OUTD, f"route1_seg_verdict_{BASE}{sfx}.json")
 
 # ------------------------------------------------------------------------------------------------ the cover-code asserts
-for fname, old in (("make_proof", 'assert C["code"] == CODE and C["stop"] is None'),
-                   ("cover_gate", 'assert C["code"] == CODE, "F2 gate: the cover was made by another code"')):
+# (run 1 at add20dc missed the third: cover_gate's per-cell nonce check; it failed closed, "not this code's run")
+for fname, olds in (("make_proof", ['assert C["code"] == CODE and C["stop"] is None']),
+                    ("cover_gate", ['assert C["code"] == CODE, "F2 gate: the cover was made by another code"',
+                                    '.startswith(CODE + f"|{cid}|")'])):
     src = inspect.getsource(getattr(M, fname))
-    assert src.count(old) == 1, f"B2-5: {fname} source changed: substitution refused"
-    src = src.replace(old, old.replace('C["code"] == CODE', 'C["code"] == COVER_CODE'))
+    for old in olds:
+        assert src.count(old) == 1, f"B2-5: {fname} source changed: substitution refused"
+        src = src.replace(old, old.replace("CODE", "COVER_CODE", 1) if old.startswith(".") else
+                          old.replace('C["code"] == CODE', 'C["code"] == COVER_CODE'))
+    assert src.count("COVER_CODE") == len(olds), f"B2-5: {fname}: substitution count"
     M.__dict__["COVER_CODE"] = COVER_CODE
     exec(compile(src, f"<{fname}, B2-5 cover code>", "exec"), M.__dict__)
 
