@@ -1,0 +1,7 @@
+2026-11-30 07:09:08 AIR VERIFY REFUSED: mismatches against git 6ebcfca:
+1,2c1,2
+< 5507be09be97435c338b5d4edc4a3e3ffd70c7a95fd7a5d57930af72f26570d0 755 data/nve/route1_check/air/b2air/c2m_segment_air.sh
+< dca9030c82ed319aaaa7c4efd7654a0afb9542d381c8461081b445608dff9b20 755 data/nve/route1_check/air/b2air/c2m_lane_air_b22.sh
+---
+> b3b4a12a3db5efaac9aff9384c793a0950589def5744d80bc9c46ed607acb424 755 data/nve/route1_check/air/b2air/c2m_segment_air.sh
+> dca9030c82ed319aaaa7c4efd7654a0afb9542d381c8461081b445608dff9b20 644 data/nve/route1_check/air/b2air/c2m_lane_air_b22.sh
