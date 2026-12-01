@@ -1,0 +1,29 @@
+== engine floor (A1) == spin 3/10, R0 1.1492, segment k_c 3/1280, half 1/1280; 23 nodes; settings {'base': (50, '0.35', 50, 50), 'T1': (80, '0.25', 70, 70), 'T2': (110, '0.20', 90, 70)}; 0 done
+  node0: d1 4.796e-23, d2 1.763e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 105.3 s
+  CONTROL 1 (node 0: d1 >= 1e-24 and d2 < d1): PASS
+  node1: d1 4.797e-23, d2 1.763e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.8 s
+  node2: d1 4.797e-23, d2 1.763e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.2 s
+  node3: d1 4.797e-23, d2 1.764e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.6 s
+  node4: d1 4.797e-23, d2 1.764e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.9 s
+  node5: d1 4.798e-23, d2 1.764e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.3 s
+  node6: d1 4.799e-23, d2 1.765e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.1 s
+  node7: d1 4.799e-23, d2 1.765e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.7 s
+  node8: d1 4.8e-23, d2 1.766e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.0 s
+  node9: d1 4.801e-23, d2 1.767e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.4 s
+  node10: d1 4.802e-23, d2 1.767e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.6 s
+  node11: d1 4.802e-23, d2 1.768e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.8 s
+  node12: d1 4.803e-23, d2 1.768e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.0 s
+  node13: d1 4.804e-23, d2 1.769e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.6 s
+  node14: d1 4.805e-23, d2 1.77e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.6 s
+  node15: d1 4.806e-23, d2 1.77e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 103.9 s
+  node16: d1 4.806e-23, d2 1.771e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.7 s
+  node17: d1 4.807e-23, d2 1.771e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 99.9 s
+  node18: d1 4.807e-23, d2 1.772e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.7 s
+  node19: d1 4.808e-23, d2 1.772e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 101.0 s
+  node20: d1 4.808e-23, d2 1.772e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.9 s
+  node21: d1 4.808e-23, d2 1.772e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.1 s
+  node22: d1 4.808e-23, d2 1.772e-48; T2 vs R140: INSIDE (F in, T0 in, T1 in); T2 in R70: True; base in R140: False; 100.3 s
+  CONTROL 2 (T2 inside every R70 ball): PASS
+  per node: INSIDE 23, CONVERGED-OUTSIDE 0, UNCONVERGED 0
+  READING: METHOD-FLOOR
+rc 0; A1_DONE

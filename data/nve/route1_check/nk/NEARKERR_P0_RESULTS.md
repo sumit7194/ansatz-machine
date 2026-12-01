@@ -92,3 +92,25 @@ against the R140 ball, is:
 - **Other records:** `route1_seg_nk_*` (.out, rows, dqck), `route1_seg_M_nk_*`.
 - **Gate records:** `nk/gate_R140_S*.jsonl`.
 - **Logs:** `nk/logs/`, force-added because `*.log` is ignored.
+
+## Amendment A1 result: the S1 engine floor (2026-12-02; registered in 1decdf0, code d21568a, both committed before the run)
+
+**READING: METHOD-FLOOR**, reading (a). The S1 gate miss came from the 50-digit engine's own method floor, not from
+the Arb enclosures.
+- **Run:** 1 core, launched 04:43:41 (niced fleet CPU 7.87 + 1 ≤ 9) through the launch guard; finished 05:22:45.
+  Environment: the main tree's .venv (mpmath). Log: `logs/a1.log`. Records: `engine_floor_S1.jsonl`.
+- **Control 1 (node 0), PASS:** d1 = |T1 − base| = 4.796e−23 (≥ 1e−24), and d2 = |T2 − T1| = 1.763e−48 < d1.
+- **Control 2, PASS:** the T2 engine lies inside every R70 ball (F, tr M0, tr M1) at all 23 nodes.
+- **Per node (T2 against R140):** INSIDE 23, CONVERGED-OUTSIDE 0, UNCONVERGED 0.
+  - d1 runs from 4.796e−23 to 4.808e−23 across the nodes, and d2 from 1.763e−48 to 1.772e−48.
+- **Also printed:** the base engine (the gate as it ran) lies outside the R140 ball at every one of the 23 nodes. Had
+  the gate not stopped at its first miss, it would have missed everywhere at order 140.
+- **Prediction:** METHOD-FLOOR at 85%. Observed. Base's floor of about 4.8e−23 matches the registered estimate of
+  the per-step truncation (0.35^50 ≈ 1.6e−23). T1's change of about 1.8e−48 matches its predicted 7e−49 in order of
+  magnitude.
+- **What it means for phase 1:**
+  - At order 140, the two-implementation gate needs the engine at T2-like settings: Taylor order per step 110, step
+    0.20, Laurent target 90 digits, dps 70. This is the same engine code, with only its method settings changed.
+  - Its independence from the Arb path is unchanged: they share only the c0'' formula and the lasso vertices, as the
+    gate's docstring states.
+  - Whether the gate may run at these settings is the Bridge's ruling, in the phase 1 registration.
