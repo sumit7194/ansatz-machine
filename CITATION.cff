@@ -28,6 +28,9 @@ version: 1.4.1
 doi: "10.5281/zenodo.24431694"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24704963"
+    description: "Dataset, new version for v1.4.1: the raw per-cell CAPD outputs, including v1.4.1's F1-F3 (checked against data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST_v1.4.1_additions.sha256)"
+  - type: doi
     value: "10.5281/zenodo.24678955"
     description: "Ansatz Machine v1.4.0 (previous version)"
   - type: doi

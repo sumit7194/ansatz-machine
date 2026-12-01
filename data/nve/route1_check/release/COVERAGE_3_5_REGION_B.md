@@ -1,4 +1,4 @@
-# Spin 0.6 (a = 3/5), E = 0.8, k ∈ [4, 30/7]: what the interval certificates cover (v1.4.1 RC)
+# Spin 0.6 (a = 3/5), E = 0.8, k ∈ [4, 30/7]: what the interval certificates cover (v1.4.1)
 
 **v1.4.1: [4, 30/7] is FULLY covered at spin 0.6.** In v1.4.0 one stretch, U28 = [4.275, 30/7 − 1/500], was not
 covered. Three segments F3, F2 and F1 (Addendum B2-7 of `C2_B2FIX_REGISTRATION.md`, registered before they ran) now

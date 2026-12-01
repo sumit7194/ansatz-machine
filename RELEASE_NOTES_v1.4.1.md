@@ -1,4 +1,4 @@
-# Ansatz Machine v1.4.1: release notes (RELEASE CANDIDATE, 2026-12-01; prepared, not released)
+# Ansatz Machine v1.4.1: release notes (2026-12-01)
 
 **Status: one stretch closed; software and certificates only; the paper is unchanged.** v1.4.0 certified spin 0.6
 (E = 0.8) on [4, 30/7] except one stretch, U28 = [4.275, 30/7 − 1/500], which stayed numerical only. v1.4.1 closes it.
@@ -37,7 +37,7 @@ changed and does not use these certificates.
    - The F1–F3 logs, covers, M1 and verdict records, lane, RSS and false-start logs: 76 files at their usual paths,
      sha256-matched against the second machine's copies (`release/EVIDENCE_MANIFEST_v1.4.1_additions.sha256`).
    - Their raw per-cell CAPD outputs (300 files, 13.3 MB) are not in git. They go to a new version of the raw-output
-     dataset record as `ansatz-machine-v1.4.1-raw-cell-outputs-F1-F3.tar.gz` (4.2 MB, sha256
+     dataset record, doi:10.5281/zenodo.24704963, as `ansatz-machine-v1.4.1-raw-cell-outputs-F1-F3.tar.gz` (4.2 MB, sha256
      0da8ab0574c8d0591782146c1618870f58387b0955cddfd070653fff49eaa2e7), checked against
      `release/RAW_EVIDENCE_MANIFEST_v1.4.1_additions.sha256` (0 mismatches on a fresh unpack).
    - v1.4.0's archive is unchanged.

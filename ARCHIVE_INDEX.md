@@ -1,4 +1,4 @@
-# Ansatz Machine v1.4.1 (RC): archive index
+# Ansatz Machine v1.4.1: archive index
 
 This release is the archive of **preprint version 2**, *Twisted Kerr-mass vacuum fields: non-integrability of
 geodesics along the symmetry axis* (`paper/main.pdf`, 21 pages). It holds the paper's code, certificates, logs and
