@@ -1,0 +1,2 @@
+2026-12-01 23:55:35 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nk HEAD d52ab851233a launch-hash d52ab85 files ['data/nve/route1_check/nk/nk_p0.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh data/nve/route1_check/nk/nk_p0.sh
+2026-12-02 04:03:23 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nk HEAD 7291fb9cb1fe launch-hash 7291fb9 files ['data/nve/route1_check/nk/nk_p0b.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh data/nve/route1_check/nk/nk_p0b.sh

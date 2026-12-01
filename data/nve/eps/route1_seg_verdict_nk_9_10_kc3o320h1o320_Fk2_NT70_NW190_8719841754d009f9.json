@@ -1,0 +1,43 @@
+{
+ "M": [
+  "9.541E+7",
+  "2.027E+0",
+  "7.689E+0"
+ ],
+ "abs_Im_trM1_ge": "3.794485306",
+ "abs_f_ge": "-0.000115700",
+ "abs_trM0_ge": "1.999997434",
+ "alarm": [],
+ "code": "8719841754d009f9",
+ "conditions": {
+  "f": false,
+  "precondition": true,
+  "selftest": true,
+  "trM0": true,
+  "trM1": true
+ },
+ "err": [
+  "1.157E-4",
+  "2.458E-12",
+  "9.324E-12"
+ ],
+ "held_out_consistent": true,
+ "mode": "Fk2",
+ "n": 20,
+ "n_ellipse": 2,
+ "n_held": 1,
+ "n_nodes": 21,
+ "node_abs_min": "1.285e-02",
+ "node_radius_max": "2.676e-03",
+ "outcome": "not_certified",
+ "planted_zero_refused": true,
+ "proved_M_ge_sampled": true,
+ "radius_limited": true,
+ "rho": 4.0,
+ "s3_inconsistent": [],
+ "seg": "spin 9/10|k in [1/160, 1/80]",
+ "tolmode": "rel",
+ "unsplittable": [
+  "f"
+ ]
+}

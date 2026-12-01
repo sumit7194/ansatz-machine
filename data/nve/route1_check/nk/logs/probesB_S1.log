@@ -1,0 +1,8 @@
+worst node j 19 of n 22: radius of F/k^2 3.0109e-02
+node j 19 of n 22, NT 70, NW 190: radius of F/k^2 3.0109e-02; radius of F 8.0300e-08; [23.53 s]
+node j 19 of n 22, NT 100, NW 190: radius of F/k^2 1.3236e-11; radius of F 3.5300e-17; [37.71 s]
+node j 19 of n 22, NT 70, NW 40: radius of F/k^2 3.0109e-02; radius of F 8.0300e-08; [20.76 s]
+node j 19 of n 22, NT 140, NW 40: radius of F/k^2 2.0548e-05; radius of F 5.4800e-11; [56.91 s]
+node j 19 of n 22, NT 140, NW 190: radius of F/k^2 1.5486e-23; radius of F 4.1300e-29; [59.52 s]
+node j 19 of n 22, NT 140, NW 250: radius of F/k^2 1.5486e-23; radius of F 4.1300e-29; [60.04 s]
+gate engine at node j 19 of n 22: |value(dps 80) - value(dps 50)| = F 3.72e-50, T0 1.62e-51, T1 8.65e-50

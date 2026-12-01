@@ -1,0 +1,4 @@
+== engine gate == spin 3/10, R0 1.1492, mp.dps 50; segment k_c 3/1280, half 1/1280; 23 node records; lasso of 3/1280 (53 vertices); 0 done
+  node0: k = 0.003125; F inside False (radius 4.44e-29), tr M0 True, tr M1 False; 15.0 s
+  FIRST MISS at spin 3/10|k in [1/640, 1/320]|Fk2|n=22|node0: stopping at this node boundary (gate). 0 passed before it.
+gate rc 2

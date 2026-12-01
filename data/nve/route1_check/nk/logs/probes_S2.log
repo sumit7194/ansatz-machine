@@ -1,0 +1,30 @@
+worst node j 20 of n 20: radius of F/k^2 2.0326e-03
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 52, in <module>
+    j, n = int(sys.argv[2]), int(sys.argv[3])
+           ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'j'
+probe NT 100 NW 190 rc 1 (refused or errored)
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 52, in <module>
+    j, n = int(sys.argv[2]), int(sys.argv[3])
+           ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'j'
+probe NT 70 NW 40 rc 1 (refused or errored)
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 52, in <module>
+    j, n = int(sys.argv[2]), int(sys.argv[3])
+           ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'j'
+probe NT 140 NW 40 rc 1 (refused or errored)
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 52, in <module>
+    j, n = int(sys.argv[2]), int(sys.argv[3])
+           ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'j'
+probe NT 140 NW 250 rc 1 (refused or errored)
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 62, in <module>
+    nodef, j, n = sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+                               ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'j'

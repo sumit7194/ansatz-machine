@@ -1,0 +1,24 @@
+== engine gate == spin 9/10, R0 1.2639, mp.dps 50; segment k_c 3/320, half 1/320; 21 node records; lasso of 3/320 (53 vertices); 0 done
+  node0: k = 0.0125; F inside True (radius 1.14e-10), tr M0 True, tr M1 True; 33.5 s
+  node1: k = 0.0124615260644; F inside True (radius 9.1e-11), tr M0 True, tr M1 True; 33.4 s
+  node2: k = 0.0123470516134; F inside True (radius 9.62e-11), tr M0 True, tr M1 True; 33.6 s
+  node3: k = 0.0121593953881; F inside True (radius 1.42e-10), tr M0 True, tr M1 True; 33.9 s
+  node4: k = 0.0119031781074; F inside True (radius 5.17e-10), tr M0 True, tr M1 True; 33.6 s
+  node5: k = 0.0115847086912; F inside True (radius 8.5e-11), tr M0 True, tr M1 True; 33.7 s
+  node6: k = 0.0112118289134; F inside True (radius 3.4e-10), tr M0 True, tr M1 True; 33.9 s
+  node7: k = 0.0107937203117; F inside True (radius 5.26e-10), tr M0 True, tr M1 True; 33.7 s
+  node8: k = 0.0103406781074; F inside True (radius 4.13e-10), tr M0 True, tr M1 True; 33.2 s
+  node9: k = 0.00986385770325; F inside True (radius 3.26e-10), tr M0 True, tr M1 True; 33.6 s
+  node10: k = 0.009375; F inside True (radius 2.51e-10), tr M0 True, tr M1 True; 33.6 s
+  node11: k = 0.00888614229675; F inside True (radius 5.1e-10), tr M0 True, tr M1 True; 33.6 s
+  node12: k = 0.00840932189258; F inside True (radius 4.07e-10), tr M0 True, tr M1 True; 33.5 s
+  node13: k = 0.00795627968831; F inside True (radius 4.57e-10), tr M0 True, tr M1 True; 33.6 s
+  node14: k = 0.00753817108659; F inside True (radius 3.29e-10), tr M0 True, tr M1 True; 33.6 s
+  node15: k = 0.00716529130879; F inside True (radius 4.16e-10), tr M0 True, tr M1 True; 34.0 s
+  node16: k = 0.00684682189258; F inside True (radius 9.71e-11), tr M0 True, tr M1 True; 34.0 s
+  node17: k = 0.00659060461191; F inside True (radius 5.36e-10), tr M0 True, tr M1 True; 34.0 s
+  node18: k = 0.00640294838658; F inside True (radius 3.45e-10), tr M0 True, tr M1 True; 34.0 s
+  node19: k = 0.00628847393564; F inside True (radius 2.35e-10), tr M0 True, tr M1 True; 33.8 s
+  node20: k = 0.00625; F inside True (radius 3.22e-10), tr M0 True, tr M1 True; 33.0 s
+  ENGINE GATE: 21/21 node values inside their enclosures
+gate rc 0

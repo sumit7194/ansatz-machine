@@ -1,0 +1,26 @@
+worst node j 20 of n 20: radius of F/k^2 2.0326e-03
+node j 20 of n 20, NT 70, NW 190: radius of F/k^2 2.0326e-03; radius of F 7.9400e-08; [201.31 s]
+node j 20 of n 20, NT 100, NW 190: radius of F/k^2 8.2433e-06; radius of F 3.2200e-10; [314.28 s]
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 54, in <module>
+    r = V.evaluate(kj, arb(0), S6.REF)
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/_nve_route1_segment_v2.py", line 308, in evaluate
+    M0, n0 = walk(circle_vertices(), k, lau, sing)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/_nve_route1_segment_v2.py", line 284, in walk
+    raise RuntimeError(f"no admissible disc at {pos}")
+RuntimeError: no admissible disc at (1.2639+0j)
+probe NT 70 NW 40 rc 1 (refused or errored)
+Traceback (most recent call last):
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/nk_probe.py", line 54, in <module>
+    r = V.evaluate(kj, arb(0), S6.REF)
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/_nve_route1_segment_v2.py", line 308, in evaluate
+    M0, n0 = walk(circle_vertices(), k, lau, sing)
+             ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sumit/Github/conjecture_machine-nk/scripts/_nve_route1_segment_v2.py", line 284, in walk
+    raise RuntimeError(f"no admissible disc at {pos}")
+RuntimeError: no admissible disc at (1.2639+0j)
+probe NT 140 NW 40 rc 1 (refused or errored)
+node j 20 of n 20, NT 140, NW 190: radius of F/k^2 8.2433e-06; radius of F 3.2200e-10; [492.19 s]
+node j 20 of n 20, NT 140, NW 250: radius of F/k^2 5.3761e-12; radius of F 2.1000e-16; [668.6 s]
+gate engine at node j 20 of n 20: |value(dps 80) - value(dps 50)| = F 2.3e-50, T0 5.73e-51, T1 4.08e-49

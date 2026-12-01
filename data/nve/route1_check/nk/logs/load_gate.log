@@ -1,0 +1,2 @@
+2026-12-01 21:22:09 load gate WAIT: load1 8.45 + 4 > 10; top: 99.6 ./d0_main; 99.2 /Users/sumit/Github/BlackHole/primordial_blackhole_search/.venv/bin/python; 99.0 /opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python; 98.7 /opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python; 
+2026-12-01 21:23:24 replaced the waiting load-average gate (PID 73501, nothing had launched) with the niced-CPU gate (Bridge: niced fleet CPU + 4 <= 9)

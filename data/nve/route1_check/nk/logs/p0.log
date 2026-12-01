@@ -1,0 +1,5 @@
+2026-12-01 23:55:35 stage A start (HEAD d52ab85)
+2026-12-02 03:48:48 stage A done
+2026-12-02 04:01:54 stage B done; P0_DONE
+2026-12-02 04:03:23 stage B probes rerun start (HEAD 7291fb9)
+2026-12-02 04:37:24 stage B probes rerun done; P0B_DONE
