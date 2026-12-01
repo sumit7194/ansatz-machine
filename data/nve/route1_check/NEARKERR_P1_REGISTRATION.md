@@ -1,0 +1,229 @@
+# Near-Kerr gaps, phase 1: certify the two small-k gaps at Taylor order 140 (2026-12-02; the Bridge's GO for §6 steps 1–5, with edits E1–E6 folded in; committed BEFORE any phase 1 code)
+
+**Status: registered.** The chain launch (§6, after P-b) needs the Bridge's separate word.
+
+**Goal.** Close the two small-k gaps that preprint v2's theorem leaves open:
+- **spin 0.3:** (2.79e−3, 1/320), covered by one segment, S1 = [1/640, 1/320];
+- **spin 0.9:** (ε_0.9, 1/80), covered by the downward dyadic chain [0.1/2^m, 0.1/2^(m−1)] for m = 4, …, 10. Its
+  bottom segment [1/10240, 1/5120] reaches below Statement A's ε_0.9.
+  - **ε_0.9 (E4)** is the certified radius at spin 9/10, rounded down to three significant figures. Its sources:
+    - `data/nve/EPS_OFFICE_CHECK.md` line 109 (the certifier's r and the rounded value);
+    - `data/nve/CLAIM_FAMILY_II.md` line 72;
+    - as published, `paper/main.tex` line 157 (the table of the theorem's constants).
+
+    The literal digits are not repeated in this file only because they collide with an active blinding-check string
+    of an unrelated comparison. The cold reader checks them at those lines.
+  - The bottom end is 1/10240 = 9.765625e−5. This is below ε_0.9 (the tabulated value exceeds 1.0e−4), so the chain
+    overlaps Statement A with no gap.
+
+**Grounds.**
+- Phase 0 (`NEARKERR_P0_RESULTS.md`): both stops are cured by the walk's Taylor order (S1 1.1e21×, S2 200×). At 0.9 the
+  Laurent order co-limits from about order 100.
+- A1: the S1 gate miss was the 50-digit engine's own floor, and at T2 settings the engine lies inside all 23 order-140
+  balls.
+
+**Not here:**
+- No change to published coverage. If phase 1 succeeds, the coverage changes only in a preprint version 3, on Sumit's
+  go through the Bridge.
+- No release.
+- The production v6 code, the production driver and the gate script stay byte-for-byte untouched.
+
+## 1. What runs
+
+**Arb side (first implementation).** The production's own v6 `prove`/`verdict`, through `scripts/nk_v6.py` as in
+phase 0, at these orders:
+
+| target | segments | walk Taylor order NT | Laurent order NW |
+|---|---|---|---|
+| spin 0.3 | S1 = [1/640, 1/320] (k_c 3/1280) | 140 | 190 (phase 0: NW not limiting at 140) |
+| spin 0.9 | m = 4…10: [1/160, 1/80], [1/320, 1/160], …, [1/10240, 1/5120] | 140 | 250 |
+
+- **Why NW 250 at 0.9.** In phase 0, the worst node of S2 at NW 190 gave a radius of F of 3.2e−10. That radius comes from
+  the Laurent tail and does not shrink with k. The F/k² radius therefore grows like 1/k², to about 3e−2 at k ≈ 1e−4,
+  against |f| ≈ 0.01. NW 250 gave a radius of F of 2.1e−16, which projects to about 2e−8 for F/k² at the bottom
+  segment. The pilot (§3) measures this instead of assuming it.
+- **Settings as the productions ran them:** mode Fk2, R1_RHOS=4, R1_TOLMODE=rel, R0 1.1492 (spin 0.3) and 1.2639
+  (spin 0.9).
+- **The floats files:**
+  - 0.9's production floats file already holds k_c = 3/320, 3/2560 and 3/20480.
+  - Missing k_c (3/640, 3/1280, 3/5120, 3/10240) are added by the production's floats stage, as the productions did.
+    That stage uses the 50-digit engine at its registered settings; it supplies geometry and F(k_c) to steer n, not a
+    bound.
+
+**Gate (second implementation).** The same `_nve_spin_scan.LauA` engine (mpmath), at A1's T2 settings and a tighter
+T3 (both given below). The per-node floor check is what licenses each node's verdict.
+- They are applied by wrapping, exactly as in `nk_engine_floor.py`, in a new `scripts/nk_gate.py`. That script imports
+  the gate's `parse_ball`/`inside` and keeps its rule: every node's F, tr M0 and tr M1 must lie inside the node ball,
+  with zero tolerance; the first miss gives exit 2, which STOPS the run.
+- **Why it stays independent of the Arb path.**
+  - It is the same engine the productions used as the second implementation. Only its method settings change; no
+    line of its code does.
+  - It shares no code with the Arb evaluator. Shared, as the gate's docstring already states, are only the formula for
+    c0'' and the lasso vertices.
+  - A1 showed that at base settings it cannot resolve order-140 balls (a floor of about 4.8e−23), and that at T2 it
+    converges, with T1 → T2 changes of about 1.8e−48. So T2 is the setting at which it can still check.
+- **The engine's floor is measured inside phase 1, at EVERY gate node, not assumed from A1** (the Bridge,
+  2026-12-02).
+  - At each node the engine runs at two method settings: T2, and a tighter T3.
+    - T2: Taylor order per step 110, step 0.20, Laurent target 90 digits, dps 70.
+    - T3: Taylor order per step 140, step 0.15, Laurent target 110 digits, dps 90.
+  - T3 is tighter than T2 in all three method settings: order, step and Laurent target (E1).
+  - **The change condition (E1):** the largest change |T3 − T2| over F, tr M0 and tr M1 (real and imaginary parts)
+    must be at least 100× below that node's SMALLEST ball radius. That is the smallest real or imaginary half-width
+    of the three balls (the R-ball, at the segment's order), as the gate's `parse_ball` reads it.
+  - **Per node:**
+    - **PASS:** the change condition holds for all three, and the T3 values lie inside the ball for all three. T3 is
+      the gate's value.
+    - **ENGINE-UNRESOLVED:** the change condition fails. This is not a pass. It means **NO VERDICT for the segment**:
+      nk_p1 records it as UNCONTROLLED with "ENGINE-UNRESOLVED at node j". The chain stops at that segment for a
+      decision, without splitting, since splitting cannot cure an engine floor.
+    - **MISS:** the change condition holds, but a T3 value lies outside its ball. Exit 2, the run STOPS, and it is
+      reported to the Bridge at once as a possible enclosure fault (A1's ENCLOSURE-SUSPECT).
+  - **What A1 does and does not say.** A1 measured |T2 − T1| ≈ 1.8e−48. That bounds T1's error, not T2's. T2's own
+    error is expected to be smaller, but only the per-node T3 comparison measures it. That matters most at 0.9, whose
+    circle walk is about 10× longer than 0.3's and which A1 never ran.
+  - **Settings reach (E3).** Wrapping by monkeypatch can silently miss, so every gate record carries the engine settings
+    read back from inside the engine at run time:
+    - the Taylor order K actually received by the step routine (every call, recorded as the set of values seen);
+    - the step factor of the Walker instance actually used;
+    - the Laurent order NW actually used by the problem, and the digit target that produced it;
+    - mp.dps at evaluation time.
+
+    Battery B8 asserts that they equal T2 and T3. The gate itself refuses (exit 2) any node whose read-back differs
+    from the setting it asked for.
+
+**Driver.** A new `scripts/nk_p1.py`. It imports `_nve_route1_production` and passes its own stage object to
+`main(S=…)`; the production supports this injection, and its simulated test uses it.
+- The stage object is a subclass of the production's real stage. It changes only the commands (`nk_v6.py` in place
+  of `_nve_route1_segment_v6.py`, `nk_gate.py` in place of `_nve_route1_engine_gate.py`) and the environment
+  (NK_NT, NK_NW).
+- The production's chain logic is used unchanged: the split rule (DMAX 2), the radius-limited stop, state and resume,
+  S1/S2 (code base per record, one full-controls pass per mode), and the batch rerun with byte-identical verdicts.
+- Its own plan replaces `plan()`: the segments in the table above.
+- **The Bridge's mechanism.** nk_p1 writes its outcome to its own file, `nk_p1_outcome.json`. It writes CERTIFIED for
+  a segment only if all of these hold:
+  - the v6 verdict certified;
+  - the gate PASSED at every node (T3 inside, with |T3 − T2| ≤ radius/100; no ENGINE-UNRESOLVED node);
+  - the segment's mode had its full-controls pass;
+  - the batch rerun was byte-identical;
+  - the batteries of §2 passed on this code.
+
+  Otherwise it writes UNCONTROLLED, with the missing items named. The verdict files' own OUTCOME lines are not
+  changed, since that is production code. The README in data/nve/eps gains a phase 1 section: read `nk_p1_outcome.json`,
+  not the verdict files.
+- **A stronger rule than the productions.** Full controls (R1_FULLCTL=1) run on EVERY phase 1 segment, not only the
+  first per mode (the Bridge's choice). The cost is in §4.
+
+## 2. Batteries at the new order (all on the committed phase 1 code, before the production launch; each can fail)
+Run through the wrappers at NT 140 (and NW 250 where the target uses it):
+
+| id | from | test at the new order |
+|---|---|---|
+| B1 | u3 | Fk2 known answer on [1, 1.1] at spin 3/5 (rel tolerance, rho 4, full controls): CERTIFIED; the derived \|F\| bound ≤ min_j \|F(node_j)\| |
+| B2 | u6 | F2 at the new stamps: a foreign-code record planted in the rows file and in the node file stops prove and verdict, with "F2 gate" and nothing new written; the untampered rerun is byte-identical and evaluates nothing new |
+| B3 | T2–T4 | F2 on the dq checkpoint and proof JSON, F1 (a bad expansion point raises), F3 (coverage count + 1 refused before any node) through nk_v6 |
+| B4 | fk2files, synth | the Fk2 bound logic (order-independent; rerun as is): n = 2 must not certify on F = c k², n = 8 must |
+| B5 | gate | `nk_gate.py` passes on S1's R140 node file (23/23 PASS). It exits 2 (MISS) on a copy with one node's F shifted by 10 × its radius, and also on a near-boundary copy shifted by 1.5 × its radius (E2: zero tolerance). It reads ENGINE-UNRESOLVED, not PASS, when T2 is replaced by A1's base setting (whose change to T3 is about 4.8e−23, far above the order-140 radii): the per-node floor check must be able to fail |
+| B6 | U5 | the production driver's simulated test, unchanged; plus a new simulated test of nk_p1's outcome rule: each missing item in §1's list must turn CERTIFIED into UNCONTROLLED, and all present must give CERTIFIED |
+| B7 | nesting | every phase 1 node ball must lie inside the same node's order-70 ball, wherever an order-70 record exists (S1 and S2 from phase 0) |
+
+| B8 | settings reach (E3) | for one node at each of T2 and T3, the settings read back from inside the engine (the step's K set, the Walker's step factor, the problem's NW and digit target, dps) equal the requested settings. Other direction: the read-back check refuses a deliberately mismatched request (a wrapper that requests T3 but leaves K at 50) |
+
+A failure in any battery stops the launch. It is reported, and nothing is patched without a new commit and a rerun of
+the whole battery set.
+
+## 3. Pilot first (the bottom segment of the 0.9 chain), then the chain
+- **P-a (about 25 min, 1 core).** A single-node probe at the worst node of [1/10240, 1/5120], at (NT 140, NW 250) and
+  (NT 140, NW 300).
+  - PASS if the radius of F/k² is ≤ 1e−3 × the node's |F/k²| at NW 250.
+  - **The 1e−3 is a judgment margin, not a derived one (E5).** The Fk2 certificate needs the node radius plus the proved
+    interpolation bound below |f|. At S2 that bound was 1.1e−4 against |f| ≥ 0.0158, about 7e−3 of |f|. A node radius
+    100× smaller than that does not move the verdict, and 1e−3 is close to that level.
+  - Otherwise NW is raised to the smallest value that passes, at most 300, and that NW is used for the whole chain.
+  - If NW 300 does not pass, stop and report.
+- **P-b (about 6 h, 1 core).** The full nk_p1 run of that one segment (prove, verdict with full controls, gate).
+  - The chain launches only if P-b is CERTIFIED in nk_p1's sense.
+  - P-b also measures the real cost per segment, which replaces §4's projection. If that projection grows by more than
+    2×, I report it before the chain launches.
+- **The chain.** The other six 0.9 segments and S1, at up to 4 lanes in parallel (one segment per lane). The production
+  driver handles one chain at a time, so each lane runs its own nk_p1 state over a sub-plan. The final reach is
+  computed over all of them.
+
+## 4. Cost projection (from phase 0's measured times, on this Mac)
+
+| item | per unit | units | core-hours |
+|---|---|---|---|
+| S1: prove + verdict (with full controls, about 2× the evaluations) + gate at T2 and T3 (about 65 s + 145 s per node × 23) | about 2.2 h | 1 | 2.2 |
+| 0.9 segment: prove (about 35 min) + verdict (24 evaluations × about 670 s at NW 250 ≈ 4.5 h; full controls about 2×) + gate at T2 and T3 (21 × about 2 + 4.5 min) | about 11.5 h | 7 | 80 |
+| batteries B1–B8 | | | about 5 |
+| pilot P-a | | | 0.4 |
+| **total** | | | **about 88 core-hours** |
+
+- **T3's cost:** about 2.2× T2's, scaled from A1's timing, (140/110)² for the order and 0.20/0.15 for the step.
+- **Wall time on 4 lanes:** about 23 h after the pilot; with P-b first, about 30 h.
+- **Memory:** about 50 MB per process, measured.
+- **Load:** every launch runs through `tools/guarded_launch.sh` and the niced-CPU gate (summed niced CPU + lanes ≤ 9;
+  the office-day value when the Bridge relays it). Pause-only; no caps.
+- This is over 12 h, so the value gate (§5) applies.
+
+## 5. Value gate (over 12 h)
+
+**Value.** It closes both small-k gaps that the published theorem names. After it:
+- K_0.3 contains all of (0, 3];
+- K_0.9 contains all of (0, 2].
+
+The theorem's remaining "not covered" list then shrinks to (4, 30/7 − δ_a], which v1.4.1 already certifies at 0.6, and
+the D_a. Nothing else in the repo's current plan buys coverage this cheaply.
+
+**Outside view.** Reference class: route (i) production segments that were not radius-limited.
+- At 0.9, 22 of 23 segments certified at depth 0. The one failure was the radius-limited S2, which phase 0 now shows is
+  curable.
+- At 0.6 and 0.8, the downward chains certified to below ε_a with no gap.
+- Base rate for a segment certifying once its floor is lifted: high, about 90% or more. The new risks are the higher
+  orders (cost) and the T2 gate. Both were measured in phase 0 and A1, but only at 0.3 for T2.
+
+**Premortem: "phase 1 failed; why?"**
+1. NW 250 is not enough at the bottom of the 0.9 chain, where k² ≈ 1e−8 amplifies the Laurent tail. Caught by P-a.
+   NW ≤ 300 is allowed; beyond that, stop.
+2. The gate engine at T2 and T3 is too slow on 0.9's long circle walk (about 21,000 steps against 2,000 at 0.3). P-b
+   measures it. If one node takes more than 20 min for both settings together, report before the chain.
+3. The interpolation bound fails at small k. In Fk2 mode, the proved bound at S2 was 1.1e−4 against |f| ≥ 0.0158. The
+   ratio should hold down the chain, since |f| ≈ 0.011–0.015 across the certified segments, but this is unmeasured
+   below 1/160. P-b measures it at the bottom.
+4. A wrapper error: the order not reaching a stage, or stamps colliding. B2, B3 and B7 catch these, and nk_v6 asserts
+   the orders before and after.
+5. The batch rerun is not byte-identical at the higher orders (nondeterminism). The production's rerun check catches
+   it, and the segment is then not CERTIFIED.
+6. The office day starts and the core budget falls to 2 lanes. Wall time doubles; pause-only, nothing lost.
+
+**Prediction:**
+- 75%: both gaps fully CERTIFIED in nk_p1's sense;
+- 15%: S1 certified, the 0.9 chain stopped partway (reach reported);
+- 10%: a battery or pilot stop before the chain.
+
+## Practices: check-ins and kill criteria (E6)
+- **Check-ins with the Bridge:**
+  - after P-b's report (the chain needs the Bridge's word);
+  - when 25% of the chain's projected core-hours are spent (about 20 of 80). There the reach so far and the measured
+    cost per segment are reported, against §4.
+- **Kill (pause-only) date:** Sun 6 Dec 2026 23:59 IST, unless the Bridge re-approves. At that time every phase 1
+  process of mine is paused, not killed, and reported.
+- **Other stops:**
+  - a battery failure stops the launch;
+  - ENGINE-UNRESOLVED stops that chain for a decision;
+  - a MISS stops everything and goes to the Bridge at once;
+  - P-b's cost above 2× the projection is reported before the chain.
+- **STATUS.md** is updated when phase 1 starts, in the first phase 1 commit that launches anything.
+- **Lanes:** up to 4, on the Mac only, through the niced gate (summed niced CPU + lanes ≤ 9). When the Bridge relays
+  Sumit's office day, the fleet limit is 8 cores in total and the gate absorbs it; nothing is killed. The Air is
+  Cuspis's until Thu 3 Dec.
+- **Full controls on every segment:** YES (the Bridge's choice (1)).
+
+## 6. Before launch, after the Bridge's go
+1. This registration is committed (with any edits the Bridge asks for).
+2. The code is committed: `nk_p1.py`, `nk_gate.py`, the B6 test, and the README section.
+3. B1–B8 are run and reported.
+4. A cold non-author read of the registration and the code, by one reader.
+5. P-a, then P-b, each reported. The chain launches after P-b is CERTIFIED and the Bridge has seen P-b's cost.
+
+Anything that changes published coverage, or makes a release, goes to Sumit through the Bridge.
