@@ -1,0 +1,5 @@
+B5a nk gate passes on S1's R140 nodes (23/23 PASS): PASS  (rc 0;   NK GATE: 23/23 nodes PASS)
+B5 plant 10x: node 1's F shifted 10x its radius is a MISS (exit 2): PASS  (rc 2;   MISS at spin 3/10|k in [1/640, 1/320]|Fk2|n=22|node1: a converged engine value outside its enclosure (possible enclosure fault))
+B5 plant 1.5x: node 1's F shifted 1.5x its radius is a MISS (exit 2): FAIL  (rc 0;   NK GATE: 23/23 nodes PASS)
+B5 floor check can fail: base standing in for T2 reads ENGINE-UNRESOLVED (exit 6) at node 0: PASS  (rc 6;   ENGINE-UNRESOLVED at spin 3/10|k in [1/640, 1/320]|Fk2|n=22|node0: no verdict for this segment)
+b5 RESULT: FAIL (3/4)

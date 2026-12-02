@@ -278,3 +278,44 @@ take S.
 
 **The cold non-author read** must look at both deviations specifically: the re-stamp, and `nk_p1`'s reach and stop
 logic.
+
+## Amendment A3 (2026-12-02; append-only; committed BEFORE the code it describes and before the counting battery pass)
+
+**The non-counting pass at 703a800: B1–B4, B6–B8 PASS; B5 FAIL (3/4).** Its records are kept in
+`data/nve/route1_check/nk/p1_batteries_pass1_703a800/`. B5a (23/23 PASS), the 10× plant and the floor check passed.
+The 1.5× plant did **not** exit 2: the gate read node 1 as PASS.
+
+**The cause is in the battery, not the gate.** `plant_shift` built the planted ball in python-flint at its default
+precision of 53 bits.
+- Adding the shift rounded the midpoint, and the radius was inflated from 3.71e−29 to about 8e−23. That is a million
+  times the intended shift, so the planted ball still contained the engine value.
+- The 10× plant was caught only because the same rounding happened to move its midpoint far enough. **Neither plant
+  tested what it claimed to.**
+- The gate itself parses balls with mpmath at 90 digits and is not affected: its T3 value lay inside the inflated ball,
+  as it should have.
+
+**The same precision fault was in a production check.** `nk_p1.nesting` (the outcome rule's `nesting_ok`) also parsed
+the node-file balls as 53-bit arbs, and arb also rounds the radius up to 30 bits. A ball lying outside its order-70
+ball by less than about 1e−16 of the midpoint, or 1e−9 of the radius, would have passed the check.
+At S1 the order-70
+radii are about 6e−9, so phase 0's B7a reading is not in question, but the check was looser than its statement.
+
+**Three changes, all in the phase 1 code commit that follows this amendment:**
+1. **`nk_p1.nesting` decides containment exactly.** The decimal ball strings in the node files are the certified
+   enclosures, so `ball_q` parses each one to exact Fraction endpoints, and `ball_contains` compares them exactly.
+   This tightens the check; it can only turn a True into a False.
+2. **B5's plants are built in exact decimal arithmetic and self-checked before the gate runs.** The planted radius
+   string is the original. The midpoint moves by exactly factor × radius, away from A1's T2 engine value. An assertion
+   requires the engine value to lie at least (factor − 1) radii outside the planted ball. Measured on the development
+   run: 9.75 radii outside for 10×, and 1.25 radii for 1.5×. The radius is unchanged in both.
+3. **B7e, a new check that discriminates on precision.** Node 5's F is replaced by a point lying 10 of its R140 radii
+   outside the order-70 ball (about 4e−28, against an order-70 radius near 6e−9). `nesting` must return False. A
+   control check records that the former 53-bit arb containment accepts this point, so B7e is shown to tell the two
+   apart.
+
+**B9 is wired into `nk_p1_batteries.py`** (`b9` subcommand, and in `all`), which runs `scripts/nk_p1_b9.py` and
+carries over each case's line. A development run of B6, B7 (both spins) and B9 on the new code passed: 11/11, 5/5,
+1/1 and 7/7. It also found one bug in the carry-over parser, which split the case names at their own ": "; that is
+fixed. The B5 plants were built and self-checked in that run; the gate itself was not run.
+
+**The counting pass is still B1–B9 at the code commit that follows this amendment**, as A2 states.

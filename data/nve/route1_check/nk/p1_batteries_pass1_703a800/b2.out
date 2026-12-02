@@ -1,0 +1,5 @@
+U6 v6 hash differs from v5.2's: PASS  (v6 code hash differs: True)
+U6a foreign record in v6's rows file: PASS  (rc 1)
+U6b foreign record in v6's node file: PASS  (rc 1)
+U6c verdict rerun byte-identical, nothing evaluated: PASS  (rc 0)
+b2 RESULT: PASS (4/4)
