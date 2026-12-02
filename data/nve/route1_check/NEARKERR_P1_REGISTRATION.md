@@ -702,3 +702,63 @@ left SIGINT ignored, and the runner's job ignored a forwarded INT, so the runner
 **From here (the Bridge's stopping rule):** the same reader reads the whole A9 diff. If it finds no certify path and
 only test-hardening items, those are fixed with revert tests and a re-read of just those lines, then P-b. A new full
 round follows only for a real certify path.
+
+## Amendment A10 (2026-12-02; the whole-A9-diff read; a test-hardening round under the Bridge's stopping rule; append-only; committed BEFORE the code it describes)
+
+**The whole-A9-diff read** (the fifth reader) found **no new certify path**. Its A8-round findings are closed, except
+the mid-process window, which this round closes. Under the Bridge's stopping rule, this is a test-hardening round: the
+fixes come with revert tests, the same reader re-reads just these lines, and then P-b.
+
+**The main finding (test-hardening, major, reproduced by the reader):** the lane runner's promise was false. On INT,
+TERM or HUP it signalled only the driver's own process. The stage processes (prove, verdict, gate, floats) survived,
+the trap made the code writable again, and a stage kept running with writable code. B12 and W5 missed it because they
+watched only the probe's own process. It is not a certify path: the stray stage still runs its own hash checks.
+
+**Changes, each with its own revert test (each reverted alone):**
+1. **The job runs in its own process group** (perl setpgrp, then exec), so every stage it starts is in that group.
+   - On EXIT, INT, TERM and HUP, the restore first sends TERM to the WHOLE group and waits until the group is EMPTY.
+   - A normal end also sends TERM to any straggler and waits for the group to empty.
+   - B12's probe starts a long-lived child of its own, and B12 requires both the probe and its child to be gone
+     before the code is writable.
+   - Revert tests: W5 (only the job's own process is signalled) and W7 (the restore does not wait for the group).
+2. **A worktree lock**, `.nk_lane.lock`, taken by an atomic mkdir and shared by the lane runner and the battery runner.
+   - It refuses a second runner (B12: refused with exit 3, while the first keeps its read-only code) and a stale lock
+     (B12). Revert test W6.
+   - The refusal messages say to check for a running lane, not to chmod.
+3. **The code must be read-only.** `nk_p1_code.readonly_code` checks that `scripts/`, `tools/` and everything in them
+   are not writable.
+   - The driver refuses at its start (a `.refused` file, nothing run) and stops at its end (CODE NOT READ-ONLY AT THE
+     END, no reach) unless the code is read-only.
+   - `all` refuses unless the code is read-only, and records it again at its end.
+   - B9 (xiii) tests the real check on a scratch tree, the driver's refusal, and the stop at the end.
+   - Revert tests X1 (driver start), X1b (driver end) and X2 (`all`, with the pin stubbed so only this check stands in
+     the way).
+   - The battery runner uses the same lock, read-only code and process group. The batteries that copy and edit scripts
+     (B10b, the revert trees) make their copies writable.
+4. **The quarantine takes every file carrying the stamp** in the records directory, not a hand list. B10i plants three
+   stamp files (one of a kind no list named) and one other file that must stay. Revert test X3 (the hand list).
+   - **Stated limit:** a stage killed by a signal never runs its exit guard. That case is covered by the lane stop: a
+     resume needs the Bridge's decision.
+5. **R10's evidence.** The reverted `all` must get PAST the pin check: it is stopped as soon as it writes its
+   "running" battery file, before any battery runs. A crash no longer counts as "fails on revert". Its scratch code is
+   read-only, so the read-only check does not stop it first.
+6. **Both runners move into `tools/`** (`tools/nk_lane.sh`, `tools/nk_p1_bat.sh`), inside the pin and the read-only
+   set, so they cannot change during a run either. V9 moves with them.
+7. **Wording:** V2 removes the whole code-changed branch; V7 tests the quarantine alone.
+8. **The Bridge's addition: a process leaving the group.** A grandchild that calls setsid, setpgid or setpgrp, or
+   starts a new session, would escape the group stop. Our stages do not, so this is a static check rather than
+   machinery. **B10j:** no phase 1 stage file (the 24 non-battery files of the code definition) names setsid, setpgid,
+   setpgrp, start_new_session or process_group, and the check flags a planted call. Revert test X4 plants
+   `os.setsid` in nk_gate.py.
+   - **Stated limit:** a third-party library doing this at run time would not be seen. Our stages use mpmath,
+     python-flint, sympy and numpy, which do not.
+
+**Development runs on the A10 code:** B6 21/21, B7 11/11 and 2/2, B9 27/27, B10 20/20 (with B10j), B11 18/18, B12
+9/9. Revert tests: W1–W7, X1, X1b, X2 and X3 11/11; V9 and X4 2/2. V9 first failed twice on its own harness: an anchor
+still named the A9 runner text, then the scratch tree lacked tools/. Both were fixed in the harness, not in the check.
+**A process note:** B10j and X4 were added while that development revert run was reading nk4, which breaks my own rule
+against editing scripts under a running process. Its X3 therefore ran B10 with B10j already in it. It was a
+development run only; the record that counts is the full run against the committed A10 code.
+
+**Next (the Bridge's stopping rule):** the same reader re-reads just these lines. If that read finds no certify path,
+P-b follows once the A10 counting pass is green. Before that: the A7 pass ends, then T7, then P-a.
