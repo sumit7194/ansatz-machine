@@ -4,7 +4,7 @@ gate does not read (three held-out t, 8 ellipse points), against the ball progra
 the proved M (arm B, ellipse points). Data only: reads committed records, writes one jsonl per evaluation and one
 report json. It certifies nothing. The engine steps and read-back checks are nk_gate's.
   selftest                                   pure comparator tests, no engine, no records (instant)
-  run <tag>                                  NVE_SPIN R1_R0 R1_KC R1_HALF R1_CODE NODES FLOATS VJSON LOG OUTJ REPORT
+  run <tag>                                  NVE_SPIN R1_R0 R1_KC R1_HALF R1_CODE NODES FLOATS VJSON HELDLOG OUTJ REPORT
 Exit 0: every reading PASS and every control as stated. 2: FAIL of A or B (H8). 3: UNRESOLVED points or NO POWER.
 4: a control that should fire did not (arm A's plants) or twin that should pass did not: no reading. 5: read-back."""
 import json
@@ -236,10 +236,10 @@ def run(tag):
     b = "FAIL" if not all(bvals.values()) else ("NO POWER" if nopower else "PASS")
     # one line, no reading: the factor by which the proved F/k^2 bound could shrink and the ball program's own held-out
     # comparison (upper end, ball radii included; last three lines of its log) would still pass
-    ds = re.findall(r"held-out t = \S+: \|p - f\| in \[[^,]+, ([0-9.e+-]+)\] \(F", open(os.environ["LOG"]).read())[-3:]
+    ds = re.findall(r"held-out t = \S+: \|p - f\| in \[[^,]+, ([0-9.e+-]+)\] \(F", open(os.environ["HELDLOG"]).read())[-3:]
     worst = max(map(float, ds)) if len(ds) == 3 else None
     shr = (f"F: proved bound {V['err'][0]} / largest recorded upper distance {worst:.1e} = {float(V['err'][0]) / worst:.1e}"
-           if worst else "no held-out lines found in LOG")
+           if worst else "no held-out lines found in HELDLOG")
     report = dict(tag=tag, seg=V["seg"], outcome=V["outcome"], code=code, points=res, arm_a=a, arm_b=b, arm_b_values=bvals,
                   M=V["M"], slack_M_over_max_T3=slacks, controls=ctl, m_plants_fired=fires, no_power=nopower, err=V["err"],
                   shrink_note=shr)

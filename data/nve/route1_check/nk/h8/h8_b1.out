@@ -1,0 +1,16 @@
+2026-12-02 17:58:43 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD b7aa24056b34 launch-hash b7aa240 files ['scripts/nk_heldout.py'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd /Users/sumit/Github/conjecture_machine/.venv/bin/python -I -u scripts/nk_heldout.py run b1
+== held-out check b1 == spin 3/5|k in [1, 11/10]; outcome certified; 11 points; M ['2.767E+4', '2.268E+0', '3.877E+1']
+  held t=-5/8: INSIDE; |T3 - T2| 6.665e-70; min half-width 2.360e-33; inside {'F': True, 'T0': True, 'T1': True}; 446.0 s
+  held t=1/8: INSIDE; |T3 - T2| 8.460e-70; min half-width 2.360e-33; inside {'F': True, 'T0': True, 'T1': True}; 340.1 s
+  held t=3/4: INSIDE; |T3 - T2| 4.551e-70; min half-width 2.360e-33; inside {'F': True, 'T0': True, 'T1': True}; 269.7 s
+  ellipse0/8 rho=4.0: INSIDE; |T3 - T2| 6.816e-70; min half-width 4.050e-33; inside {'F': True, 'T0': True, 'T1': True}; 251.7 s
+  ellipse1/8 rho=4.0: INSIDE; |T3 - T2| 1.273e-69; min half-width 3.660e-33; inside {'F': True, 'T0': True, 'T1': True}; 247.6 s
+  ellipse2/8 rho=4.0: INSIDE; |T3 - T2| 5.081e-70; min half-width 3.110e-33; inside {'F': True, 'T0': True, 'T1': True}; 304.9 s
+  ellipse3/8 rho=4.0: INSIDE; |T3 - T2| 6.389e-70; min half-width 6.370e-33; inside {'F': True, 'T0': True, 'T1': True}; 255.3 s
+  ellipse4/8 rho=4.0: INSIDE; |T3 - T2| 1.102e-69; min half-width 3.180e-33; inside {'F': True, 'T0': True, 'T1': True}; 259.1 s
+  ellipse5/8 rho=4.0: INSIDE; |T3 - T2| 1.516e-69; min half-width 2.990e-33; inside {'F': True, 'T0': True, 'T1': True}; 300.4 s
+  ellipse6/8 rho=4.0: INSIDE; |T3 - T2| 8.901e-70; min half-width 3.160e-33; inside {'F': True, 'T0': True, 'T1': True}; 333.3 s
+  ellipse7/8 rho=4.0: INSIDE; |T3 - T2| 8.259e-70; min half-width 4.780e-33; inside {'F': True, 'T0': True, 'T1': True}; 365.1 s
+  arm A PASS; arm B PASS {'F': True, 'T0': True, 'T1': True}; slack of M over the sampled max {'F': '1.01e+05', 'T0': '1.14e+00', 'T1': '1.34e+01'}
+  controls {'value plant F +1.5 hw flagged': True, 'value plant F +0.5 hw not flagged': True, 'value plant T1 +1.5 hw flagged': True, 'value plant T1 +0.5 hw not flagged': True, 'point plant t=1/8 against t=3/4 flagged': True, 'point plant own record not flagged': True, 'M unshrunk not flagged (T0, T1)': True}; M plants fired {'T0/100': True, 'T1/100': True, 'T0/1.5': True}
+  (no reading) no held-out lines found in LOG

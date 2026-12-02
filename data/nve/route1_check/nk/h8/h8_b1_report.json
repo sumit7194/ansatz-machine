@@ -1,0 +1,222 @@
+{
+ "tag": "b1",
+ "seg": "spin 3/5|k in [1, 11/10]",
+ "outcome": "certified",
+ "code": "24656c4dc3fef7ba",
+ "points": {
+  "held t=-5/8": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 6.664985544828257e-70,
+   "min_halfwidth": 2.36e-33,
+   "sec": 446.0,
+   "halfwidths": {
+    "F": 3.36e-30,
+    "T0": 2.36e-33,
+    "T1": 5.32e-33
+   }
+  },
+  "held t=1/8": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 8.460404689649804e-70,
+   "min_halfwidth": 2.36e-33,
+   "sec": 340.1,
+   "halfwidths": {
+    "F": 5.46e-30,
+    "T0": 2.36e-33,
+    "T1": 3.74e-33
+   }
+  },
+  "held t=3/4": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 4.551457416093598e-70,
+   "min_halfwidth": 2.36e-33,
+   "sec": 269.7,
+   "halfwidths": {
+    "F": 5.55e-30,
+    "T0": 2.36e-33,
+    "T1": 4.1e-33
+   }
+  },
+  "ellipse0/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 6.815761585128586e-70,
+   "min_halfwidth": 4.05e-33,
+   "sec": 251.7,
+   "halfwidths": {
+    "F": 6.11e-30,
+    "T0": 6.2e-33,
+    "T1": 4.05e-33
+   }
+  },
+  "ellipse1/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.2730129111291995e-69,
+   "min_halfwidth": 3.66e-33,
+   "sec": 247.6,
+   "halfwidths": {
+    "F": 5.31e-30,
+    "T0": 4.4e-33,
+    "T1": 3.66e-33
+   }
+  },
+  "ellipse2/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 5.081422956470011e-70,
+   "min_halfwidth": 3.11e-33,
+   "sec": 304.9,
+   "halfwidths": {
+    "F": 6.22e-30,
+    "T0": 3.4e-33,
+    "T1": 3.11e-33
+   }
+  },
+  "ellipse3/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 6.388641406740108e-70,
+   "min_halfwidth": 6.37e-33,
+   "sec": 255.3,
+   "halfwidths": {
+    "F": 2.53e-30,
+    "T0": 6.75e-33,
+    "T1": 6.37e-33
+   }
+  },
+  "ellipse4/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.1021762378105798e-69,
+   "min_halfwidth": 3.18e-33,
+   "sec": 259.1,
+   "halfwidths": {
+    "F": 2.5e-30,
+    "T0": 3.57e-33,
+    "T1": 3.18e-33
+   }
+  },
+  "ellipse5/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.5160942154631773e-69,
+   "min_halfwidth": 2.99e-33,
+   "sec": 300.4,
+   "halfwidths": {
+    "F": 3.07e-30,
+    "T0": 4.95e-33,
+    "T1": 2.99e-33
+   }
+  },
+  "ellipse6/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 8.900530063176414e-70,
+   "min_halfwidth": 3.16e-33,
+   "sec": 333.3,
+   "halfwidths": {
+    "F": 3.41e-30,
+    "T0": 6.63e-33,
+    "T1": 3.16e-33
+   }
+  },
+  "ellipse7/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 8.258564559929213e-70,
+   "min_halfwidth": 4.78e-33,
+   "sec": 365.1,
+   "halfwidths": {
+    "F": 5.44e-30,
+    "T0": 4.78e-33,
+    "T1": 5.84e-33
+   }
+  }
+ },
+ "arm_a": "PASS",
+ "arm_b": "PASS",
+ "arm_b_values": {
+  "F": true,
+  "T0": true,
+  "T1": true
+ },
+ "M": [
+  "2.767E+4",
+  "2.268E+0",
+  "3.877E+1"
+ ],
+ "slack_M_over_max_T3": {
+  "F": 100626.34413806799,
+  "T0": 1.136834393490458,
+  "T1": 13.434031265310859
+ },
+ "controls": {
+  "value plant F +1.5 hw flagged": true,
+  "value plant F +0.5 hw not flagged": true,
+  "value plant T1 +1.5 hw flagged": true,
+  "value plant T1 +0.5 hw not flagged": true,
+  "point plant t=1/8 against t=3/4 flagged": true,
+  "point plant own record not flagged": true,
+  "M unshrunk not flagged (T0, T1)": true
+ },
+ "m_plants_fired": {
+  "T0/100": true,
+  "T1/100": true,
+  "T0/1.5": true
+ },
+ "no_power": [],
+ "err": [
+  "2.199E-3",
+  "1.802E-7",
+  "3.081E-6"
+ ],
+ "shrink_note": "no held-out lines found in LOG"
+}
