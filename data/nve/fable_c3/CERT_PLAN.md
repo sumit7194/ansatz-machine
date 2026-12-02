@@ -1,0 +1,211 @@
+# The k³ certificate near Kerr: plan, fixed before any code (DRAFT for the Bridge's approval, 2026-12-03)
+
+**Status:** draft text, no code. Nothing in this plan is coded or run before the Bridge approves it.
+**Revision 1 (2026-12-03 ~02:20):** the independent cold read of Fable's bound is back. It is at
+/Users/sumit/Github/TheBridge/fleet/reads/opus_coldread_fable_bound_2026-12-03.md: no failing step, and five
+requirements. Each is now in this plan and marked [CR1]–[CR5]: the homotopy condition (§3(g)), monotonicity of every
+k-dependent quantity (§2.5), the Z1⁻¹ step written out (§2.3), the hidden hypotheses (§2.6), and the determinant of S (§2.1).
+
+## 0. What it would establish, and the reading fixed now
+- **Claim, if it passes.** For every complex k with 0 < |k| ≤ r, the twisted pair satisfies (Z1) F(k) ≠ 0,
+  (Z2) tr M0 ≠ 0 and tr M1 ≠ 0, and (Z3) tr M1 ∉ [−2, 2]. These are the same three conditions Statement A certifies
+  on 0 < |k| ≤ ε_a (EPS_EFFECTIVE.md §3; Lemma 2.1 of paper/main.tex is the density criterion they feed). The
+  conditions are unchanged. Only the radius changes, through an order-4 remainder bound in place of the present
+  first-order one.
+- **Targets:** r = 1/80 at spin 9/10 (the gap between ε_0.9 (Table 1) and 1/80); r = 1/320 at spin 3/10.
+- **Reading, fixed now:**
+  - **R1:** (Z1)–(Z3) certified at t = 1/80 (spin 9/10) with every control of §5 as stated. The 9/10 gap is closed
+    by this certificate, and the chain is not needed at 9/10. Likewise at spin 3/10 with 1/320.
+  - **R2 (hybrid):** the largest certified grid radius r9 lies in (ε_0.9, 1/80). Then the chain is needed only on
+    [r9, 1/80]. The segment layout for that interval is a new ruling, not part of this plan.
+  - **R3:** r9 ≤ ε_0.9. The route adds nothing at 9/10, and the chain goes ahead as planned.
+  - **ALARM:** any control of §5 fails. The run stops, and no radius from it is used.
+- **Also reported:** the certified radius on the t-grid of §4; the (Z1) margin |c2|t² / (|c3|t³ + E_C + E_L) at each
+  target; and the inflation of each certified constant over its floating-point value from the grade
+  (`data/nve/fable_c3/bound_*.json`).
+- **My predictions (stated before code):**
+  - spin 3/10 reaches 1/320: about 95%;
+  - spin 9/10 reaches 1/80: about 60%;
+  - the inflation of the total remainder at 1/80 is between 1.2× and 2.5× (the budget is 3.9×);
+  - the binding term at 9/10 is the lasso's ζ (the tamed Dyson square), as in the float grade.
+
+## 1. Provenance and credit (ready for Sumit; public wording is his decision)
+> The k³ coefficient formula, the affine-shift taming of the lasso and the order-4 remainder bound used here are due
+> to Fable 5.2 (an Anthropic model), in a personal session on 2026-12-02. The session answered a brief written by this
+> project (fable_briefs/2026-12-02_ansatz.md). This project checked them blind against the 50-digit monodromy engine:
+> c3 agrees to about 21 digits at five spins, the controls fail as required, and the bound is above the true remainder
+> at every point tested (data/nve/fable_c3/, commits 0f87cc7 and 2277500). The interval certificate is this project's
+> implementation [commit, once run].
+
+Fable's three answer files are cited by path and sha256 (GRADING.md). Nothing public moves before Sumit decides
+(the Bridge's ruling 4).
+
+## 2. The mathematics used, each piece with its source
+1. **Exact identities.**
+   - F = tr N² − tr(M1 N M1⁻¹ N), with N = M0 − I (EPS_EFFECTIVE.md §2).
+   - M1 = S⁻¹ D Ẑ S for any analytic affine map ζ = α(k)z + β(k) that is the identity map at k = 0 (Fable part 2 §2.2;
+     proof sketch there, which I will write out in full in the certificate's docstring).
+   - S(k) = Φ_K(αb + β)⁻¹ diag(1, 1/α) Φ_K(b). **[CR5]** det S = 1/α (det Φ_K = W at both points), so S is NOT
+     unimodular. S⁻¹ is computed as α·adj(S), never as adj(S). The adjugate trick is used only on Ẑ and Z1, whose
+     determinant is 1.
+   - S1 = S′(0) = −Φ_b⁻¹ [[0, η(b)], [−η(b) q_K(b), α1]] Φ_b, with η = α1 z + β1. Derived here from
+     Φ_K′ = A_K Φ_K; it agrees with Fable's closed form, and the float grade confirms it (1e-12).
+2. **The c3 formula** (Fable part 1 §1.3), applied to enclosures of X, Y, Ξ and m.
+   - Passed blind: at |k| = 1/50 it agrees with the engine to about 1e-21 at five spins.
+3. **The bound** (Fable part 2 §3.1–§3.2), with the actual integrals in place of its leading-order recipe.
+   - I re-derived each step while coding the float grade: the ordered-integral identity for the second Dyson term;
+     the tail ℓ³e^ℓ/6; adj(I + Q) = I + adj(Q) with ‖adj Q‖_F = ‖Q‖_F for 2 × 2 matrices; and
+     |tr(DAD⁻¹B)| ≤ μ²‖A‖‖B‖.
+   - The float grade shows the bound above the truth everywhere tested (slack 2,400–2,700 at 9/10, 310–460 at 3/10).
+   - The Bridge's independent cold read of §2.2, §2.4 and §3.1–§3.3 found no failing step (Revision 1).
+   - **[CR3] The step Fable leaves implicit, written out.**
+     - det Z1 = det(D⁻¹M1) = 1. With Z1 = I + Q, Q = kΞ + R1 and ‖R1‖ ≤ ζ: Z1⁻¹ = adj(Z1) = I + adj(Q), since adj is
+       linear on 2 × 2 matrices and adj(I) = I.
+     - adj(kΞ) = −kΞ, because tr Ξ = 0. So Z1⁻¹ − I + kΞ = adj(R1), and ‖adj(R1)‖_F = ‖R1‖_F ≤ ζ.
+     - Then V := Z1 N Z1⁻¹ − N = k[Ξ, N] + V2, with V2 = R1 N + N adj(R1) + Q N adj(Q). So
+       ‖V2‖ ≤ ‖N‖(2ζ + (t‖Ξ‖ + ζ)²), which is Fable's expression.
+     - The proof is written into the certificate's docstring.
+   - In E_C, the term ν² may be replaced by ν²/2, since |ρ12 ρ21| ≤ (|ρ12|² + |ρ21|²)/2 ≤ ‖ρ‖_F²/2. This plan uses
+     ν²/2.
+4. **(Z2) and (Z3)** as in Fable part 2 §3.3: |tr N| ≤ √2 (t‖X‖ + t²‖Y‖ + ν) < 2, and
+   |Im tr M1(0)| > t|τ1| + √(|m|² + |m|⁻²) ρ_Z. Here ξ̂11 = ξ11, since S1 − D⁻¹S1D has zero diagonal.
+5. **Monotonicity in t [CR2].**
+   - EVERY k-dependent input bounds its quantity on the whole closed disc |k| ≤ t by a function nondecreasing in t:
+     ε2, ε3, ε̂2, σ and σ_A alike, not only the circle's ε.
+   - The form used here is a Cauchy majorant on a FIXED circle |k| = R. For f analytic on |k| ≤ R with
+     f = O(k^j): ‖f(k)‖ ≤ (sup over |k| = R of ‖f‖)·(|k|/R)^j / (1 − |k|/R). This holds for matrix-valued f in any
+     norm, through the vector-valued Cauchy integral. It is nondecreasing in t and valid on the whole disc.
+   - The reader's form (sup over |k| = r, times (t/r)^j, by subharmonicity) would serve equally well. Only one form
+     is used per quantity, and the code says which.
+   - Every k-independent quantity (ℓ1, ℓ̂1, ‖X‖, ‖Y‖, ‖Ξ‖, ‖Ξ̂‖, ‖S1‖, ‖D⁻¹S1D‖, entries, m, μ²) is an interval
+     enclosure, never a float.
+   - Then every term of E_C + E_L is a positive monomial of degree ≥ 4 in t times a nondecreasing function, so
+     (|c3|t³ + E)/t² is nondecreasing, and one check at t = r covers 0 < |k| ≤ r.
+6. **Hypotheses the text leaves unstated, each certified [CR4].**
+   - **One basis.** Everything is in the u0-scaled Kerr basis: the entries of X and Y in E_C, every norm, and ν.
+     Fable's unscaled entries (part 1 §1.5) are never mixed with scaled bounds. c2 and c3 themselves are
+     basis-invariant (checked in the grade), and they are computed in the same scaled basis anyway.
+   - **Analyticity on the closed disc |k| ≤ R** (R = R_k, and R_S for S):
+     - Δq on boxes covering C and L (§3(i));
+     - α and β, i.e. P_J(k) − R_J(k) ≠ 0 (an interval check on the k-disc);
+     - Φ_K(ζ_b(k)), i.e. ζ_b off Kerr's singular set (§3(g)).
+   - **Branches.** U and √(ND) on L̂ are continued from ζ_b, and to ζ_b along the base segment b → ζ_b, with the branch
+     pinned at b (§3(h)).
+   - **Kerr's frame is single-valued round C.** No zero of N or D lies in |z| ≤ R0 (an interval check), so √(ND) and
+     U return to themselves and M0(0) = I.
+
+## 3. What is enclosed, and how
+**Tools.** mpmath.iv at 40 digits for box bounds, as the present Statement A certifier does. Arb (python-flint, as
+the segment certificates) for the walk of 3(a). The code reuses `_nve_eps_certify.py` (boxes, branch pinning,
+winding, holomorphy) and `_nve_c2_certify.py` (I±, ω) by import, without editing them. The new code goes in a new
+script, `scripts/_nve_c3_certify.py`.
+
+**(a) The k-jets of the monodromies: X, Y on the circle; Ξ and m on the lasso; hence c2 and c3.**
+- These come from a walk, in Arb, of the variational equations of v″ + qv = 0 at the single point k = 0, of order 2
+  on the circle and order 1 on the k = 0 lasso.
+- q0, q1, q2 enter as exact k-Taylor coefficients (truncated-series arithmetic from the definition of q, as in the
+  grade's formula script), each a z-series at every step, with the z-tail majorants of the existing walker.
+- **No k-disc remainder is carried along any loop.** The C2-TM walk, which carried one, blew up on the lasso
+  (C2_TM_PROBE_RESULT.md: growth to 1e28 after the winding). This plan uses exact jets at one k only.
+- **Second route, for the overlap check of §5:**
+  - X from the existing I± certificate (x11 = −I0/2κ, x12 = −I₋/2κ, x21 = I₊/2κ);
+  - Ξ from Ξ̂ + S1 − D⁻¹S1D, with Ξ̂ = ∫_L (q̂1/W) V dz certified by quadrature of the TAME integrand;
+  - m from the ω certificate.
+  Each must overlap the walk's enclosure.
+
+**(b) Enclosed as COMPLEX numbers on every box (tight; no moduli before integration).**
+- q1 and q2 on the circle boxes;
+- q̂1 on the lasso boxes;
+- the second-order tamed coefficient G2(z) = [f2(z) V(z) + f1(z) η(z) V′(z)] / W, where f = α⁻¹q(z; k) − α q_K(αz + β)
+  = k f1 + k² f2 + …, with f1 = q̂1 and V′ from U′ = 1/√(ND);
+- ψ = |√(ND)| cosh(2κ(Re U − u0))/κ, with Re U enclosed per box.
+- These give ℓ1 = ∮|q1|ψ, the t²-part of ε2 (t² ∮|q2|ψ), ℓ̂1 = ∫|q̂1|ψ, and the t²-part of ε̂2 (t² ∫‖G2‖ψ-weighted).
+- The fineness is fixed now: 4,000 circle boxes and lasso pieces of length 0.002 (finer than the present 720 and
+  0.003). It is raised only by the refinement rule of §4.
+
+**(c) Bounded by MODULI (the next-order tails only), by Cauchy majorants in k on |k| = R_k.**
+- With R_k = 0.2 (inside the certified holomorphy radius 0.3, at both spins):
+  - circle: |Δq − kq1 − k²q2| ≤ M(z)(t/R_k)³/(1 − t/R_k), with M(z) ≥ sup over |k| = R_k of |Δq(z; k)|, enclosed on
+    z-box × k-boxes through the subtraction-free structure P = P_K(1 + γs) of the present certifier;
+  - lasso: ‖αB̂(αz + β; k) − kB̂1 − k²G2‖ ≤ M̂(z)(t/R_k)³/(1 − t/R_k) in the same way, where M̂ bounds the
+    tamed function on |k| = R_k, with the frame shift included.
+- **R_k is fixed now** at 0.2. If a tail binds, the grid of §4 reports it; changing R_k is a new ruling.
+
+**(d) The ε3 term of ν:** t³∮|q3|ψ is NOT used. ε3 ≤ M(z)-tail as in (c). (q3 would need the third-order twist;
+not worth it here.)
+
+**(e) σ and σ_A** (the S-terms):
+- S(k) is explicit. It is enclosed on k-boxes covering |k| = R_S = 0.1. The majorant
+  σ(t) ≤ (sup over |k| = R_S of ‖S − I − kS1‖) (t/R_S)² / (1 − t/R_S) is used, and σ_A likewise.
+- U(ζ_b) − U(b) is certified on the segment b → ζ_b by interval quadrature, with the branch pinned (h) below.
+
+**(f) The root matching.**
+- J = 2, with α(k) and β(k) taken as EXACT RATIONAL functions of k. Their coefficients ρ1, ρ2, π1, π2 are the
+  grade's floats rounded to 16-digit rationals.
+- The bound is valid for any analytic α and β that give the identity map at k = 0. The matching affects only tightness, so
+  the root motion needs no enclosure. The residual mismatch, of order 1e-16, stays inside the tails of (c).
+
+**(g) The homotopy class of the shifted lasso, for all |k| ≤ r [CR1].**
+- Winding numbers alone do NOT fix the class: a commutator loop keeps winding (1, 0, 1, 0) about the four points but
+  can change ω.
+- The condition certified instead: the straight-line homotopy H_s(z) = (1 − s)z + s(αz + β), s ∈ [0, 1], stays off
+  Kerr's singular set {r+, r−, p+, p−} for every z on L, every s and every |k| ≤ r.
+- Sufficient, and what the code checks: sup over z ∈ L and |k| ≤ r of |(α − 1)z + β| < dist(L, singular set). The
+  left side is enclosed on k-boxes covering the disc, the right side from L's boxes.
+- The same condition, at z = b, keeps the base path b → ζ_b = H_s(b) off the singular set. So it also fixes the
+  continuation used for S and for U(ζ_b).
+- L's own winding (1, 0, 1, 0) is certified as in the present certifier, as before.
+
+**(h) The branch on b → ζ_b.** This path is the homotopy's track of b, kept off the singular set by (g). √(ND) is
+pinned at b as in the present certifier. On the hull of {b, ζ_b(k) : |k| ≤ r}
+the branch box test (`_branch`, positive real part of every rotated factor) must pass, so one holomorphic branch
+continues from b to ζ_b for every k in the disc.
+
+**(i) Holomorphy:** as in the present certifier. A box on which G1 or G2 could vanish for |k| ≤ R_k raises. This is
+needed at R_k, not only at r.
+
+## 4. The run
+- **Spins and loops:** 9/10 (R0 1.2639, u0 −0.4) and 3/10 (R0 1.1492, u0 0.7). The registered capsule (δ =
+  min(0.15, 0.4·clearance)) is unchanged.
+- **The t-grid:**
+  - 9/10: 1/80 first, then 1/80·(21/20)^j upward to the first failure, and 1/80·(19/20)^j downward if 1/80 fails, down
+    to ε_0.9 (Table 1).
+  - 3/10: 1/320, then upward by the same factors.
+- **Refinement rule:** if (Z1) fails at a target with a margin within 20% of passing, boxes are halved once, everywhere,
+  and the run is repeated once. That is the only refinement.
+- **Cost:** compute, minutes to an hour per spin on one core; code, about a day; the Bridge's review after that.
+- **Launch:** the niced gate and guarded_launch, in its own process group, after the code commit. Pause, not cap.
+  Memory is declared before launch.
+
+## 5. Controls (each must behave as stated, or ALARM)
+- **K1, the even plant: true k³ coefficient vanishes (must refuse).**
+  - Replace the twist by c0″ = c_K″√(1 − k²φ). Then q_plant(z; k) = q(z; k²) exactly, with the loops fixed, so
+    F_plant(k) = F(k²): its true k² and k³ coefficients both vanish, and its q1 vanishes identically.
+  - The certifier must print NO r at both spins, and its enclosures of c2 and c3 for the plant must both contain 0.
+- **K2, a true zero inside (must refuse).**
+  - At the control spin 227/250, F has a true zero near k ≈ −c2/c3, with |k| about 1.6e-4.
+  - Its location is measured before the run by the 50-digit engine (Newton on F, recorded).
+  - The certifier must print NO r at 1/80, and any radius it reports there must be below that |k|.
+- **K3, the bound against the truth (must hold), with a power check.**
+  - At every radius of the grade's engine records (9/10: 1/200, 1/80, 1/50, 0.0236; 3/10: seven radii), the
+    certified bound evaluated at t must be ≥ the true remainder at all 16 engine points.
+  - The same bound divided by 1e4 must fall below the truth somewhere at 9/10. If it does not, K3 has no power: NO
+    READING.
+- **K4, two routes (must overlap), with a plant.**
+  - X: walk against the I± certificate. Ξ: walk against Ξ̂ + S1 − D⁻¹S1D. m: walk against the ω certificate.
+    Each pair must overlap.
+  - A planted sign flip of S1 must break the Ξ overlap.
+- **K5, the geometry plants (must raise).**
+  - A planted α and β with |β| larger than dist(L, singular set) at |k| = r must fail the homotopy condition (g).
+  - The existing branch plants (EPS_PLANT = branch, branch0) must still fail on the new segment b → ζ_b.
+- **K6, the float cross-check (must hold).** Every certified constant (ℓ1, ℓ̂1, ε2, ε̂2, σ, σ_A, ‖X‖, ‖Y‖, ‖Ξ‖, ‖Ξ̂‖,
+  ‖S1‖, ‖D⁻¹S1D‖, c2, c3) must contain, or bound from above, its float value from the grade. The ratio is reported as
+  the inflation.
+
+## 6. Limits, stated in advance
+- The certificate covers the fixed loops and the stated spins only.
+- It does not replace the segment certificates for k beyond r.
+- A pass at 9/10 under R1 is a computer-assisted proof whose mathematics is part 2 §3 of Fable's answer, as checked
+  in §2 here. Its strength is that of that derivation plus the interval code.
+- The scalar forms of y12 and y21 (Fable part 1 §1.3) are not used. The walk encloses Y as a matrix.
+- Spins other than 3/10 and 9/10 are not in this plan.
