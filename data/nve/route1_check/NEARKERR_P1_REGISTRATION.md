@@ -641,3 +641,64 @@ The record that counts is the same run against the committed A8 code, committed 
 **Sequence (the Bridge):** let the A7 pass at 085b542 finish; run P-a on its green result (P-a is diagnostic); then the
 A8 counting pass in its own pinned worktree (nk4), not in parallel; the same fifth reader reads the whole A8 diff;
 P-b only if that read finds no major.
+
+## Amendment A9 (2026-12-02; the whole-A8-diff read; the Bridge's GO; append-only; committed BEFORE the code it describes)
+
+**The whole-A8-diff read** (the fifth reader, reading 562ed7d..4af06ad in full) found no certify path. All six of its
+A7 findings are closed. Its strict-grammar check found no false stop on 120,045 python-flint 0.9.0 strings, and it
+confirmed that R1, R2, R3, R6, R7, R8, R11, R12 and R13 each revert exactly what they name.
+
+**One major (a test gap), confirmed:** the four MID-RUN checks were never made to fail. These are nk_floats's check
+before the replace, nk_v6p1's check at exit, nk_gate's check before each record, and the driver's pin check at the
+end. The tests set a wrong hash from the start, so the START check always fired first, and R4/R5 reverted start and
+later checks together.
+**A8's text overclaimed. Corrected here:** A8's revert tests showed the start checks, not the mid-run ones; and "no
+mid-run code change" is a property only with the code read-only (below), not from the pin alone.
+
+**Changes (every new or changed check with its own revert test, each reverted ALONE):**
+1. **Mid-run tests (B10i).** A planted code hash returns the real value for the first call or calls, then another.
+   - nk_floats stops before the replace (exit 4; the lane file untouched on a new k_c).
+   - nk_v6p1 at exit quarantines and exits 4.
+   - nk_gate stops before writing a record (exit 4; no record; one node).
+   - The driver's end pin stops the lane: B9 (xii), NOT PINNED AT THE END, no reach.
+   - The START checks are identified by where they fire: B10h requires "(import)" and "(start)".
+2. **Quarantine.** nk_v6p1's exit guard renames the records its process may have written (rows, proof JSON, dq
+   checkpoint, nodes, verdict) with a ".codechanged" suffix before exit 4, on unhashed code or a code change, so no
+   resume can reuse them. B10i covers both directions: quarantined on a change, kept when the code is unchanged.
+3. **The pin, pinned exactly (the Bridge).** HEAD may move by data-only commits (records are committed next to runs)
+   ONLY if `git diff --quiet <registered> HEAD -- scripts tools` holds, and `scripts/` and `tools/` must have no
+   uncommitted change. The registered commit must resolve in the checkout.
+   - B9 (x) adds two cases: a data-only commit after the pin passes, and a later commit changing ONE character of code
+     (x = 1 to x = 3) is refused.
+   - Revert tests V8 (the old HEAD comparison refuses the data-only commit) and V8b (with the code comparison removed,
+     the one-character code commit is no longer refused).
+4. **Read-only code: the lane runner `data/nve/route1_check/nk/nk_lane.sh`**, for P-b and the chain.
+   - It makes `scripts/` and `tools/` read-only for the run.
+   - The restore is unconditional: a trap on EXIT, and on INT, TERM and HUP. Each signal trap first sends the job a
+     TERM (a background job of a non-interactive shell ignores INT) and waits for it, so the code is never writable
+     while a stage runs. A pause (SIGSTOP) leaves it read-only.
+   - It refuses to start (exit 3, nothing run) if any file or directory in `scripts/` or `tools/` is already read-only:
+     stale state from a crashed run is not a pass.
+   - **B12**, on scratch trees with the job line replaced by a probe, checks: read-only during the run and restored
+     after a normal end; after TERM, HUP and INT, the job ended and the code restored; a stale read-only file refuses
+     the start; missing arguments refuse.
+   - Revert tests W1–W5: the TERM trap, the stale refusal, the read-only step, the EXIT trap, and the forwarding to the
+     job.
+5. **Revert-test hardening.** R5 requires the reverted gate to have WRITTEN a record. R9/T4 require the reverted run
+   to have COMPLETED. R10's scratch eps is a real directory of per-file links, and its reverted `all` is stopped as soon
+   as a battery starts.
+6. **The battery runner takes the registered commit as an argument** (`nk_p1_bat.sh <commit>`) and refuses without
+   one (V9). The driver's docstring lists NK_COMMIT.
+
+**Revert tests, `scripts/nk_p1_reverts_a9.py`:** V1 (floats before replace), V2 (nk_v6p1 exit check), V7 (the
+quarantine), V3 (gate before record), V5 (nk_v6p1 at import), V6 (gate at start), V4 (driver end pin), V8, V8b, V9 and
+W1–W5. A8's R1–R13 are rerun on the A9 code. **Development runs on the uncommitted A9 code: V1–V9 9/9, then V4, V8, V8b and W1–W5 8/8
+shown.** The record that counts is the full run (A8's R1–R13 and A9's V and W tests) against the committed A9 code,
+committed next to the A9 counting pass.
+
+**Development runs on the A9 code:** B9 24/24, B10 19/19, B12 7/7 (after one harness fix: a background-launched test
+left SIGINT ignored, and the runner's job ignored a forwarded INT, so the runner now forwards TERM for every signal).
+
+**From here (the Bridge's stopping rule):** the same reader reads the whole A9 diff. If it finds no certify path and
+only test-hardening items, those are fixed with revert tests and a re-read of just those lines, then P-b. A new full
+round follows only for a real certify path.
