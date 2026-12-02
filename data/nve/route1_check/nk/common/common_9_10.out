@@ -1,0 +1,17 @@
+2026-12-02 20:11:18 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD b9576e96df2e launch-hash b9576e9 files ['scripts/nk_common.py'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd /Users/sumit/Github/conjecture_machine/.venv/bin/python -I -u scripts/nk_common.py run
+== common-mode == spin 9/10, R0 1.2639, k 1/80, published loops k_c 3/160; node spin 9/10|k in [1/160, 1/80]|Fk2|n=20|node0; smallest half-width 2.250e-13
+  arm J: PASS; |T3 - T2| 1.011e-69 against half-width 2.250e-13; inside {'F': True, 'T0': True, 'T1': True}; T2 147.6 s, T3 306.8 s
+  arm D: PASS; |T3 - T2| 2.611e-69 against half-width 2.250e-13; inside {'F': True, 'T0': True, 'T1': True}; T2 160.7 s, T3 313.8 s
+  arm B: PASS; |T3 - T2| 1.706e-69 against half-width 2.250e-13; inside {'F': True, 'T0': True, 'T1': True}; T2 162.5 s, T3 393.3 s
+  arm W: PASS; circle holds the extras and no outer point: True; lasso windings {'J': [1.0, -0.0, 1.0, 0.0], 'D': [1.0, -0.0, 1.0, -0.0], 'B': [1.0, 0.0, 1.0, -0.0]}
+  arm I: PASS; |det - 1| {'J:M0': 1.965758718052959e-90, 'J:M1': 1.9978562952766777e-89, 'D:M0': 1.965758718052959e-90, 'D:M1': 1.8659499939991113e-89, 'B:M0': 1.2283123798038513e-90, 'B:M1': 1.1714033371093182e-89}; limit 2.250e-15
+  arm L rp: PASS; |trace| 1.93e-90, |M^2 + I| 1.80e-89, limit 2.25e-15; winding [1.0, 0.0, 0.0, 0.0]
+  arm L pp: PASS; |trace| 2.54e-90, |M^2 + I| 5.42e-90, limit 2.25e-15; winding [0.0, -0.0, 1.0, 0.0]
+  controls:
+   wrong lasso (r+, p-) is outside the ball: PASS  (winding [1.0, -0.0, -0.0, 1.0]; inside {'F': False, 'T0': True, 'T1': False})
+   that lasso is the planted one (winding 1, 0, 0, 1), and fails arm W: PASS  ()
+   k plant (k + 1e-6): leaves the ball for {'F': True, 'T0': True, 'T1': True}; no power for none
+   Taylor order 12 at T3 exceeds arm I's limit: PASS  (|det - 1| 5.14e-10)
+   q scaled by (1 + 1e-6) exceeds arm L's limit: PASS  (|trace| 4.71e-06)
+   the published (right) lasso is not flagged (twin of the wrong lasso): PASS  (PASS)
+  ARMS {'J': 'PASS', 'D': 'PASS', 'B': 'PASS', 'W': 'PASS', 'I': 'PASS', 'L': 'PASS'}
