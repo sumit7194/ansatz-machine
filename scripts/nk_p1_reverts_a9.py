@@ -84,10 +84,8 @@ def starts():
 
 def driver():
     fix, _ = R.b9_lines(ROOT)
-    end = between("nk_p1.py", "    pin_end = safe0(lambda: CODEDEF.pinned(", "    if extra or ch_end != ch or not pin_ok:")
-    rev, _ = R.b9_lines(R.tree("a9_v4", [("nk_p1.py", end, "    pin_ok = True\n"),
-                                         ("nk_p1.py", "    if extra or ch_end != ch or not pin_ok:",
-                                          "    pin_end = None\n    if extra or ch_end != ch or not pin_ok:")]))
+    end = between("nk_p1.py", "    pin_end = safe0(lambda: CODEDEF.pinned(", "    ro_end = safe0(")
+    rev, _ = R.b9_lines(R.tree("a9_v4", [("nk_p1.py", end, "    pin_end, pin_ok = None, True\n")]))
     shown("V4", "the driver re-checks the pin at the end of the run", pick(fix, "B9(xii)"), pick(rev, "B9(xii)"))
     diff = between("nk_p1_code.py", "    if head != w.stdout.strip():", "    st = git(\"status\"")
     rev, _ = R.b9_lines(R.tree("a9_v8", [("nk_p1_code.py", diff, "    if head != w.stdout.strip():\n"

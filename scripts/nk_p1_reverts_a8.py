@@ -83,7 +83,9 @@ def floats_and_v6p1():
     shown("R6", "B10g catches an in-place overwrite before the guard", pick(fix, "B10g"), pick(rev, "B10g"))
     # R4: nk_v6p1's two run-hash checks (import and exit)
     imp = between("nk_v6p1.py", "CODEDEF.require_codehash(\"nk_v6p1 (import)\")", "\n") + "\n"
-    ext = between("nk_v6p1.py", "        CODEDEF.require_codehash(\"nk_v6p1 (exit)\")", "\n") + "\n"
+    # the exit check, in A9+ code: the drift branch of exit_guard (A8 had a require_codehash line there)
+    ext = between("nk_v6p1.py", "    want = os.environ.get(\"NK_CODEHASH\")\n    if want and CODEDEF.codehash() != want:",
+                  "\n\n\nif __name__")
     rev = b10_lines(R.tree("a8_r4", [("nk_v6p1.py", imp, ""), ("nk_v6p1.py", ext, "")]), os.path.join(SCR, "a8_r4_bd"))
     shown("R4", "nk_v6p1 refuses a run hash that is not its own code's", pick(fix, "B10h nk_v6p1"),
           pick(rev, "B10h nk_v6p1"))
@@ -183,20 +185,18 @@ def all_pinned():
                              env=dict(os.environ, NK_COMMIT="0" * 40), stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, text=True, start_new_session=True)
         t0, o = time.time(), ""
-        os.set_blocking(p.stdout.fileno(), False)
         started = False
         while time.time() - t0 < 60 and p.poll() is None:      # A10: stopped as soon as `all` writes its "running"
-            o += p.stdout.read() or ""                          # battery file, before any battery runs: the
-            if os.path.exists(bat):                             # evidence that it got past the pin check
-                started = True
+            if os.path.exists(bat):                             # battery file, before any battery runs: the
+                started = True                                  # evidence that it got past the pin check
                 break
             time.sleep(0.2)
         if p.poll() is None:
             os.killpg(p.pid, signal.SIGTERM)
             p.wait()
-            o += "\n(past the pin check: stopped before any battery)"
+            o = (p.stdout.read() or "") + "\n(past the pin check: stopped before any battery)"
         else:
-            o += p.stdout.read() or ""
+            o = p.stdout.read() or ""                           # (no non-blocking text reads: TextIOWrapper raises)
         started = started or os.path.exists(bat)
         for d in ("scripts", "tools"):
             for base, dirs, files in os.walk(os.path.join(root, d)):
