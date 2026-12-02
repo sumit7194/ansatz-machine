@@ -1,0 +1,1 @@
+2026-12-03 02:36:30 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD c6a46150abe3 launch-hash c6a4615 files ['tools/c3_tests.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh tools/c3_tests.sh rest2

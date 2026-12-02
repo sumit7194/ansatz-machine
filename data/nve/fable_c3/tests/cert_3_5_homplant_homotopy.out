@@ -1,0 +1,11 @@
+c3 certificate: spin 3/5, R0 1.35, u0 0.0, target 1/80, plant 'homplant'
+  circle: 1600 boxes, l1 [1.03202 +/- 4.84e-6], Q2 [0.100451 +/- 1.87e-7], Q3 [0.0128405 +/- 4.68e-8], crude [3.914 +/- 4.92e-4]  [47 s]
+  lasso: 540 pieces, l1hat [0.630876 +/- 4.08e-7], G2 [0.197764 +/- 4.68e-7], crude [8.191e+3 +/- 0.186], kappa dU [1.16468497 +/- 3.27e-9] + [-1.28713017 +/- 6.56e-9]j  [68 s]
+  walk: 2283 + 765 steps; c2 [0.1935463722 +/- 2.94e-11] + [0.0984880265 +/- 4.12e-11]j; c3 [0.0306323227 +/- 8.35e-11] + [0.0270727263 +/- 5.29e-11]j  [159 s]
+  homotopy [CR1] True (sup|eta| 0.2849 < dist 0.147); K4 overlaps X True, m True, Xi True; S1 vs Fable's closed form True
+  t = 0.0125: Z1 True (margin 167.065), Z2 True, Z3 True; E_C 2.842e-08, E_L 9.484e-08; nu/t^3 0.303, zeta/t^2 0.959
+  t = 0.013125: Z1 True (margin 154.187), Z2 True, Z3 True; E_C 3.456e-08, E_L 1.156e-07; nu/t^3 0.303, zeta/t^2 0.962
+  t = 0.0137813: Z1 True (margin 142.168), Z2 True, Z3 True; E_C 4.204e-08, E_L 1.411e-07; nu/t^3 0.303, zeta/t^2 0.966
+  t = 0.0444459: Z1 False (margin 0.675), Z2 True, Z3 True; E_C 5.940e-06, E_L 6.256e-04; nu/t^3 0.395, zeta/t^2 62.110
+VERDICT spin 3/5 (plant 'homplant'): CERTIFIED r = 0.042329436761242366; target 1/80 passed: True
+wrote data/nve/fable_c3/tests/cert_3_5_homplant_homotopy.json

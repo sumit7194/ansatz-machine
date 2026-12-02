@@ -1,0 +1,4 @@
+c3 certificate: spin 3/5, R0 1.35, u0 0.0, target 1/80, plant 'branchflip'
+  circle: 1600 boxes, l1 [1.03202 +/- 4.84e-6], Q2 [0.100451 +/- 1.87e-7], Q3 [0.0128405 +/- 4.68e-8], crude [3.914 +/- 4.92e-4]  [47 s]
+VERDICT spin 3/5: NO r (sqrt(ND) does not return to itself round L (branch))
+wrote data/nve/fable_c3/tests/cert_3_5_branchflip_none.json

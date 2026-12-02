@@ -1,0 +1,48 @@
+2026-12-03 02:29:39 jetcheck 9/10 plant '' start
+2026-12-03 02:30:02 jetcheck 9/10 '' rc 0
+2026-12-03 02:30:02 jetcheck 9/10 plant 'binom' start
+2026-12-03 02:30:24 jetcheck 9/10 'binom' rc 0
+2026-12-03 02:30:24 jetcheck 3/10 plant '' start
+2026-12-03 02:30:34 jetcheck 3/10 '' rc 0
+2026-12-03 02:30:34 jetcheck 227/250 plant '' start
+2026-12-03 02:30:57 jetcheck 227/250 '' rc 0
+2026-12-03 02:30:57 3/5 plant '' revert '' start
+2026-12-03 02:32:05 3/5 '' '' rc 1
+2026-12-03 02:32:05 3/5 plant 'even' revert '' start
+2026-12-03 02:32:26 lane stopped by me after the 3/5 bug (kw order); relaunch of the 3/5 part at a60262a
+2026-12-03 02:32:27 3/5 plant '' revert '' start
+2026-12-03 02:35:13 3/5 '' '' rc 0
+2026-12-03 02:35:13 3/5 plant 'even' revert '' start
+2026-12-03 02:35:47 3/5 'even' '' rc 1
+2026-12-03 02:35:47 3/5 plant 's1flip' revert '' start
+2026-12-03 02:36:30 lane stopped by me: the K1 fix was edited while the lane ran (later runs would have used uncommitted code); relaunch from K1 at c6a4615
+2026-12-03 02:36:30 3/5 plant 'even' revert '' start
+2026-12-03 02:38:02 3/5 'even' '' rc 0
+2026-12-03 02:38:02 3/5 plant 's1flip' revert '' start
+2026-12-03 02:40:50 3/5 's1flip' '' rc 0
+2026-12-03 02:40:50 3/5 plant 'bigbeta' revert '' start
+2026-12-03 02:41:37 3/5 'bigbeta' '' rc 0
+2026-12-03 02:41:37 3/5 plant 'branchflip' revert '' start
+2026-12-03 02:42:46 3/5 'branchflip' '' rc 0
+2026-12-03 02:42:46 3/5 plant 's1flip' revert 'k4' start
+2026-12-03 02:45:32 3/5 's1flip' 'k4' rc 0
+2026-12-03 02:45:32 3/5 plant 'bigbeta' revert 'homotopy' start
+2026-12-03 02:46:19 3/5 'bigbeta' 'homotopy' rc 0
+2026-12-03 02:46:19 3/5 plant 'branchflip' revert 'closure' start
+2026-12-03 02:49:06 3/5 'branchflip' 'closure' rc 0
+2026-12-03 02:49:06 TESTS_DONE
+2026-12-03 02:49:28 jetcheck 9/10 plant '' start
+2026-12-03 02:49:51 jetcheck 9/10 '' rc 0
+2026-12-03 02:49:51 jetcheck 9/10 plant 'binom' start
+2026-12-03 02:50:13 jetcheck 9/10 'binom' rc 0
+2026-12-03 02:50:13 jetcheck 3/10 plant '' start
+2026-12-03 02:50:24 jetcheck 3/10 '' rc 0
+2026-12-03 02:50:24 jetcheck 227/250 plant '' start
+2026-12-03 02:50:46 jetcheck 227/250 '' rc 0
+2026-12-03 02:50:46 3/5 plant 'even' revert '' start
+2026-12-03 02:52:17 3/5 'even' '' rc 0
+2026-12-03 02:52:17 3/5 plant 'homplant' revert '' start
+2026-12-03 02:55:05 3/5 'homplant' '' rc 0
+2026-12-03 02:55:05 3/5 plant 'homplant' revert 'homotopy' start
+2026-12-03 02:57:50 3/5 'homplant' 'homotopy' rc 0
+2026-12-03 02:57:50 TESTS_DONE fix1
