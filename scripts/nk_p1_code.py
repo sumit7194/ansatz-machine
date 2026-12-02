@@ -37,7 +37,8 @@ _ENV = {}
 _PROBE = ("import sys, importlib, mpmath, mpmath.libmp\nout = ['python', sys.version.split()[0], 'mpmath', mpmath.__version__,"
           " 'mpmath-backend', mpmath.libmp.BACKEND]\nfor m in ('flint', 'sympy', 'numpy', 'numba', 'gmpy2'):\n"
           "    try:\n        out += [m, importlib.import_module(m).__version__]\n    except ImportError:\n"
-          "        out += [m, 'absent']\nprint(' '.join(out))")
+          "        out += [m, 'absent']\ntry:\n    import flint\n    out += ['FLINT-C', flint.__FLINT_VERSION__]\n"
+          "except (ImportError, AttributeError):\n    out += ['FLINT-C', 'absent']\nprint(' '.join(out))")
 
 
 def interpreters():

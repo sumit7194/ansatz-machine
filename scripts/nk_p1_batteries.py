@@ -40,7 +40,12 @@ same code hash.
        against Fraction(Decimal(str)); inf / nan refused; and its control (A4's sign-dropping qf must FAIL it).
   b0   (A5) batteries never resume: `all` starts only from an absent or EMPTY battery directory, each subcommand only
        in its own NEW directory, fresh() refuses an existing file, and B1 refuses if any stage record of this code
-       exists. Checked at the end of `all`: a second run of a finished subcommand, and a second `all`, both refuse.
+       exists. Checked at the end of `all`: a second run of a finished subcommand, and a second `all`, both refuse;
+       A6: fresh() refuses an existing file, and a fresh b1() refuses once B1's own records exist. `all` also sets
+       all_pass false at its start, and requires the code hash at its end to equal its start.
+  A6 also: B5r (this pass's B5a records pass the registered-settings check and gate_all_pass), B5u2 (unhashed code on
+       the gate's REFUSE / exit-6 path gives exit 2), B10g (the lane file unchanged after a guarded floats failure),
+       B11's control failing each subtest on its own, and B11's malformed-bracket refusals.
   b10  the code definition (nk_p1_code): codehash is the one definition; an edit to ANY listed file changes it; the
        nk_v6p1 stamp is sha256(nk_v6's stamp, codehash); every local module that nk_v6p1, nk_p1, nk_gate and the
        floats engine load is listed; nk_v6p1's exit guard exits 4 when a loaded file is not listed.
@@ -310,6 +315,13 @@ def b5():
     recs = lines(out) if os.path.exists(out) else []
     check("B5a nk gate passes on S1's R140 nodes (23/23 PASS)", rc == 0 and "NK GATE: 23/23 nodes PASS" in o
           and len(recs) == 23 and all(r["cls"] == "PASS" for r in recs), f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
+    # A6 (B5r): records from THIS pass's gate pass the registered-settings check and gate_all_pass
+    sys.path.insert(0, HERE)
+    import nk_p1 as K
+    rr = dict(gate=out, gate_sha=sha(out) if os.path.exists(out) else None, nodef=S1_R140)
+    check("B5r this pass's B5a gate records pass gate_record_at_registered (23/23) and gate_all_pass",
+          len(recs) == 23 and all(K.gate_record_at_registered(x) for x in recs) and K.gate_all_pass(rr) is True,
+          f"{sum(K.gate_record_at_registered(x) for x in recs)}/{len(recs)}")
     # A4 (finding 6): a torn last line is cut on resume, the 23 complete records are kept, nothing is recomputed
     torn = os.path.join(BD, "b5_torn.jsonl")
     open(torn, "wb").write(open(out, "rb").read() + b'{"key": "torn')
@@ -358,6 +370,14 @@ def b5():
     open(os.path.join(BD, "b5_low.log"), "w").write(o)
     check("B5 floor check can fail: base standing in for T2 reads ENGINE-UNRESOLVED (exit 6) at node 0", rc == 6
           and "ENGINE-UNRESOLVED at" in o and "|node0:" in o, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+    # A6 (B5u2): the guard on the REFUSE / exit-6 path: resuming that exit-6 file with an engine file outside the
+    # definition must end exit 2 (not 6)
+    g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
+         "C.FILES = tuple(f for f in C.FILES if f != '_nve_lower.py'); sys.argv = ['nk_gate.py']; "
+         "runpy.run_path('scripts/nk_gate.py', run_name='__main__')")
+    rc, o = run([PY314, "-I", "-u", "-c", g], gate_env(S1_R140, outj, NKG_LOW="base"))
+    check("B5u2 the gate's guard on the REFUSE / exit-6 path: unhashed code turns exit 6 into exit 2",
+          rc == 2 and "REFUSE" in o and "UNHASHED CODE" in o, f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
 
 
 def b9():
@@ -436,9 +456,13 @@ def b10():
     g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
          "C.FILES = tuple(f for f in C.FILES if f != '_nve_lower_kc.py'); sys.argv = ['nk_floats.py', '3/1280']; "
          "runpy.run_path('scripts/nk_floats.py', run_name='__main__')")
+    lanef = os.path.join(E, rel)
+    h0 = sha(lanef) if os.path.exists(lanef) else None
     rc, o = run([PY314, "-I", "-u", "-c", g], dict(env, R1_FLOATS=rel))
-    check("B10g the floats wrapper's guard can fail: an engine file outside the definition gives exit 4",
-          rc == 4 and "UNHASHED CODE" in o, f"rc {rc}")
+    h1 = sha(lanef) if os.path.exists(lanef) else None
+    check("B10g the floats wrapper's guard can fail: an engine file outside the definition gives exit 4, and the lane "
+          "file is NOT replaced (A6)", rc == 4 and "UNHASHED CODE" in o and h0 is not None and h1 == h0,
+          f"rc {rc}; lane file unchanged {h0 is not None and h1 == h0}")
 
 
 def b11():
@@ -592,6 +616,9 @@ def all_():
     sys.path.insert(0, HERE)
     import nk_p1 as K
     ch = K.codehash()
+    # A6: the battery file is invalidated at the START, so a killed pass never leaves an older all_pass standing
+    json.dump(dict(codehash=ch, all_pass=False, results={}, status="running", when=time.strftime("%F %T")),
+              open(K.BATTERIES, "w"), indent=1)
     res, t0 = {}, time.time()
     for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b11", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
         t = time.time()
@@ -603,11 +630,23 @@ def all_():
     # B0 (A5): batteries never resume. A second run of a finished subcommand, and a second `all`, must both refuse.
     rc1, o1 = run([PY313, "-I", "-u", os.path.abspath(__file__), "b7_9_10"], dict(os.environ))
     rc2, o2 = run([PY313, "-I", "-u", os.path.abspath(__file__), "all"], dict(os.environ))
-    res["b0"] = rc1 == 3 and "REFUSE" in o1 and rc2 == 3 and "REFUSE" in o2
+    # A6: and the two record-level refusals: fresh() on an existing file, and B1 with its own stage records present
+    # (B1 ran earlier in this pass, so its records exist now; a fresh b1() in a new directory must refuse)
+    probe = ("import sys, os, tempfile; sys.argv = ['x']; sys.path.insert(0, 'scripts'); import nk_p1_batteries as B; "
+             "B.BD = tempfile.mkdtemp(prefix='nk_b0_'); p = os.path.join(B.BD, 'f'); open(p, 'w').write('x')\n"
+             "try:\n    B.fresh(p); print('FRESH accepted')\nexcept AssertionError:\n    print('FRESH refused')\n"
+             "B.RES.clear(); B.b1(); print('B1', B.RES)")
+    rc3, o3 = run([PY313, "-I", "-u", "-c", probe], dict(os.environ))
+    b1_refused = "B1 no stage record of this code exists before prove (a battery never resumes): FAIL" in o3
+    res["b0"] = (rc1 == 3 and "REFUSE" in o1 and rc2 == 3 and "REFUSE" in o2 and "FRESH refused" in o3 and b1_refused)
+    print(f"   B0 fresh() refuses an existing file: {'PASS' if 'FRESH refused' in o3 else 'FAIL'}\n"
+          f"   B0 B1 refuses when its own stage records already exist: {'PASS' if b1_refused else 'FAIL'}", flush=True)
     print(f"== b0: {'PASS' if res['b0'] else 'FAIL'} (a rerun of b7_9_10: rc {rc1}; a second all: rc {rc2})", flush=True)
     print(f"   B0 a finished battery refuses to run again (rc 3, REFUSE): {'PASS' if rc1 == 3 and 'REFUSE' in o1 else 'FAIL'}"
           f"\n   B0 a second all refuses a non-empty battery directory (rc 3, REFUSE): "
           f"{'PASS' if rc2 == 3 and 'REFUSE' in o2 else 'FAIL'}", flush=True)
+    ch_end = K.codehash()                       # A6: the code must not change during the pass
+    res["code_unchanged"] = ch_end == ch
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)

@@ -78,20 +78,24 @@ def floats_path():
     return os.path.join(OUTD, floats_name())
 
 
+SEED_FROM_PRODUCTION = False   # A6: lane files start EMPTY, so every entry comes through the guarded nk_floats wrapper
+
+
 def seed_floats():
-    """Create the lane's floats file from the production one if the lane has none yet (atomic: write, then rename)."""
+    """Create the lane's floats file if the lane has none yet (atomic: write, then rename). A6: EMPTY by default (the
+    production file's entries were computed by the production floats process, which has no unhashed-code guard)."""
     dst = floats_path()
     if os.path.exists(dst):
         return "kept"
     src = os.path.join(OUTD, P.FLOATS)
-    d = json.load(open(src)) if os.path.exists(src) else {}
+    d = json.load(open(src)) if (SEED_FROM_PRODUCTION and os.path.exists(src)) else {}
     tmp = dst + ".tmp"
     with open(tmp, "w") as fh:
         json.dump(d, fh, indent=1)
         fh.flush()
         os.fsync(fh.fileno())
     os.replace(tmp, dst)
-    return f"seeded from {P.FLOATS} ({len(d)} entries)"
+    return f"created ({len(d)} entries{' from ' + P.FLOATS if SEED_FROM_PRODUCTION else ', empty'})"
 
 
 def outcome_for(items):
@@ -234,7 +238,9 @@ def ball_q(s):
     them as python-flint arbs at its default 53 bits rounded the midpoints and inflated the radii by about 1e-16 of
     the midpoint, which could accept a ball lying just outside; found 2026-12-02 via B5's plant, see A2.)"""
     s = s.strip()
-    if s.startswith("["):
+    if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
+        if not (s.startswith("[") and s.endswith("]")):
+            raise ValueError(f"malformed ball string {s!r}")
         s = s[1:-1]
     m, _, r = s.partition("+/-")
     m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
@@ -265,9 +271,15 @@ def main(S=None, _plant_top_shift=0):
     if st.get("RUN", {}).get("outcome") == "stopped":
         P.say(f"REFUSE: lane {LANE} STOPPED on a correctness gate or alarm ({st['RUN']['reason']}); not resumed without a decision")
         return 2
-    ch = codehash()
+    def safe_start(fn):
+        try:
+            return fn()
+        except Exception as e:                                  # noqa: BLE001
+            return f"error: {type(e).__name__}: {str(e)[:160]}"
+    ch = safe_start(codehash)                                   # A6: inside the error handling too
     P.say(f"== near-Kerr phase 1, lane {LANE} == spin {P.SPIN}; NT {NT}, NW {NW}; plan {[f'[{a}, {b}]' for a, b in segs]}; "
-          f"eps {float(eps):.4e}; code hash {ch}; batteries for this code: {batteries_ok()}; {len(st)} outcomes on disk")
+          f"eps {float(eps):.4e}; code hash {ch}; batteries for this code: {safe_start(batteries_ok)}; {len(st)} outcomes "
+          f"on disk")
     full_done = {}
     P.say(f"  lane floats file {floats_name()}: {seed_floats()}")
     out = dict(lane=LANE, spin=P.SPIN, NT=NT, NW=NW, codehash=ch, plan=[[str(a), str(b)] for a, b in segs], segments=[])

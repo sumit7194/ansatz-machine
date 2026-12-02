@@ -26,6 +26,7 @@ Cases, on a 3-segment plan [1/160, 1/80], [1/320, 1/160], [1/640, 1/320] (segmen
         only its own k_c) and every stage ran against its lane's file; an NKG_LOW exported in the shell reaches no
         stage.
   (vii) with this file taken out of nk_p1_code.FILES, main stops with UNHASHED CODE (rc 2) and no reach.
+  A6: lane floats files start EMPTY (no production seeding), so (vi) expects each lane file to hold only its own k_c.
   A5 adds: (vi) also requires the gate's FLOATS (which the gate reads; it ignores R1_FLOATS) to be the lane's file;
   (viii) the code hash differing at the end of the run from its start stops the lane (rc 2, CODE CHANGED, no reach).
     NVE_SPIN=9/10 PY313=... PY314=... <.venv313 python> -I -u scripts/nk_p1_b9.py
@@ -266,10 +267,10 @@ def c6(tmp):
             os.environ["NK_SEGS"] = PLAN
     finally:
         del os.environ["NKG_LOW"]
-    check("B9(vi) floats isolation, two lanes: the production floats file is unchanged; each lane's own file holds the "
-          "seeded entry and only its own k_c; every stage ran against its lane's file",
+    check("B9(vi) floats isolation, two lanes: the production floats file is unchanged; each lane's own file starts "
+          "empty (A6) and holds only its own k_c; every stage ran against its lane's file",
           rc == 0 and rc_b == 0 and P.sha(prod) == h0 and name_a != name_b
-          and set(lane_a) == {"9/1", "3/320", "3/640", "3/1280"} and set(lane_b) == {"9/1", "3/2560"}
+          and set(lane_a) == {"3/320", "3/640", "3/1280"} and set(lane_b) == {"3/2560"}
           and all(c[4] == name_a for c in sim.calls) and all(c[4] == name_b for c in sim_b.calls)
           and all(c[6] == os.path.join(tmp, name_a) for c in sim.calls if c[1] == "gate")
           and all(c[6] == os.path.join(tmp, name_b) for c in sim_b.calls if c[1] == "gate")

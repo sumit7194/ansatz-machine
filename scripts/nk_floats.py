@@ -38,14 +38,15 @@ def main():
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
     finally:
         os.environ["R1_FLOATS"] = name
+    extra = CODEDEF.unhashed()                 # A6: the guard runs BEFORE the lane file is replaced
+    if extra:
+        print(f"UNHASHED CODE: the floats run loaded {extra}, outside nk_p1_code.FILES; the lane file is NOT "
+              f"replaced; exit 4", flush=True)
+        return 4
     if rc == 0:
         with open(part, "r+b") as fh:
             os.fsync(fh.fileno())
         os.replace(part, lane)
-    extra = CODEDEF.unhashed()
-    if extra:
-        print(f"UNHASHED CODE: the floats run loaded {extra}, outside nk_p1_code.FILES; exit 4", flush=True)
-        return 4
     return rc
 
 

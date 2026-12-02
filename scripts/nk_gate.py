@@ -127,7 +127,9 @@ def ball_q(s):
     imports no driver code). The production gate's parse_ball rounds to nearest at the working dps; at 90 digits that
     is about 1e-91 off, harmless against radii of 1e-29 or larger, but the decision is now exact."""
     s = s.strip()
-    if s.startswith("["):
+    if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
+        if not (s.startswith("[") and s.endswith("]")):
+            raise ValueError(f"malformed ball string {s!r}")
         s = s[1:-1]
     m, _, r = s.partition("+/-")
     m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
@@ -140,7 +142,8 @@ class NonFinite(ValueError):
 
 
 def qf(x):
-    """A finite mpf -> the exact Fraction it represents, WITH its sign; inf / nan raise NonFinite.
+    """A finite mpf -> the exact Fraction it represents, WITH its sign; inf / nan raise NonFinite. Exact for the mpf as
+    held (the engine's value is already rounded to the working precision; mp.mpf(x) re-rounds to the current one).
     (A5: A4 built this from mpf.man_exp, which drops the sign and maps inf / nan to 0; the A4 cold read's blocker.)
     _mpf_ = (sign, mantissa, exponent, bitcount); zero is (0, 0, 0, 0); inf / -inf / nan have mantissa 0 and a
     nonzero exponent code."""
@@ -253,7 +256,12 @@ def main():
 
 
 if __name__ == "__main__":
-    rc = main()
+    try:
+        rc = main()
+    except Exception:                             # noqa: BLE001  (A6: an exception also passes the guard below)
+        import traceback
+        traceback.print_exc()
+        rc = 1
     extra = CODEDEF.unhashed()                    # A5: on EVERY exit path, not only after 23/23 PASS
     if extra:
         print(f"  UNHASHED CODE: the gate loaded {extra}, outside nk_p1_code.FILES; exit 2 (was {rc})", flush=True)

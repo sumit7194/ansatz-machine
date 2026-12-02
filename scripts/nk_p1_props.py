@@ -89,6 +89,14 @@ def test_ball_q(tag, ball_q):
             except (ValueError, ArithmeticError, AssertionError):
                 refused.append(True)
     check(f"B11 {tag}.ball_q refuses inf / nan in the midpoint or radius", all(refused), f"{sum(refused)}/{len(refused)}")
+    refused = []                                               # A6: malformed brackets are refused, not parsed
+    for form in ("[1.25 +/- 1e-30", "1.25 +/- 1e-30]", "[1.25", "1.25]", "[[1.25 +/- 1e-3]", "[1.25 +/- 1e-3]]"):
+        try:
+            ball_q(form)
+            refused.append(False)
+        except (ValueError, ArithmeticError, AssertionError):
+            refused.append(True)
+    check(f"B11 {tag}.ball_q refuses malformed brackets", all(refused), f"{sum(refused)}/{len(refused)}")
 
 
 def driver():
@@ -156,7 +164,7 @@ def qf_test(tag, qf, NonFinite):
         except NonFinite:
             ref_ok.append(True)
     check(f"B11 {tag} refuses inf, -inf and nan", all(ref_ok), str(ref_ok))
-    return not bad and all(ref_ok)
+    return bad, ref_ok
 
 
 def gate():
@@ -196,9 +204,12 @@ def control():
         return Q(man) * Q(2) ** exp
     global RES
     saved, RES = RES, []
-    passed = qf_test("A4's qf (control)", qf_a4, NF)
+    bad, ref_ok = qf_test("A4's qf (control)", qf_a4, NF)
     RES = saved
-    check("B11 control: A4's sign-dropping qf FAILS the property test (so B11 discriminates)", not passed)
+    # A6: each subtest must fail ON ITS OWN, so neither can carry the control alone
+    check("B11 control: A4's qf FAILS the value / sign subtest on its own (many mismatches)", len(bad) >= 100,
+          f"{len(bad)} mismatches")
+    check("B11 control: A4's qf FAILS the non-finite subtest on its own", not all(ref_ok), str(ref_ok))
 
 
 if __name__ == "__main__":
