@@ -762,3 +762,10 @@ development run only; the record that counts is the full run against the committ
 
 **Next (the Bridge's stopping rule):** the same reader re-reads just these lines. If that read finds no certify path,
 P-b follows once the A10 counting pass is green. Before that: the A7 pass ends, then T7, then P-a.
+
+**A10, appended (the Bridge's ruling): the registered commit is c0bf2a0** for the A10 counting pass and for P-b. Its
+code hash equals d14ae14's; it differs from d14ae14 only in the revert-harness files `scripts/nk_p1_reverts_a8.py`
+and `scripts/nk_p1_reverts_a9.py`, which are outside the code definition. They fixed three harness faults found by
+the revert record at d14ae14: R4's anchor still named A8's exit line, R10 read a text pipe without blocking, and V4's
+anchor predated A10's end check. The complete revert record, A8's R1–R13 13/13 and A9/A10's 22/22 at one code hash, is
+`data/nve/route1_check/nk/p1_reverts_A8_A10_c0bf2a0.json`.

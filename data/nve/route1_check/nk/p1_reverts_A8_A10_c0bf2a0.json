@@ -1,0 +1,334 @@
+{
+ "amendments": "A8, A9, A10",
+ "registered_commit": "c0bf2a0",
+ "codehash": "67a3a335d648ba40",
+ "note": "Run at d14ae14 and, for the tests whose HARNESS failed there (R4: stale anchor; R10: non-blocking text read; V4/V8/V8b: stale anchor), rerun at c0bf2a0, which differs from d14ae14 only in the revert-harness files scripts/nk_p1_reverts_a8.py and scripts/nk_p1_reverts_a9.py. R1, R11 and R6 ran at both (both shown); the c0bf2a0 run is kept. The code hash is the same at both commits.",
+ "a8": {
+  "all_ok": true,
+  "n": 13,
+  "results": [
+   {
+    "test": "R1",
+    "check": "nk_floats refuses a lane file named for other code",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "R10",
+    "check": "a counting pass refuses an unpinned checkout",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix: REFUSE: the checkout is not pinned: not a git checkout: fatal: not a git reposit | revert: past the pin check True; (past the pin check: stopped before any battery)",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "R11",
+    "check": "the floats wrapper stamps each entry with its code's hash",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "R12",
+    "check": "another spin stops the lane",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R13",
+    "check": "the pinned-checkout check itself",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R2",
+    "check": "the stage refuses a floats entry made by other code (its stamp)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R3",
+    "check": "R0 / spin compared as exact numbers (0.9 = 9/10)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R4",
+    "check": "nk_v6p1 refuses a run hash that is not its own code's",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "R5",
+    "check": "nk_gate refuses a run hash that is not its own code's (no record)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix: rc 4, records 0 | revert: rc 0, records 1",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R6",
+    "check": "B10g catches an in-place overwrite before the guard",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "R7",
+    "check": "the driver refuses an unpinned checkout",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R8",
+    "check": "a refusal never overwrites the lane's outcome file",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "R9",
+    "check": "B11: ball_q's strict grammar (both modules)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix {'driver': True, 'gate': True}; revert {'driver': False, 'gate': False}",
+    "run": "d14ae14"
+   }
+  ]
+ },
+ "a9_a10": {
+  "all_ok": true,
+  "n": 22,
+  "results": [
+   {
+    "test": "V1",
+    "check": "nk_floats stops the replace when the code changes during the run",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V2",
+    "check": "nk_v6p1 at exit: the whole code-changed branch (check and quarantine; V7 the quarantine alone)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V3",
+    "check": "nk_gate: the check before each record write",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V4",
+    "check": "the driver re-checks the pin at the end of the run",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "V5",
+    "check": "nk_v6p1: the check at import (the exit check alone would fire later)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V6",
+    "check": "nk_gate: the check at its start (the per-record check alone would fire later)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V7",
+    "check": "nk_v6p1 at exit: the quarantine of the records",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "V8",
+    "check": "the pin compares the code, not HEAD (a data-only commit passes, a code commit is refused)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "V8b",
+    "check": "the pin refuses a later commit changing one character of code",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "c0bf2a0"
+   },
+   {
+    "test": "V9",
+    "check": "the battery runner refuses without the registered commit",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix: rc 3 | revert: rc 2",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W1",
+    "check": "the TERM trap",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W2",
+    "check": "a stale read-only state refuses the start",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W3",
+    "check": "the code is read-only during the run",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W4",
+    "check": "the EXIT trap restores the code after a normal end",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W5",
+    "check": "the WHOLE process group is signalled (A10)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W6",
+    "check": "the worktree lock refuses a second runner (A10)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "W7",
+    "check": "the restore waits until the group is empty (A10)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "X1",
+    "check": "the driver refuses writable code at its start",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "X1b",
+    "check": "the driver stops when the code becomes writable during the run",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "X2",
+    "check": "a counting pass refuses writable code",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix refused True | revert got past the check True",
+    "run": "d14ae14"
+   },
+   {
+    "test": "X3",
+    "check": "the quarantine takes every file carrying the stamp (not a hand list)",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   },
+   {
+    "test": "X4",
+    "check": "the static check finds a stage that leaves the process group",
+    "passes_on_fix": true,
+    "fails_on_revert": true,
+    "ok": true,
+    "note": "fix [True]; revert [False]",
+    "run": "d14ae14"
+   }
+  ]
+ },
+ "all_ok": true
+}
