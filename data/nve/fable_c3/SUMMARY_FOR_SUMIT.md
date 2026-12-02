@@ -61,9 +61,17 @@ and the record states both.
 - The field-expert checklist (done/open).
 - Your decisions, below.
 
+## The Bridge's ruling on the chain (2026-12-03, about 05:15)
+- **The brute-force chain is NOT launched.** The 9/10 and 3/10 gaps are closed by the corrected k³ certificate, read as
+  registered (R1 at both spins). Its code was read independently, and its one defect was fixed and rerun.
+- P-b's segment agrees, by an independent method.
+- **The chain stays on file as an option, not a plan.** If you want a second, brute-force confirmation of either gap
+  before anything public, it can be run then (about 71 core-hours for both).
+- The held-out check H8 on P-b has finished as registered: PASS on both arms, every control as stated.
+
 ## The decisions asked of you
-1. **Coverage:** if the code read is clean, should the theorem (paper Table 1 and the claim) adopt this certificate for
-   spin 9/10 on 0 < |k| ≤ 1/80 and spin 3/10 on 0 < |k| ≤ 1/320, in place of the brute-force chain there?
+1. **Coverage:** should the theorem (paper Table 1 and the claim) adopt this certificate for spin 9/10 on
+   0 < |k| ≤ 1/80 and spin 3/10 on 0 < |k| ≤ 1/320? Before or after the optional brute-force confirmation above?
 2. **Credit**, wording proposed in CERT_PLAN §1: "The k³ coefficient formula, the affine-shift taming of the lasso and
    the order-4 remainder bound used here are due to Fable 5.2 (an Anthropic model)… checked blind against the 50-digit
    monodromy engine… The interval certificate is this project's implementation." Keep, change or drop?
@@ -72,6 +80,6 @@ and the record states both.
 **Records:** branch personal/2026-12-02-nk-h8.
 - Plan: b7836d3, 0d70c57.
 - Grade: 0f87cc7.
-- Code: c1ca9cf.
-- Run: 750c801.
+- Code: c1ca9cf; corrected at a76a0ab.
+- Runs: 750c801 (first), 9866eb5 (corrected: the reading).
 - Summary of the result: data/nve/fable_c3/CERT_RESULT.md.

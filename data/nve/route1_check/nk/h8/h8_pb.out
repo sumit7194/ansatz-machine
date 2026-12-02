@@ -1,0 +1,16 @@
+2026-12-03 03:44:38 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD 5173ba92c527 launch-hash 5173ba9 files ['scripts/nk_heldout.py'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd /Users/sumit/Github/conjecture_machine/.venv/bin/python -I -u scripts/nk_heldout.py run pb
+== held-out check pb == spin 9/10|k in [1/10240, 1/5120]; outcome certified; 11 points; M ['2.622E+11', '2.001E+0', '6.741E+0']
+  held t=-5/8: INSIDE; |T3 - T2| 1.137e-69; min half-width 4.450e-19; inside {'F': True, 'T0': True, 'T1': True}; 502.5 s
+  held t=1/8: INSIDE; |T3 - T2| 1.927e-69; min half-width 1.080e-19; inside {'F': True, 'T0': True, 'T1': True}; 528.8 s
+  held t=3/4: INSIDE; |T3 - T2| 1.589e-69; min half-width 2.090e-19; inside {'F': True, 'T0': True, 'T1': True}; 500.4 s
+  ellipse0/8 rho=4.0: INSIDE; |T3 - T2| 1.914e-69; min half-width 1.510e-19; inside {'F': True, 'T0': True, 'T1': True}; 520.7 s
+  ellipse1/8 rho=4.0: INSIDE; |T3 - T2| 6.127e-70; min half-width 8.590e-20; inside {'F': True, 'T0': True, 'T1': True}; 526.2 s
+  ellipse2/8 rho=4.0: INSIDE; |T3 - T2| 1.936e-69; min half-width 8.950e-20; inside {'F': True, 'T0': True, 'T1': True}; 546.3 s
+  ellipse3/8 rho=4.0: INSIDE; |T3 - T2| 6.116e-70; min half-width 2.100e-19; inside {'F': True, 'T0': True, 'T1': True}; 547.0 s
+  ellipse4/8 rho=4.0: INSIDE; |T3 - T2| 1.503e-69; min half-width 5.550e-19; inside {'F': True, 'T0': True, 'T1': True}; 548.2 s
+  ellipse5/8 rho=4.0: INSIDE; |T3 - T2| 1.239e-69; min half-width 1.510e-19; inside {'F': True, 'T0': True, 'T1': True}; 548.1 s
+  ellipse6/8 rho=4.0: INSIDE; |T3 - T2| 3.750e-70; min half-width 9.220e-20; inside {'F': True, 'T0': True, 'T1': True}; 529.9 s
+  ellipse7/8 rho=4.0: INSIDE; |T3 - T2| 1.168e-70; min half-width 3.520e-19; inside {'F': True, 'T0': True, 'T1': True}; 510.1 s
+  arm A PASS; arm B PASS {'F': True, 'T0': True, 'T1': True}; slack of M over the sampled max {'F': '1.65e+13', 'T0': '1.00e+00', 'T1': '1.77e+00'}
+  controls {'value plant F +1.5 hw flagged': True, 'value plant F +0.5 hw not flagged': True, 'value plant T1 +1.5 hw flagged': True, 'value plant T1 +0.5 hw not flagged': True, 'point plant t=1/8 against t=3/4 flagged': True, 'point plant own record not flagged': True, 'M unshrunk not flagged (T0, T1)': True}; M plants fired {'T0/100': True, 'T1/100': True, 'T0/1.5': True}
+  (no reading) F: proved bound 7.764E-5 / largest recorded upper distance 3.3e-07 = 2.4e+02

@@ -23,7 +23,15 @@
     of 6.2e-17. So the distance from the centre is dominated by print rounding.
   - T3 lies inside every node ball, and T3 − T2 is about 1e-69.
   - The Bridge's ruling: H5 is recorded this way and not rewritten.
-- **H8:** the registered held-out check runs at 5173ba9; its result follows.
+- **H8 (the registered held-out check, nkh8 at 5173ba9, records nk/h8/h8_pb*): PASS.**
+  - Arm A PASS: at all 11 points (3 held-out, 8 ellipse points at ρ = 4), T3's F, tr M0 and tr M1 lie inside the
+    recorded balls. |T3 − T2| ≤ 2e-69 against half-widths ≥ 8.6e-20, so no point is UNRESOLVED.
+  - Arm B PASS: |T3| ≤ the proved M at every ellipse point. M's slack over the sampled max is 1.0 (tr M0) and 1.77
+    (tr M1); F's is 1.65e13, which is slack, not a test.
+  - Every control as stated: the value plants (±1.5 and ±0.5 half-widths) and the point plant are flagged, their twins
+    are not, and the M plants fire. NO POWER: none.
+  - As registered, this does not test the F/k² interpolation bound. The bound is 7.764e-5 and the largest recorded
+    distance is 3.3e-7, so the ratio is 2.4e2; this carries no reading.
 
 ## Agreement with the k³ certificate (a statement of agreement, not a proof of either)
 The k³ certificate (data/nve/fable_c3/CERT_RESULT.md, 750c801) certifies (Z1)–(Z3) on 0 < |k| ≤ 1/80 at spin 9/10, which

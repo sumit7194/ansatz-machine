@@ -1,0 +1,222 @@
+{
+ "tag": "pb",
+ "seg": "spin 9/10|k in [1/10240, 1/5120]",
+ "outcome": "certified",
+ "code": "46eba48ad4648fb4",
+ "points": {
+  "held t=-5/8": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.1374481883373879e-69,
+   "min_halfwidth": 4.45e-19,
+   "sec": 502.5,
+   "halfwidths": {
+    "F": 6.96e-17,
+    "T0": 7.44e-19,
+    "T1": 4.45e-19
+   }
+  },
+  "held t=1/8": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.9273984540208449e-69,
+   "min_halfwidth": 1.08e-19,
+   "sec": 528.8,
+   "halfwidths": {
+    "F": 1.08e-16,
+    "T0": 7.44e-19,
+    "T1": 1.08e-19
+   }
+  },
+  "held t=3/4": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.589246016325042e-69,
+   "min_halfwidth": 2.09e-19,
+   "sec": 500.4,
+   "halfwidths": {
+    "F": 8.94e-17,
+    "T0": 7.44e-19,
+    "T1": 2.09e-19
+   }
+  },
+  "ellipse0/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.9138835146143372e-69,
+   "min_halfwidth": 1.51e-19,
+   "sec": 520.7,
+   "halfwidths": {
+    "F": 7.78e-17,
+    "T0": 2.21e-18,
+    "T1": 1.51e-19
+   }
+  },
+  "ellipse1/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 6.126602424634862e-70,
+   "min_halfwidth": 8.59e-20,
+   "sec": 526.2,
+   "halfwidths": {
+    "F": 3.04e-16,
+    "T0": 7.71e-19,
+    "T1": 8.59e-20
+   }
+  },
+  "ellipse2/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.935632816540133e-69,
+   "min_halfwidth": 8.95e-20,
+   "sec": 546.3,
+   "halfwidths": {
+    "F": 7.75e-17,
+    "T0": 1.24e-18,
+    "T1": 8.95e-20
+   }
+  },
+  "ellipse3/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 6.116046301410615e-70,
+   "min_halfwidth": 2.1e-19,
+   "sec": 547.0,
+   "halfwidths": {
+    "F": 8.58e-17,
+    "T0": 1.46e-18,
+    "T1": 2.1e-19
+   }
+  },
+  "ellipse4/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.503233285556626e-69,
+   "min_halfwidth": 5.55e-19,
+   "sec": 548.2,
+   "halfwidths": {
+    "F": 9.01e-17,
+    "T0": 1.46e-18,
+    "T1": 5.55e-19
+   }
+  },
+  "ellipse5/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.238899344548281e-69,
+   "min_halfwidth": 1.51e-19,
+   "sec": 548.1,
+   "halfwidths": {
+    "F": 7e-17,
+    "T0": 1.24e-18,
+    "T1": 1.51e-19
+   }
+  },
+  "ellipse6/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 3.7504921491360414e-70,
+   "min_halfwidth": 9.22e-20,
+   "sec": 529.9,
+   "halfwidths": {
+    "F": 6.55e-17,
+    "T0": 7.71e-19,
+    "T1": 9.22e-20
+   }
+  },
+  "ellipse7/8 rho=4.0": {
+   "cls": "INSIDE",
+   "inside": {
+    "F": true,
+    "T0": true,
+    "T1": true
+   },
+   "change": 1.1680767855657355e-70,
+   "min_halfwidth": 3.52e-19,
+   "sec": 510.1,
+   "halfwidths": {
+    "F": 7.94e-17,
+    "T0": 2.21e-18,
+    "T1": 3.52e-19
+   }
+  }
+ },
+ "arm_a": "PASS",
+ "arm_b": "PASS",
+ "arm_b_values": {
+  "F": true,
+  "T0": true,
+  "T1": true
+ },
+ "M": [
+  "2.622E+11",
+  "2.001E+0",
+  "6.741E+0"
+ ],
+ "slack_M_over_max_T3": {
+  "F": 16491238280351.66,
+  "T0": 1.000500000010876,
+  "T1": 1.7729089183986368
+ },
+ "controls": {
+  "value plant F +1.5 hw flagged": true,
+  "value plant F +0.5 hw not flagged": true,
+  "value plant T1 +1.5 hw flagged": true,
+  "value plant T1 +0.5 hw not flagged": true,
+  "point plant t=1/8 against t=3/4 flagged": true,
+  "point plant own record not flagged": true,
+  "M unshrunk not flagged (T0, T1)": true
+ },
+ "m_plants_fired": {
+  "T0/100": true,
+  "T1/100": true,
+  "T0/1.5": true
+ },
+ "no_power": [],
+ "err": [
+  "7.764E-5",
+  "5.923E-16",
+  "1.996E-15"
+ ],
+ "shrink_note": "F: proved bound 7.764E-5 / largest recorded upper distance 3.3e-07 = 2.4e+02"
+}
