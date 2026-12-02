@@ -1,0 +1,4 @@
+== nk gate == spin 3/10, R0 1.1492; segment k_c 3/1280, half 1/1280; 23 node records; settings {'T2': [110, '0.20', 90, 70], 'T3': [140, '0.15', 110, 90]}; sabotage none; 0 done
+  node0: PASS; |T3 - T2| 5.265e-70 vs smallest radius 1.65e-33; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 179, 'NW_expected': 179, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 215, 'NW_expected': 215, 'D': 110}; 142.6 s
+  node1: MISS; |T3 - T2| 9.341e-70 vs smallest radius 1.65e-33; T3 inside {'F': False, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 179, 'NW_expected': 179, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 215, 'NW_expected': 215, 'D': 110}; 141.5 s
+  MISS at spin 3/10|k in [1/640, 1/320]|Fk2|n=22|node1: a converged engine value outside its enclosure (possible enclosure fault)

@@ -1,0 +1,37 @@
+== nk_v6p1 (near-Kerr phase 1) == spin 3/5|k in [1, 11/10]; production code d2e27a2cfb45b9bb; walk Taylor order NT 140, Laurent order NW 190; stamp 4be4dee990230a5b; full controls True
+== v6 verdict == spin 3/5|k in [1, 11/10]; mode Fk2; rho = 4.0, n = 12; code 4be4dee990230a5b; node records on disk 0; full controls True
+  node0: 74.74 s, steps [2153, 701], radius of F 2.4e-30
+  node1: 71.08 s, steps [2153, 701], radius of F 2.4e-30
+  node2: 68.88 s, steps [2153, 701], radius of F 2.4e-30
+  node3: 70.78 s, steps [2153, 701], radius of F 2.4e-30
+  node4: 73.1 s, steps [2154, 701], radius of F 2.4e-30
+  node5: 70.93 s, steps [2154, 701], radius of F 2.3e-30
+  node6: 71.01 s, steps [2154, 701], radius of F 2.3e-30
+  node7: 85.36 s, steps [2154, 701], radius of F 2.3e-30
+  node8: 84.54 s, steps [2154, 701], radius of F 2.3e-30
+  node9: 73.42 s, steps [2154, 701], radius of F 2.3e-30
+  node10: 66.59 s, steps [2154, 701], radius of F 2.3e-30
+  node11: 66.84 s, steps [2153, 702], radius of F 2.3e-30
+  node12: 74.3 s, steps [2153, 702], radius of F 2.3e-30
+  F/k^2: min |p| >= 0.265334701; proved error bound <= 2.199E-3 -> |F/k^2| >= 0.263135853; != 0: True
+  tr M0: min |p| >= 1.993158418; bound <= 1.802E-7 -> |tr M0| >= 1.993158238; != 0: True
+  tr M1: min |Im p| >= 2.648820919; bound <= 3.081E-6 -> |Im tr M1| >= 2.648817839; not in [-2, 2]: True
+  held t=-5/8: 81.83 s, steps [2154, 701], radius of F 2.3e-30
+  held-out t = -5/8: |p - f| in [0.0e+00, 1.1e-28] (F/k^2), [1.4e-30, 1.5e-30] (tr M0), [1.8e-29, 1.8e-29] (tr M1)
+  held t=1/8: 78.25 s, steps [2154, 701], radius of F 2.3e-30
+  held-out t = 1/8: |p - f| in [1.7e-29, 1.3e-28] (F/k^2), [1.8e-30, 1.9e-30] (tr M0), [2.3e-29, 2.3e-29] (tr M1)
+  held t=3/4: 76.31 s, steps [2153, 701], radius of F 2.4e-30
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.8e-29] (F/k^2), [8.1e-31, 9.2e-31] (tr M0), [1.1e-29, 1.1e-29] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 74.52 s, steps [2153, 702], radius of F 2.4e-30
+  ellipse1/8 rho=4.0: 73.55 s, steps [2154, 701], radius of F 2.3e-30
+  ellipse2/8 rho=4.0: 67.83 s, steps [2153, 701], radius of F 2.3e-30
+  ellipse3/8 rho=4.0: 70.22 s, steps [2153, 705], radius of F 2.3e-30
+  ellipse4/8 rho=4.0: 70.67 s, steps [2153, 706], radius of F 2.3e-30
+  ellipse5/8 rho=4.0: 71.37 s, steps [2154, 704], radius of F 2.4e-30
+  ellipse6/8 rho=4.0: 69.4 s, steps [2154, 701], radius of F 2.5e-30
+  ellipse7/8 rho=4.0: 68.64 s, steps [2154, 701], radius of F 2.5e-30
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.0e+05, x1.1e+00, x1.3e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 8.97e-30, smallest |F/k^2| 2.65e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 24; peak rss 33 MB

@@ -1,0 +1,28 @@
+== v6 verdict == spin 3/5|k in [1/640, 1/320]; mode Fk2; rho = 4.0, n = 2; code e982c9f8b3d364bd; node records on disk 0; full controls True
+  F/k^2: min |p| >= 0.223606797; proved error bound <= 1.279E+0 -> |F/k^2| >= -1.054906900; != 0: False
+  tr M0: min |p| >= 1.899999999; bound <= 2.500E-1 -> |tr M0| >= 1.649999999; != 0: True
+  tr M1: min |Im p| >= 2.599999999; bound <= 2.500E-1 -> |Im tr M1| >= 2.349999999; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 5.8e-75] (F/k^2), [0.0e+00, 1.3e-75] (tr M0), [0.0e+00, 1.3e-75] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 6.9e-75] (F/k^2), [0.0e+00, 1.4e-75] (tr M0), [0.0e+00, 1.5e-75] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 5.9e-75] (F/k^2), [0.0e+00, 1.2e-75] (tr M0), [0.0e+00, 1.3e-75] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x6.9e+01, x1.6e+00, x1.1e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 3.68e-75, smallest |F/k^2| 2.24e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: NOT_CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 35 MB
+== v6 verdict == spin 3/5|k in [1/640, 1/320]; mode Fk2; rho = 4.0, n = 8; code e982c9f8b3d364bd; node records on disk 0; full controls True
+  F/k^2: min |p| >= 0.223606797; proved error bound <= 3.122E-4 -> |F/k^2| >= 0.223294660; != 0: True
+  tr M0: min |p| >= 1.899999999; bound <= 6.104E-5 -> |tr M0| >= 1.899938964; != 0: True
+  tr M1: min |Im p| >= 2.599999999; bound <= 6.104E-5 -> |Im tr M1| >= 2.599938964; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 2.8e-74] (F/k^2), [0.0e+00, 7.2e-75] (tr M0), [0.0e+00, 8.5e-75] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.7e-74] (F/k^2), [0.0e+00, 7.1e-75] (tr M0), [0.0e+00, 8.3e-75] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.7e-74] (F/k^2), [0.0e+00, 6.7e-75] (tr M0), [0.0e+00, 7.7e-75] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x6.9e+01, x1.6e+00, x1.1e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 4.89e-75, smallest |F/k^2| 2.24e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 35 MB
+SYNTH F/k^2 at small k: n = 2 NOT certified (a /d bug would certify): PASS  (outcome not_certified; err 1.279E+0)
+SYNTH F/k^2 at small k: n = 8 certified, |F/k^2| near |c| = 0.2236: PASS  (outcome certified; |f| >= 0.223294660)
+b4synth: this battery process loaded no local module outside nk_p1_code.FILES: PASS  ([])
+b4synth RESULT: PASS (3/3)

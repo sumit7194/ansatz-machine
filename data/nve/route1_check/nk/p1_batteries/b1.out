@@ -1,0 +1,6 @@
+B1 no stage record of this code exists before prove (a battery never resumes): PASS  (base nkp1_kc21o20h1o20_Fk2_NT140_NW190_4be4dee990230a5b; existing [])
+B1 nk_v6p1 prove at NT 140 (spin 3/5, [1, 1.1], full controls) exits 0: PASS  (rc 0)
+B1 nk_v6p1 verdict at NT 140 (spin 3/5, [1, 1.1], full controls) exits 0: PASS  (rc 0)
+U3 F/k^2 known answer: PASS  (outcome certified; derived |F| >= 0.263135853 <= min node |F| 0.265334706; |F/k^2| >= 0.263135853; n 12; tol_F 2.389639e-03 vs 2.389639e-03)
+b1: this battery process loaded no local module outside nk_p1_code.FILES: PASS  ([])
+b1 RESULT: PASS (5/5)

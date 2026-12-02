@@ -1,0 +1,5 @@
+B11 A4's qf (control): sign equal to the reference, zero exact, |qf - ref| <= 2^(1-prec)|ref| on 4006 values: FAIL  (1975 mismatches; first ['-15132188352850519526907886309442e-8', '-2049936398320e-44'])
+B11 A4's qf (control) refuses inf, -inf and nan: FAIL  ([False, False, False])
+B11 control: A4's qf FAILS the value / sign subtest on its own (many mismatches): PASS  (1975 mismatches)
+B11 control: A4's qf FAILS the non-finite subtest on its own: PASS  ([False, False, False])
+b11 control RESULT: PASS (2/2)

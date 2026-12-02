@@ -1,0 +1,3 @@
+FK2FILES spin 3/5|k in [1, 11/10]: PASS  (err[0] 2.199E-3 >= errF/d^2 2.1988e-03; M[0] 2.767E+4 >= M_F/d^2 2.7668e+04; d 9.4375e-01)
+b4: this battery process loaded no local module outside nk_p1_code.FILES: PASS  ([])
+b4 RESULT: PASS (2/2)

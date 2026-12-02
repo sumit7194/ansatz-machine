@@ -1,0 +1,74 @@
+{
+ "amendment": "A7",
+ "counting_pass_code": "085b542",
+ "code_commits_of_runs": [
+  "562ed7d",
+  "562ed7d"
+ ],
+ "codehash": "8a059a6470af0d63",
+ "codehash_t7": "8a059a6470af0d63",
+ "all_ok": true,
+ "results": [
+  {
+   "test": "T1",
+   "check": "B10g lane file not replaced on a guarded failure",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix: rc 4; bytes same True; inode same True; partial left True | revert: rc 4; bytes same True; inode same False; partial left False"
+  },
+  {
+   "test": "T2",
+   "check": "B9(ix)a lane file name carries the code hash",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix True; revert False"
+  },
+  {
+   "test": "T3",
+   "check": "B9(ix)b floats entry R0 / spin checked",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix True; revert False"
+  },
+  {
+   "test": "T4",
+   "check": "B11 ball_q refuses the empty forms (both modules)",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix {'driver': True, 'gate': True}; revert {'driver': False, 'gate': False}"
+  },
+  {
+   "test": "T6",
+   "check": "driver fails fast without a code hash (no stage runs)",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix: rc 2; stage calls 0 | revert: rc raised; stage calls RuntimeError 0"
+  },
+  {
+   "test": "T5",
+   "check": "gate writes no record while running unhashed code",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "fix: rc 2; records written 0 | revert: rc 2; records written 1"
+  },
+  {
+   "test": "T7",
+   "check": "B0's B1 refusal requires existing records",
+   "passes_on_fix": true,
+   "fails_on_revert": true,
+   "ok": true,
+   "note": "new: planted True, no stamp False; old: no stamp True"
+  }
+ ],
+ "note": "T1-T6 ran during the counting pass (scratch trees only); T7 ran after it (it plants a record under the pass's own stamp). 562ed7d = 085b542 plus the revert and P-a scripts, outside the code definition: the code hash is the counting pass's.",
+ "when": [
+  "2026-12-02 09:36:10",
+  "2026-12-02 11:28:31"
+ ]
+}
