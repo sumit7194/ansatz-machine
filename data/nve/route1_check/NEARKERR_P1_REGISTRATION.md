@@ -227,3 +227,54 @@ the D_a. Nothing else in the repo's current plan buys coverage this cheaply.
 5. P-a, then P-b, each reported. The chain launches after P-b is CERTIFIED and the Bridge has seen P-b's cost.
 
 Anything that changes published coverage, or makes a release, goes to Sumit through the Bridge.
+
+---
+
+## Amendment A2 (2026-12-02, the Bridge's ruling; append-only; committed BEFORE B9's code and before the counting battery pass)
+
+**Two deviations from §1's wording, both accepted by the Bridge, recorded here.**
+1. **`scripts/nk_v6p1.py`, a file §1 does not name.** Phase 1's S1 runs at the same orders as phase 0's R140(S1).
+   Under `nk_v6.py` it would get the identical stamp, so it would resume phase 0's records and overwrite phase 0's
+   committed verdict file.
+   - `nk_v6p1.py` imports `nk_v6.py` unchanged and re-stamps every path: STAMP = sha256(nk_v6's stamp, its own bytes),
+     with the prefix `nkp1_`.
+   - Phase 0 and phase 1 never share a record.
+2. **`nk_p1.py` has its own top level instead of the production's `main()`.** §1 said the driver "passes its own stage
+   object to main(S=…)". The production's `main()` plans from k = 0.1 and anchors its `reach()` there, and a sub-plan
+   starting at 1/80 or 1/320 never reaches 0.1.
+   - `nk_p1.main()` runs the production's `chain()` unchanged on the lane's own plan.
+   - It then applies the same batch-rerun test, computes the reach from the top of the plan, and writes the outcome
+     file.
+   - It maps nk_gate's exit 6 (ENGINE-UNRESOLVED) to the production's radius-limited outcome, so `chain()` stops
+     without splitting. Exit 2 raises Stop.
+   - `main()` takes the stage object as an argument (S), for B9.
+
+**B9, a new battery** (the Bridge: deviation 2 is new logic that no battery covered; U5 tests the production's main(),
+not this one). It is a simulated test of `nk_p1.main()`, in `scripts/nk_p1_b9.py`, with no real evaluation.
+- **What is real:** `nk_p1.main`, `NkStage.stage` and `rerun_verdict` (with the exit-code mapping), `gate_all_pass`,
+  `batteries_ok`, and the production's `chain` / `record` / `load_state` / `say`.
+- **What is simulated:** `NkStage.paths` and the production's `run()`. The mock writes the files the real stages would
+  read, and returns the scenario's exit codes.
+- **The plan:** [1/160, 1/80], [1/320, 1/160], [1/640, 1/320]. Each case can fail:
+  - **(i)** All certify: reach [1/640, 1/80], all three CERTIFIED, and the full controls ran on every segment.
+  - **(ii)** The gate exits 6 on segment 2: the chain stops without a split record or any half segment, and the reach
+    is [1/160, 1/80]. Segment 2 is UNCONTROLLED with ENGINE-UNRESOLVED named, and segment 3 never runs.
+  - **(iii)** The gate exits 2 on segment 2: rc 2, the outcome's `stopped` names gate exit 2 (a MISS), the RUN record
+    reads "stopped", there is no split, and segment 3 never runs.
+  - **(iv)** An interrupt during segment 2, then a resume: the final state (records without `sec`, with the temporary
+    directory normalised) and the outcome file equal an uninterrupted run's. Segment 1's stages are not rerun.
+  - **(v)** A planted reach bug (`main(_plant_top_shift=1)`, the plan's top one segment too low): the reach check of
+    (i) must notice it.
+- **A development note.** B9 was run once while being written. It is simulated and writes only to temporary
+  directories. That run found two bugs in the test itself, none in `nk_p1`:
+  - (i) counted the batch reruns as full-controls stage verdicts;
+  - (iv) compared state records that carry the run's temporary directory.
+
+  Both are fixed in the committed B9.
+
+**The counting battery pass** is B1–B9, run by `nk_p1_batteries.py all` at B9's commit. The battery pass started at
+703a800 runs to its end and is reported, but it does not count: its code hash differs, because `nk_p1.py` changed to
+take S.
+
+**The cold non-author read** must look at both deviations specifically: the re-stamp, and `nk_p1`'s reach and stop
+logic.
