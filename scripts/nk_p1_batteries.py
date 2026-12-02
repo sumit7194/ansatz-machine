@@ -483,12 +483,57 @@ def b10():
     wrong = "f" * 16 if base != "f" * 16 else "e" * 16
     rc1, o1 = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], dict(env, NK_CODEHASH=wrong))
     rc2, o2 = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], dict(env, NK_CODEHASH=base))
-    check("B10h nk_v6p1 refuses a run hash that is not its own code's (exit 4) and accepts its own (exit 0)",
-          rc1 == 4 and "CODE MISMATCH" in o1 and rc2 == 0, f"wrong: rc {rc1}; own: rc {rc2}")
+    check("B10h nk_v6p1 refuses a run hash that is not its own code's AT IMPORT (exit 4) and accepts its own (exit 0)",
+          rc1 == 4 and "CODE MISMATCH in nk_v6p1 (import)" in o1 and rc2 == 0, f"wrong: rc {rc1}; own: rc {rc2}")
     rc3, o3 = run([PY314, "-I", "-u", "scripts/nk_gate.py"],
                   gate_env(S1_R140, fresh(os.path.join(BD, "b10h_gate.jsonl")), NK_CODEHASH=wrong))
-    check("B10h nk_gate refuses a run hash that is not its own code's (exit 4, no record)",
-          rc3 == 4 and "CODE MISMATCH" in o3 and not os.path.exists(os.path.join(BD, "b10h_gate.jsonl")), f"rc {rc3}")
+    check("B10h nk_gate refuses a run hash that is not its own code's AT ITS START (exit 4, no record)",
+          rc3 == 4 and "CODE MISMATCH in nk_gate (start)" in o3 and not os.path.exists(os.path.join(BD, "b10h_gate.jsonl")),
+          f"rc {rc3}")
+    # B10i (A9): the MID-RUN checks, each made to fail by a code hash that changes AFTER the start check (a planted
+    # nk_p1_code.codehash: real for the first `n` calls, then another value)
+    drift = ("import sys, os, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; real = C.codehash; k = [0]\n"
+             "def d(*a, **kw):\n    k[0] += 1\n    return real(*a, **kw) if k[0] <= {n} else '0' * 16\n"
+             "C.codehash = d\n")
+    # (a) nk_floats: before the replace (a new k_c, so any write would change the bytes)
+    st0 = os.stat(lanef)
+    h0 = sha(lanef)
+    rc, o = run([PY314, "-I", "-u", "-c", drift.format(n=1) + "sys.argv = ['nk_floats.py', '3/320']; "
+                 "runpy.run_path('scripts/nk_floats.py', run_name='__main__')"], dict(env, R1_FLOATS=rel))
+    st1 = os.stat(lanef)
+    check("B10i nk_floats: the code changing during the run stops the replace (exit 4, lane file untouched)",
+          rc == 4 and "CODE CHANGED during the floats run" in o and sha(lanef) == h0 and st1.st_ino == st0.st_ino
+          and st1.st_mtime_ns == st0.st_mtime_ns, f"rc {rc}; bytes same {sha(lanef) == h0}")
+    # (b) nk_v6p1 at exit: the records this process may have written are quarantined, then exit 4 (records redirected
+    # to this battery's directory); and with no change, the guard returns and the records stay
+    for tag, n, want_rc in (("drift", 2, 4), ("same", 99, 0)):
+        qd = os.path.join(BD, f"b10i_v6p1_{tag}")
+        os.makedirs(qd)
+        names = ("rows", "mjson", "ck", "nodes", "verdict")
+        for nm in names:
+            open(os.path.join(qd, nm), "w").write("x")
+        snip = (drift.format(n=n) + "import nk_v6p1 as N\n"
+                f"N.S5.ROWS, N.S5.MJSON, N.S4.CKFILE, N.S6.NODEF, N.S6.VJSON = "
+                f"{[os.path.join(qd, nm) for nm in names]!r}\nN.exit_guard()\nprint('GUARD RETURNED')")
+        rc, o = run([PY313, "-I", "-u", "-c", snip], dict(env, NK_CODEHASH=base))
+        moved = all(os.path.exists(os.path.join(qd, nm + ".codechanged")) and not os.path.exists(os.path.join(qd, nm))
+                    for nm in names)
+        kept = all(os.path.exists(os.path.join(qd, nm)) for nm in names)
+        if tag == "drift":
+            check("B10i nk_v6p1 at exit: the code changing during the run quarantines its records (.codechanged) and "
+                  "exits 4", rc == 4 and "CODE MISMATCH in nk_v6p1 (exit)" in o and moved, f"rc {rc}; quarantined {moved}")
+        else:
+            check("B10i nk_v6p1 at exit, code unchanged: the guard returns and the records stay",
+                  rc == 0 and "GUARD RETURNED" in o and kept, f"rc {rc}; kept {kept}")
+    # (c) nk_gate before writing a record: one node; the code changes after the start check
+    nodes1 = os.path.join(BD, "b10i_nodes1.jsonl")
+    open(nodes1, "w").write(next(l for l in open(S1_R140) if '|node0"' in l))
+    outj = fresh(os.path.join(BD, "b10i_gate.jsonl"))
+    rc, o = run([PY314, "-I", "-u", "-c", drift.format(n=1) + "sys.argv = ['nk_gate.py']; "
+                 "runpy.run_path('scripts/nk_gate.py', run_name='__main__')"],
+                gate_env(nodes1, outj, NK_CODEHASH=base))
+    check("B10i nk_gate: the code changing during the run stops it BEFORE the record is written (exit 4, no record)",
+          rc == 4 and "CODE MISMATCH in nk_gate (before writing" in o and not os.path.exists(outj), f"rc {rc}")
     other = os.path.join(BD, f"b10h_floats_{wrong}.json")
     rc4, o4 = run([PY314, "-I", "-u", "scripts/nk_floats.py", "3/640"], dict(env, R1_FLOATS=other))
     check("B10h nk_floats refuses a lane file named for other code (exit 4, nothing written)",
@@ -509,6 +554,100 @@ def b11():
                 nm, rest = ln.rsplit(": PASS  (", 1) if ": PASS  (" in ln else ln.rsplit(": FAIL  (", 1)
                 check(nm, ": PASS  (" in ln, rest[:-1][:140])
         check(f"B11 {mode}: RESULT PASS, rc 0", rc == 0 and f"b11 {mode} RESULT: PASS" in o, f"rc {rc}")
+
+
+LANE_JOB = "${=PY313} -I -u scripts/nk_p1.py"
+LANE_PROBE = ("zsh -c 'echo $$ > probe.pid; if touch scripts/probe_w 2>/dev/null || echo x >> scripts/a.py 2>/dev/null; "
+              "then echo WRITABLE; else echo READONLY; fi; [[ -n $NK_SLEEP ]] && sleep $NK_SLEEP; exit 0'")
+
+
+def alive(pidfile):
+    try:
+        os.kill(int(open(pidfile).read().strip()), 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def lane_tree(name, runner_text=None):
+    """A scratch tree for the lane runner: scripts/ and tools/ with one file each, and the runner with its job line
+    replaced by a probe that reports whether the code is writable (and optionally sleeps)."""
+    root = os.path.join(BD, name)
+    os.makedirs(os.path.join(root, "scripts"))
+    os.makedirs(os.path.join(root, "tools"))
+    os.makedirs(os.path.join(root, "data", "nve", "route1_check", "nk"))
+    open(os.path.join(root, "scripts", "a.py"), "w").write("x = 1\n")
+    open(os.path.join(root, "tools", "t.sh"), "w").write("true\n")
+    src = runner_text if runner_text is not None else open(os.path.join(NKD, "nk_lane.sh")).read()
+    assert src.count(LANE_JOB) == 1, "the runner's job line was not found exactly once"
+    p = os.path.join(root, "data", "nve", "route1_check", "nk", "nk_lane.sh")
+    open(p, "w").write(src.replace(LANE_JOB, LANE_PROBE))
+    return root, p
+
+
+def readonly_left(root):
+    return [f for d in ("scripts", "tools") for f in [os.path.join(root, d)] + [os.path.join(root, d, x)
+            for x in os.listdir(os.path.join(root, d))] if not os.access(f, os.W_OK)]
+
+
+def lane_checks(runner_text=None, tag=""):
+    """-> {check: (ok, note)} for the lane runner (A9): read-only during the run, restored after a normal end and after
+    TERM / HUP / INT (forwarded to the job), refusal of a stale read-only state, refusal without its arguments."""
+    import signal
+    res = {}
+    lenv = dict(os.environ, NVE_SPIN="9/10", R1_R0="1.2639")
+    args = ["0" * 40, "t", "1/160:1/80", "1e-4"]
+    root, p = lane_tree(f"lane{tag}_normal", runner_text)
+    rc, o = run(["zsh", p] + args, lenv)
+    left = readonly_left(root)
+    res["read-only during the run, restored after a normal end"] = (rc == 0 and "READONLY" in o and not left,
+                                                                    f"rc {rc}; probe {'READONLY' in o}; left {len(left)}")
+    for sig, code in ((signal.SIGTERM, 143), (signal.SIGHUP, 129), (signal.SIGINT, 130)):
+        root, p = lane_tree(f"lane{tag}_{sig.name}", runner_text)
+        # signals reset to default in the child: a shell started with SIGINT ignored (as a background launch is)
+        # cannot trap it, so the trap itself is tested from a clean start
+        pr = subprocess.Popen(["zsh", p] + args, env=dict(lenv, NK_SLEEP="30"), cwd=ROOT, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True,
+                              preexec_fn=lambda: [signal.signal(x, signal.SIG_DFL) for x in
+                                                  (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)])
+        t0, seen = time.time(), False
+        while time.time() - t0 < 10 and not seen:
+            seen = os.path.exists(os.path.join(root, "scripts")) and bool(readonly_left(root))
+            time.sleep(0.2)
+        time.sleep(1)
+        pr.send_signal(sig)
+        try:
+            pr.wait(timeout=20)
+        except subprocess.TimeoutExpired:
+            pr.kill()
+            pr.wait()
+        left = readonly_left(root)
+        time.sleep(0.5)
+        job_alive = alive(os.path.join(root, "probe.pid"))
+        if job_alive:                               # never leave a stray probe behind
+            os.kill(int(open(os.path.join(root, "probe.pid")).read().strip()), signal.SIGKILL)
+        res[f"{sig.name} mid-run: forwarded (the job ended), the code restored"] = (
+            seen and pr.returncode == code and not left and not job_alive and time.time() - t0 < 25,
+            f"rc {pr.returncode}; left {len(left)}; job alive {job_alive}; {time.time() - t0:.0f} s")
+    root, p = lane_tree(f"lane{tag}_stale", runner_text)
+    os.chmod(os.path.join(root, "scripts", "a.py"), 0o444)
+    rc, o = run(["zsh", p] + args, lenv)
+    os.chmod(os.path.join(root, "scripts", "a.py"), 0o644)
+    res["a stale read-only file refuses the start (exit 3, nothing run)"] = (rc == 3 and "already read-only" in o
+                                                                             and "READONLY" not in o
+                                                                             and "WRITABLE" not in o, f"rc {rc}")
+    root, p = lane_tree(f"lane{tag}_noargs", runner_text)
+    rc, o = run(["zsh", p, "0" * 40], lenv)
+    res["missing arguments refuse the start (exit 3)"] = (rc == 3 and "REFUSE: usage" in o and not readonly_left(root),
+                                                          f"rc {rc}")
+    return res
+
+
+def b12():
+    """A9 (the Bridge): the lane runner, data/nve/route1_check/nk/nk_lane.sh, on scratch trees (its job line replaced by
+    a probe): scripts/ and tools/ read-only for the run and restored unconditionally; a stale read-only state refused."""
+    for nm, (ok, note) in lane_checks().items():
+        check(f"B12 lane runner: {nm}", ok, note)
 
 
 def b8():
@@ -656,7 +795,7 @@ def all_():
     json.dump(dict(codehash=ch, all_pass=False, results={}, status="running", when=time.strftime("%F %T")),
               open(K.BATTERIES, "w"), indent=1)
     res, t0 = {}, time.time()
-    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b11", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
+    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b11", "b12", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
         t = time.time()
         rc, o = run([PY313, "-I", "-u", os.path.abspath(__file__), name], dict(os.environ))
         open(os.path.join(BD, f"{name}.out"), "w").write(o)
@@ -691,7 +830,7 @@ def all_():
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)
-    print(f"BATTERIES B0-B11: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
+    print(f"BATTERIES B0-B12: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
     return 0 if allp else 1
 
 
@@ -711,7 +850,7 @@ if __name__ == "__main__":
     if cmd.startswith("b7_"):
         b7(cmd[3:].replace("_", "/"))
     else:
-        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9, b10=b10, b11=b11)[cmd]()
+        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9, b10=b10, b11=b11, b12=b12)[cmd]()
     sys.path.insert(0, HERE)
     import nk_p1_code as _C                     # A5: the battery process itself ran only listed code
     check(f"{cmd}: this battery process loaded no local module outside nk_p1_code.FILES", not _C.unhashed(), str(_C.unhashed()))

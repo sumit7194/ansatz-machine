@@ -81,8 +81,8 @@ def require_codehash(where):
 
 def pinned(root, want):
     """A8 (the Bridge): a phase 1 job runs only from a checkout pinned at its registered commit. -> (ok, reason).
-    ok iff HEAD is `want` (full or abbreviated) and scripts/ and tools/ have no uncommitted change (modified, staged
-    or untracked). Data and log files may change; code may not."""
+    ok iff the code at HEAD is the code of `want` (A9: HEAD itself may move by data-only commits) and scripts/ and
+    tools/ have no uncommitted change (modified, staged or untracked). Data and log files may change; code may not."""
     if not want:
         return False, "no registered commit given (NK_COMMIT)"
     git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
@@ -90,12 +90,33 @@ def pinned(root, want):
     if h.returncode:
         return False, f"not a git checkout: {h.stderr.strip()[:120]}"
     head = h.stdout.strip()
-    if not head.startswith(want) or len(want) < 7:
-        return False, f"HEAD {head[:12]} is not the registered commit {want}"
+    if len(want) < 7:
+        return False, f"registered commit {want!r} is too short"
+    w = git("rev-parse", "--verify", "--quiet", f"{want}^{{commit}}")
+    if w.returncode:
+        return False, f"the registered commit {want} is not in this checkout"
+    if head != w.stdout.strip():
+        # A9: HEAD may move (records are committed next to runs) only if the CODE is identical to the registered
+        # commit's; a commit that touches scripts/ or tools/ is refused
+        d = git("diff", "--quiet", w.stdout.strip(), head, "--", "scripts", "tools")
+        if d.returncode:
+            return False, f"HEAD {head[:12]} differs from the registered commit {want} in scripts/ or tools/"
     st = git("status", "--porcelain", "--untracked-files=all", "--", "scripts", "tools")
     if st.returncode or st.stdout.strip():
         return False, f"uncommitted code in the checkout: {st.stdout.strip().splitlines()[:3]}"
-    return True, f"pinned at {head[:12]}, scripts/ and tools/ clean"
+    return True, (f"pinned at {want[:12]}" + ("" if head == w.stdout.strip() else f" (HEAD {head[:12]}, same code)")
+                  + ", scripts/ and tools/ clean")
+
+
+def quarantine(paths, why):
+    """A9: rename each existing record path p to p + ".codechanged" (a resume never finds it), and say so."""
+    moved = []
+    for p in paths:
+        if p and os.path.exists(p):
+            os.replace(p, p + ".codechanged")
+            moved.append(os.path.basename(p))
+    print(f"QUARANTINED ({why}): {moved}", flush=True)
+    return moved
 
 
 def unhashed():

@@ -100,13 +100,14 @@ def gate_runhash():
                    FLOATS=os.path.join(E, "route1_floats_prod_3_10.json"))
         rc, o = R.run([PY314, "-I", "-u", "scripts/nk_gate.py"], env, root)
         n = sum(1 for l in open(outj) if l.strip()) if os.path.exists(outj) else 0
-        return rc == 4 and n == 0, f"rc {rc}; records {n}"
+        return rc, n
     start = between("nk_gate.py", "    CODEDEF.require_codehash(\"nk_gate (start)\")", "\n") + "\n"
     write = between("nk_gate.py", "        CODEDEF.require_codehash(f\"nk_gate (before writing", "\n") + "\n"
-    fix_ok, fn = one(ROOT, "fix")
-    rev_ok, rn = one(R.tree("a8_r5", [("nk_gate.py", start, ""), ("nk_gate.py", write, "")]), "rev")
-    R.record("R5", "nk_gate refuses a run hash that is not its own code's (no record)", fix_ok, not rev_ok,
-             f"fix: {fn} | revert: {rn}")
+    rcf, nf = one(ROOT, "fix")
+    rcr, nr = one(R.tree("a8_r5", [("nk_gate.py", start, ""), ("nk_gate.py", write, "")]), "rev")
+    # A9: the revert must have WRITTEN a record (a crash does not count as "fails on revert")
+    R.record("R5", "nk_gate refuses a run hash that is not its own code's (no record)", rcf == 4 and nf == 0, nr >= 1,
+             f"fix: rc {rcf}, records {nf} | revert: rc {rcr}, records {nr}")
 
 
 def driver():
@@ -152,7 +153,8 @@ def ballq():
            "    assert r >= 0, f\"negative radius in {s0!r}\"\n")
     fix = R.props_malformed(ROOT)
     rev = R.props_malformed(R.tree("a8_r9", [("nk_p1.py", new, old), ("nk_gate.py", new, old)]))
-    R.record("R9", "B11: ball_q's strict grammar (both modules)", all(fix.values()), not any(rev.values()),
+    R.record("R9", "B11: ball_q's strict grammar (both modules)", all(v is True for v in fix.values()),
+             all(v is False for v in rev.values()),
              f"fix {fix}; revert {rev}")
 
 
@@ -166,19 +168,26 @@ def all_pinned():
         root = R.tree(f"a8_r10_{tag}", reverts)
         os.remove(os.path.join(root, "data"))
         os.makedirs(os.path.join(root, "data", "nve", "route1_check", "nk"))
-        os.symlink(os.path.join(ROOT, "data", "nve", "eps"), os.path.join(root, "data", "nve", "eps"))
+        eps = os.path.join(root, "data", "nve", "eps")            # A9: a REAL directory of per-file links, so a new
+        os.makedirs(eps)                                          # file written there lands in the scratch tree
+        for f in os.listdir(os.path.join(ROOT, "data", "nve", "eps")):
+            os.symlink(os.path.join(ROOT, "data", "nve", "eps", f), os.path.join(eps, f))
         p = subprocess.Popen([PY313, "-I", "-u", "scripts/nk_p1_batteries.py", "all"], cwd=root,
                              env=dict(os.environ, NK_COMMIT="0" * 40), stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, text=True, start_new_session=True)
-        t0 = time.time()
-        while time.time() - t0 < 60 and p.poll() is None:
-            time.sleep(1)
+        t0, o = time.time(), ""
+        os.set_blocking(p.stdout.fileno(), False)
+        while time.time() - t0 < 60 and p.poll() is None:      # A9: stopped as soon as a battery starts
+            o += p.stdout.read() or ""
+            if "== b" in o:
+                break
+            time.sleep(0.5)
         if p.poll() is None:
             os.killpg(p.pid, signal.SIGTERM)
             p.wait()
-            o = "(still running after 60 s: stopped)"
+            o += "\n(a battery started: stopped)"
         else:
-            o = p.stdout.read()
+            o += p.stdout.read() or ""
         out[tag] = (p.returncode == 3 and "not pinned" in o, (o.strip().splitlines() or [""])[-1][:80])
     R.record("R10", "a counting pass refuses an unpinned checkout", out["fix"][0], not out["rev"][0],
              f"fix: {out['fix'][1]} | revert: {out['rev'][1]}")

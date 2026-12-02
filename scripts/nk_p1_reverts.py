@@ -167,14 +167,16 @@ def props_malformed(root):
                           ("gate", PY314, dict(os.environ, **GENV, R1_CODE="x", NODES="x", FLOATS="x", OUTJ="x"))):
         rc, o = run([py, "-I", "-u", "scripts/nk_p1_props.py", mode], env, root)
         ln = next((l for l in o.splitlines() if "refuses malformed brackets" in l), "")
-        out[mode] = ": PASS  (" in ln
+        completed = f"b11 {mode} RESULT:" in o           # A9: a crashed run is neither a pass nor a "fails on revert"
+        out[mode] = (": PASS  (" in ln) if completed else None
     return out
 
 
 def t4():
     fix = props_malformed(ROOT)
     rev = props_malformed(tree("t4", [("nk_p1.py", BQ_FIX, BQ_PRE), ("nk_gate.py", BQ_FIX, BQ_PRE)]))
-    record("T4", "B11 ball_q refuses the empty forms (both modules)", all(fix.values()), not any(rev.values()),
+    record("T4", "B11 ball_q refuses the empty forms (both modules)", all(v is True for v in fix.values()),
+           all(v is False for v in rev.values()),
            f"fix {fix}; revert {rev}")
 
 

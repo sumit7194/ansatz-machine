@@ -402,9 +402,19 @@ def c10(tmp):
     os.remove(os.path.join(repo, "scripts", "new.py"))
     open(os.path.join(repo, "tools", "t.sh"), "w").write("false\n")
     res["a modified tool is refused"] = real(repo, head)[0] is False
+    g("checkout", "--", "tools/t.sh")
     res["not a git checkout is refused"] = real(tmp, head)[0] is False
+    # A9: HEAD may move by data-only commits (records committed next to a run); a code commit is refused
+    g("add", "data/d.txt")
+    g("-c", "user.name=b9", "-c", "user.email=b9@example.invalid", "commit", "-q", "-m", "data")
+    res["a data-only commit after the pin passes"] = real(repo, head)[0] is True
+    open(os.path.join(repo, "scripts", "a.py"), "w").write("x = 3\n")
+    g("add", "scripts/a.py")
+    g("-c", "user.name=b9", "-c", "user.email=b9@example.invalid", "commit", "-q", "-m", "code")
+    res["a code commit after the pin is refused"] = real(repo, head)[0] is False
     check("B9(x) the pinned-checkout check: clean at its commit passes; another commit, no commit, a modified or "
-          "untracked script, a modified tool and a non-checkout are refused; data may change",
+          "untracked script, a modified tool, a non-checkout and a code commit are refused; data may change, and be "
+          "committed",
           all(res.values()), str({k: v for k, v in res.items() if not v}) or "all as expected")
     K.CODEDEF.pinned = lambda root, want: (False, "simulated: not pinned")
     try:
@@ -418,6 +428,25 @@ def c10(tmp):
     check("B9(x) main refuses an unpinned checkout: rc 2, a .refused file naming it, no stage run, no outcome file",
           rc == 2 and "not pinned" in (ref.get("refused") or "") and not sim.calls and not os.path.exists(K.OUTCOME),
           f"rc {rc}; refused {str(ref.get('refused'))[:60]}; stage calls {len(sim.calls)}")
+
+
+def c12(tmp):
+    """A9: (xii) the checkout ceasing to be pinned DURING the run (pinned at the start, not at the end) stops the lane:
+    rc 2, NOT PINNED AT THE END, no reach."""
+    n = [0]
+
+    def flip(root, want):
+        n[0] += 1
+        return (True, "pinned (simulated)") if n[0] == 1 else (False, "simulated: a code commit during the run")
+    K.CODEDEF.pinned = flip
+    try:
+        rc = go(Sim(tmp))
+    finally:
+        K.CODEDEF.pinned = lambda root, want: (True, "pinned (simulated)")
+    out = json.load(open(K.OUTCOME))
+    check("B9(xii) the checkout unpinned during the run stops the lane (rc 2, NOT PINNED AT THE END, no reach)",
+          rc == 2 and "NOT PINNED AT THE END" in (out.get("stopped") or "") and out.get("reach") is None,
+          f"rc {rc}; stopped {str(out.get('stopped'))[:80]}")
 
 
 def c11(tmp):
@@ -478,7 +507,7 @@ def c5(tmp):
 
 if __name__ == "__main__":
     for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7),
-                   ("viii", c8), ("ix", c9), ("x", c10), ("xi", c11)):
+                   ("viii", c8), ("ix", c9), ("x", c10), ("xi", c11), ("xii", c12)):
         case(nm, fn)
     print("b9 RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

@@ -301,7 +301,9 @@ def batteries_ok():
 
 def main(S=None, _plant_top_shift=0):
     """S: the stage object (NkStage by default; battery B9 injects a simulated one). _plant_top_shift: B9's planted reach
-    bug ONLY (the plan's top taken that many segments too low); never set in a run."""
+    bug ONLY (the plan's top taken that many segments too low); never set in a run.
+    Environment: NK_LANE, NK_SEGS, NK_EPS, NK_NT, NK_NW, NVE_SPIN, R1_R0, PY313, PY314, and NK_COMMIT (A8: the
+    registered commit; the run refuses to start unless the checkout's code is that commit's and is clean)."""
     assert LANE, "NK_LANE must be set (a lane never writes a production state file)"
     S = S or NkStage()
     segs = sorted(((Q(a), Q(b)) for a, b in (s.split(":") for s in os.environ["NK_SEGS"].split(","))), key=lambda s: -s[1])

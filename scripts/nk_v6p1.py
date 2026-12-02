@@ -36,17 +36,31 @@ S5.LOG5 = V.LOG = os.path.join(V.OUTD, f"route1_seg_{BASE}.out")
 S6.NODEF = os.path.join(V.OUTD, f"route1_seg_nodes_{BASE}.jsonl")
 S6.VJSON = os.path.join(V.OUTD, f"route1_seg_verdict_{BASE}.json")
 
+def record_paths():
+    """The records a prove / verdict of this process writes (read at call time)."""
+    return [S5.ROWS, S5.MJSON, S4.CKFILE, S6.NODEF, S6.VJSON]
+
+
+def exit_guard():
+    """A4 / A8 / A9: at exit, if this process loaded a local module outside nk_p1_code.FILES, or its code no longer
+    hashes to the run's (NK_CODEHASH), QUARANTINE the records it may have written (A9: they were written under the
+    valid stamp, so a decided resume would otherwise reuse them), then exit 4."""
+    extra = CODEDEF.unhashed()
+    if extra:
+        print(f"UNHASHED CODE: this run loaded {extra}, outside nk_p1_code.FILES; exit 4", flush=True)
+        CODEDEF.quarantine(record_paths(), "unhashed code")
+        os._exit(4)
+    want = os.environ.get("NK_CODEHASH")
+    if want and CODEDEF.codehash() != want:
+        print(f"CODE MISMATCH in nk_v6p1 (exit): the code changed during the run (the run's hash {want}); exit 4",
+              flush=True)
+        CODEDEF.quarantine(record_paths(), "code changed during the run")
+        os._exit(4)
+
+
 if __name__ == "__main__":
     import atexit
-
-    def _guard():
-        """A4: at exit, fail (exit 4) if this process loaded a local module outside nk_p1_code.FILES."""
-        extra = CODEDEF.unhashed()
-        if extra:
-            print(f"UNHASHED CODE: this run loaded {extra}, outside nk_p1_code.FILES; exit 4", flush=True)
-            os._exit(4)
-        CODEDEF.require_codehash("nk_v6p1 (exit)")   # A8: the code did not change during the run
-    atexit.register(_guard)
+    atexit.register(exit_guard)
     mode = sys.argv[1]
     if mode == "stamp":
         print(STAMP, BASE, PROD_CODE, V.NT, V.NW)
