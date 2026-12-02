@@ -319,3 +319,80 @@ carries over each case's line. A development run of B6, B7 (both spins) and B9 o
 fixed. The B5 plants were built and self-checked in that run; the gate itself was not run.
 
 **The counting pass is still B1–B9 at the code commit that follows this amendment**, as A2 states.
+
+## Amendment A4 (2026-12-02; the cold read at 22a3564 and the Bridge's GO on it; append-only; committed BEFORE the code it describes)
+
+**The cold read.** One non-author reader (Opus), briefed with the registration and the code but not with the author's
+view, read the code at 22a3564. It found no path to a wrong CERTIFIED and no route to phase 0's records with the code
+as it runs. It did find four major gaps. Each was confirmed by the author at source before this amendment.
+
+**The Bridge's item F: no change needed.** The gate parses ball strings with mpmath at 90 digits. The longest string in
+any order-140 node file has 33 significant digits in its midpoint and 3 in its radius. mpmath rounds to nearest, which
+is about 1e−91 off, against radii of 1e−29 or larger. The gate now decides exactly anyway (change 6).
+
+**The changes:**
+1. **One definition of the code that runs: `scripts/nk_p1_code.py`** (findings 1 and 2).
+   - `FILES` lists 25 files: the 22 local modules the phase 1 processes load (measured at run time), nk_p1_code itself, and the two battery files. The
+     hash also includes the python, python-flint and mpmath versions of both interpreters.
+   - The nkp1 stamp is now sha256(nk_v6's stamp, `codehash()`), and `nk_p1.codehash()` is the same function.
+   - So a change to the gate, the driver, the gate's engine or the Arb arithmetic gives fresh records. A resume refuses
+     the old ones, and the battery file must be remade.
+   - Before A4 the stamp covered production v6, nk_v6 and nk_v6p1 only. The code hash missed `_nve_route1_proto`,
+     `_nve_monodromy`, `_nve_lower_hp`, `_nve_lower_k307`, `_ts_edge*` and the versions.
+   - **Guards, so the list is not trusted as measured.** nk_v6p1 exits 4 at exit, nk_gate exits 2 before its verdict,
+     and nk_p1 stops before writing a reach, if the process loaded a local module outside `FILES`.
+2. **Per-lane floats files** (finding 3). Any new k_c that phase 1 computes stays in its lane file; merging into the
+   production file is a separate, later decision. Each lane runs against its own `nk_p1_floats_<tag>_<lane>.json`, seeded
+   read-only from the production floats file at lane start by an atomic write and rename. Phase 1 never writes the
+   production floats file. Before A4, parallel lanes shared one file, which the floats script truncates and rewrites.
+3. **The gate's battery switches cannot reach a run** (finding 4). The driver strips every `NKG_*` variable from each
+   stage's environment. `gate_all_pass` also requires, for every node record:
+   - the registered settings T2 (110, 0.20, 90, 70) and T3 (140, 0.15, 110, 90);
+   - a read-back equal to them, with NW equal to the order the digit target implies;
+   - the gate's node keys equal to the node file's keys.
+4. **Post-chain errors are reported, not crashed on** (finding 8). An exception in the rerun, the gate check or the
+   nesting check makes that item fail with its reason; the segment is then UNCONTROLLED and the outcome file is
+   always written. **`reach_all` refuses lane files** from another code hash, with other NT or NW, or that stopped
+   (finding 9).
+5. **nk_gate cuts a torn last line on resume**, as the production gate does (finding 6).
+6. **nk_gate decides exactly.** Ball strings are parsed to exact Fraction endpoints, and the T3 values (mpf) are
+   converted exactly, for the inside test and the radius in the floor test.
+7. **Nesting: a changed bar, option (a), the Bridge's choice** (finding 5). Before A4, nodes were matched by key, and
+   keys carry n. A run that chose another n than the order-70 file (possible at 0.9 at NW 250) matched nothing and read
+   "n/a", which the outcome rule accepts, so nesting silently did not run. Now:
+   - nodes are matched by exact position j/n (k = k_c + half cos(π j/n));
+   - the end nodes j = 0 and j = n always coincide, so at least two nodes are compared;
+   - False if any common node fails, and False if there is no common node;
+   - "n/a" only when the segment has no order-70 record;
+   - the outcome file records, per segment, the number of common nodes compared (`nesting_compared`).
+   This can only turn a pass into a fail.
+
+**New and extended batteries** (each can fail; the counting pass is B1–B10 at the code commit that follows):
+- **B5t:** B5a's gate file with a torn last line resumes: the line is cut, 23/23 PASS, nothing recomputed.
+- **B5u:** with one engine file taken out of `FILES`, the same resume ends UNHASHED CODE, exit 2.
+- **B6f:** the settings check is True on all 23 of pass 1's real gate records, and False on a record at the base
+  setting, with another read-back K, with NW not the implied order, and with no read-back.
+- **B7f:** nodes renumbered to n=44 (the same positions; 23 compared) and to n=11 (the even nodes; 12 compared) read
+  True. No common position reads False, not n/a, with 0 compared. No order-70 record reads n/a, with none compared.
+  The B7b plant renumbered to n=44 reads False.
+- **B9 (iv b–d):** interrupts after the gate writes, and before and after the full-controls verdict, each resume to the
+  uninterrupted result.
+- **B9 (vi):** two lanes run in turn. The production floats file is unchanged, each lane's file holds only its own
+  k_c, and every stage ran against its own lane's file. An exported NKG_LOW reaches no stage.
+- **B9 (vii):** a loaded module outside `FILES` stops the lane, with rc 2 and no reach.
+- **B10:** codehash is the one definition. An edit to any of the 25 files changes it. The stamp equals sha256(nk_v6's
+  stamp, codehash). Everything nk_v6p1, nk_p1, nk_gate and the floats engine load is listed. nk_v6p1's guard exits 4
+  when the Arb arithmetic is taken out of the list.
+
+**Mutation checks during development.** With the shared production floats file restored, B9 (vi) failed. With the
+`NKG_*` stripping removed, B9 (vi)'s switch check failed. A development run of B6, B7, B9 and B10 on the new code
+passed: 16/16, 10/10, 1/1, 13/13 and 8/8. B5t and B5u ran against a scratch copy of pass 1's B5a records and behaved as
+stated.
+
+**Not changed (finding 10):** the read-back of D is the attribute the wrapper set. The independent part of that check
+is NW against the order the digit target implies, recomputed in the gate.
+
+**The pass at 22a3564** (B1–B9) runs to its end and is reported, but it does not count: its code hash is not A4's.
+Its records are kept and labelled non-counting, like pass 1's.
+
+**A fresh cold read of the A4 diff only**, by a new non-author reader, goes with the counting pass (the Bridge).
