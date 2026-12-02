@@ -536,3 +536,41 @@ after argv checks; their partial records are kept, labelled non-counting.
 
 **The counting pass is B0–B11 at the code commit that follows; a cold read of the A6 diff goes with it.** The A5 pass
 (3efd971, PID 31862) runs on as non-counting.
+
+## Amendment A7 (2026-12-02; the cold read of the A6 diff; append-only; committed BEFORE the code it describes)
+
+**The cold read of the A6 diff** (a fourth non-author reader, Opus, reading only 3efd971..6b0ae9e) found no path to a
+wrong CERTIFIED. It found two major gaps and four minor ones; each was confirmed at source. **The A6 pass (6b0ae9e) was
+stopped** in B1 because it could no longer count (my PIDs, argv-checked). It had passed B6–B11 and B8. Its records are
+kept in `p1_batteries_pass5_6b0ae9e_stopped/`.
+
+**Major, fixed:**
+1. **B10g's lane-unchanged check was vacuous.** The guarded rerun recomputes the same entry, and its timing field
+   rounds to the same 0.1 s. In the live pass, the lane file and the `.partial` were byte-identical, so A5's order
+   (replace first, guard after) would also have passed.
+   - **Now B10g also requires the lane file's inode to be unchanged and the `.partial` to be left in place.** A replace
+     is a rename: it gives a new inode and consumes the `.partial`.
+   - **Shown to discriminate:** a scratch copy of the wrapper with A5's order failed all three tests (bytes, inode and
+     `.partial`).
+2. **"Every entry a lane uses comes through the guarded wrapper" was not enforced.** The lane file name had no code
+   hash and was kept whenever it existed, so a file from older code would be reused silently, production-seeded A4/A5
+   files included.
+   - **Now the lane file name carries the code hash**, so each code version starts its own empty file.
+   - **Each entry's R0 and spin must equal the run's, or the stage stops.**
+   - **B9 (ix):** a planted lane file without the hash is ignored (all three k_c computed), and an entry for another R0
+     stops the lane (rc 2, the R0 named).
+
+**Minor, fixed:**
+- **B0's B1 subtest** requires the reported list of existing records to be non-empty; a failed stamp also prints FAIL.
+- **`ball_q`** (both modules) refuses "", "[]", "[ ]", "+/-", "[+/-]", "[1.25 +/- ]" and "1.25 +/-", which used to read
+  as exact points (nesting could have accepted "[]" inside a ball straddling 0). The legitimate python-flint forms
+  still parse. B11 checks 14 malformed forms in each module.
+- **nk_gate** runs the unhashed check before writing each node record. Before, it wrote PASS records first, the same
+  shape as the floats bug.
+- **The driver fails fast** if the code hash cannot be computed at the start, instead of running the chain under an
+  error string.
+
+**Development runs on the A7 code:** B6 21/21, B7 11/11 and 2/2, B9 17/17, B10 12/12, B11 18/18, and the B10g
+mutation above.
+
+**The counting pass is B0–B11 at the code commit that follows; a cold read of the A7 diff goes with it.**
