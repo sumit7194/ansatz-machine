@@ -135,10 +135,22 @@ def ball_q(s):
     return m - r, m + r
 
 
+class NonFinite(ValueError):
+    pass
+
+
 def qf(x):
-    """An mpf -> the exact Fraction it represents."""
-    man, exp = mp.mpf(x).man_exp
-    return Q(man) * Q(2) ** exp
+    """A finite mpf -> the exact Fraction it represents, WITH its sign; inf / nan raise NonFinite.
+    (A5: A4 built this from mpf.man_exp, which drops the sign and maps inf / nan to 0; the A4 cold read's blocker.)
+    _mpf_ = (sign, mantissa, exponent, bitcount); zero is (0, 0, 0, 0); inf / -inf / nan have mantissa 0 and a
+    nonzero exponent code."""
+    sign, man, exp, bc = mp.mpf(x)._mpf_
+    if man == 0:
+        if exp == 0 and bc == 0:
+            return Q(0)
+        raise NonFinite(f"non-finite value {x}")
+    v = Q(man) * Q(2) ** exp if exp >= 0 else Q(man, 2 ** -exp)
+    return -v if sign else v
 
 
 def inside_exact(val, enc):
@@ -195,12 +207,19 @@ def main():
         v3, rb3, rq3 = engine("T3", j, n)
         mp.mp.dps = 90
         rb_ok = readback_ok(rb2, rq2) and readback_ok(rb3, rq3)
-        change = max(max(abs(mp.re(v3[x] - v2[x])), abs(mp.im(v3[x] - v2[x]))) for x in NAMES)
         minrad = min(min(halfwidths(r[x])) for x in NAMES)                 # exact (A4)
-        inside = {x: bool(inside_exact(v3[x], r[x])) for x in NAMES}          # exact (A4)
+        try:                                                                # exact, signed, finite (A5)
+            q2 = {x: (qf(mp.re(v2[x])), qf(mp.im(v2[x]))) for x in NAMES}
+            q3 = {x: (qf(mp.re(v3[x])), qf(mp.im(v3[x]))) for x in NAMES}
+            qchange = max(abs(q3[x][i] - q2[x][i]) for x in NAMES for i in (0, 1))
+            change = mp.mpf(qchange.numerator) / qchange.denominator
+            inside = {x: bool(inside_exact(v3[x], r[x])) for x in NAMES}
+            finite = True
+        except NonFinite:
+            change, qchange, inside, finite = mp.inf, None, {x: False for x in NAMES}, False
         if not rb_ok:
             cls = "READBACK-MISMATCH"
-        elif qf(change) * 100 > minrad:
+        elif not finite or qchange * 100 > minrad:
             cls = "ENGINE-UNRESOLVED"
         elif all(inside.values()):
             cls = "PASS"
@@ -227,13 +246,16 @@ def main():
             print(f"  MISS at {key}: a converged engine value outside its enclosure (possible enclosure fault)", flush=True)
             return 2
         npass += 1
-    extra = CODEDEF.unhashed()
-    if extra:
-        print(f"  UNHASHED CODE: the gate loaded {extra}, outside nk_p1_code.FILES; no verdict", flush=True)
-        return 2
+    if CODEDEF.unhashed():
+        return 2                                  # reported (and enforced) at the __main__ exit, A5
     print(f"  NK GATE: {npass}/{len(recs)} nodes PASS", flush=True)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    extra = CODEDEF.unhashed()                    # A5: on EVERY exit path, not only after 23/23 PASS
+    if extra:
+        print(f"  UNHASHED CODE: the gate loaded {extra}, outside nk_p1_code.FILES; exit 2 (was {rc})", flush=True)
+        rc = 2
+    sys.exit(rc)

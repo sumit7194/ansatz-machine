@@ -11,10 +11,12 @@ the code hash missed the Arb arithmetic (_nve_route1_proto) and the engine's hel
 
 FILES is the set of local modules the phase 1 processes load, MEASURED at run time on 2026-12-02 (nk_v6p1 prove /
 verdict, nk_p1, nk_gate, _nve_route1_floats), plus this file and the two battery files (a battery change must also
-orphan the battery file and any record). It is not trusted as measured: every phase 1 process
+orphan the battery file and any record). A5 adds the batteries' helpers (_nve_route1_t6, _nve_route1_production_test)
+and the floats wrapper nk_floats.py. It is not trusted as measured: every phase 1 process
 checks at its end that it loaded nothing from scripts/ outside FILES (`unhashed()`), and fails if it did (nk_v6p1:
 exit 4 from an atexit hook; nk_gate: exit 2 before its verdict; nk_p1: before writing an outcome).
-The interpreter environment is part of the hash: python, python-flint and mpmath versions of BOTH interpreters
+The interpreter environment is part of the hash: python, mpmath (and its arithmetic backend), python-flint, sympy, numpy,
+numba and gmpy2 versions ("absent" if not installed; A5) of BOTH interpreters
 (PY313 runs prove / verdict / the driver, PY314 runs the gate and the floats), read by running each one.
 """
 import hashlib
@@ -24,14 +26,18 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FILES = ("_nve_lower.py", "_nve_lower_hp.py", "_nve_lower_k307.py", "_nve_lower_kc.py", "_nve_monodromy.py",
-         "_nve_route1_engine_gate.py", "_nve_route1_floats.py", "_nve_route1_production.py", "_nve_route1_proto.py",
+         "_nve_route1_engine_gate.py", "_nve_route1_floats.py", "_nve_route1_production.py",
+         "_nve_route1_production_test.py", "_nve_route1_proto.py", "_nve_route1_t6.py",
          "_nve_route1_segment_v2.py", "_nve_route1_segment_v3.py", "_nve_route1_segment_v4.py",
          "_nve_route1_segment_v5.py", "_nve_route1_segment_v6.py", "_nve_spin_scan.py", "_ts_edge.py", "_ts_edge2.py",
-         "_ts_tangle.py", "nk_gate.py", "nk_p1.py", "nk_p1_b9.py", "nk_p1_batteries.py", "nk_p1_code.py", "nk_v6.py",
+         "_ts_tangle.py", "nk_floats.py", "nk_gate.py", "nk_p1.py", "nk_p1_b9.py", "nk_p1_batteries.py", "nk_p1_code.py",
+         "nk_p1_props.py", "nk_v6.py",
          "nk_v6p1.py")
 _ENV = {}
-_PROBE = ("import sys, mpmath\ntry:\n    import flint; fv = flint.__version__\nexcept ImportError:\n    fv = 'absent'\n"
-          "print('python', sys.version.split()[0], 'python-flint', fv, 'mpmath', mpmath.__version__)")
+_PROBE = ("import sys, importlib, mpmath, mpmath.libmp\nout = ['python', sys.version.split()[0], 'mpmath', mpmath.__version__,"
+          " 'mpmath-backend', mpmath.libmp.BACKEND]\nfor m in ('flint', 'sympy', 'numpy', 'numba', 'gmpy2'):\n"
+          "    try:\n        out += [m, importlib.import_module(m).__version__]\n    except ImportError:\n"
+          "        out += [m, 'absent']\nprint(' '.join(out))")
 
 
 def interpreters():

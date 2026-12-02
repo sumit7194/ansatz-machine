@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Near-Kerr phase 1 batteries B1-B10 (NEARKERR_P1_REGISTRATION.md §2; B9 by amendment A2, the exact plants and B7e
+"""Near-Kerr phase 1 batteries B0-B11 (NEARKERR_P1_REGISTRATION.md §2; B9 by amendment A2, the exact plants and B7e
 by A3, B5t/B5u, B6f, B7f, B9 (iv b-d, vi, vii) and B10 by A4), on the committed phase 1 code, at the new
 order. Every battery states its pass criterion and can fail. Each runs as its own subcommand (its own process, so no
 module state leaks between them); `all` runs them in order and writes data/nve/route1_check/nk/p1_batteries.json with
@@ -35,6 +35,12 @@ same code hash.
        B7f: nodes are matched by exact j/n: renumbered to n=44 (same positions) and to n=11 (even nodes): True; no
        common position: False (not n/a); the B7b plant renumbered to n=44: False.
   b9   the simulated test of nk_p1's top level, scripts/nk_p1_b9.py (cases (i)-(vii)): every case PASS.
+  b11  (A5) the property test of every exact parser, scripts/nk_p1_props.py: nk_p1.ball_q / ball_contains / node_id
+       and the plant builder's qdec (PY313), nk_gate.qf / ball_q / inside_exact (PY314), on thousands of random values
+       against Fraction(Decimal(str)); inf / nan refused; and its control (A4's sign-dropping qf must FAIL it).
+  b0   (A5) batteries never resume: `all` starts only from an absent or EMPTY battery directory, each subcommand only
+       in its own NEW directory, fresh() refuses an existing file, and B1 refuses if any stage record of this code
+       exists. Checked at the end of `all`: a second run of a finished subcommand, and a second `all`, both refuse.
   b10  the code definition (nk_p1_code): codehash is the one definition; an edit to ANY listed file changes it; the
        nk_v6p1 stamp is sha256(nk_v6's stamp, codehash); every local module that nk_v6p1, nk_p1, nk_gate and the
        floats engine load is listed; nk_v6p1's exit guard exits 4 when a loaded file is not listed.
@@ -43,6 +49,7 @@ same code hash.
        (T3 requested, the step's order left at 50) exits 2 with "READBACK REFUSED".
     PY313=<.venv313 python> PY314=<.venv python> <.venv313 python> -I -u scripts/nk_p1_batteries.py all
 """
+import glob
 import hashlib
 import json
 import os
@@ -56,7 +63,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 E = os.path.join(ROOT, "data", "nve", "eps")
 NKD = os.path.join(ROOT, "data", "nve", "route1_check", "nk")
-BD = os.path.join(NKD, "p1_batteries")
+BDROOT = os.path.join(NKD, "p1_batteries")
+BD = BDROOT        # A5: each subcommand runs in its OWN fresh directory BDROOT/<cmd> (set in __main__); never resumes
 PY313, PY314 = os.environ["PY313"], os.environ["PY314"]
 RES = []
 ENV35 = dict(NVE_SPIN="3/5", R1_R0="1.35", R1_KC="21/20", R1_HALF="1/20", R1_FLOATS="route1_floats.json", R1_RHOS="4",
@@ -105,6 +113,14 @@ def t6():
 
 # ------------------------------------------------------------------------------------------------------------ B1-B4
 def b1():
+    # A5: B1's stage records (under the nkp1 stamp of THIS code) must not exist yet: prove would resume them
+    rc, o = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], env35())
+    base = o.split()[1] if rc == 0 and len(o.split()) > 1 else None
+    old = sorted(glob.glob(os.path.join(E, f"*{base}*"))) if base else ["(no stamp)"]
+    check("B1 no stage record of this code exists before prove (a battery never resumes)", base and not old,
+          f"base {base}; existing {[os.path.basename(x) for x in old][:3]}")
+    if not base or old:
+        return
     for stage in ("prove", "verdict"):
         rc, out = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", stage], env35())
         open(os.path.join(BD, f"b1_{stage}.log"), "w").write(out)
@@ -229,8 +245,8 @@ def gate_env(nodes, outj, **kw):
 
 
 def fresh(p):
-    if os.path.exists(p):
-        os.remove(p)
+    """A5 (the Bridge: batteries never resume): an output path must not exist yet; it is never deleted to make room."""
+    assert not os.path.exists(p), f"REFUSE: {p} already exists; a battery never reuses or deletes a record"
     return p
 
 
@@ -244,25 +260,35 @@ def qdec(x):
     return str(d)
 
 
-def plant_shift(src, dst, j, factor):
+def plant_shift(src, dst, j, factor, field="F", part=0, mirror=False):
     """Copy src with node j's F real part moved by factor x its half-width, AWAY from the engine's value (A1's T2
     record), so the true value lies outside the planted ball. Done in exact decimal arithmetic: the planted ball keeps
     the original radius string, and its midpoint is the original plus or minus factor x radius, exactly. (The first
     version did this in python-flint at its default 53 bits, which rounded the midpoint and inflated the radius to
     about 8e-23, a million times the shift, so the 1.5x plant still contained the true value and B5 failed. A2.)
     Self-check, before the gate runs: the planted radius equals the original, and the engine value lies outside the
-    planted ball by at least (factor - 1) x radius, exactly. -> the margin, as a multiple of the radius."""
-    eng = Q({r["j"]: r for r in lines(A1)}[j]["values"]["T2"]["F"][0])
+    planted ball by at least (factor - 1) x radius, exactly. -> the margin, as a multiple of the radius.
+    A5: any field (F, T0, T1) and part (0 real, 1 imaginary); mirror=True instead negates the ball's midpoint (the
+    direct sign test: a sign-blind containment would accept the engine value -x in a ball around +x)."""
+    eng = Q({r["j"]: r for r in lines(A1)}[j]["values"]["T2"][field][part])
     recs, margin = lines(src), None
     for r in recs:
         if r["key"].endswith(f"|node{j}"):
-            body = r["F"][0].strip()[1:-1]
+            body = r[field][part].strip()[1:-1]
             m, rs = (t.strip() for t in body.split("+/-"))
             m, rad, f = Q(m), Q(rs), Q(str(factor))
             assert m - rad <= eng <= m + rad, "the engine value is not inside the original ball: the plant is moot"
+            if mirror:
+                assert abs(m) > 2 * rad, "mirroring a ball that straddles 0 is no sign test"
+                r[field][part] = f"[{qdec(-m)} +/- {rs}]"
+                lo, hi = K_ball_q(r[field][part])
+                assert hi - lo == 2 * rad
+                margin = (lo - eng if lo > eng else eng - hi) / rad
+                assert margin > 1, f"the mirrored ball is only {float(margin)} radii from the engine value"
+                continue
             sgn = -1 if eng > m else 1
-            r["F"][0] = f"[{qdec(m + sgn * f * rad)} +/- {rs}]"
-            lo, hi = K_ball_q(r["F"][0])
+            r[field][part] = f"[{qdec(m + sgn * f * rad)} +/- {rs}]"
+            lo, hi = K_ball_q(r[field][part])
             assert hi - lo == 2 * rad, "the planted radius differs from the original"
             margin = (lo - eng if sgn > 0 else eng - hi) / rad
             assert margin >= f - 1, f"the engine value is only {float(margin)} radii outside the planted ball"
@@ -301,20 +327,37 @@ def b5():
     rc, o = run([PY314, "-I", "-u", "-c", g], gate_env(S1_R140, out))
     check("B5u the gate's unhashed-code guard: an engine file outside the definition gives exit 2, UNHASHED CODE",
           rc == 2 and "UNHASHED CODE" in o, f"rc {rc}; {o.strip().splitlines()[-1][:100]}")
-    for factor, tag in ((10, "10x"), (1.5, "1.5x")):
+    # the plants: F's real part (positive) at 10x and 1.5x; A5: T1's real part (NEGATIVE, about -1.744) at 1.5x, and
+    # T1's real ball mirrored to +1.744 (the direct sign test)
+    for factor, tag, field, mirror, what in ((10, "10x", "F", False, "F's real part shifted 10x its radius"),
+                                             (1.5, "1.5x", "F", False, "F's real part shifted 1.5x its radius"),
+                                             (1.5, "T1neg1.5x", "T1", False, "T1's real part (negative) shifted 1.5x"),
+                                             (1, "T1mirror", "T1", True, "T1's real ball mirrored to +1.744")):
         tam = os.path.join(BD, f"b5_nodes_{tag}.jsonl")
-        margin = plant_shift(S1_R140, tam, 1, factor)
+        margin = plant_shift(S1_R140, tam, 1, factor, field=field, mirror=mirror)
         print(f"  plant {tag}: the engine value lies {float(margin):.4f} radii outside the planted ball (exact)", flush=True)
         outj = fresh(os.path.join(BD, f"b5_{tag}.jsonl"))
         rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(tam, outj))
         open(os.path.join(BD, f"b5_{tag}.log"), "w").write(o)
-        check(f"B5 plant {tag}: node 1's F shifted {tag} its radius is a MISS (exit 2)", rc == 2 and "MISS at" in o
-              and o.count("|node1") >= 1, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+        rec1 = [x for x in (lines(outj) if os.path.exists(outj) else []) if x["key"].endswith("|node1")]
+        check(f"B5 plant {tag}: node 1's {what} is a MISS (exit 2)", rc == 2 and "MISS at" in o and "|node1:" in o
+              and rec1 and rec1[0]["cls"] == "MISS" and rec1[0]["inside_T3"][field] is False,
+              f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+    # A5: the exact conversion itself, in the gate's interpreter: signs kept, zero exact, inf / nan refused
+    q = ("import sys; sys.path.insert(0, 'scripts'); import nk_gate as N, mpmath as mp; from fractions import Fraction as Q; "
+         "mp.mp.dps = 90; ok = [N.qf(mp.mpf('-1.25')) == Q(-5, 4), N.qf(mp.mpf('1.25')) == Q(5, 4), N.qf(mp.mpf(0)) == 0, "
+         "N.qf(mp.mpf('-1e-40')) < 0]\nfor v in (mp.inf, -mp.inf, mp.nan):\n    try:\n        N.qf(v); ok.append(False)\n"
+         "    except N.NonFinite:\n        ok.append(True)\n"
+         "ok += [N.inside_exact(mp.mpc('-1.744', '0.5'), ['[-1.744 +/- 1e-3]', '[0.5 +/- 1e-3]']), "
+         "not N.inside_exact(mp.mpc('1.744', '0.5'), ['[-1.744 +/- 1e-3]', '[0.5 +/- 1e-3]'])]\nprint('QF', ok)")
+    rc, o = run([PY314, "-I", "-c", q], gate_env(S1_R140, os.path.join(BD, "unused.jsonl")))
+    check("B5q the gate's exact conversion keeps signs, is exact at 0, refuses inf / nan; containment sees the sign",
+          rc == 0 and "QF [True, True, True, True, True, True, True, True, True]" in o, o.strip().splitlines()[-1][:140] if o.strip() else f"rc {rc}")
     outj = fresh(os.path.join(BD, "b5_low.jsonl"))
     rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(S1_R140, outj, NKG_LOW="base"))
     open(os.path.join(BD, "b5_low.log"), "w").write(o)
     check("B5 floor check can fail: base standing in for T2 reads ENGINE-UNRESOLVED (exit 6) at node 0", rc == 6
-          and "ENGINE-UNRESOLVED at" in o and "|node0" in o, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+          and "ENGINE-UNRESOLVED at" in o and "|node0:" in o, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
 
 
 def b9():
@@ -362,7 +405,8 @@ def b10():
     check("B10c nk_v6p1's stamp = sha256(nk_v6's stamp, the code hash): the stamp moves with every listed file",
           rc1 == 0 and rc2 == 0 and p1 == want, f"stamp {p1}, recomputed {want}")
     probes = {"nk_v6p1 (PY313)": (PY313, "import nk_v6p1"), "nk_p1 (PY313)": (PY313, "import nk_p1"),
-              "nk_gate (PY314)": (PY314, "import nk_gate"), "floats (PY314)": (PY314, "import _nve_spin_scan")}
+              "nk_gate (PY314)": (PY314, "import nk_gate"), "floats engine (PY314)": (PY314, "import _nve_spin_scan"),
+              "floats wrapper (PY314)": (PY314, "import nk_floats")}
     for nm, (py, imp) in probes.items():
         rc, o = run([py, "-I", "-c", f"import sys; sys.path.insert(0, 'scripts'); {imp}; import nk_p1_code as C; "
                      "print('EXTRA', C.unhashed())"], dict(env, NODES="x", FLOATS="x", OUTJ="x", R1_CODE="x"))
@@ -374,6 +418,43 @@ def b10():
     rc, o = run([PY313, "-I", "-u", "-c", g], env)
     check("B10e nk_v6p1's exit guard can fail: the Arb arithmetic outside the definition gives exit 4, UNHASHED CODE",
           rc == 4 and "UNHASHED CODE" in o, f"rc {rc}; {o.strip().splitlines()[-1][:100] if o.strip() else ''}")
+    # B10f (A5): the floats wrapper RUNS the production floats path for S1's k_c into a battery-only file: rc 0, no
+    # unhashed code on the real path (lazy imports included), no partial file left, and the entry equal to the
+    # production entry except its timing field (determinism)
+    rel = os.path.relpath(os.path.join(BD, "b10_floats.json"), E)
+    for f in (os.path.join(E, rel), os.path.join(E, rel + ".partial")):
+        if os.path.exists(f):
+            os.remove(f)
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_floats.py", "3/1280"], dict(env, R1_FLOATS=rel))
+    open(os.path.join(BD, "b10_floats.log"), "w").write(o)
+    got = json.load(open(os.path.join(E, rel))).get("3/1280", {}) if os.path.exists(os.path.join(E, rel)) else {}
+    want = json.load(open(os.path.join(E, "route1_floats_prod_3_10.json")))["3/1280"]
+    strip = lambda d: {k: v for k, v in d.items() if k != "sec"}
+    check("B10f the floats wrapper runs the real floats path: rc 0, no unhashed code, no partial file, entry equal to "
+          "production's (except its timing)", rc == 0 and "UNHASHED" not in o and not os.path.exists(os.path.join(E, rel + ".partial"))
+          and got and strip(got) == strip(want), f"rc {rc}; entry equal {bool(got) and strip(got) == strip(want)}")
+    g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
+         "C.FILES = tuple(f for f in C.FILES if f != '_nve_lower_kc.py'); sys.argv = ['nk_floats.py', '3/1280']; "
+         "runpy.run_path('scripts/nk_floats.py', run_name='__main__')")
+    rc, o = run([PY314, "-I", "-u", "-c", g], dict(env, R1_FLOATS=rel))
+    check("B10g the floats wrapper's guard can fail: an engine file outside the definition gives exit 4",
+          rc == 4 and "UNHASHED CODE" in o, f"rc {rc}")
+
+
+def b11():
+    """A5 (the Bridge): the property test of every exact parser (scripts/nk_p1_props.py) in both interpreters, and its
+    control (A4's sign-dropping qf must fail it)."""
+    for mode, py, env in (("driver", PY313, dict(os.environ)), ("gate", PY314, gate_env(S1_R140, os.path.join(BD, "x"))),
+                          ("control", PY314, gate_env(S1_R140, os.path.join(BD, "x")))):
+        rc, o = run([py, "-I", "-u", "scripts/nk_p1_props.py", mode], env)
+        open(os.path.join(BD, f"b11_{mode}.log"), "w").write(o)
+        for ln in o.splitlines():
+            if "A4's qf (control)" in ln:             # the control's inner lines are EXPECTED to fail; its verdict
+                continue                              # line ("B11 control: ...") is the one carried over
+            if ln.startswith("B11 ") and (": PASS  (" in ln or ": FAIL  (" in ln):
+                nm, rest = ln.rsplit(": PASS  (", 1) if ": PASS  (" in ln else ln.rsplit(": FAIL  (", 1)
+                check(nm, ": PASS  (" in ln, rest[:-1][:140])
+        check(f"B11 {mode}: RESULT PASS, rc 0", rc == 0 and f"b11 {mode} RESULT: PASS" in o, f"rc {rc}")
 
 
 def b8():
@@ -430,7 +511,11 @@ def b6():
     bad = {"T2 at the base setting": dict(x, settings=dict(x["settings"], T2=[50, "0.35", 50, 50])),
            "read-back K differs": dict(x, readback=dict(x["readback"], T3=dict(x["readback"]["T3"], K=[50]))),
            "read-back NW not the implied order": dict(x, readback=dict(x["readback"], T2=dict(x["readback"]["T2"], NW=1))),
-           "no read-back": {k: v for k, v in x.items() if k != "readback"}}
+           "no read-back": {k: v for k, v in x.items() if k != "readback"},
+           "T3 settings changed": dict(x, settings=dict(x["settings"], T3=[140, "0.15", 110, 70])),
+           "read-back T3 step differs": dict(x, readback=dict(x["readback"], T3=dict(x["readback"]["T3"], step=["0.2"]))),
+           "read-back T2 dps differs": dict(x, readback=dict(x["readback"], T2=dict(x["readback"]["T2"], dps=[50]))),
+           "read-back T3 D differs": dict(x, readback=dict(x["readback"], T3=dict(x["readback"]["T3"], D=90)))}
     for nm, rec in bad.items():
         check(f"B6f a gate record with {nm} fails the check", K.gate_record_at_registered(rec) is False)
 
@@ -504,33 +589,51 @@ def b7(spin):
 
 # ------------------------------------------------------------------------------------------------------------ all
 def all_():
-    os.makedirs(BD, exist_ok=True)
     sys.path.insert(0, HERE)
     import nk_p1 as K
     ch = K.codehash()
     res, t0 = {}, time.time()
-    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
+    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b11", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
         t = time.time()
         rc, o = run([PY313, "-I", "-u", os.path.abspath(__file__), name], dict(os.environ))
         open(os.path.join(BD, f"{name}.out"), "w").write(o)
         res[name] = rc == 0
         print(f"== {name}: {'PASS' if rc == 0 else 'FAIL'} (rc {rc}, {time.time() - t:.0f} s)", flush=True)
         print("\n".join("   " + l for l in o.strip().splitlines() if ": PASS" in l or ": FAIL" in l), flush=True)
+    # B0 (A5): batteries never resume. A second run of a finished subcommand, and a second `all`, must both refuse.
+    rc1, o1 = run([PY313, "-I", "-u", os.path.abspath(__file__), "b7_9_10"], dict(os.environ))
+    rc2, o2 = run([PY313, "-I", "-u", os.path.abspath(__file__), "all"], dict(os.environ))
+    res["b0"] = rc1 == 3 and "REFUSE" in o1 and rc2 == 3 and "REFUSE" in o2
+    print(f"== b0: {'PASS' if res['b0'] else 'FAIL'} (a rerun of b7_9_10: rc {rc1}; a second all: rc {rc2})", flush=True)
+    print(f"   B0 a finished battery refuses to run again (rc 3, REFUSE): {'PASS' if rc1 == 3 and 'REFUSE' in o1 else 'FAIL'}"
+          f"\n   B0 a second all refuses a non-empty battery directory (rc 3, REFUSE): "
+          f"{'PASS' if rc2 == 3 and 'REFUSE' in o2 else 'FAIL'}", flush=True)
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)
-    print(f"BATTERIES B1-B10: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
+    print(f"BATTERIES B0-B11: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
     return 0 if allp else 1
 
 
 if __name__ == "__main__":
-    os.makedirs(BD, exist_ok=True)
     cmd = sys.argv[1]
-    if cmd == "all":
+    if cmd == "all":                            # A5: a whole pass starts from an absent or EMPTY battery directory
+        if os.path.isdir(BDROOT) and os.listdir(BDROOT):
+            print(f"REFUSE: {BDROOT} is not empty; move the previous pass's records away first (batteries never resume)")
+            sys.exit(3)
+        os.makedirs(BDROOT, exist_ok=True)
         sys.exit(all_())
+    BD = os.path.join(BDROOT, cmd)              # A5: each subcommand in its own fresh directory
+    if os.path.exists(BD):
+        print(f"REFUSE: {BD} exists; a battery never runs twice into the same records (batteries never resume)")
+        sys.exit(3)
+    os.makedirs(BD)
     if cmd.startswith("b7_"):
         b7(cmd[3:].replace("_", "/"))
     else:
-        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9, b10=b10)[cmd]()
+        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9, b10=b10, b11=b11)[cmd]()
+    sys.path.insert(0, HERE)
+    import nk_p1_code as _C                     # A5: the battery process itself ran only listed code
+    check(f"{cmd}: this battery process loaded no local module outside nk_p1_code.FILES", not _C.unhashed(), str(_C.unhashed()))
     print(f"{cmd} RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

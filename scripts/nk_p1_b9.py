@@ -26,6 +26,8 @@ Cases, on a 3-segment plan [1/160, 1/80], [1/320, 1/160], [1/640, 1/320] (segmen
         only its own k_c) and every stage ran against its lane's file; an NKG_LOW exported in the shell reaches no
         stage.
   (vii) with this file taken out of nk_p1_code.FILES, main stops with UNHASHED CODE (rc 2) and no reach.
+  A5 adds: (vi) also requires the gate's FLOATS (which the gate reads; it ignores R1_FLOATS) to be the lane's file;
+  (viii) the code hash differing at the end of the run from its start stops the lane (rc 2, CODE CHANGED, no reach).
     NVE_SPIN=9/10 PY313=... PY314=... <.venv313 python> -I -u scripts/nk_p1_b9.py
 """
 import json
@@ -69,7 +71,7 @@ class Sim:
         what = "gate" if cmd[-1].endswith("nk_gate.py") else "floats" if "floats" in cmd[-2] else cmd[-1]
         full = env.get("R1_FULLCTL") == "1"
         self.calls.append((kc, what, full, label.split(" ")[0], env.get("R1_FLOATS"),
-                           sorted(k for k in env if k.startswith("NKG_"))))
+                           sorted(k for k in env if k.startswith("NKG_")), env.get("FLOATS")))
         stage = "verdict_full" if (what == "verdict" and full and not label.startswith("batch")) else what
         if self.interrupt and self.interrupt[:2] == (kc, stage) and self.interrupt[2] == "before":
             raise KeyboardInterrupt("simulated interrupt")
@@ -268,7 +270,10 @@ def c6(tmp):
           "seeded entry and only its own k_c; every stage ran against its lane's file",
           rc == 0 and rc_b == 0 and P.sha(prod) == h0 and name_a != name_b
           and set(lane_a) == {"9/1", "3/320", "3/640", "3/1280"} and set(lane_b) == {"9/1", "3/2560"}
-          and all(c[4] == name_a for c in sim.calls) and all(c[4] == name_b for c in sim_b.calls),
+          and all(c[4] == name_a for c in sim.calls) and all(c[4] == name_b for c in sim_b.calls)
+          and all(c[6] == os.path.join(tmp, name_a) for c in sim.calls if c[1] == "gate")
+          and all(c[6] == os.path.join(tmp, name_b) for c in sim_b.calls if c[1] == "gate")
+          and any(c[1] == "gate" for c in sim.calls) and any(c[1] == "gate" for c in sim_b.calls),
           f"rc {rc}, {rc_b}; production unchanged {P.sha(prod) == h0}; lane a {sorted(lane_a)}; lane b {sorted(lane_b)}")
     sim.calls += sim_b.calls
     check("B9(vi) an NKG_LOW exported in the shell reaches no stage (the gate included)",
@@ -290,6 +295,25 @@ def c7(tmp):
     check("B9(vii) a loaded module outside the code definition stops the lane (rc 2, UNHASHED CODE, no reach)",
           rc == 2 and "UNHASHED CODE" in (out.get("stopped") or "") and out.get("reach") is None,
           f"rc {rc}; stopped {str(out.get('stopped'))[:80]}")
+
+
+def c8(tmp):
+    """A5: the code changing during a run (the hash differs at the end) stops the lane: rc 2, no reach."""
+    import nk_p1_code as CD
+    saved, n = CD.codehash, [0]
+
+    def drifting(*a, **k):
+        n[0] += 1
+        return saved(*a, **k) if n[0] == 1 else "0123456789abcdef"
+    CD.codehash = drifting
+    try:
+        rc = go(Sim(tmp))
+    finally:
+        CD.codehash = saved
+    out = json.load(open(K.OUTCOME))
+    check("B9(viii) the code hash changing during the run stops the lane (rc 2, CODE CHANGED, no reach)",
+          rc == 2 and "CODE CHANGED" in (out.get("stopped") or "") and out.get("reach") is None,
+          f"rc {rc}; stopped {str(out.get('stopped'))[:90]}")
 
 
 def c4(tmp):
@@ -328,7 +352,8 @@ def c5(tmp):
 
 
 if __name__ == "__main__":
-    for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7)):
+    for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7),
+                   ("viii", c8)):
         case(nm, fn)
     print("b9 RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

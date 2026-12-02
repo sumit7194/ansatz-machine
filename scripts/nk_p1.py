@@ -123,7 +123,7 @@ class NkStage(P.Real):
         kc = env["R1_KC"]
         fl = floats_path()
         if not (os.path.exists(fl) and kc in json.load(open(fl))):
-            if P.run([os.environ["PY314"], "-I", "-u", "scripts/_nve_route1_floats.py", kc], env, f"floats k_c {kc}"):
+            if P.run([os.environ["PY314"], "-I", "-u", "scripts/nk_floats.py", kc], env, f"floats k_c {kc}"):   # A5
                 raise P.Stop(f"floats failed at k_c {kc}")
         if not json.load(open(fl))[kc]["geometry_ok"]:
             raise P.Stop(f"floats geometry_ok False at k_c {kc}")
@@ -279,7 +279,12 @@ def main(S=None, _plant_top_shift=0):
         out.update(stopped=str(e), reach=None)
         json.dump(out, open(OUTCOME, "w"), indent=1)
         return 2
-    bok = batteries_ok()
+    def safe0(fn, *a):
+        try:
+            return fn(*a)
+        except Exception as e:                                  # noqa: BLE001
+            return f"error: {type(e).__name__}: {str(e)[:160]}"
+    bok = safe0(batteries_ok)                                   # A5: inside the error handling too
     good = []
     def safe(fn, *a):
         """A4 (finding 8): an error in a post-chain check makes that item fail, with the reason; the outcome file is
@@ -310,8 +315,10 @@ def main(S=None, _plant_top_shift=0):
         if b == lo:
             lo = a
     extra = CODEDEF.unhashed()
-    if extra:                                                   # A4: this process ran code outside the hash
-        msg = f"UNHASHED CODE: the driver loaded {extra}, outside nk_p1_code.FILES"
+    ch_end = safe0(codehash)
+    if extra or ch_end != ch:                                   # A4 / A5: code outside the hash, or changed mid-run
+        msg = (f"UNHASHED CODE: the driver loaded {extra}, outside nk_p1_code.FILES" if extra else
+               f"CODE CHANGED DURING THE RUN: code hash {ch} at the start, {ch_end} at the end")
         P.say(f"STOPPED: {msg}")
         P.record(dict(seg="RUN", outcome="stopped", reason=msg))
         out.update(stopped=msg, reach=None)
