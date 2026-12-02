@@ -1,0 +1,17 @@
+2026-12-02 18:47:29 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD 69304d425933 launch-hash 69304d4 files ['scripts/nk_common.py'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd /Users/sumit/Github/conjecture_machine/.venv/bin/python -I -u scripts/nk_common.py run
+== common-mode == spin 3/10, R0 1.1492, k 1/320, published loops k_c 3/640; node spin 3/10|k in [1/640, 1/320]|Fk2|n=22|node0; smallest half-width 1.650e-33
+  arm J: PASS; |T3 - T2| 4.406e-70 against half-width 1.650e-33; inside {'F': True, 'T0': True, 'T1': True}; T2 78.9 s, T3 161.9 s
+  arm D: PASS; |T3 - T2| 1.031e-69 against half-width 1.650e-33; inside {'F': True, 'T0': True, 'T1': True}; T2 86.6 s, T3 164.7 s
+  arm B: PASS; |T3 - T2| 5.768e-70 against half-width 1.650e-33; inside {'F': True, 'T0': True, 'T1': True}; T2 64.2 s, T3 112.8 s
+  arm W: PASS; circle holds the extras and no outer point: True; lasso windings {'J': [1.0, 0.0, 1.0, -0.0], 'D': [1.0, -0.0, 1.0, -0.0], 'B': [1.0, 0.0, 1.0, 0.0]}
+  arm I: PASS; |det - 1| {'J:M0': 5.042093595523777e-91, 'J:M1': 1.2419133277591661e-89, 'D:M0': 5.042093595523777e-91, 'D:M1': 2.298378633799384e-89, 'B:M0': 9.861177317516457e-91, 'B:M1': 2.298378633799384e-89}; limit 1.650e-35
+  arm L rp: PASS; |trace| 9.15e-90, |M^2 + I| 9.57e-89, limit 1.65e-35; winding [1.0, -0.0, 0.0, -0.0]
+  arm L pp: PASS; |trace| 1.77e-90, |M^2 + I| 1.53e-89, limit 1.65e-35; winding [-0.0, 0.0, 1.0, 0.0]
+  controls:
+   wrong lasso (r+, p-) is outside the ball: PASS  (winding [1.0, 0.0, 0.0, 1.0]; inside {'F': False, 'T0': True, 'T1': False})
+   that lasso is the planted one (winding 1, 0, 0, 1), and fails arm W: PASS  ()
+   k plant (k + 1e-6): leaves the ball for {'F': True, 'T0': True, 'T1': True}; no power for none
+   Taylor order 12 at T3 exceeds arm I's limit: PASS  (|det - 1| 6.41e-10)
+   q scaled by (1 + 1e-6) exceeds arm L's limit: PASS  (|trace| 4.71e-06)
+   the published (right) lasso is not flagged (twin of the wrong lasso): PASS  (PASS)
+  ARMS {'J': 'PASS', 'D': 'PASS', 'B': 'PASS', 'W': 'PASS', 'I': 'PASS', 'L': 'PASS'}
