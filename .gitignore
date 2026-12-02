@@ -98,3 +98,4 @@ rust/ktdense/target/
 data/ts_chaos/*.partial.jsonl
 # auto-generated double-double RHS modules (regenerated on demand by scripts/_hp_dd.py)
 data/ts_chaos/gen/rhs_dd_*.py
+data/nve/route1_check/nk/fleet_limit.conf
