@@ -1,0 +1,5 @@
+POST-RESULT diagnostic (2026-12-03, after the registered run): K6 compared the certified l1hat (registered capsule POLYGON) with the grade float (true-ARC capsule), two homotopic but different loops.
+Float l1hat on the arc capsule (grade): 2.631975866108191
+Float l1hat on the registered polygon (same loop as the certificate): 2.611337806523043
+Certified l1hat (cert_9_10.json): 2.631479844876351 >= 2.6113 (ratio 1.0077): the certified value bounds the like-for-like float.
+Run: .venv313 python -I k6_l1hat_same_loop.py (float, read-only, 1 core, seconds).
