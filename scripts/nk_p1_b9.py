@@ -28,6 +28,9 @@ Cases, on a 3-segment plan [1/160, 1/80], [1/320, 1/160], [1/640, 1/320] (segmen
   (vii) with this file taken out of nk_p1_code.FILES, main stops with UNHASHED CODE (rc 2) and no reach.
   A6: lane floats files start EMPTY (no production seeding), so (vi) expects each lane file to hold only its own k_c.
   A5 adds: (vi) also requires the gate's FLOATS (which the gate reads; it ignores R1_FLOATS) to be the lane's file;
+  A8: (ix c-e) another spin and an entry made by other code stop the lane, "0.9" for 9/10 does not; (x) the
+        pinned-checkout check on a scratch git repository, and main refusing an unpinned checkout; (xi) fail-fast
+        writes a .refused file and leaves the outcome file alone; the simulated entries carry the wrapper's stamp.
   A7: (ix) a lane floats file without the code hash in its name is ignored, and an entry for another R0 stops the
         lane; the simulated floats entries carry R0 and spin.
   (viii) the code hash differing at the end of the run from its start stops the lane (rc 2, CODE CHANGED, no reach).
@@ -45,6 +48,7 @@ sys.path.insert(0, HERE)
 os.environ.setdefault("NVE_SPIN", "9/10")
 os.environ["NK_LANE"] = "b9"
 import nk_p1 as K                           # noqa: E402
+CODE_PINNED = K.CODEDEF.pinned              # the real pinned check (setup() stubs it; case (x) tests this one)
 P = K.P
 
 RES = []
@@ -89,7 +93,8 @@ class Sim:
             assert env["R1_FLOATS"] == K.floats_name(), f"floats run against {env['R1_FLOATS']}, not the lane's file"
             fl = K.floats_path()
             d = json.load(open(fl)) if os.path.exists(fl) else {}
-            d[kc] = dict(geometry_ok=True, R0=env["R1_R0"], spin=env["NVE_SPIN"])
+            # A8: as the real floats script writes it (spin as str(Rational)), stamped as the wrapper stamps it
+            d[kc] = dict(geometry_ok=True, R0=env["R1_R0"], spin=str(Q(env["NVE_SPIN"])), nk_codehash=env["NK_CODEHASH"])
             json.dump(d, open(fl, "w"))
         elif what == "prove":
             json.dump(dict(chosen=dict(n=4), rows=[]), open(mjson, "w"))
@@ -127,6 +132,7 @@ def setup(tmp):
     K.R70 = {}                                                # nesting n/a in the simulation
     os.environ.update(NK_SEGS=PLAN, NK_EPS="1e-4", R1_R0="1.1")
     json.dump({"9/1": dict(geometry_ok=True)}, open(os.path.join(tmp, P.FLOATS), "w"))   # a stand-in production file
+    K.CODEDEF.pinned = lambda root, want: (True, "pinned (simulated)")   # A8: the real check is case (x)
 
 
 def go(sim, **kw):
@@ -332,13 +338,107 @@ def c9(tmp):
     tmp2 = tempfile.mkdtemp(prefix="nk_b9_ix_")
     try:
         setup(tmp2)
-        json.dump({"3/320": dict(geometry_ok=True, R0="9.9", spin="9/10")}, open(K.floats_path(), "w"))
+        ch = K.codehash()
+        K._FLOATS_CH["ch"] = ch
+        json.dump({"3/320": dict(geometry_ok=True, R0="9.9", spin="9/10", nk_codehash=ch)}, open(K.floats_path(), "w"))
         rc = go(Sim(tmp2))
         out = json.load(open(K.OUTCOME))
         check("B9(ix) a floats entry for another R0 stops the lane (rc 2, the R0 named)",
               rc == 2 and "is for R0 9.9" in (out.get("stopped") or ""), f"rc {rc}; {str(out.get('stopped'))[:90]}")
     finally:
         shutil.rmtree(tmp2)
+    # A8: (c) another spin stops; (d) an entry made by other code (its stamp) stops; (e) the same spin written another
+    # way ("0.9" for 9/10) is the same number and does NOT stop
+    for nm, ent, want_rc, want in (("c", dict(R0="1.1", spin="1/2"), 2, "spin 1/2"),
+                                   ("d", dict(R0="1.1", spin="9/10", nk_codehash="0" * 16), 2, "was made by code 0000"),
+                                   ("e", dict(R0="1.10", spin="0.9"), 0, None)):
+        tmp3 = tempfile.mkdtemp(prefix=f"nk_b9_ix{nm}_")
+        try:
+            setup(tmp3)
+            ch = K.codehash()
+            K._FLOATS_CH["ch"] = ch
+            e = dict(geometry_ok=True, nk_codehash=ch)
+            e.update(ent)
+            json.dump({"3/320": e}, open(K.floats_path(), "w"))
+            rc = go(Sim(tmp3))
+            out = json.load(open(K.OUTCOME))
+            ok = rc == want_rc and (want is None or want in (out.get("stopped") or "")) and (want is not None or
+                                                                                            out.get("stopped") is None)
+            check(f"B9(ix{nm}) floats entry {ent}: rc {want_rc}" + (f", stop naming '{want}'" if want else ", no stop"),
+                  ok, f"rc {rc}; stopped {str(out.get('stopped'))[:90]}")
+        finally:
+            shutil.rmtree(tmp3)
+
+
+def c10(tmp):
+    """A8 (the Bridge): (x) the pinned-checkout check itself, on a scratch git repository, and main refusing when the
+    checkout is not pinned (rc 2, a .refused file, no stage run, the lane's outcome file untouched)."""
+    import subprocess
+    import nk_p1_code as CD
+    real = CODE_PINNED
+    repo = os.path.join(tmp, "repo")
+    os.makedirs(os.path.join(repo, "scripts"))
+    os.makedirs(os.path.join(repo, "tools"))
+    os.makedirs(os.path.join(repo, "data"))
+    g = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)
+    open(os.path.join(repo, "scripts", "a.py"), "w").write("x = 1\n")
+    open(os.path.join(repo, "tools", "t.sh"), "w").write("true\n")
+    open(os.path.join(repo, "data", "d.txt"), "w").write("d\n")
+    g("init", "-q")
+    g("add", "-A")
+    g("-c", "user.name=b9", "-c", "user.email=b9@example.invalid", "commit", "-q", "-m", "b9")
+    head = g("rev-parse", "HEAD").stdout.strip()
+    res = {"clean, at its commit": real(repo, head)[0] is True,
+           "abbreviated commit": real(repo, head[:9])[0] is True}
+    open(os.path.join(repo, "data", "d.txt"), "w").write("changed data\n")
+    res["a data change is allowed"] = real(repo, head)[0] is True
+    res["another commit is refused"] = real(repo, "0" * 40)[0] is False
+    res["no commit given is refused"] = real(repo, None)[0] is False
+    open(os.path.join(repo, "scripts", "a.py"), "w").write("x = 2\n")
+    res["a modified script is refused"] = real(repo, head)[0] is False
+    g("checkout", "--", "scripts/a.py")
+    open(os.path.join(repo, "scripts", "new.py"), "w").write("y = 1\n")
+    res["an untracked script is refused"] = real(repo, head)[0] is False
+    os.remove(os.path.join(repo, "scripts", "new.py"))
+    open(os.path.join(repo, "tools", "t.sh"), "w").write("false\n")
+    res["a modified tool is refused"] = real(repo, head)[0] is False
+    res["not a git checkout is refused"] = real(tmp, head)[0] is False
+    check("B9(x) the pinned-checkout check: clean at its commit passes; another commit, no commit, a modified or "
+          "untracked script, a modified tool and a non-checkout are refused; data may change",
+          all(res.values()), str({k: v for k, v in res.items() if not v}) or "all as expected")
+    K.CODEDEF.pinned = lambda root, want: (False, "simulated: not pinned")
+    try:
+        if os.path.exists(K.OUTCOME):
+            os.remove(K.OUTCOME)
+        sim = Sim(tmp)
+        rc = go(sim)
+    finally:
+        K.CODEDEF.pinned = lambda root, want: (True, "pinned (simulated)")
+    ref = json.load(open(K.OUTCOME + ".refused")) if os.path.exists(K.OUTCOME + ".refused") else {}
+    check("B9(x) main refuses an unpinned checkout: rc 2, a .refused file naming it, no stage run, no outcome file",
+          rc == 2 and "not pinned" in (ref.get("refused") or "") and not sim.calls and not os.path.exists(K.OUTCOME),
+          f"rc {rc}; refused {str(ref.get('refused'))[:60]}; stage calls {len(sim.calls)}")
+
+
+def c11(tmp):
+    """A8: fail-fast without a code hash writes a .refused file and never touches the lane's outcome file."""
+    import nk_p1_code as CD
+    json.dump(dict(marker="an earlier outcome"), open(K.OUTCOME, "w"))
+    saved = CD.codehash
+
+    def boom(*a, **k):
+        raise RuntimeError("no hash")
+    CD.codehash = boom
+    try:
+        sim = Sim(tmp)
+        rc = go(sim)
+    finally:
+        CD.codehash = saved
+    ref = json.load(open(K.OUTCOME + ".refused")) if os.path.exists(K.OUTCOME + ".refused") else {}
+    check("B9(xi) no code hash: rc 2, a .refused file, no stage run, the earlier outcome file untouched",
+          rc == 2 and "code hash" in (ref.get("refused") or "") and not sim.calls
+          and json.load(open(K.OUTCOME)).get("marker") == "an earlier outcome",
+          f"rc {rc}; refused {str(ref.get('refused'))[:60]}; stage calls {len(sim.calls)}")
 
 
 def c4(tmp):
@@ -378,7 +478,7 @@ def c5(tmp):
 
 if __name__ == "__main__":
     for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7),
-                   ("viii", c8), ("ix", c9)):
+                   ("viii", c8), ("ix", c9), ("x", c10), ("xi", c11)):
         case(nm, fn)
     print("b9 RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

@@ -35,6 +35,8 @@ same code hash.
        B7f: nodes are matched by exact j/n: renumbered to n=44 (same positions) and to n=11 (even nodes): True; no
        common position: False (not n/a); the B7b plant renumbered to n=44: False.
   b9   the simulated test of nk_p1's top level, scripts/nk_p1_b9.py (cases (i)-(vii)): every case PASS.
+  A8: B9 (ix c-e, x, xi), B10f's stamp, B10g on a new k_c with mtime / ctime, B10h (run hash and lane file name),
+       B11's strict grammar, and `all` pinned at its start and end (NK_COMMIT). Revert tests: nk_p1_reverts_a8.py.
   b11  (A5) the property test of every exact parser, scripts/nk_p1_props.py: nk_p1.ball_q / ball_contains / node_id
        and the plant builder's qdec (PY313), nk_gate.qf / ball_q / inside_exact (PY314), on thousands of random values
        against Fraction(Decimal(str)); inf / nan refused; and its control (A4's sign-dropping qf must FAIL it).
@@ -441,7 +443,9 @@ def b10():
     # B10f (A5): the floats wrapper RUNS the production floats path for S1's k_c into a battery-only file: rc 0, no
     # unhashed code on the real path (lazy imports included), no partial file left, and the entry equal to the
     # production entry except its timing field (determinism)
-    rel = os.path.relpath(os.path.join(BD, "b10_floats.json"), E)
+    # A8: the name carries the code hash; ABSOLUTE (every consumer joins R1_FLOATS with os.path.join, which keeps an
+    # absolute path; a relative one climbing out of data/ would follow a symlinked data/ in a scratch tree)
+    rel = os.path.join(BD, f"b10_floats_{base}.json")
     for f in (os.path.join(E, rel), os.path.join(E, rel + ".partial")):
         if os.path.exists(f):
             os.remove(f)
@@ -449,26 +453,46 @@ def b10():
     open(os.path.join(BD, "b10_floats.log"), "w").write(o)
     got = json.load(open(os.path.join(E, rel))).get("3/1280", {}) if os.path.exists(os.path.join(E, rel)) else {}
     want = json.load(open(os.path.join(E, "route1_floats_prod_3_10.json")))["3/1280"]
-    strip = lambda d: {k: v for k, v in d.items() if k != "sec"}
+    strip = lambda d: {k: v for k, v in d.items() if k not in ("sec", "nk_codehash")}
     check("B10f the floats wrapper runs the real floats path: rc 0, no unhashed code, no partial file, entry equal to "
-          "production's (except its timing)", rc == 0 and "UNHASHED" not in o and not os.path.exists(os.path.join(E, rel + ".partial"))
-          and got and strip(got) == strip(want), f"rc {rc}; entry equal {bool(got) and strip(got) == strip(want)}")
+          "production's (except its timing), and stamped with this code's hash (A8)",
+          rc == 0 and "UNHASHED" not in o and not os.path.exists(os.path.join(E, rel + ".partial"))
+          and got and strip(got) == strip(want) and got.get("nk_codehash") == base,
+          f"rc {rc}; entry equal {bool(got) and strip(got) == strip(want)}; stamp {got.get('nk_codehash')}")
+    # B10g: the guard fires on a k_c NOT yet in the lane file (A8: so ANY write changes the bytes), with a planted
+    # unhashed module (the code hash itself unchanged, so it is the unhashed guard that must stop the write)
     g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
-         "C.FILES = tuple(f for f in C.FILES if f != '_nve_lower_kc.py'); sys.argv = ['nk_floats.py', '3/1280']; "
+         "C.unhashed = lambda: ['planted_by_B10g']; sys.argv = ['nk_floats.py', '3/640']; "
          "runpy.run_path('scripts/nk_floats.py', run_name='__main__')")
     lanef = os.path.join(E, rel)
-    h0 = sha(lanef) if os.path.exists(lanef) else None
-    i0 = os.stat(lanef).st_ino if os.path.exists(lanef) else None
+    st0 = os.stat(lanef) if os.path.exists(lanef) else None
+    h0 = sha(lanef) if st0 else None
     rc, o = run([PY314, "-I", "-u", "-c", g], dict(env, R1_FLOATS=rel))
-    h1 = sha(lanef) if os.path.exists(lanef) else None
-    i1 = os.stat(lanef).st_ino if os.path.exists(lanef) else None
+    st1 = os.stat(lanef) if os.path.exists(lanef) else None
+    h1 = sha(lanef) if st1 else None
     part_left = os.path.exists(lanef + ".partial")
-    # A7: the bytes alone cannot tell (the recomputed entry is byte-identical, its timing rounds the same); a replace
-    # is a rename, so the lane file's inode changes and the .partial disappears
-    check("B10g the floats wrapper's guard can fail: an engine file outside the definition gives exit 4, and the lane "
-          "file is NOT replaced (same bytes, same inode, the .partial left in place)",
-          rc == 4 and "UNHASHED CODE" in o and h0 is not None and h1 == h0 and i1 == i0 and part_left,
-          f"rc {rc}; bytes same {h1 == h0}; inode same {i1 == i0}; partial left {part_left}")
+    same = dict(bytes=h1 == h0, inode=bool(st0 and st1 and st1.st_ino == st0.st_ino),
+                mtime=bool(st0 and st1 and st1.st_mtime_ns == st0.st_mtime_ns),
+                ctime=bool(st0 and st1 and st1.st_ctime_ns == st0.st_ctime_ns))
+    check("B10g the floats wrapper's guard stops the write: exit 4, UNHASHED CODE, and the lane file untouched "
+          "(bytes, inode, mtime, ctime; a new k_c, so any write would change the bytes) with the .partial left",
+          rc == 4 and "UNHASHED CODE" in o and h0 is not None and all(same.values()) and part_left,
+          f"rc {rc}; same {same}; partial left {part_left}")
+    # B10h (A8): every stage process compares its own code with the run's hash (NK_CODEHASH) and refuses a mismatch;
+    # the floats wrapper also refuses a lane file named for other code
+    wrong = "f" * 16 if base != "f" * 16 else "e" * 16
+    rc1, o1 = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], dict(env, NK_CODEHASH=wrong))
+    rc2, o2 = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], dict(env, NK_CODEHASH=base))
+    check("B10h nk_v6p1 refuses a run hash that is not its own code's (exit 4) and accepts its own (exit 0)",
+          rc1 == 4 and "CODE MISMATCH" in o1 and rc2 == 0, f"wrong: rc {rc1}; own: rc {rc2}")
+    rc3, o3 = run([PY314, "-I", "-u", "scripts/nk_gate.py"],
+                  gate_env(S1_R140, fresh(os.path.join(BD, "b10h_gate.jsonl")), NK_CODEHASH=wrong))
+    check("B10h nk_gate refuses a run hash that is not its own code's (exit 4, no record)",
+          rc3 == 4 and "CODE MISMATCH" in o3 and not os.path.exists(os.path.join(BD, "b10h_gate.jsonl")), f"rc {rc3}")
+    other = os.path.join(BD, f"b10h_floats_{wrong}.json")
+    rc4, o4 = run([PY314, "-I", "-u", "scripts/nk_floats.py", "3/640"], dict(env, R1_FLOATS=other))
+    check("B10h nk_floats refuses a lane file named for other code (exit 4, nothing written)",
+          rc4 == 4 and "CODE MISMATCH" in o4 and not os.path.exists(os.path.join(E, other)), f"rc {rc4}")
 
 
 def b11():
@@ -621,6 +645,12 @@ def b7(spin):
 def all_():
     sys.path.insert(0, HERE)
     import nk_p1 as K
+    import nk_p1_code as C
+    ok, why = C.pinned(ROOT, os.environ.get("NK_COMMIT"))       # A8 (the Bridge): a counting pass runs only pinned
+    if not ok:
+        print(f"REFUSE: the checkout is not pinned: {why}", flush=True)
+        return 3
+    print(f"pinned: {why}", flush=True)
     ch = K.codehash()
     # A6: the battery file is invalidated at the START, so a killed pass never leaves an older all_pass standing
     json.dump(dict(codehash=ch, all_pass=False, results={}, status="running", when=time.strftime("%F %T")),
@@ -655,6 +685,9 @@ def all_():
           f"{'PASS' if rc2 == 3 and 'REFUSE' in o2 else 'FAIL'}", flush=True)
     ch_end = K.codehash()                       # A6: the code must not change during the pass
     res["code_unchanged"] = ch_end == ch
+    ok_end, why_end = C.pinned(ROOT, os.environ.get("NK_COMMIT"))   # A8: and the checkout stays pinned
+    res["pinned_at_end"] = ok_end
+    print(f"   pinned at the end: {why_end}", flush=True)
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)

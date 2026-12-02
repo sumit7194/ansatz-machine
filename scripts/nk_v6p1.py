@@ -25,6 +25,7 @@ import nk_p1_code as CODEDEF                  # noqa: E402  (A4: the one definit
 # A4: the stamp covers EVERY file the phase 1 processes run (the gate, the driver, the gate's engine, this file) and both
 # interpreters' versions, not just production v6 + nk_v6 + this file, so a resume after any change refuses old records.
 STAMP = hashlib.sha256(NK.STAMP.encode() + CODEDEF.codehash().encode()).hexdigest()[:16]
+CODEDEF.require_codehash("nk_v6p1 (import)")  # A8: when the driver names the run's hash, this process must run that code
 BASE = f"nkp1{V.TAG}{S5.KTAG}{S6.MTAG}_NT{NT}_NW{NW}_{STAMP}"
 for mod in (S6, S5):
     mod.CODE, mod.BASE = STAMP, BASE
@@ -44,6 +45,7 @@ if __name__ == "__main__":
         if extra:
             print(f"UNHASHED CODE: this run loaded {extra}, outside nk_p1_code.FILES; exit 4", flush=True)
             os._exit(4)
+        CODEDEF.require_codehash("nk_v6p1 (exit)")   # A8: the code did not change during the run
     atexit.register(_guard)
     mode = sys.argv[1]
     if mode == "stamp":

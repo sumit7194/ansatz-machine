@@ -27,6 +27,7 @@ NKG_SABOTAGE=keepK requests T3 but leaves the step's order at 50 (the read-back 
     NVE_SPIN R1_R0 R1_KC R1_HALF R1_CODE NODES FLOATS OUTJ <.venv python> -I -u scripts/nk_gate.py
 """
 import json
+import re
 import os
 import sys
 import time
@@ -122,23 +123,27 @@ def readback_ok(rb, req):
             and rb["NW"] == rb["NW_expected"])
 
 
+_DEC = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+_UDEC = r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+_BALL = re.compile(rf"^\[\s*(?P<m>{_DEC})?\s*(?:\+/-\s*(?P<r>{_UDEC}))?\s*\]$")
+_POINT = re.compile(rf"^(?P<m>{_DEC})$")
+
+
 def ball_q(s):
     """A decimal ball string -> exact (lo, hi) Fractions (A4; the same rule as nk_p1.ball_q, kept here so the gate
     imports no driver code). The production gate's parse_ball rounds to nearest at the working dps; at 90 digits that
     is about 1e-91 off, harmless against radii of 1e-29 or larger, but the decision is now exact."""
     s0 = s
     s = s.strip()
-    if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
-        if not (s.startswith("[") and s.endswith("]")):
-            raise ValueError(f"malformed ball string {s0!r}")
-        s = s[1:-1]
-    m, sep, r = (t.strip() for t in s.partition("+/-"))
-    # A7: the only forms are "m", "[m]", "[m +/- r]" and "[+/- r]"; an empty string, "[]", a "+/-" without a radius,
-    # or nothing at all is refused (they used to read as exact points)
-    if (sep and not r) or (not sep and not m):
+    # A8: a strict grammar. The only forms are "m", "[m]", "[m +/- r]" and "[+/- r]", with m a signed decimal and r an
+    # UNSIGNED decimal ("1/3", "1_0", an unbracketed "m +/- r", an empty or signed radius are all refused)
+    mm = _BALL.match(s) or _POINT.match(s)
+    if not mm or (s.startswith("[") and not (mm.group("m") or mm.group("r"))):
         raise ValueError(f"malformed ball string {s0!r}")
+    m, r = mm.group("m"), mm.groupdict().get("r")
     m, r = Q(m) if m else Q(0), Q(r) if r else Q(0)
-    assert r >= 0, f"negative radius in {s0!r}"
+    if r < 0:
+        raise ValueError(f"negative radius in {s0!r}")
     return m - r, m + r
 
 
@@ -172,6 +177,7 @@ def halfwidths(enc):
 
 
 def main():
+    CODEDEF.require_codehash("nk_gate (start)")          # A8: this process runs the run's code, or exit 4
     recs = [r for r in map(json.loads, open(G.NODES)) if r.get("key", "").count("|node")]
     recs.sort(key=lambda r: int(r["key"].split("|node")[1]))
     assert recs, "no node records"
@@ -241,6 +247,7 @@ def main():
         if CODEDEF.unhashed():                    # A7: never write a record from a process running unhashed code
             print(f"  UNHASHED CODE before writing {key}: no record written", flush=True)
             return 2
+        CODEDEF.require_codehash(f"nk_gate (before writing {key})")   # A8: nor from code changed during the run
         with open(outj, "a") as fh:
             fh.write(json.dumps(out) + "\n")
             fh.flush()

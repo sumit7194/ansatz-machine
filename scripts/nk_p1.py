@@ -33,6 +33,7 @@ R1_R0, PY313, PY314.
 import glob
 import hashlib
 import json
+import re
 import os
 import subprocess
 import sys
@@ -72,7 +73,7 @@ def floats_name():
     (the floats script reads, computes for minutes, then truncates and rewrites). Phase 1 never writes the production
     file. A7: the name carries the code hash, so each code version starts its own (empty, A6) file and an entry from
     older code (production-seeded or computed before an engine edit) is never reused."""
-    if "ch" not in _FLOATS_CH:
+    if "ch" not in _FLOATS_CH:                  # A8: main() sets it to the run's hash before anything else uses it
         _FLOATS_CH["ch"] = codehash()
     return f"nk_p1_floats_{P.TAGS}_{LANE}_{_FLOATS_CH['ch']}.json"
 
@@ -114,6 +115,7 @@ def env_nk(lo, hi, mode, fullctl=False):
     e = P.env_for(lo, hi, mode, fullctl)
     e["NK_NT"], e["NK_NW"] = NT, NW
     e["R1_FLOATS"] = floats_name()                           # A4: the lane's own floats file
+    e["NK_CODEHASH"] = _FLOATS_CH.get("ch") or codehash()    # A8: every stage process must run exactly this code
     for k in [k for k in e if k.startswith("NKG_")]:         # A4: the gate's battery switches never reach a run
         del e[k]
     return e
@@ -136,9 +138,12 @@ class NkStage(P.Real):
             if P.run([os.environ["PY314"], "-I", "-u", "scripts/nk_floats.py", kc], env, f"floats k_c {kc}"):   # A5
                 raise P.Stop(f"floats failed at k_c {kc}")
         ent = json.load(open(fl))[kc]
-        if str(ent.get("R0")) != env.get("R1_R0") or str(ent.get("spin")) != env.get("NVE_SPIN"):   # A7
+        if not same_q(ent.get("R0"), env.get("R1_R0")) or not same_q(ent.get("spin"), env.get("NVE_SPIN")):   # A7, A8
             raise P.Stop(f"floats entry at k_c {kc} is for R0 {ent.get('R0')}, spin {ent.get('spin')}; this run has "
                          f"R0 {env.get('R1_R0')}, spin {env.get('NVE_SPIN')}")
+        if ent.get("nk_codehash") != env["NK_CODEHASH"]:     # A8: computed by THIS code, through the guarded wrapper
+            raise P.Stop(f"floats entry at k_c {kc} was made by code {ent.get('nk_codehash')}, not this run's "
+                         f"{env['NK_CODEHASH']}")
         if not ent["geometry_ok"]:
             raise P.Stop(f"floats geometry_ok False at k_c {kc}")
         base, mjson, nodef, vjson = self.paths(lo, hi, mode)
@@ -242,6 +247,27 @@ def nesting(r, info=None):
     return all(ball_contains(a[k][q][i], b[k][q][i]) for k in common for q in ("F", "T0", "T1") for i in (0, 1))
 
 
+def same_q(a, b):
+    """A8: two decimal or rational strings name the same exact number ("9/10" == "0.9" == "18/20")."""
+    try:
+        return a is not None and b is not None and Q(str(a).strip()) == Q(str(b).strip())
+    except (ValueError, ZeroDivisionError):
+        return False
+
+
+def refuse(msg):
+    """A8: a refusal before any stage runs is written to its own file, never over the lane's outcome file."""
+    P.say(f"REFUSE: {msg}; nothing run")
+    json.dump(dict(lane=LANE, refused=msg, when=time.strftime("%F %T")), open(OUTCOME + ".refused", "w"), indent=1)
+    return 2
+
+
+_DEC = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+_UDEC = r"(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+_BALL = re.compile(rf"^\[\s*(?P<m>{_DEC})?\s*(?:\+/-\s*(?P<r>{_UDEC}))?\s*\]$")
+_POINT = re.compile(rf"^(?P<m>{_DEC})$")
+
+
 def ball_q(s):
     """A decimal ball string "[m +/- r]" (or "[m]", "[+/- r]", "m") -> its exact endpoints (lo, hi) as Fractions.
     The strings in the node files ARE the certified enclosures, so containment is decided on them exactly. (Parsing
@@ -249,17 +275,15 @@ def ball_q(s):
     the midpoint, which could accept a ball lying just outside; found 2026-12-02 via B5's plant, see A2.)"""
     s0 = s
     s = s.strip()
-    if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
-        if not (s.startswith("[") and s.endswith("]")):
-            raise ValueError(f"malformed ball string {s0!r}")
-        s = s[1:-1]
-    m, sep, r = (t.strip() for t in s.partition("+/-"))
-    # A7: the only forms are "m", "[m]", "[m +/- r]" and "[+/- r]"; an empty string, "[]", a "+/-" without a radius,
-    # or nothing at all is refused (they used to read as exact points)
-    if (sep and not r) or (not sep and not m):
+    # A8: a strict grammar. The only forms are "m", "[m]", "[m +/- r]" and "[+/- r]", with m a signed decimal and r an
+    # UNSIGNED decimal ("1/3", "1_0", an unbracketed "m +/- r", an empty or signed radius are all refused)
+    mm = _BALL.match(s) or _POINT.match(s)
+    if not mm or (s.startswith("[") and not (mm.group("m") or mm.group("r"))):
         raise ValueError(f"malformed ball string {s0!r}")
+    m, r = mm.group("m"), mm.groupdict().get("r")
     m, r = Q(m) if m else Q(0), Q(r) if r else Q(0)
-    assert r >= 0, f"negative radius in {s0!r}"
+    if r < 0:
+        raise ValueError(f"negative radius in {s0!r}")
     return m - r, m + r
 
 
@@ -291,16 +315,19 @@ def main(S=None, _plant_top_shift=0):
             return fn()
         except Exception as e:                                  # noqa: BLE001
             return f"error: {type(e).__name__}: {str(e)[:160]}"
+    pin = safe_start(lambda: CODEDEF.pinned(ROOT, os.environ.get("NK_COMMIT")))   # A8 (the Bridge)
+    ok, why = pin if isinstance(pin, tuple) else (False, pin)
+    if ok is not True:
+        return refuse(f"the checkout is not pinned: {why}")
     ch = safe_start(codehash)                                   # A6: inside the error handling too
     if str(ch).startswith("error:"):                            # A7: fail fast, never run a chain without a code hash
-        P.say(f"REFUSE: the code hash cannot be computed ({ch}); nothing run")
-        json.dump(dict(lane=LANE, stopped=f"no code hash: {ch}", reach=None, segments=[]), open(OUTCOME, "w"), indent=1)
-        return 2
+        return refuse(f"the code hash cannot be computed ({ch})")
+    _FLOATS_CH["ch"] = ch                                       # A8: ONE hash per run: the floats name and NK_CODEHASH
     P.say(f"== near-Kerr phase 1, lane {LANE} == spin {P.SPIN}; NT {NT}, NW {NW}; plan {[f'[{a}, {b}]' for a, b in segs]}; "
-          f"eps {float(eps):.4e}; code hash {ch}; batteries for this code: {safe_start(batteries_ok)}; {len(st)} outcomes "
-          f"on disk")
+          f"eps {float(eps):.4e}; code hash {ch}; {why}; batteries for this code: {safe_start(batteries_ok)}; {len(st)} "
+          f"outcomes on disk")
     full_done = {}
-    P.say(f"  lane floats file {floats_name()}: {seed_floats()}")
+    P.say(f"  lane floats file: {safe_start(lambda: floats_name() + ': ' + seed_floats())}")
     out = dict(lane=LANE, spin=P.SPIN, NT=NT, NW=NW, codehash=ch, plan=[[str(a), str(b)] for a, b in segs], segments=[])
     try:
         dc, dstop = P.chain("down", segs, "Fk2", st, S, full_done)
@@ -347,9 +374,12 @@ def main(S=None, _plant_top_shift=0):
             lo = a
     extra = CODEDEF.unhashed()
     ch_end = safe0(codehash)
-    if extra or ch_end != ch:                                   # A4 / A5: code outside the hash, or changed mid-run
+    pin_end = safe0(lambda: CODEDEF.pinned(ROOT, os.environ.get("NK_COMMIT")))      # A8: still pinned at the end
+    pin_ok = isinstance(pin_end, tuple) and pin_end[0] is True
+    if extra or ch_end != ch or not pin_ok:                     # A4 / A5 / A8
         msg = (f"UNHASHED CODE: the driver loaded {extra}, outside nk_p1_code.FILES" if extra else
-               f"CODE CHANGED DURING THE RUN: code hash {ch} at the start, {ch_end} at the end")
+               f"CODE CHANGED DURING THE RUN: code hash {ch} at the start, {ch_end} at the end" if ch_end != ch else
+               f"NOT PINNED AT THE END: {pin_end[1] if isinstance(pin_end, tuple) else pin_end}")
         P.say(f"STOPPED: {msg}")
         P.record(dict(seg="RUN", outcome="stopped", reason=msg))
         out.update(stopped=msg, reach=None)

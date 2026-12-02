@@ -64,6 +64,40 @@ def codehash(dirpath=HERE, files=FILES):
     return h.hexdigest()[:16]
 
 
+def require_codehash(where):
+    """A8: if the run's hash is given (NK_CODEHASH, set by the driver for every stage), this process's own code must
+    hash to it; otherwise exit 4. Closes a code edit made (and perhaps reverted) during a run: every stage process
+    compares the code it actually loaded with the run's."""
+    want = os.environ.get("NK_CODEHASH")
+    if want:
+        own = codehash()
+        if own != want:
+            print(f"CODE MISMATCH in {where}: this process's code hashes to {own}, the run's is {want}; exit 4",
+                  flush=True)
+            sys.stdout.flush()
+            os._exit(4)
+    return want
+
+
+def pinned(root, want):
+    """A8 (the Bridge): a phase 1 job runs only from a checkout pinned at its registered commit. -> (ok, reason).
+    ok iff HEAD is `want` (full or abbreviated) and scripts/ and tools/ have no uncommitted change (modified, staged
+    or untracked). Data and log files may change; code may not."""
+    if not want:
+        return False, "no registered commit given (NK_COMMIT)"
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True)
+    h = git("rev-parse", "HEAD")
+    if h.returncode:
+        return False, f"not a git checkout: {h.stderr.strip()[:120]}"
+    head = h.stdout.strip()
+    if not head.startswith(want) or len(want) < 7:
+        return False, f"HEAD {head[:12]} is not the registered commit {want}"
+    st = git("status", "--porcelain", "--untracked-files=all", "--", "scripts", "tools")
+    if st.returncode or st.stdout.strip():
+        return False, f"uncommitted code in the checkout: {st.stdout.strip().splitlines()[:3]}"
+    return True, f"pinned at {head[:12]}, scripts/ and tools/ clean"
+
+
 def unhashed():
     """The local modules (from this scripts/ directory) loaded in this process that are NOT in FILES."""
     out = set()
