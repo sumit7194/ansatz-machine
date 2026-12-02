@@ -1,0 +1,13 @@
+== nk_v6p1 (near-Kerr phase 1) == spin 3/5|k in [1, 11/10]; production code d2e27a2cfb45b9bb; walk Taylor order NT 140, Laurent order NW 190; stamp e77f47d325765d36; full controls True
+== v6 verdict == spin 3/5|k in [1, 11/10]; mode Fk2; rho = 4.0, n = 12; code e77f47d325765d36; node records on disk 24; full controls True
+  F/k^2: min |p| >= 0.265334701; proved error bound <= 2.199E-3 -> |F/k^2| >= 0.263135853; != 0: True
+  tr M0: min |p| >= 1.993158418; bound <= 1.802E-7 -> |tr M0| >= 1.993158238; != 0: True
+  tr M1: min |Im p| >= 2.648820919; bound <= 3.081E-6 -> |Im tr M1| >= 2.648817839; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 1.1e-28] (F/k^2), [1.4e-30, 1.5e-30] (tr M0), [1.8e-29, 1.8e-29] (tr M1)
+  held-out t = 1/8: |p - f| in [1.7e-29, 1.3e-28] (F/k^2), [1.8e-30, 1.9e-30] (tr M0), [2.3e-29, 2.3e-29] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 8.8e-29] (F/k^2), [8.1e-31, 9.2e-31] (tr M0), [1.1e-29, 1.1e-29] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.0e+05, x1.1e+00, x1.3e+01)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['f', 'tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 8.97e-30, smallest |F/k^2| 2.65e-01; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 29 MB

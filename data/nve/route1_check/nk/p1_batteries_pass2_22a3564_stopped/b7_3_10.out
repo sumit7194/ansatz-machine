@@ -1,0 +1,6 @@
+B7a S1: phase 0's R140 balls inside the R70 balls: PASS  ()
+B7b a ball moved outside its R70 ball is caught: PASS  ()
+B7e a point 10 R140 radii outside its R70 ball is caught (exact containment): PASS  ()
+B7e control: the former 53-bit arb containment accepts that point (so B7e discriminates): PASS  (arb([2.4e-7 +/- 6.29e-9]).contains(arb(2.46290000000000000000117E-7...)))
+B7c no order-70 record -> n/a: PASS  ()
+b7_3_10 RESULT: PASS (5/5)

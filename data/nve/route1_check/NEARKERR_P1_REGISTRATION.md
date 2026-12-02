@@ -473,3 +473,66 @@ the real gate (400 s) gave **node 0 PASS**, with T3 inside for F, T0 and T1 even
 
 **The counting pass is B1–B10 at the code commit that follows.** A cold read of the A5 diff by a new non-author reader
 goes with it.
+
+## Amendment A6 (2026-12-02; the cold read of the A5 diff; append-only; committed BEFORE the code it describes)
+
+**The cold read of the A5 diff** (a third non-author reader, Opus, reading only 903fdc4..3efd971) found no path to a
+wrong CERTIFIED. It found two major gaps and several minor ones; each was confirmed at source.
+
+**Major, fixed:**
+1. **`nk_floats.py` replaced the lane file before its own unhashed-code check.** A guarded run (exit 4) still left its
+   entry in the lane file, which carries no code stamp. Because the driver skips floats for a k_c already present,
+   that entry would be reused unguarded on a restart. **Now the check runs first; on unhashed code nothing is
+   replaced.** B10g now also requires the lane file's hash to be unchanged after a guarded failure.
+2. **B11's control could pass on its non-finite subtest alone**, because A4's `qf` maps inf and nan to 0. If the
+   value/sign comparison had been vacuous, B11 would still have passed. **Now the control checks each subtest
+   separately:** A4's `qf` must fail the value/sign subtest on its own (at least 100 mismatches; 1975 in development)
+   and the non-finite subtest on its own.
+
+**Minor, fixed:**
+- **B0 in both directions.** `fresh()` is shown to refuse an existing file. B1 is shown to refuse when its own stage
+  records exist: B1 has run earlier in the pass, so a fresh `b1()` must refuse at the end.
+- **`all` sets `all_pass` false in `p1_batteries.json` at its start**, so a killed re-pass never leaves an older pass
+  standing. At its end, the code hash must equal the start's.
+- **nk_gate:** an exception in `main` also passes through the unhashed check. **B5u2:** resuming B5's own exit-6 file
+  with unhashed code gives exit 2.
+- **B5r:** this pass's B5a gate records (A5 gate format) pass `gate_record_at_registered` (23/23) and `gate_all_pass`.
+- **`ball_q`** (both modules) refuses a string with a bracket on only one side; before, it silently stripped the first
+  and last characters. B11 adds those malformed-string refusals.
+- **The driver's start-of-run code hash and `batteries_ok`** are inside the error handling.
+- **The environment probe adds the FLINT C library version.**
+- **Wording:** `qf` is exact for the mpf the engine holds, which is already rounded to the working precision.
+
+**Tightening an earlier ruling, the Bridge's YES:** lane floats files start **empty**, not seeded from the production floats
+file. That file's entries were computed by the production floats process, which has no unhashed-code guard. Now every
+entry a lane uses comes through the guarded wrapper, at the cost of one floats computation per k_c. B10f already shows
+the recomputed entry equals production's apart from its timing field. B9 (vi) checks that each lane file holds only
+its own k_c.
+
+**Not changed (noted):**
+- The drift check reuses the start-of-run interpreter probe (cached per process).
+- An edit reverted before the end of a run is invisible to the hash.
+- B4synth's synthetic floats file is written by the t6 helper outside `fresh()`.
+
+**Development runs on the A6 code:**
+- The fast batteries: B6 21/21, B7 11/11 and 2/2, B9 15/15, B10 12/12 (B10g's lane file unchanged), B11 18/18. The
+  control fails the value/sign subtest with 1975 mismatches, and the non-finite subtest, each on its own.
+- `fresh()` refused an existing file.
+- B5r's code path passed 23/23 on pass 1's records, with `gate_all_pass` True.
+- B5u2: a low-setting gate run gave exit 6 in 143 s. Resuming it with unhashed code gave exit 2 (REFUSE plus UNHASHED
+  CODE); a plain resume gave 6.
+- B1 refused with a planted record of its own stamp. The probe file was removed.
+
+**The two non-counting passes, stopped on the Bridge's word** (cores for this pass). Both were stopped by exact PID
+after argv checks; their partial records are kept, labelled non-counting.
+- **Pass 2 at 22a3564** (`p1_batteries_pass2_22a3564_stopped/`): B1–B4, B6–B9 PASS, stopped in B5.
+  - **Its B1 took 72 s against pass 1's 1849 s.** `nk_v6p1` was unchanged between 703a800 and 22a3564, so both passes
+    wrote under the same stamp (e77f47d325765d36), and pass 2's B1 RESUMED pass 1's records instead of computing.
+  - That is the hazard B0 now forbids, observed in our own history. Both passes' B1 records are kept together under
+    `eps_partial/`.
+- **Pass 4 at 3efd971** (`p1_batteries_pass4_3efd971_stopped/`): B6 21/21, B7 11/11 and 2/2, B9 15/15, B10 12/12,
+  B11 15/15, and **B8 3/3 under the real gate (the A5 sign fix on real data)**. Stopped in B1; its B1 records are kept
+  under `eps_partial/`.
+
+**The counting pass is B0–B11 at the code commit that follows; a cold read of the A6 diff goes with it.** The A5 pass
+(3efd971, PID 31862) runs on as non-counting.
