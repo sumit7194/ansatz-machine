@@ -574,3 +574,70 @@ kept in `p1_batteries_pass5_6b0ae9e_stopped/`.
 mutation above.
 
 **The counting pass is B0–B11 at the code commit that follows; a cold read of the A7 diff goes with it.**
+
+## Amendment A8 (2026-12-02; the cold read of the A7 diff; the Bridge's GO; append-only; committed BEFORE the code it describes)
+
+**The cold read of the A7 diff** (a fifth non-author reader, Opus, reading only 6b0ae9e..085b542) found no change that
+certifies on its own. It found two majors and four minors, each confirmed at source. **The Bridge's ruling:** major 1
+is a real certify path even though it needs a forbidden event, so the same reader reads the WHOLE A8 diff, and P-b
+follows only if that read finds no major.
+
+**Major 1 (a certify path):** the floats code hash was enforced only by the lane file's NAME. A floats run started
+during a mid-run code edit could put an entry made by other code into the file named for the run's hash. If the code
+was reverted before prove, the end hash matched and the segment would certify on that entry.
+**Fixed in three layers, plus the Bridge's structural rule:**
+1. **One code identity per run.** The driver passes its hash to every stage as `NK_CODEHASH`. nk_v6p1 (at import and
+   at exit), nk_gate (at start and before every node record) and nk_floats (at start and before the replace) each
+   compare the code they actually loaded with it, and exit 4 on a mismatch.
+2. **Floats provenance.** nk_floats refuses unless its own code hash equals the hash in the lane file's name. It
+   stamps every entry it computes with that hash (`nk_codehash`), and `NkStage.stage` stops unless the entry's stamp
+   equals the run's hash.
+3. **The floats name reuses the run's hash:** one hash per run, set by `main` before anything uses it.
+4. **The Bridge: pinned checkouts.** The driver refuses to start (a `.refused` file, rc 2, nothing run) unless HEAD is
+   the registered commit (`NK_COMMIT`) and `scripts/` and `tools/` have no uncommitted change. It re-checks at the end
+   of the run (a change stops the lane, no reach). A counting pass (`all`) refuses an unpinned checkout and re-checks
+   at its end. Every phase 1 job runs from its own worktree pinned at its commit. **That makes "no mid-run code change"
+   a property, not a rule.**
+
+**Major 2 (test-hardening):** B10g caught a rename, but not an in-place overwrite (same inode, identical bytes, the
+`.partial` left). **Now B10g runs on a k_c NOT yet in the lane file**, so any write changes the bytes. It also compares
+`st_mtime_ns` and `st_ctime_ns`, and plants an unhashed module directly, so the code hash is unchanged and it is the
+unhashed guard that must stop the write.
+
+**Minors, fixed:**
+- R0 and spin are compared as exact numbers ("0.9" = "9/10" = "18/20"; "1.10" = "1.1"). The simulator writes spin the
+  way the real floats script does. New B9 (ix c–e): another spin stops; an entry stamped by other code stops; "0.9"
+  for 9/10 does not stop.
+- `ball_q` (both modules) uses a strict grammar: only "m", "[m]", "[m +/- r]" and "[+/- r]", with m a signed decimal
+  and r an unsigned one. "1/3", "1_0", an unbracketed "m +/- r", and a signed or empty radius are refused. A negative
+  radius raises ValueError, not an assert. B11 checks 23 malformed forms in each module.
+- Every driver call after fail-fast is inside the error handling. A refusal (fail-fast or unpinned) writes
+  `<outcome>.refused` and never overwrites the lane's outcome file (B9 (xi)).
+- The floats name never reads the hash a third time.
+
+**New and extended checks:**
+- **B9 (x):** the pinned-checkout check on a scratch git repository. Clean at its commit passes. Another commit, no
+  commit, a modified or untracked script, a modified tool and a non-checkout are refused; a data change is allowed.
+  `main` refuses an unpinned checkout.
+- **B9 (ix c–e)** and **B9 (xi):** as above.
+- **B10f:** the entry is stamped with this code's hash.
+- **B10g:** as above.
+- **B10h:** nk_v6p1 refuses a run hash that is not its code's and accepts its own; nk_gate refuses one (exit 4, no
+  record); nk_floats refuses a lane file named for other code (exit 4, nothing written).
+- **B11:** the strict grammar.
+- **`all`:** pinned at its start and its end.
+- B10's floats paths are absolute.
+
+**Revert tests (the Bridge's rule), `scripts/nk_p1_reverts_a8.py`:** each new or changed check above, run against a
+scratch copy with ONLY its fix reverted, must FAIL there and PASS on the fix. The checks covered are R1–R13 (see the
+script). **Development run on the uncommitted A8 code: 13/13 shown.** Notable:
+- R5: the reverted gate wrote a record under a wrong run hash, and the fix wrote none.
+- R6: an in-place overwrite before the guard is now caught.
+- R10: the reverted `all` was still running batteries after 60 s, while the fix refused at once.
+The record that counts is the same run against the committed A8 code, committed next to the A8 counting pass.
+
+**Development runs on the A8 code:** B6 21/21, B7 11/11 and 2/2, B9 23/23, B10 15/15, B11 18/18.
+
+**Sequence (the Bridge):** let the A7 pass at 085b542 finish; run P-a on its green result (P-a is diagnostic); then the
+A8 counting pass in its own pinned worktree (nk4), not in parallel; the same fifth reader reads the whole A8 diff;
+P-b only if that read finds no major.
