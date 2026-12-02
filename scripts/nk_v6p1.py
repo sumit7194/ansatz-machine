@@ -37,8 +37,10 @@ S6.NODEF = os.path.join(V.OUTD, f"route1_seg_nodes_{BASE}.jsonl")
 S6.VJSON = os.path.join(V.OUTD, f"route1_seg_verdict_{BASE}.json")
 
 def record_paths():
-    """The records a prove / verdict of this process writes (read at call time)."""
-    return [S5.ROWS, S5.MJSON, S4.CKFILE, S6.NODEF, S6.VJSON]
+    """A10: EVERY file in the records directory that carries this process's stamp (not a hand-made list: v5/v6 may
+    write more than rows, proof JSON, dq checkpoint, nodes and verdict), except ones already quarantined."""
+    import glob
+    return sorted(p for p in glob.glob(os.path.join(V.OUTD, f"*{STAMP}*")) if not p.endswith(".codechanged"))
 
 
 def exit_guard():

@@ -49,6 +49,7 @@ os.environ.setdefault("NVE_SPIN", "9/10")
 os.environ["NK_LANE"] = "b9"
 import nk_p1 as K                           # noqa: E402
 CODE_PINNED = K.CODEDEF.pinned              # the real pinned check (setup() stubs it; case (x) tests this one)
+CODE_READONLY = K.CODEDEF.readonly_code     # A10: the real read-only check (setup() stubs it; case (xiii))
 P = K.P
 
 RES = []
@@ -133,6 +134,7 @@ def setup(tmp):
     os.environ.update(NK_SEGS=PLAN, NK_EPS="1e-4", R1_R0="1.1")
     json.dump({"9/1": dict(geometry_ok=True)}, open(os.path.join(tmp, P.FLOATS), "w"))   # a stand-in production file
     K.CODEDEF.pinned = lambda root, want: (True, "pinned (simulated)")   # A8: the real check is case (x)
+    K.CODEDEF.readonly_code = lambda root: (True, "read-only (simulated)")   # A10: the real check is case (xiii)
 
 
 def go(sim, **kw):
@@ -449,6 +451,59 @@ def c12(tmp):
           f"rc {rc}; stopped {str(out.get('stopped'))[:80]}")
 
 
+def c13(tmp):
+    """A10: (xiii) the read-only check on a scratch tree, and main refusing (rc 2, .refused, no stage run) when the code
+    is writable at the start, and stopping (no reach) when it becomes writable during the run."""
+    real = CODE_READONLY
+    root = os.path.join(tmp, "ro")
+    for d in ("scripts", "tools"):
+        os.makedirs(os.path.join(root, d, "sub"))
+        open(os.path.join(root, d, "f.py"), "w").write("x\n")
+        open(os.path.join(root, d, "sub", "g.py"), "w").write("y\n")
+    res = {"writable code is refused": real(root)[0] is False}
+    for base, dirs, files in os.walk(root):
+        for f in files:
+            os.chmod(os.path.join(base, f), 0o444)
+    res["read-only files in writable directories are refused"] = real(root)[0] is False
+    for base, dirs, files in sorted(os.walk(root), key=lambda t: -len(t[0])):
+        os.chmod(base, 0o555)
+    res["all read-only passes"] = real(root)[0] is True
+    os.chmod(os.path.join(root, "scripts", "sub"), 0o755)
+    res["one writable subdirectory is refused"] = real(root)[0] is False
+    for base, dirs, files in os.walk(root):
+        os.chmod(base, 0o755)
+        for f in files:
+            os.chmod(os.path.join(base, f), 0o644)
+    res["a missing tools/ is refused"] = real(os.path.join(tmp, "nowhere"))[0] is False
+    check("B9(xiii) the read-only check: writable files or directories anywhere in scripts/ or tools/ are refused; "
+          "all read-only passes", all(res.values()), str({k: v for k, v in res.items() if not v}) or "all as expected")
+    K.CODEDEF.readonly_code = lambda root: (False, "simulated: writable code")
+    try:
+        if os.path.exists(K.OUTCOME):
+            os.remove(K.OUTCOME)
+        sim = Sim(tmp)
+        rc = go(sim)
+    finally:
+        K.CODEDEF.readonly_code = lambda root: (True, "read-only (simulated)")
+    ref = json.load(open(K.OUTCOME + ".refused")) if os.path.exists(K.OUTCOME + ".refused") else {}
+    check("B9(xiii) main refuses writable code: rc 2, a .refused file naming it, no stage run",
+          rc == 2 and "not read-only" in (ref.get("refused") or "") and not sim.calls, f"rc {rc}; calls {len(sim.calls)}")
+    n = [0]
+
+    def flip(root):
+        n[0] += 1
+        return (True, "read-only (simulated)") if n[0] == 1 else (False, "simulated: made writable during the run")
+    K.CODEDEF.readonly_code = flip
+    try:
+        rc = go(Sim(tmp))
+    finally:
+        K.CODEDEF.readonly_code = lambda root: (True, "read-only (simulated)")
+    out = json.load(open(K.OUTCOME))
+    check("B9(xiii) code made writable during the run stops the lane (rc 2, CODE NOT READ-ONLY AT THE END, no reach)",
+          rc == 2 and "CODE NOT READ-ONLY AT THE END" in (out.get("stopped") or "") and out.get("reach") is None,
+          f"rc {rc}; stopped {str(out.get('stopped'))[:70]}")
+
+
 def c11(tmp):
     """A8: fail-fast without a code hash writes a .refused file and never touches the lane's outcome file."""
     import nk_p1_code as CD
@@ -507,7 +562,8 @@ def c5(tmp):
 
 if __name__ == "__main__":
     for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7),
-                   ("viii", c8), ("ix", c9), ("x", c10), ("xi", c11), ("xii", c12)):
+                   ("viii", c8), ("ix", c9), ("x", c10), ("xi", c11), ("xii", c12),
+                   ("xiii", c13)):
         case(nm, fn)
     print("b9 RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

@@ -395,6 +395,17 @@ def b9():
     check("B9 RESULT PASS, rc 0", rc == 0 and "b9 RESULT: PASS" in o, f"rc {rc}; {o.strip().splitlines()[-1][:80] if o.strip() else ''}")
 
 
+NON_STAGE = ("nk_p1_b9.py", "nk_p1_batteries.py", "nk_p1_props.py", "_nve_route1_production_test.py",
+             "_nve_route1_t6.py")
+SESSION_RE = r"\b(setsid|setpgid|setpgrp|start_new_session|process_group)\b"
+
+
+def session_calls(dirpath, files):
+    """A10: the files among `files` whose text names a call that leaves the process group."""
+    import re
+    return sorted(f for f in files if re.search(SESSION_RE, open(os.path.join(dirpath, f)).read()))
+
+
 def b10():
     """A4 (findings 1, 2): ONE definition of the code that runs, used by the stamp and the code hash."""
     sys.path.insert(0, HERE)
@@ -407,6 +418,7 @@ def b10():
     os.makedirs(tmp)
     for f in C.FILES:
         shutil.copy2(os.path.join(HERE, f), tmp)
+        os.chmod(os.path.join(tmp, f), 0o644)      # A10: the pass runs with read-only code; the copies are edited
     same = C.codehash(tmp) == base
     changed = []
     for f in C.FILES:
@@ -490,6 +502,17 @@ def b10():
     check("B10h nk_gate refuses a run hash that is not its own code's AT ITS START (exit 4, no record)",
           rc3 == 4 and "CODE MISMATCH in nk_gate (start)" in o3 and not os.path.exists(os.path.join(BD, "b10h_gate.jsonl")),
           f"rc {rc3}")
+    # B10j (A10, the Bridge): the lane runner stops the job's whole process group; a process that leaves the group
+    # (setsid / setpgid / setpgrp / a new session) would escape it. Our stages do not; a static check keeps it so.
+    # Stated limit: a third-party library doing it at run time would not be seen by this check.
+    stage = [f for f in C.FILES if f not in NON_STAGE]
+    hits = session_calls(HERE, stage)
+    probe_dir = os.path.join(BD, "b10j_probe")
+    os.makedirs(probe_dir)
+    open(os.path.join(probe_dir, "planted.py"), "w").write("import os\nos.setsid()\n")
+    planted = session_calls(probe_dir, ["planted.py"])
+    check(f"B10j no phase 1 stage file ({len(stage)}) calls setsid / setpgid / setpgrp or starts a new session; the "
+          "check flags a planted call", not hits and planted == ["planted.py"], f"hits {hits}; planted flagged {planted}")
     # B10i (A9): the MID-RUN checks, each made to fail by a code hash that changes AFTER the start check (a planted
     # nk_p1_code.codehash: real for the first `n` calls, then another value)
     drift = ("import sys, os, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; real = C.codehash; k = [0]\n"
@@ -504,27 +527,31 @@ def b10():
     check("B10i nk_floats: the code changing during the run stops the replace (exit 4, lane file untouched)",
           rc == 4 and "CODE CHANGED during the floats run" in o and sha(lanef) == h0 and st1.st_ino == st0.st_ino
           and st1.st_mtime_ns == st0.st_mtime_ns, f"rc {rc}; bytes same {sha(lanef) == h0}")
-    # (b) nk_v6p1 at exit: the records this process may have written are quarantined, then exit 4 (records redirected
-    # to this battery's directory); and with no change, the guard returns and the records stay
+    # (b) nk_v6p1 at exit: EVERY file carrying its stamp in the records directory is quarantined (A10: not a hand
+    # list; one planted file is of a kind no list named), then exit 4; a file without the stamp stays. With no code
+    # change, the guard returns and every file stays. (The records directory is redirected to this battery's.)
     for tag, n, want_rc in (("drift", 2, 4), ("same", 99, 0)):
         qd = os.path.join(BD, f"b10i_v6p1_{tag}")
         os.makedirs(qd)
-        names = ("rows", "mjson", "ck", "nodes", "verdict")
-        for nm in names:
-            open(os.path.join(qd, nm), "w").write("x")
-        snip = (drift.format(n=n) + "import nk_v6p1 as N\n"
-                f"N.S5.ROWS, N.S5.MJSON, N.S4.CKFILE, N.S6.NODEF, N.S6.VJSON = "
-                f"{[os.path.join(qd, nm) for nm in names]!r}\nN.exit_guard()\nprint('GUARD RETURNED')")
+        snip = (drift.format(n=n) + "import nk_v6p1 as N\nN.V.OUTD = " + repr(qd) + "\n"
+                "names = [f'route1_seg_{N.BASE}_rows.jsonl', f'route1_seg_nodes_{N.BASE}.jsonl', "
+                "f'route1_seg_M_v2_v5cert_{N.STAMP}_nseg1.json']\n"
+                "for nm in names + ['other_record.json']:\n    open(os.path.join(N.V.OUTD, nm), 'w').write('x')\n"
+                "print('NAMES', names)\nN.exit_guard()\nprint('GUARD RETURNED')")
         rc, o = run([PY313, "-I", "-u", "-c", snip], dict(env, NK_CODEHASH=base))
-        moved = all(os.path.exists(os.path.join(qd, nm + ".codechanged")) and not os.path.exists(os.path.join(qd, nm))
-                    for nm in names)
-        kept = all(os.path.exists(os.path.join(qd, nm)) for nm in names)
+        listed = next((eval(l[6:]) for l in o.splitlines() if l.startswith("NAMES ")), [])
+        moved = bool(listed) and all(os.path.exists(os.path.join(qd, nm + ".codechanged"))
+                                     and not os.path.exists(os.path.join(qd, nm)) for nm in listed)
+        kept = bool(listed) and all(os.path.exists(os.path.join(qd, nm)) for nm in listed)
+        other = os.path.exists(os.path.join(qd, "other_record.json"))
         if tag == "drift":
-            check("B10i nk_v6p1 at exit: the code changing during the run quarantines its records (.codechanged) and "
-                  "exits 4", rc == 4 and "CODE MISMATCH in nk_v6p1 (exit)" in o and moved, f"rc {rc}; quarantined {moved}")
+            check("B10i nk_v6p1 at exit: the code changing during the run quarantines EVERY file with its stamp "
+                  "(.codechanged), leaves other files, and exits 4",
+                  rc == 4 and "CODE MISMATCH in nk_v6p1 (exit)" in o and moved and other,
+                  f"rc {rc}; quarantined {moved}; other kept {other}")
         else:
             check("B10i nk_v6p1 at exit, code unchanged: the guard returns and the records stay",
-                  rc == 0 and "GUARD RETURNED" in o and kept, f"rc {rc}; kept {kept}")
+                  rc == 0 and "GUARD RETURNED" in o and kept and other, f"rc {rc}; kept {kept}")
     # (c) nk_gate before writing a record: one node; the code changes after the start check
     nodes1 = os.path.join(BD, "b10i_nodes1.jsonl")
     open(nodes1, "w").write(next(l for l in open(S1_R140) if '|node0"' in l))
@@ -557,7 +584,10 @@ def b11():
 
 
 LANE_JOB = "${=PY313} -I -u scripts/nk_p1.py"
-LANE_PROBE = ("zsh -c 'echo $$ > probe.pid; if touch scripts/probe_w 2>/dev/null || echo x >> scripts/a.py 2>/dev/null; "
+# the probe stands in for nk_p1: it reports whether the code is writable, and starts a long-lived CHILD of its own
+# (as nk_p1 starts stages), which must be gone, with the probe, before the code is writable again (A10)
+LANE_PROBE = ("zsh -c 'echo $$ > probe.pid; sleep 600 & echo $! > child.pid; "
+              "if touch scripts/probe_w 2>/dev/null || echo x >> scripts/a.py 2>/dev/null; "
               "then echo WRITABLE; else echo READONLY; fi; [[ -n $NK_SLEEP ]] && sleep $NK_SLEEP; exit 0'")
 
 
@@ -569,73 +599,113 @@ def alive(pidfile):
         return False
 
 
+def reap(root):
+    """Never leave a stray probe or child behind."""
+    import signal
+    for f in ("probe.pid", "child.pid"):
+        if alive(os.path.join(root, f)):
+            os.kill(int(open(os.path.join(root, f)).read().strip()), signal.SIGKILL)
+
+
 def lane_tree(name, runner_text=None):
-    """A scratch tree for the lane runner: scripts/ and tools/ with one file each, and the runner with its job line
-    replaced by a probe that reports whether the code is writable (and optionally sleeps)."""
+    """A scratch tree for the lane runner: scripts/ and tools/ with one file each, and the runner (in tools/, as in the
+    repository) with its job command replaced by the probe."""
     root = os.path.join(BD, name)
     os.makedirs(os.path.join(root, "scripts"))
     os.makedirs(os.path.join(root, "tools"))
-    os.makedirs(os.path.join(root, "data", "nve", "route1_check", "nk"))
     open(os.path.join(root, "scripts", "a.py"), "w").write("x = 1\n")
     open(os.path.join(root, "tools", "t.sh"), "w").write("true\n")
-    src = runner_text if runner_text is not None else open(os.path.join(NKD, "nk_lane.sh")).read()
+    src = runner_text if runner_text is not None else open(os.path.join(ROOT, "tools", "nk_lane.sh")).read()
     assert src.count(LANE_JOB) == 1, "the runner's job line was not found exactly once"
-    p = os.path.join(root, "data", "nve", "route1_check", "nk", "nk_lane.sh")
+    p = os.path.join(root, "tools", "nk_lane.sh")
     open(p, "w").write(src.replace(LANE_JOB, LANE_PROBE))
     return root, p
 
 
 def readonly_left(root):
-    return [f for d in ("scripts", "tools") for f in [os.path.join(root, d)] + [os.path.join(root, d, x)
-            for x in os.listdir(os.path.join(root, d))] if not os.access(f, os.W_OK)]
+    out = []
+    for d in ("scripts", "tools"):
+        for base, dirs, files in os.walk(os.path.join(root, d)):
+            out += [x for x in [base] + [os.path.join(base, f) for f in files] if not os.access(x, os.W_OK)]
+    return out
 
 
 def lane_checks(runner_text=None, tag=""):
-    """-> {check: (ok, note)} for the lane runner (A9): read-only during the run, restored after a normal end and after
-    TERM / HUP / INT (forwarded to the job), refusal of a stale read-only state, refusal without its arguments."""
+    """-> {check: (ok, note)} for the lane runner (A9, A10): read-only during the run; restored only after the job AND
+    its child are gone, after a normal end and after TERM / HUP / INT; the lock refuses a second runner and a stale
+    lock; a stale read-only state refuses; missing arguments refuse."""
     import signal
     res = {}
     lenv = dict(os.environ, NVE_SPIN="9/10", R1_R0="1.2639")
     args = ["0" * 40, "t", "1/160:1/80", "1e-4"]
+    reset = lambda: [signal.signal(x, signal.SIG_DFL) for x in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)]
+
+    def start(p, extra=None):
+        return subprocess.Popen(["zsh", p] + args, env=dict(lenv, **(extra or {})), cwd=ROOT, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True, preexec_fn=reset)
+
+    def wait_readonly(root, t=10):
+        t0 = time.time()
+        while time.time() - t0 < t:
+            if os.path.exists(os.path.join(root, "child.pid")) and readonly_left(root):
+                return True
+            time.sleep(0.2)
+        return False
     root, p = lane_tree(f"lane{tag}_normal", runner_text)
     rc, o = run(["zsh", p] + args, lenv)
+    time.sleep(0.3)
+    child = alive(os.path.join(root, "child.pid"))
+    reap(root)
     left = readonly_left(root)
-    res["read-only during the run, restored after a normal end"] = (rc == 0 and "READONLY" in o and not left,
-                                                                    f"rc {rc}; probe {'READONLY' in o}; left {len(left)}")
+    res["read-only during the run; after a normal end the job's child is gone, then the code restored, the lock freed"] = (
+        rc == 0 and "READONLY" in o and not child and not left and not os.path.exists(os.path.join(root, ".nk_lane.lock")),
+        f"rc {rc}; probe {'READONLY' in o}; child alive {child}; left {len(left)}")
     for sig, code in ((signal.SIGTERM, 143), (signal.SIGHUP, 129), (signal.SIGINT, 130)):
         root, p = lane_tree(f"lane{tag}_{sig.name}", runner_text)
-        # signals reset to default in the child: a shell started with SIGINT ignored (as a background launch is)
-        # cannot trap it, so the trap itself is tested from a clean start
-        pr = subprocess.Popen(["zsh", p] + args, env=dict(lenv, NK_SLEEP="30"), cwd=ROOT, stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, text=True,
-                              preexec_fn=lambda: [signal.signal(x, signal.SIG_DFL) for x in
-                                                  (signal.SIGINT, signal.SIGTERM, signal.SIGHUP)])
-        t0, seen = time.time(), False
-        while time.time() - t0 < 10 and not seen:
-            seen = os.path.exists(os.path.join(root, "scripts")) and bool(readonly_left(root))
-            time.sleep(0.2)
-        time.sleep(1)
+        pr = start(p, {"NK_SLEEP": "30"})
+        seen = wait_readonly(root)
+        time.sleep(0.5)
+        t0 = time.time()
         pr.send_signal(sig)
         try:
             pr.wait(timeout=20)
         except subprocess.TimeoutExpired:
             pr.kill()
             pr.wait()
+        time.sleep(0.3)
+        job, child = alive(os.path.join(root, "probe.pid")), alive(os.path.join(root, "child.pid"))
+        reap(root)
         left = readonly_left(root)
-        time.sleep(0.5)
-        job_alive = alive(os.path.join(root, "probe.pid"))
-        if job_alive:                               # never leave a stray probe behind
-            os.kill(int(open(os.path.join(root, "probe.pid")).read().strip()), signal.SIGKILL)
-        res[f"{sig.name} mid-run: forwarded (the job ended), the code restored"] = (
-            seen and pr.returncode == code and not left and not job_alive and time.time() - t0 < 25,
-            f"rc {pr.returncode}; left {len(left)}; job alive {job_alive}; {time.time() - t0:.0f} s")
+        res[f"{sig.name} mid-run: the job AND its child gone, then the code restored, the lock freed"] = (
+            seen and pr.returncode == code and not job and not child and not left
+            and not os.path.exists(os.path.join(root, ".nk_lane.lock")) and time.time() - t0 < 25,
+            f"rc {pr.returncode}; job {job}; child {child}; left {len(left)}; {time.time() - t0:.0f} s")
+    root, p = lane_tree(f"lane{tag}_second", runner_text)
+    pr = start(p, {"NK_SLEEP": "30"})
+    seen = wait_readonly(root)
+    rc2, o2 = run(["zsh", p] + args, lenv)
+    still = bool(readonly_left(root))
+    pr.send_signal(signal.SIGTERM)
+    try:
+        pr.wait(timeout=20)
+    except subprocess.TimeoutExpired:
+        pr.kill()
+        pr.wait()
+    reap(root)
+    res["a second runner in the same worktree is refused (exit 3) and the first keeps its read-only code"] = (
+        seen and rc2 == 3 and ".nk_lane.lock exists" in o2 and still, f"second rc {rc2}; first still read-only {still}")
+    root, p = lane_tree(f"lane{tag}_stalelock", runner_text)
+    os.makedirs(os.path.join(root, ".nk_lane.lock"))
+    rc, o = run(["zsh", p] + args, lenv)
+    res["a stale lock refuses the start (exit 3, nothing run, nothing made read-only)"] = (
+        rc == 3 and ".nk_lane.lock exists" in o and "READONLY" not in o and not readonly_left(root), f"rc {rc}")
     root, p = lane_tree(f"lane{tag}_stale", runner_text)
     os.chmod(os.path.join(root, "scripts", "a.py"), 0o444)
     rc, o = run(["zsh", p] + args, lenv)
     os.chmod(os.path.join(root, "scripts", "a.py"), 0o644)
-    res["a stale read-only file refuses the start (exit 3, nothing run)"] = (rc == 3 and "already read-only" in o
-                                                                             and "READONLY" not in o
-                                                                             and "WRITABLE" not in o, f"rc {rc}")
+    res["a stale read-only file refuses the start (exit 3, nothing run, the lock freed)"] = (
+        rc == 3 and "already read-only" in o and "READONLY" not in o and "WRITABLE" not in o
+        and not os.path.exists(os.path.join(root, ".nk_lane.lock")), f"rc {rc}")
     root, p = lane_tree(f"lane{tag}_noargs", runner_text)
     rc, o = run(["zsh", p, "0" * 40], lenv)
     res["missing arguments refuse the start (exit 3)"] = (rc == 3 and "REFUSE: usage" in o and not readonly_left(root),
@@ -644,8 +714,9 @@ def lane_checks(runner_text=None, tag=""):
 
 
 def b12():
-    """A9 (the Bridge): the lane runner, data/nve/route1_check/nk/nk_lane.sh, on scratch trees (its job line replaced by
-    a probe): scripts/ and tools/ read-only for the run and restored unconditionally; a stale read-only state refused."""
+    """A9, A10 (the Bridge): the lane runner, tools/nk_lane.sh, on scratch trees (its job command replaced by a probe
+    that starts a child of its own): scripts/ and tools/ read-only for the run, restored only once the whole process
+    group is gone; the worktree lock; stale states refused."""
     for nm, (ok, note) in lane_checks().items():
         check(f"B12 lane runner: {nm}", ok, note)
 
@@ -790,6 +861,10 @@ def all_():
         print(f"REFUSE: the checkout is not pinned: {why}", flush=True)
         return 3
     print(f"pinned: {why}", flush=True)
+    ro, rwhy = C.readonly_code(ROOT)                            # A10: and the code read-only for the pass
+    if not ro:
+        print(f"REFUSE: the code is not read-only (run through tools/nk_p1_bat.sh): {rwhy}", flush=True)
+        return 3
     ch = K.codehash()
     # A6: the battery file is invalidated at the START, so a killed pass never leaves an older all_pass standing
     json.dump(dict(codehash=ch, all_pass=False, results={}, status="running", when=time.strftime("%F %T")),
@@ -826,6 +901,7 @@ def all_():
     res["code_unchanged"] = ch_end == ch
     ok_end, why_end = C.pinned(ROOT, os.environ.get("NK_COMMIT"))   # A8: and the checkout stays pinned
     res["pinned_at_end"] = ok_end
+    res["readonly_at_end"] = C.readonly_code(ROOT)[0]                # A10
     print(f"   pinned at the end: {why_end}", flush=True)
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),

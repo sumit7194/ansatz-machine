@@ -321,6 +321,9 @@ def main(S=None, _plant_top_shift=0):
     ok, why = pin if isinstance(pin, tuple) else (False, pin)
     if ok is not True:
         return refuse(f"the checkout is not pinned: {why}")
+    ro = safe_start(lambda: CODEDEF.readonly_code(ROOT))         # A10: the code is read-only for the run
+    if not (isinstance(ro, tuple) and ro[0] is True):
+        return refuse(f"the code is not read-only (run through tools/nk_lane.sh): {ro[1] if isinstance(ro, tuple) else ro}")
     ch = safe_start(codehash)                                   # A6: inside the error handling too
     if str(ch).startswith("error:"):                            # A7: fail fast, never run a chain without a code hash
         return refuse(f"the code hash cannot be computed ({ch})")
@@ -378,10 +381,13 @@ def main(S=None, _plant_top_shift=0):
     ch_end = safe0(codehash)
     pin_end = safe0(lambda: CODEDEF.pinned(ROOT, os.environ.get("NK_COMMIT")))      # A8: still pinned at the end
     pin_ok = isinstance(pin_end, tuple) and pin_end[0] is True
-    if extra or ch_end != ch or not pin_ok:                     # A4 / A5 / A8
+    ro_end = safe0(lambda: CODEDEF.readonly_code(ROOT))         # A10: still read-only at the end
+    ro_ok = isinstance(ro_end, tuple) and ro_end[0] is True
+    if extra or ch_end != ch or not pin_ok or not ro_ok:        # A4 / A5 / A8 / A10
         msg = (f"UNHASHED CODE: the driver loaded {extra}, outside nk_p1_code.FILES" if extra else
                f"CODE CHANGED DURING THE RUN: code hash {ch} at the start, {ch_end} at the end" if ch_end != ch else
-               f"NOT PINNED AT THE END: {pin_end[1] if isinstance(pin_end, tuple) else pin_end}")
+               f"NOT PINNED AT THE END: {pin_end[1] if isinstance(pin_end, tuple) else pin_end}" if not pin_ok else
+               f"CODE NOT READ-ONLY AT THE END: {ro_end[1] if isinstance(ro_end, tuple) else ro_end}")
         P.say(f"STOPPED: {msg}")
         P.record(dict(seg="RUN", outcome="stopped", reason=msg))
         out.update(stopped=msg, reach=None)

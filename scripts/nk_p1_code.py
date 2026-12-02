@@ -108,6 +108,22 @@ def pinned(root, want):
                   + ", scripts/ and tools/ clean")
 
 
+def readonly_code(root):
+    """A10: the code is read-only for the run: scripts/ and tools/ and everything in them are not writable by this
+    process (the lane runner and the battery runner make them so). -> (ok, reason)."""
+    w = []
+    for d in ("scripts", "tools"):
+        top = os.path.join(root, d)
+        if not os.path.isdir(top):
+            return False, f"{d}/ missing"
+        for base, dirs, files in os.walk(top):
+            dirs[:] = [x for x in dirs if x != "__pycache__"]
+            for p in [base] + [os.path.join(base, f) for f in files]:
+                if os.access(p, os.W_OK):
+                    w.append(os.path.relpath(p, root))
+    return (not w), ("scripts/ and tools/ read-only" if not w else f"writable code: {w[:3]} ({len(w)} paths)")
+
+
 def quarantine(paths, why):
     """A9: rename each existing record path p to p + ".codechanged" (a resume never finds it), and say so."""
     moved = []

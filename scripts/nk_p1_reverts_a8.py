@@ -172,25 +172,42 @@ def all_pinned():
         os.makedirs(eps)                                          # file written there lands in the scratch tree
         for f in os.listdir(os.path.join(ROOT, "data", "nve", "eps")):
             os.symlink(os.path.join(ROOT, "data", "nve", "eps", f), os.path.join(eps, f))
+        os.makedirs(os.path.join(root, "tools"), exist_ok=True)   # A10: `all` also needs read-only code, so the scratch
+        for d in ("scripts", "tools"):                            # code is made read-only (restored below)
+            for base, dirs, files in sorted(os.walk(os.path.join(root, d)), key=lambda t: -len(t[0])):
+                for f in files:
+                    os.chmod(os.path.join(base, f), 0o444)
+                os.chmod(base, 0o555)
+        bat = os.path.join(root, "data", "nve", "route1_check", "nk", "p1_batteries.json")
         p = subprocess.Popen([PY313, "-I", "-u", "scripts/nk_p1_batteries.py", "all"], cwd=root,
                              env=dict(os.environ, NK_COMMIT="0" * 40), stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, text=True, start_new_session=True)
         t0, o = time.time(), ""
         os.set_blocking(p.stdout.fileno(), False)
-        while time.time() - t0 < 60 and p.poll() is None:      # A9: stopped as soon as a battery starts
-            o += p.stdout.read() or ""
-            if "== b" in o:
+        started = False
+        while time.time() - t0 < 60 and p.poll() is None:      # A10: stopped as soon as `all` writes its "running"
+            o += p.stdout.read() or ""                          # battery file, before any battery runs: the
+            if os.path.exists(bat):                             # evidence that it got past the pin check
+                started = True
                 break
-            time.sleep(0.5)
+            time.sleep(0.2)
         if p.poll() is None:
             os.killpg(p.pid, signal.SIGTERM)
             p.wait()
-            o += "\n(a battery started: stopped)"
+            o += "\n(past the pin check: stopped before any battery)"
         else:
             o += p.stdout.read() or ""
-        out[tag] = (p.returncode == 3 and "not pinned" in o, (o.strip().splitlines() or [""])[-1][:80])
-    R.record("R10", "a counting pass refuses an unpinned checkout", out["fix"][0], not out["rev"][0],
-             f"fix: {out['fix'][1]} | revert: {out['rev'][1]}")
+        started = started or os.path.exists(bat)
+        for d in ("scripts", "tools"):
+            for base, dirs, files in os.walk(os.path.join(root, d)):
+                os.chmod(base, 0o755)
+                for f in files:
+                    os.chmod(os.path.join(base, f), 0o644)
+        out[tag] = (p.returncode == 3 and "not pinned" in o and not started, started,
+                    (o.strip().splitlines() or [""])[-1][:80])
+    # the revert must have got PAST the pin check (its battery file written), not merely failed
+    R.record("R10", "a counting pass refuses an unpinned checkout", out["fix"][0], out["rev"][1],
+             f"fix: {out['fix'][2]} | revert: past the pin check {out['rev'][1]}; {out['rev'][2]}")
 
 
 if __name__ == "__main__":

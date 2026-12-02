@@ -48,6 +48,10 @@ def tree(name, reverts):
     root = os.path.join(SCR, name)
     shutil.rmtree(root, ignore_errors=True)
     shutil.copytree(HERE, os.path.join(root, "scripts"), ignore=shutil.ignore_patterns("__pycache__"))
+    for base, dirs, files in os.walk(os.path.join(root, "scripts")):     # A10: the copies are edited, and a pass
+        os.chmod(base, 0o755)                                             # runs with read-only code
+        for f in files:
+            os.chmod(os.path.join(base, f), 0o644)
     os.symlink(os.path.join(ROOT, "data"), os.path.join(root, "data"))
     for f, fixed, pre in reverts:
         p = os.path.join(root, "scripts", f)
