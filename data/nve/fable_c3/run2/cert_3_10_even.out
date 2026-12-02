@@ -1,0 +1,11 @@
+c3 certificate: spin 3/10, R0 1.1492, u0 0.7, target 1/320, plant 'even', revert 'none'
+  circle: 4000 boxes, l1 [0.714425 +/- 1.43e-7], Q2 [0.691433 +/- 3.01e-7], Q3 [17.8606 +/- 2.86e-5], crude [0.2613 +/- 4.52e-5]  [56 s]
+  lasso: 1402 pieces, l1hat [18.3314 +/- 2.20e-5], G2 [19.1038 +/- 4.62e-5], crude [853.1 +/- 0.0453], kappa dU [0.84160397 +/- 5.56e-9] + [-0.88431621 +/- 3.04e-9]j  [92 s]
+  walk: 2073 + 721 steps; c2 [+/- 4.27e-22] + [+/- 4.27e-22]j; c3 [+/- 8.13e-12] + [+/- 8.13e-12]j  [143 s]
+  homotopy [CR1] True (sup|eta| 0.0004827 < dist 0.1189); K4 overlaps X False, m True, Xi True; S1 vs Fable's closed form True
+  t = 0.003125: Z1 False (margin 0.000), Z2 True, Z3 True; E_C 1.321e-11, E_L 1.539e-13; nu/t^3 18.461, zeta/t^2 198.622
+  t = 0.00296875: Z1 False (margin 0.000), Z2 True, Z3 True; E_C 1.039e-11, E_L 1.104e-13; nu/t^3 18.459, zeta/t^2 198.036
+  t = 0.00282031: Z1 False (margin 0.000), Z2 True, Z3 True; E_C 8.183e-12, E_L 7.933e-14; nu/t^3 18.456, zeta/t^2 197.481
+  t = 9.99756e-06: Z1 False (margin 0.000), Z2 True, Z3 True; E_C 5.402e-22, E_L 9.775e-29; nu/t^3 18.416, zeta/t^2 187.315
+VERDICT spin 3/10 (plant 'even'): NO_R; target 1/320 passed: False
+wrote data/nve/fable_c3/run2/cert_3_10_even.json

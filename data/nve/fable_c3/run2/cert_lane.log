@@ -1,0 +1,25 @@
+2026-12-03 04:23:12 START at HEAD a76a0ab3f0cc16b479100a903c6f5104aae16b34; sha256 scripts/_nve_c3_certify.py=7ed4f0868485b6e31a98d3335b571ae1a9ec79d3ec07371c43d34f69082ec62d scripts/fable_c3_zero227.py=3b02da39c3bcadfe479b4e83f6950e7b239f323608715f916a8d9b344b6e840f scripts/fable_c3_bound.py=bd18da80e21b80b83ba1fa929cf66831b5d8348e7ad6d5a944fe7fb20811d780 scripts/c3_controls_verdict.py=2a8126b35959d6df71b95686295592ca85eb4d50f41d21d0dd114bb3c00c59dd tools/c3_cert_lane.sh=3df21ca363fde04d2d915333fc92bbd9bb433a9bab0a24b09e7d5c2f36a94263 
+2026-12-03 04:23:12 selftest_npb rc 0 (must be 0); under revert rc 1 (must be 1)
+2026-12-03 04:23:12 K2 locator start
+2026-12-03 04:27:03 K2 locator rc 0
+2026-12-03 04:27:03 227/250 constants start
+2026-12-03 04:27:05 227/250 constants rc 0
+2026-12-03 04:27:05 cert 9/10 plant 'even' start
+2026-12-03 04:30:25 cert 9/10 plant 'even' rc 0
+2026-12-03 04:30:25 cert 3/10 plant 'even' start
+2026-12-03 04:32:57 cert 3/10 plant 'even' rc 0
+2026-12-03 04:32:57 cert 9/10 plant 's1flip' start
+2026-12-03 04:39:49 cert 9/10 plant 's1flip' rc 0
+2026-12-03 04:39:49 cert 9/10 plant 'homplant' start
+2026-12-03 04:46:36 cert 9/10 plant 'homplant' rc 0
+2026-12-03 04:46:36 cert 9/10 plant 'branchflip' start
+2026-12-03 04:50:01 cert 9/10 plant 'branchflip' rc 0
+2026-12-03 04:50:01 cert 227/250 plant 'none' start
+2026-12-03 04:56:03 cert 227/250 plant 'none' rc 0
+2026-12-03 04:56:03 controls all refused as registered
+2026-12-03 04:56:03 cert 9/10 plant 'none' start
+2026-12-03 05:02:55 cert 9/10 plant 'none' rc 0
+2026-12-03 05:02:55 cert 3/10 plant 'none' start
+2026-12-03 05:07:51 cert 3/10 plant 'none' rc 0
+2026-12-03 05:07:51 K6 rc 0
+2026-12-03 05:07:51 LANE_DONE
