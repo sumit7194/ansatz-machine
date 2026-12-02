@@ -164,13 +164,31 @@ def nesting(r):
     f70 = R70.get((P.TAGS, r["seg"]))
     if not f70:
         return "n/a"
-    from flint import arb
     a = {x["key"].split("|", 1)[1]: x for x in map(json.loads, open(os.path.join(OUTD, f70))) if "|node" in x["key"]}
     b = {x["key"].split("|", 1)[1]: x for x in map(json.loads, open(r["nodef"])) if "|node" in x["key"]}
     common = sorted(set(a) & set(b))
     if not common:
         return "n/a"
-    return all(arb(a[k][q][i]).contains(arb(b[k][q][i])) for k in common for q in ("F", "T0", "T1") for i in (0, 1))
+    return all(ball_contains(a[k][q][i], b[k][q][i]) for k in common for q in ("F", "T0", "T1") for i in (0, 1))
+
+
+def ball_q(s):
+    """A decimal ball string "[m +/- r]" (or "[m]", "[+/- r]", "m") -> its exact endpoints (lo, hi) as Fractions.
+    The strings in the node files ARE the certified enclosures, so containment is decided on them exactly. (Parsing
+    them as python-flint arbs at its default 53 bits rounded the midpoints and inflated the radii by about 1e-16 of
+    the midpoint, which could accept a ball lying just outside; found 2026-12-02 via B5's plant, see A2.)"""
+    s = s.strip()
+    if s.startswith("["):
+        s = s[1:-1]
+    m, _, r = s.partition("+/-")
+    m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
+    assert r >= 0, f"negative radius in {s!r}"
+    return m - r, m + r
+
+
+def ball_contains(outer, inner):
+    (a, b), (c, d) = ball_q(outer), ball_q(inner)
+    return a <= c and d <= b
 
 
 def batteries_ok():
@@ -180,10 +198,13 @@ def batteries_ok():
     return B.get("codehash") == codehash() and B.get("all_pass") is True
 
 
-def main():
+def main(S=None, _plant_top_shift=0):
+    """S: the stage object (NkStage by default; battery B9 injects a simulated one). _plant_top_shift: B9's planted reach
+    bug ONLY (the plan's top taken that many segments too low); never set in a run."""
     assert LANE, "NK_LANE must be set (a lane never writes a production state file)"
+    S = S or NkStage()
     segs = sorted(((Q(a), Q(b)) for a, b in (s.split(":") for s in os.environ["NK_SEGS"].split(","))), key=lambda s: -s[1])
-    eps, top = Q(os.environ["NK_EPS"]), segs[0][1]
+    eps, top = Q(os.environ["NK_EPS"]), segs[_plant_top_shift][1]
     st = P.load_state()
     if st.get("RUN", {}).get("outcome") == "stopped":
         P.say(f"REFUSE: lane {LANE} STOPPED on a correctness gate or alarm ({st['RUN']['reason']}); not resumed without a decision")
@@ -194,14 +215,13 @@ def main():
     full_done = {}
     out = dict(lane=LANE, spin=P.SPIN, NT=NT, NW=NW, codehash=ch, plan=[[str(a), str(b)] for a, b in segs], segments=[])
     try:
-        dc, dstop = P.chain("down", segs, "Fk2", st, NkStage(), full_done)
+        dc, dstop = P.chain("down", segs, "Fk2", st, S, full_done)
     except P.Stop as e:
         P.say(f"STOPPED (correctness gate or alarm): {e}")
         P.record(dict(seg="RUN", outcome="stopped", reason=str(e)))
         out.update(stopped=str(e), reach=None)
         json.dump(out, open(OUTCOME, "w"), indent=1)
         return 2
-    S = NkStage()
     bok = batteries_ok()
     good = []
     for r in dc:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Near-Kerr phase 1 batteries B1-B8 (NEARKERR_P1_REGISTRATION.md §2), on the committed phase 1 code, at the new
+"""Near-Kerr phase 1 batteries B1-B9 (NEARKERR_P1_REGISTRATION.md §2, B9 and the two fixes below by amendment A2), on the committed phase 1 code, at the new
 order. Every battery states its pass criterion and can fail. Each runs as its own subcommand (its own process, so no
 module state leaks between them); `all` runs them in order and writes data/nve/route1_check/nk/p1_batteries.json with
 the phase 1 code hash (nk_p1.codehash()). nk_p1 accepts a segment as CERTIFIED only if that file says all_pass for the
@@ -18,12 +18,16 @@ same code hash.
        both through nk_v6p1.
   b5   nk_gate on phase 0's S1 R140 node file: 23/23 PASS. On copies with node 1's F real part shifted by 10x and by
        1.5x its half-width (away from the engine's value, so the true value is outside): exit 2, "MISS at ...node1".
+       The plants are built in exact decimal arithmetic and self-checked (radius unchanged; the engine value at least
+       (factor - 1) radii outside) before the gate runs.
        With NKG_LOW=base (A1's base setting standing in for T2): exit 6, ENGINE-UNRESOLVED at node 0.
   b6   nk_p1.outcome_for: all items true -> CERTIFIED; each single item false -> UNCONTROLLED naming exactly that item;
        nesting "n/a" -> CERTIFIED. batteries_ok() is False without the file and for a wrong code hash. And the
        production driver's simulated test (U5), unchanged: rc 0.
   b7   nk_p1.nesting: phase 0's R140 node balls lie inside the R70 balls at S1 (3/10) and at S2 (9/10): True; a copy
-       of the S1 R140 file with one node's F ball moved outside its R70 ball: False.
+       of the S1 R140 file with one node's F ball moved outside its R70 ball: False; and (B7e) one moved just outside,
+       by 10 R140 radii: False, while the former 53-bit float-ball containment accepts it.
+  b9   the simulated test of nk_p1's top level, scripts/nk_p1_b9.py (cases (i)-(v)): every case PASS.
   b8   nk_gate's read-back: on node 0 alone, the records' read-back equals the requested T2 and T3 (Taylor orders, dps,
        step factor, Laurent digits, NW = the order the digit target implies). Other direction: NKG_SABOTAGE=keepK
        (T3 requested, the step's order left at 50) exits 2 with "READBACK REFUSED".
@@ -36,6 +40,7 @@ import shutil
 import subprocess
 import sys
 import time
+from fractions import Fraction as Q
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -219,18 +224,47 @@ def fresh(p):
     return p
 
 
+def qdec(x):
+    """An exact Fraction whose denominator divides a power of ten -> its exact decimal string."""
+    from decimal import Decimal, localcontext
+    with localcontext() as c:
+        c.prec = 400
+        d = Decimal(x.numerator) / Decimal(x.denominator)
+    assert Q(str(d)) == x, f"{x} has no exact short decimal form"
+    return str(d)
+
+
 def plant_shift(src, dst, j, factor):
     """Copy src with node j's F real part moved by factor x its half-width, AWAY from the engine's value (A1's T2
-    record), so the true value lies outside the planted ball."""
-    from flint import arb
-    eng = {r["j"]: r for r in lines(A1)}[j]["values"]["T2"]["F"][0]
-    recs = lines(src)
+    record), so the true value lies outside the planted ball. Done in exact decimal arithmetic: the planted ball keeps
+    the original radius string, and its midpoint is the original plus or minus factor x radius, exactly. (The first
+    version did this in python-flint at its default 53 bits, which rounded the midpoint and inflated the radius to
+    about 8e-23, a million times the shift, so the 1.5x plant still contained the true value and B5 failed. A2.)
+    Self-check, before the gate runs: the planted radius equals the original, and the engine value lies outside the
+    planted ball by at least (factor - 1) x radius, exactly. -> the margin, as a multiple of the radius."""
+    eng = Q({r["j"]: r for r in lines(A1)}[j]["values"]["T2"]["F"][0])
+    recs, margin = lines(src), None
     for r in recs:
         if r["key"].endswith(f"|node{j}"):
-            x = arb(r["F"][0])
-            sgn = -1 if arb(eng) > x.mid() else 1
-            r["F"][0] = (x + sgn * factor * x.rad()).str(40, radius=True)
+            body = r["F"][0].strip()[1:-1]
+            m, rs = (t.strip() for t in body.split("+/-"))
+            m, rad, f = Q(m), Q(rs), Q(str(factor))
+            assert m - rad <= eng <= m + rad, "the engine value is not inside the original ball: the plant is moot"
+            sgn = -1 if eng > m else 1
+            r["F"][0] = f"[{qdec(m + sgn * f * rad)} +/- {rs}]"
+            lo, hi = K_ball_q(r["F"][0])
+            assert hi - lo == 2 * rad, "the planted radius differs from the original"
+            margin = (lo - eng if sgn > 0 else eng - hi) / rad
+            assert margin >= f - 1, f"the engine value is only {float(margin)} radii outside the planted ball"
+    assert margin is not None, f"node{j} not found"
     open(dst, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+    return margin
+
+
+def K_ball_q(s):
+    sys.path.insert(0, HERE)
+    import nk_p1 as K
+    return K.ball_q(s)
 
 
 def b5():
@@ -242,7 +276,8 @@ def b5():
           and len(recs) == 23 and all(r["cls"] == "PASS" for r in recs), f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
     for factor, tag in ((10, "10x"), (1.5, "1.5x")):
         tam = os.path.join(BD, f"b5_nodes_{tag}.jsonl")
-        plant_shift(S1_R140, tam, 1, factor)
+        margin = plant_shift(S1_R140, tam, 1, factor)
+        print(f"  plant {tag}: the engine value lies {float(margin):.4f} radii outside the planted ball (exact)", flush=True)
         outj = fresh(os.path.join(BD, f"b5_{tag}.jsonl"))
         rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(tam, outj))
         open(os.path.join(BD, f"b5_{tag}.log"), "w").write(o)
@@ -253,6 +288,19 @@ def b5():
     open(os.path.join(BD, "b5_low.log"), "w").write(o)
     check("B5 floor check can fail: base standing in for T2 reads ENGINE-UNRESOLVED (exit 6) at node 0", rc == 6
           and "ENGINE-UNRESOLVED at" in o and "|node0" in o, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+
+
+def b9():
+    """The simulated test of nk_p1's top level (A2): scripts/nk_p1_b9.py, cases (i)-(v); each of its checks is
+    carried over here, and its own RESULT line must read PASS."""
+    rc, o = run([PY313, "-I", "-u", os.path.join(HERE, "nk_p1_b9.py")], dict(os.environ, NVE_SPIN="9/10"))
+    open(os.path.join(BD, "b9.log"), "w").write(o)
+    import re
+    for ln in o.splitlines():
+        m = re.match(r"^(B9\(.*): (PASS|FAIL)  \((.*)\)$", ln)     # the name itself may contain ": "
+        if m:
+            check(m.group(1), m.group(2) == "PASS", m.group(3)[:160])
+    check("B9 RESULT PASS, rc 0", rc == 0 and "b9 RESULT: PASS" in o, f"rc {rc}; {o.strip().splitlines()[-1][:80] if o.strip() else ''}")
 
 
 def b8():
@@ -308,16 +356,32 @@ def b7(spin):
     import nk_p1 as K
     if spin == "3/10":
         check("B7a S1: phase 0's R140 balls inside the R70 balls", K.nesting(dict(seg="1/640..1/320", nodef=S1_R140)) is True)
-        from flint import arb
-        recs = lines(S1_R140)
         r70 = {r["key"]: r for r in lines(S1_R70)}
-        for r in recs:
-            if r["key"].endswith("|node5"):
-                x = arb(r70[r["key"]]["F"][0])
-                r["F"][0] = (x.mid() + 3 * x.rad()).str(40)          # a point ball outside the R70 ball
-        bad = os.path.join(BD, "b7_planted.jsonl")
-        open(bad, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+
+        def plant(name, edge_off):
+            """node5's F real part replaced by the point (R70 ball's upper edge + edge_off(R70 radius, R140 radius))."""
+            recs = lines(S1_R140)
+            for r in recs:
+                if r["key"].endswith("|node5"):
+                    lo70, hi70 = K.ball_q(r70[r["key"]]["F"][0])
+                    lo, hi = K.ball_q(r["F"][0])
+                    r["F"][0] = qdec(hi70 + edge_off((hi70 - lo70) / 2, (hi - lo) / 2))
+            bad = os.path.join(BD, name)
+            open(bad, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+            return bad
+        bad = plant("b7_planted.jsonl", lambda r70rad, rad: 2 * r70rad)     # mid + 3 R70 radii, as before
         check("B7b a ball moved outside its R70 ball is caught", K.nesting(dict(seg="1/640..1/320", nodef=bad)) is False)
+        # B7e (A2): containment must be exact. A point just outside the R70 ball, by 10 of the node's R140 radii
+        # (about 4e-28, against R70 radii near 6e-9), must be refused. The former float-ball test (python-flint arb at
+        # its default 53 bits) accepted it; that is checked too, so this test is shown to discriminate.
+        near = plant("b7_planted_near.jsonl", lambda r70rad, rad: 10 * rad)
+        check("B7e a point 10 R140 radii outside its R70 ball is caught (exact containment)",
+              K.nesting(dict(seg="1/640..1/320", nodef=near)) is False)
+        from flint import arb
+        a = next(r for r in lines(S1_R70) if r["key"].endswith("|node5"))["F"][0]
+        b = next(r for r in lines(near) if r["key"].endswith("|node5"))["F"][0]
+        check("B7e control: the former 53-bit arb containment accepts that point (so B7e discriminates)",
+              arb(a).contains(arb(b)), f"arb({a}).contains(arb({b[:40]}...))")
         check("B7c no order-70 record -> n/a", K.nesting(dict(seg="1/320..1/160", nodef=S1_R140)) == "n/a")
     else:
         check("B7d S2: phase 0's R140 balls inside the R70 balls", K.nesting(dict(seg="1/160..1/80", nodef=S2_R140)) is True)
@@ -330,7 +394,7 @@ def all_():
     import nk_p1 as K
     ch = K.codehash()
     res, t0 = {}, time.time()
-    for name in ("b6", "b7_3_10", "b7_9_10", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
+    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
         t = time.time()
         rc, o = run([PY313, "-I", "-u", os.path.abspath(__file__), name], dict(os.environ))
         open(os.path.join(BD, f"{name}.out"), "w").write(o)
@@ -340,7 +404,7 @@ def all_():
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)
-    print(f"BATTERIES B1-B8: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
+    print(f"BATTERIES B1-B9: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
     return 0 if allp else 1
 
 
@@ -352,6 +416,6 @@ if __name__ == "__main__":
     if cmd.startswith("b7_"):
         b7(cmd[3:].replace("_", "/"))
     else:
-        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8)[cmd]()
+        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9)[cmd]()
     print(f"{cmd} RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)
