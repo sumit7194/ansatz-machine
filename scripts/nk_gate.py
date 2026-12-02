@@ -38,7 +38,9 @@ sys.path.insert(0, HERE)
 import _nve_spin_scan as S                 # noqa: E402  (the gate's engine; mp.dps 50 at import)
 import _nve_lower as L                     # noqa: E402
 import _nve_lower_kc as KC                 # noqa: E402
-import _nve_route1_engine_gate as G        # noqa: E402  (its parse_ball / inside / q; main() is not run)
+import _nve_route1_engine_gate as G        # noqa: E402  (its q, paths and env; main() is not run)
+import nk_p1_code as CODEDEF               # noqa: E402  (A4: the unhashed-code guard)
+from fractions import Fraction as Q        # noqa: E402
 
 SET = {"T2": (110, "0.20", 90, 70), "T3": (140, "0.15", 110, 90)}
 if os.environ.get("NKG_LOW") == "base":
@@ -120,8 +122,32 @@ def readback_ok(rb, req):
             and rb["NW"] == rb["NW_expected"])
 
 
+def ball_q(s):
+    """A decimal ball string -> exact (lo, hi) Fractions (A4; the same rule as nk_p1.ball_q, kept here so the gate
+    imports no driver code). The production gate's parse_ball rounds to nearest at the working dps; at 90 digits that
+    is about 1e-91 off, harmless against radii of 1e-29 or larger, but the decision is now exact."""
+    s = s.strip()
+    if s.startswith("["):
+        s = s[1:-1]
+    m, _, r = s.partition("+/-")
+    m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
+    assert r >= 0, f"negative radius in {s!r}"
+    return m - r, m + r
+
+
+def qf(x):
+    """An mpf -> the exact Fraction it represents."""
+    man, exp = mp.mpf(x).man_exp
+    return Q(man) * Q(2) ** exp
+
+
+def inside_exact(val, enc):
+    (rl, rh), (il, ih) = ball_q(enc[0]), ball_q(enc[1])
+    return rl <= qf(mp.re(val)) <= rh and il <= qf(mp.im(val)) <= ih
+
+
 def halfwidths(enc):
-    (rl, rh), (il, ih) = G.parse_ball(enc[0]), G.parse_ball(enc[1])
+    (rl, rh), (il, ih) = ball_q(enc[0]), ball_q(enc[1])
     return (rh - rl) / 2, (ih - il) / 2
 
 
@@ -133,7 +159,15 @@ def main():
     settings = {k: list(v) for k, v in SET.items()}
     done = {}
     if os.path.exists(outj):
-        for ln in open(outj):
+        raw = open(outj, "rb").read()               # A4: a torn last line (a power cut mid-write) is cut, as the
+        cut = raw.rfind(b"\n") + 1                  # production gate does; complete lines are kept and checked
+        if cut < len(raw):
+            print(f"  torn last line in {outj} ({len(raw) - cut} bytes): truncated", flush=True)
+            with open(outj, "r+b") as fh:
+                fh.truncate(cut)
+                fh.flush()
+                os.fsync(fh.fileno())
+        for ln in raw[:cut].decode().split("\n"):
             if ln.strip():
                 r = json.loads(ln)
                 assert r["code"] == code and r["settings"] == settings, \
@@ -162,18 +196,18 @@ def main():
         mp.mp.dps = 90
         rb_ok = readback_ok(rb2, rq2) and readback_ok(rb3, rq3)
         change = max(max(abs(mp.re(v3[x] - v2[x])), abs(mp.im(v3[x] - v2[x]))) for x in NAMES)
-        minrad = min(min(halfwidths(r[x])) for x in NAMES)
-        inside = {x: bool(G.inside(v3[x], r[x])[0]) for x in NAMES}
+        minrad = min(min(halfwidths(r[x])) for x in NAMES)                 # exact (A4)
+        inside = {x: bool(inside_exact(v3[x], r[x])) for x in NAMES}          # exact (A4)
         if not rb_ok:
             cls = "READBACK-MISMATCH"
-        elif change * 100 > minrad:
+        elif qf(change) * 100 > minrad:
             cls = "ENGINE-UNRESOLVED"
         elif all(inside.values()):
             cls = "PASS"
         else:
             cls = "MISS"
         out = dict(key=key, code=code, settings=settings, k=mp.nstr(kr, 30), cls=cls, change=mp.nstr(change, 4),
-                   minrad=mp.nstr(minrad, 4), inside_T3=inside, readback=dict(T2=rb2, T3=rb3),
+                   minrad=mp.nstr(mp.mpf(minrad.numerator) / minrad.denominator, 4), inside_T3=inside, readback=dict(T2=rb2, T3=rb3),
                    requested=dict(T2=rq2, T3=rq3), sec=round(time.time() - t0, 1),
                    T3={x: [mp.nstr(mp.re(v3[x]), 60), mp.nstr(mp.im(v3[x]), 60)] for x in NAMES},
                    T2={x: [mp.nstr(mp.re(v2[x]), 60), mp.nstr(mp.im(v2[x]), 60)] for x in NAMES})
@@ -193,6 +227,10 @@ def main():
             print(f"  MISS at {key}: a converged engine value outside its enclosure (possible enclosure fault)", flush=True)
             return 2
         npass += 1
+    extra = CODEDEF.unhashed()
+    if extra:
+        print(f"  UNHASHED CODE: the gate loaded {extra}, outside nk_p1_code.FILES; no verdict", flush=True)
+        return 2
     print(f"  NK GATE: {npass}/{len(recs)} nodes PASS", flush=True)
     return 0
 

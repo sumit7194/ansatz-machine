@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Near-Kerr phase 1: the ONE definition of "the code that runs" (NEARKERR_P1_REGISTRATION.md amendment A4).
+
+Used by BOTH
+  - nk_v6p1's STAMP (the code base every state record, proof file, node file and verdict file is written under, and
+    that the production's chain() compares on resume), so a change to ANY file here gives fresh records and a resume
+    refuses the old ones; and
+  - nk_p1.codehash() (what the battery file must carry for batteries_ok), so the batteries vouch for exactly this.
+Before A4 the stamp covered only production v6 + nk_v6 + nk_v6p1 (not the gate, the driver or the gate's engine), and
+the code hash missed the Arb arithmetic (_nve_route1_proto) and the engine's helpers (the cold read, finding 1 and 2).
+
+FILES is the set of local modules the phase 1 processes load, MEASURED at run time on 2026-12-02 (nk_v6p1 prove /
+verdict, nk_p1, nk_gate, _nve_route1_floats), plus this file and the two battery files (a battery change must also
+orphan the battery file and any record). It is not trusted as measured: every phase 1 process
+checks at its end that it loaded nothing from scripts/ outside FILES (`unhashed()`), and fails if it did (nk_v6p1:
+exit 4 from an atexit hook; nk_gate: exit 2 before its verdict; nk_p1: before writing an outcome).
+The interpreter environment is part of the hash: python, python-flint and mpmath versions of BOTH interpreters
+(PY313 runs prove / verdict / the driver, PY314 runs the gate and the floats), read by running each one.
+"""
+import hashlib
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FILES = ("_nve_lower.py", "_nve_lower_hp.py", "_nve_lower_k307.py", "_nve_lower_kc.py", "_nve_monodromy.py",
+         "_nve_route1_engine_gate.py", "_nve_route1_floats.py", "_nve_route1_production.py", "_nve_route1_proto.py",
+         "_nve_route1_segment_v2.py", "_nve_route1_segment_v3.py", "_nve_route1_segment_v4.py",
+         "_nve_route1_segment_v5.py", "_nve_route1_segment_v6.py", "_nve_spin_scan.py", "_ts_edge.py", "_ts_edge2.py",
+         "_ts_tangle.py", "nk_gate.py", "nk_p1.py", "nk_p1_b9.py", "nk_p1_batteries.py", "nk_p1_code.py", "nk_v6.py",
+         "nk_v6p1.py")
+_ENV = {}
+_PROBE = ("import sys, mpmath\ntry:\n    import flint; fv = flint.__version__\nexcept ImportError:\n    fv = 'absent'\n"
+          "print('python', sys.version.split()[0], 'python-flint', fv, 'mpmath', mpmath.__version__)")
+
+
+def interpreters():
+    """-> 'PY313: python ... ; PY314: python ...' (cached per process). Both interpreters must be named."""
+    if "s" not in _ENV:
+        parts = []
+        for name in ("PY313", "PY314"):
+            exe = os.environ.get(name)
+            assert exe, f"{name} must be set: the code hash includes both interpreters' versions"
+            out = subprocess.run([exe, "-I", "-c", _PROBE], capture_output=True, text=True)
+            assert out.returncode == 0, f"{name} version probe failed: {out.stderr[-200:]}"
+            parts.append(f"{name}: {out.stdout.strip()}")
+        _ENV["s"] = "; ".join(parts)
+    return _ENV["s"]
+
+
+def codehash(dirpath=HERE, files=FILES):
+    """sha256 over (name, bytes) of every file in FILES and the interpreters' versions -> 16 hex digits."""
+    h = hashlib.sha256()
+    for f in sorted(files):
+        h.update(f.encode() + b"\0" + open(os.path.join(dirpath, f), "rb").read() + b"\0")
+    h.update(interpreters().encode())
+    return h.hexdigest()[:16]
+
+
+def unhashed():
+    """The local modules (from this scripts/ directory) loaded in this process that are NOT in FILES."""
+    out = set()
+    for m in list(sys.modules.values()):
+        f = getattr(m, "__file__", None) or ""
+        if os.path.dirname(os.path.abspath(f)) == HERE and os.path.basename(f) not in FILES:
+            out.add(os.path.basename(f))
+    return sorted(out)
+
+
+if __name__ == "__main__":
+    print(codehash(), interpreters())

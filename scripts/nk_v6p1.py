@@ -5,7 +5,8 @@
 record under stamp sha256(production CODE, nk_v6 bytes, NT, NW). Phase 1's S1 runs at the same orders as phase 0's
 R140(S1), so under nk_v6 it would RESUME phase 0's records and overwrite phase 0's committed verdict file. This wrapper
 imports nk_v6 (all of its setup, including the order asserts) and re-stamps every path with
-    STAMP = sha256(nk_v6's STAMP, this file's bytes)[:16],   BASE = "nkp1..._NT{NT}_NW{NW}_{STAMP}",
+    STAMP = sha256(nk_v6's STAMP, nk_p1_code.codehash())[:16],   BASE = "nkp1..._NT{NT}_NW{NW}_{STAMP}",
+(A4: nk_p1_code.codehash covers every file phase 1 runs, this one included, and both interpreters' versions),
 so phase 1 and phase 0 never share a record. Nothing else changes: the production's prove / verdict run unchanged.
     NVE_SPIN R1_R0 R1_KC R1_HALF R1_FLOATS R1_RHOS=4 R1_MODE=Fk2 R1_TOLMODE=rel [R1_FULLCTL=1] NK_NT=140 NK_NW=250 \\
       .venv313/bin/python -I -u scripts/nk_v6p1.py prove|verdict|stamp
@@ -20,7 +21,10 @@ import nk_v6 as NK                            # noqa: E402  (sets V.NT, V.NW and
 
 V, S6, S5, S4 = NK.V, NK.S6, NK.S5, NK.S4
 NT, NW, PROD_CODE = NK.NT, NK.NW, NK.PROD_CODE
-STAMP = hashlib.sha256(NK.STAMP.encode() + open(os.path.abspath(__file__), "rb").read()).hexdigest()[:16]
+import nk_p1_code as CODEDEF                  # noqa: E402  (A4: the one definition of the code that runs)
+# A4: the stamp covers EVERY file the phase 1 processes run (the gate, the driver, the gate's engine, this file) and both
+# interpreters' versions, not just production v6 + nk_v6 + this file, so a resume after any change refuses old records.
+STAMP = hashlib.sha256(NK.STAMP.encode() + CODEDEF.codehash().encode()).hexdigest()[:16]
 BASE = f"nkp1{V.TAG}{S5.KTAG}{S6.MTAG}_NT{NT}_NW{NW}_{STAMP}"
 for mod in (S6, S5):
     mod.CODE, mod.BASE = STAMP, BASE
@@ -32,6 +36,15 @@ S6.NODEF = os.path.join(V.OUTD, f"route1_seg_nodes_{BASE}.jsonl")
 S6.VJSON = os.path.join(V.OUTD, f"route1_seg_verdict_{BASE}.json")
 
 if __name__ == "__main__":
+    import atexit
+
+    def _guard():
+        """A4: at exit, fail (exit 4) if this process loaded a local module outside nk_p1_code.FILES."""
+        extra = CODEDEF.unhashed()
+        if extra:
+            print(f"UNHASHED CODE: this run loaded {extra}, outside nk_p1_code.FILES; exit 4", flush=True)
+            os._exit(4)
+    atexit.register(_guard)
     mode = sys.argv[1]
     if mode == "stamp":
         print(STAMP, BASE, PROD_CODE, V.NT, V.NW)

@@ -42,6 +42,7 @@ from fractions import Fraction as Q
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _nve_route1_production as P         # noqa: E402  (imported for its driver logic; nothing runs at import)
+import nk_p1_code as CODEDEF               # noqa: E402  (A4: the one definition of the code that runs)
 
 ROOT, OUTD = P.ROOT, P.OUTD
 NKD = os.path.join(ROOT, "data", "nve", "route1_check", "nk")
@@ -52,10 +53,9 @@ if LANE:
     P.LOG = os.path.join(OUTD, f"nk_p1_{P.TAGS}_{LANE}.out")
 OUTCOME = os.path.join(NKD, f"nk_p1_{P.TAGS}_{LANE}_outcome.json")
 BATTERIES = os.path.join(NKD, "p1_batteries.json")
-CODE_FILES = ["nk_v6.py", "nk_v6p1.py", "nk_gate.py", "nk_p1.py", "_nve_route1_production.py", "_nve_route1_segment_v2.py",
-              "_nve_route1_segment_v3.py", "_nve_route1_segment_v4.py", "_nve_route1_segment_v5.py",
-              "_nve_route1_segment_v6.py", "_nve_route1_engine_gate.py", "_nve_route1_floats.py", "_nve_spin_scan.py",
-              "_nve_lower.py", "_nve_lower_kc.py"]
+# the gate's registered settings (§1, E1): a gate record certifies only at exactly these (A4, the cold read's finding 4)
+REG_SET = {"T2": [110, "0.20", 90, 70], "T3": [140, "0.15", 110, 90]}
+REG_READBACK = {"T2": dict(K=[110], dps=[70], step=["0.2"], D=90), "T3": dict(K=[140], dps=[90], step=["0.15"], D=110)}
 # order-70 node files from phase 0 (NEARKERR_P0_RESULTS.md), by spin tag and segment, for the nesting check
 R70 = {("3_10", "1/640..1/320"): "route1_seg_nodes_nk_3_10_kc3o1280h1o1280_Fk2_NT70_NW190_6caff5c3eceec328.jsonl",
        ("9_10", "1/160..1/80"): "route1_seg_nodes_nk_9_10_kc3o320h1o320_Fk2_NT70_NW190_8719841754d009f9.jsonl"}
@@ -63,10 +63,35 @@ ITEMS = ("verdict_certified", "gate_pass", "full_controls", "rerun_identical", "
 
 
 def codehash():
-    h = hashlib.sha256()
-    for f in CODE_FILES:
-        h.update(f.encode() + b"\0" + open(os.path.join(HERE, f), "rb").read())
-    return h.hexdigest()[:16]
+    """A4: nk_p1_code.codehash, the same definition the nkp1 stamp uses (every file phase 1 runs, both interpreters)."""
+    return CODEDEF.codehash()
+
+
+def floats_name():
+    """A4 (the cold read's finding 3): each lane has its OWN floats file, so parallel lanes never write one shared file
+    (the floats script reads, computes for minutes, then truncates and rewrites). Seeded read-only from the
+    production floats file at lane start; phase 1 never writes the production file."""
+    return f"nk_p1_floats_{P.TAGS}_{LANE}.json"
+
+
+def floats_path():
+    return os.path.join(OUTD, floats_name())
+
+
+def seed_floats():
+    """Create the lane's floats file from the production one if the lane has none yet (atomic: write, then rename)."""
+    dst = floats_path()
+    if os.path.exists(dst):
+        return "kept"
+    src = os.path.join(OUTD, P.FLOATS)
+    d = json.load(open(src)) if os.path.exists(src) else {}
+    tmp = dst + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(d, fh, indent=1)
+        fh.flush()
+        os.fsync(fh.fileno())
+    os.replace(tmp, dst)
+    return f"seeded from {P.FLOATS} ({len(d)} entries)"
 
 
 def outcome_for(items):
@@ -78,6 +103,9 @@ def outcome_for(items):
 def env_nk(lo, hi, mode, fullctl=False):
     e = P.env_for(lo, hi, mode, fullctl)
     e["NK_NT"], e["NK_NW"] = NT, NW
+    e["R1_FLOATS"] = floats_name()                           # A4: the lane's own floats file
+    for k in [k for k in e if k.startswith("NKG_")]:         # A4: the gate's battery switches never reach a run
+        del e[k]
     return e
 
 
@@ -93,7 +121,7 @@ class NkStage(P.Real):
     def stage(self, lo, hi, mode, want_full):
         env = env_nk(lo, hi, mode)
         kc = env["R1_KC"]
-        fl = os.path.join(OUTD, P.FLOATS)
+        fl = floats_path()
         if not (os.path.exists(fl) and kc in json.load(open(fl))):
             if P.run([os.environ["PY314"], "-I", "-u", "scripts/_nve_route1_floats.py", kc], env, f"floats k_c {kc}"):
                 raise P.Stop(f"floats failed at k_c {kc}")
@@ -156,19 +184,47 @@ def gate_all_pass(r):
         return False
     recs = [json.loads(l) for l in open(g) if l.strip()]
     nodes = [json.loads(l) for l in open(r["nodef"]) if l.strip() and "|node" in json.loads(l)["key"]]
-    return len(recs) == len(nodes) and all(x["cls"] == "PASS" for x in recs)
+    return (len(recs) == len(nodes) and {x["key"] for x in recs} == {x["key"] for x in nodes}
+            and all(x["cls"] == "PASS" and gate_record_at_registered(x) for x in recs))
 
 
-def nesting(r):
-    """True / False / "n/a": every phase 1 node ball (F, T0, T1; re, im) inside the same key's order-70 ball."""
+def gate_record_at_registered(x):
+    """A4: the record was made at the registered T2 and T3, and its read-back from inside the engine says so."""
+    if x.get("settings") != REG_SET:
+        return False
+    for t, want in REG_READBACK.items():
+        rb = (x.get("readback") or {}).get(t) or {}
+        if any(rb.get(k) != v for k, v in want.items()) or rb.get("NW") != rb.get("NW_expected") or rb.get("NW") is None:
+            return False
+    return True
+
+
+def node_id(key):
+    """'spin s|k in [lo, hi]|Fk2|n=22|node5' -> ('k in [lo, hi]|Fk2', Fraction(5, 22)): the node's position j/n on the
+    segment (k = k_c + half cos(pi j/n)), so nodes of two runs that chose different n are matched where they coincide."""
+    body = key.split("|", 1)[1]
+    pre, rest = body.split("|n=")
+    n, j = rest.split("|node")
+    return pre, Q(int(j), int(n))
+
+
+def nesting(r, info=None):
+    """True / False / "n/a" (A4, option (a) of the cold read's finding 5): every phase 1 node ball (F, T0, T1; re, im)
+    inside the order-70 ball at the SAME node position j/n. "n/a" only when the segment has no order-70 record. With a
+    record, nodes are matched by exact j/n, not by key (keys carry n, and a run at NW 250 may choose another n); the
+    end nodes j = 0 and j = n always coincide, so at least two nodes are compared. No common node: False.
+    info (a dict), if given, receives `compared`: the number of common nodes compared (None without a record)."""
+    info = {} if info is None else info
+    info["compared"] = None
     f70 = R70.get((P.TAGS, r["seg"]))
     if not f70:
         return "n/a"
-    a = {x["key"].split("|", 1)[1]: x for x in map(json.loads, open(os.path.join(OUTD, f70))) if "|node" in x["key"]}
-    b = {x["key"].split("|", 1)[1]: x for x in map(json.loads, open(r["nodef"])) if "|node" in x["key"]}
+    a = {node_id(x["key"]): x for x in map(json.loads, open(os.path.join(OUTD, f70))) if "|node" in x["key"]}
+    b = {node_id(x["key"]): x for x in map(json.loads, open(r["nodef"])) if "|node" in x["key"]}
     common = sorted(set(a) & set(b))
+    info["compared"] = len(common)
     if not common:
-        return "n/a"
+        return False
     return all(ball_contains(a[k][q][i], b[k][q][i]) for k in common for q in ("F", "T0", "T1") for i in (0, 1))
 
 
@@ -213,6 +269,7 @@ def main(S=None, _plant_top_shift=0):
     P.say(f"== near-Kerr phase 1, lane {LANE} == spin {P.SPIN}; NT {NT}, NW {NW}; plan {[f'[{a}, {b}]' for a, b in segs]}; "
           f"eps {float(eps):.4e}; code hash {ch}; batteries for this code: {batteries_ok()}; {len(st)} outcomes on disk")
     full_done = {}
+    P.say(f"  lane floats file {floats_name()}: {seed_floats()}")
     out = dict(lane=LANE, spin=P.SPIN, NT=NT, NW=NW, codehash=ch, plan=[[str(a), str(b)] for a, b in segs], segments=[])
     try:
         dc, dstop = P.chain("down", segs, "Fk2", st, S, full_done)
@@ -224,13 +281,23 @@ def main(S=None, _plant_top_shift=0):
         return 2
     bok = batteries_ok()
     good = []
+    def safe(fn, *a):
+        """A4 (finding 8): an error in a post-chain check makes that item fail, with the reason; the outcome file is
+        always written."""
+        try:
+            return fn(*a)
+        except Exception as e:                                  # noqa: BLE001
+            return f"error: {type(e).__name__}: {str(e)[:160]}"
     for r in dc:
-        same, why = S.rerun_verdict(Q(r["lo"]), Q(r["hi"]), r["mode"], r)
-        items = dict(verdict_certified=r["outcome"] == "certified", gate_pass=gate_all_pass(r),
-                     full_controls=r.get("fullctl") is True, rerun_identical=same, batteries_ok=bok, nesting_ok=nesting(r))
+        rv = safe(S.rerun_verdict, Q(r["lo"]), Q(r["hi"]), r["mode"], r)
+        same, why = rv if isinstance(rv, tuple) else (rv, rv)
+        ninfo = {}
+        items = dict(verdict_certified=r["outcome"] == "certified", gate_pass=safe(gate_all_pass, r),
+                     full_controls=r.get("fullctl") is True, rerun_identical=same, batteries_ok=bok,
+                     nesting_ok=safe(nesting, r, ninfo))
         oc, missing = outcome_for(items)
         out["segments"].append(dict(seg=r["seg"], lo=r["lo"], hi=r["hi"], outcome=oc, missing=missing, items=items,
-                                    rerun=why, n=r.get("n"), abs_f_ge=r.get("abs_f_ge"), base=r["base"]))
+                                    rerun=why, nesting_compared=ninfo.get("compared"), n=r.get("n"), abs_f_ge=r.get("abs_f_ge"), base=r["base"]))
         P.say(f"  [{r['lo']}, {r['hi']}]: {oc}{' (missing ' + ', '.join(missing) + ')' if missing else ''}; rerun {why}")
         if oc == "CERTIFIED":
             good.append((Q(r["lo"]), Q(r["hi"])))
@@ -242,6 +309,14 @@ def main(S=None, _plant_top_shift=0):
     for a, b in sorted(good, key=lambda s: -s[1]):
         if b == lo:
             lo = a
+    extra = CODEDEF.unhashed()
+    if extra:                                                   # A4: this process ran code outside the hash
+        msg = f"UNHASHED CODE: the driver loaded {extra}, outside nk_p1_code.FILES"
+        P.say(f"STOPPED: {msg}")
+        P.record(dict(seg="RUN", outcome="stopped", reason=msg))
+        out.update(stopped=msg, reach=None)
+        json.dump(out, open(OUTCOME, "w"), indent=1)
+        return 2
     out.update(stopped=None, chain_stopped=dstop, reach=[str(lo), str(top)], covers=bool(lo <= eps and lo < top))
     json.dump(out, open(OUTCOME, "w"), indent=1)
     P.say(f"LANE {LANE} REACH (CERTIFIED in phase 1's sense only): [{lo}, {top}] = [{float(lo):.4e}, {float(top):.4e}]; "
@@ -252,9 +327,14 @@ def main(S=None, _plant_top_shift=0):
 
 def reach_all(tag, top):
     """The contiguous CERTIFIED reach from `top` downward over every lane's outcome file of this spin tag."""
-    good = []
+    good, ch = [], codehash()
     for f in sorted(glob.glob(os.path.join(NKD, f"nk_p1_{tag}_*_outcome.json"))):
-        for s in json.load(open(f))["segments"]:
+        O = json.load(open(f))
+        if O.get("codehash") != ch or O.get("stopped") or str(O.get("NT")) != NT or str(O.get("NW")) != NW:
+            print(f"  REFUSED {os.path.basename(f)}: code {O.get('codehash')} (running {ch}), NT {O.get('NT')}, "
+                  f"NW {O.get('NW')} (want {NT}, {NW}), stopped {O.get('stopped')}")      # A4 (finding 9)
+            continue
+        for s in O["segments"]:
             if s["outcome"] == "CERTIFIED":
                 good.append((Q(s["lo"]), Q(s["hi"])))
     lo = Q(top)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Near-Kerr phase 1 batteries B1-B9 (NEARKERR_P1_REGISTRATION.md §2, B9 and the two fixes below by amendment A2), on the committed phase 1 code, at the new
+"""Near-Kerr phase 1 batteries B1-B10 (NEARKERR_P1_REGISTRATION.md §2; B9 by amendment A2, the exact plants and B7e
+by A3, B5t/B5u, B6f, B7f, B9 (iv b-d, vi, vii) and B10 by A4), on the committed phase 1 code, at the new
 order. Every battery states its pass criterion and can fail. Each runs as its own subcommand (its own process, so no
 module state leaks between them); `all` runs them in order and writes data/nve/route1_check/nk/p1_batteries.json with
 the phase 1 code hash (nk_p1.codehash()). nk_p1 accepts a segment as CERTIFIED only if that file says all_pass for the
@@ -21,13 +22,22 @@ same code hash.
        The plants are built in exact decimal arithmetic and self-checked (radius unchanged; the engine value at least
        (factor - 1) radii outside) before the gate runs.
        With NKG_LOW=base (A1's base setting standing in for T2): exit 6, ENGINE-UNRESOLVED at node 0.
+       B5t: B5a's gate file with a torn last line resumes (line cut, 23/23 PASS, nothing recomputed). B5u: with one
+       engine file taken out of nk_p1_code.FILES, the same resume ends UNHASHED CODE, exit 2.
   b6   nk_p1.outcome_for: all items true -> CERTIFIED; each single item false -> UNCONTROLLED naming exactly that item;
        nesting "n/a" -> CERTIFIED. batteries_ok() is False without the file and for a wrong code hash. And the
-       production driver's simulated test (U5), unchanged: rc 0.
+       production driver's simulated test (U5), unchanged: rc 0. B6f: gate_record_at_registered is True on all 23 of
+       pass 1's real gate records and False on a record at the base setting, with a different read-back K, with NW
+       not the implied order, and with no read-back.
   b7   nk_p1.nesting: phase 0's R140 node balls lie inside the R70 balls at S1 (3/10) and at S2 (9/10): True; a copy
        of the S1 R140 file with one node's F ball moved outside its R70 ball: False; and (B7e) one moved just outside,
        by 10 R140 radii: False, while the former 53-bit float-ball containment accepts it.
-  b9   the simulated test of nk_p1's top level, scripts/nk_p1_b9.py (cases (i)-(v)): every case PASS.
+       B7f: nodes are matched by exact j/n: renumbered to n=44 (same positions) and to n=11 (even nodes): True; no
+       common position: False (not n/a); the B7b plant renumbered to n=44: False.
+  b9   the simulated test of nk_p1's top level, scripts/nk_p1_b9.py (cases (i)-(vii)): every case PASS.
+  b10  the code definition (nk_p1_code): codehash is the one definition; an edit to ANY listed file changes it; the
+       nk_v6p1 stamp is sha256(nk_v6's stamp, codehash); every local module that nk_v6p1, nk_p1, nk_gate and the
+       floats engine load is listed; nk_v6p1's exit guard exits 4 when a loaded file is not listed.
   b8   nk_gate's read-back: on node 0 alone, the records' read-back equals the requested T2 and T3 (Taylor orders, dps,
        step factor, Laurent digits, NW = the order the digit target implies). Other direction: NKG_SABOTAGE=keepK
        (T3 requested, the step's order left at 50) exits 2 with "READBACK REFUSED".
@@ -274,6 +284,23 @@ def b5():
     recs = lines(out) if os.path.exists(out) else []
     check("B5a nk gate passes on S1's R140 nodes (23/23 PASS)", rc == 0 and "NK GATE: 23/23 nodes PASS" in o
           and len(recs) == 23 and all(r["cls"] == "PASS" for r in recs), f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
+    # A4 (finding 6): a torn last line is cut on resume, the 23 complete records are kept, nothing is recomputed
+    torn = os.path.join(BD, "b5_torn.jsonl")
+    open(torn, "wb").write(open(out, "rb").read() + b'{"key": "torn')
+    t0 = time.time()
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(S1_R140, torn))
+    open(os.path.join(BD, "b5_torn.log"), "w").write(o)
+    check("B5t a torn last line is truncated and the run resumes to 23/23 PASS without recomputing",
+          rc == 0 and "torn last line" in o and "NK GATE: 23/23 nodes PASS" in o and open(torn, "rb").read() == open(out, "rb").read()
+          and time.time() - t0 < 300, f"rc {rc}; {time.time() - t0:.0f} s; {o.strip().splitlines()[-1][:100]}")
+    # A4: the gate's unhashed-code guard can fail: with one engine file taken out of the code definition, the same
+    # resume (all nodes done) must end with UNHASHED CODE, exit 2, not a PASS
+    g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
+         "C.FILES = tuple(f for f in C.FILES if f != '_nve_lower.py'); sys.argv = ['nk_gate.py']; "
+         "runpy.run_path('scripts/nk_gate.py', run_name='__main__')")
+    rc, o = run([PY314, "-I", "-u", "-c", g], gate_env(S1_R140, out))
+    check("B5u the gate's unhashed-code guard: an engine file outside the definition gives exit 2, UNHASHED CODE",
+          rc == 2 and "UNHASHED CODE" in o, f"rc {rc}; {o.strip().splitlines()[-1][:100]}")
     for factor, tag in ((10, "10x"), (1.5, "1.5x")):
         tam = os.path.join(BD, f"b5_nodes_{tag}.jsonl")
         margin = plant_shift(S1_R140, tam, 1, factor)
@@ -301,6 +328,52 @@ def b9():
         if m:
             check(m.group(1), m.group(2) == "PASS", m.group(3)[:160])
     check("B9 RESULT PASS, rc 0", rc == 0 and "b9 RESULT: PASS" in o, f"rc {rc}; {o.strip().splitlines()[-1][:80] if o.strip() else ''}")
+
+
+def b10():
+    """A4 (findings 1, 2): ONE definition of the code that runs, used by the stamp and the code hash."""
+    sys.path.insert(0, HERE)
+    import nk_p1_code as C
+    import nk_p1 as K
+    base = C.codehash()
+    check("B10a nk_p1.codehash is nk_p1_code.codehash", K.codehash() == base, base)
+    tmp = os.path.join(BD, "b10_tree")
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    for f in C.FILES:
+        shutil.copy2(os.path.join(HERE, f), tmp)
+    same = C.codehash(tmp) == base
+    changed = []
+    for f in C.FILES:
+        p = os.path.join(tmp, f)
+        b0 = open(p, "rb").read()
+        open(p, "wb").write(b0 + b"\n# b10\n")
+        changed.append(C.codehash(tmp) != base)
+        open(p, "wb").write(b0)
+    shutil.rmtree(tmp)
+    check(f"B10b an edit to ANY of the {len(C.FILES)} files changes the code hash (and an unedited copy does not)",
+          same and all(changed), f"copy equal {same}; changed {sum(changed)}/{len(changed)}")
+    env = dict(os.environ, **ENVS1, R1_FLOATS="route1_floats_prod_3_10.json", R1_RHOS="4", R1_MODE="Fk2",
+               R1_TOLMODE="rel", NK_NT="140", NK_NW="190")
+    rc1, o1 = run([PY313, "-I", "-u", "scripts/nk_v6.py", "stamp"], env)
+    rc2, o2 = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", "stamp"], env)
+    nk, p1 = (o1.split() or ["?"])[0], (o2.split() or ["?"])[0]
+    want = hashlib.sha256(nk.encode() + base.encode()).hexdigest()[:16]
+    check("B10c nk_v6p1's stamp = sha256(nk_v6's stamp, the code hash): the stamp moves with every listed file",
+          rc1 == 0 and rc2 == 0 and p1 == want, f"stamp {p1}, recomputed {want}")
+    probes = {"nk_v6p1 (PY313)": (PY313, "import nk_v6p1"), "nk_p1 (PY313)": (PY313, "import nk_p1"),
+              "nk_gate (PY314)": (PY314, "import nk_gate"), "floats (PY314)": (PY314, "import _nve_spin_scan")}
+    for nm, (py, imp) in probes.items():
+        rc, o = run([py, "-I", "-c", f"import sys; sys.path.insert(0, 'scripts'); {imp}; import nk_p1_code as C; "
+                     "print('EXTRA', C.unhashed())"], dict(env, NODES="x", FLOATS="x", OUTJ="x", R1_CODE="x"))
+        check(f"B10d {nm}: every local module it loads is in the definition", rc == 0 and "EXTRA []" in o,
+              o.strip().splitlines()[-1][:120] if o.strip() else f"rc {rc}")
+    g = ("import sys, runpy; sys.path.insert(0, 'scripts'); import nk_p1_code as C; "
+         "C.FILES = tuple(f for f in C.FILES if f != '_nve_route1_proto.py'); sys.argv = ['nk_v6p1.py', 'stamp']; "
+         "runpy.run_path('scripts/nk_v6p1.py', run_name='__main__')")
+    rc, o = run([PY313, "-I", "-u", "-c", g], env)
+    check("B10e nk_v6p1's exit guard can fail: the Arb arithmetic outside the definition gives exit 4, UNHASHED CODE",
+          rc == 4 and "UNHASHED CODE" in o, f"rc {rc}; {o.strip().splitlines()[-1][:100] if o.strip() else ''}")
 
 
 def b8():
@@ -348,6 +421,18 @@ def b6():
     rc, o = run([sys.executable, "-I", "scripts/_nve_route1_production_test.py"], dict(os.environ))
     open(os.path.join(BD, "b6_u5.log"), "w").write(o)
     check("B6e the production driver's simulated test (U5), unchanged", rc == 0, f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
+    # B6f (A4, finding 4): a gate record certifies only at the registered T2 / T3 with a matching read-back. The real
+    # records are pass 1's B5a gate output (committed in ddafe78, made at the registered settings).
+    real = lines(os.path.join(NKD, "p1_batteries_pass1_703a800", "b5_pass.jsonl"))
+    check("B6f every real gate record (pass 1, B5a, 23) passes the registered-settings check",
+          len(real) == 23 and all(K.gate_record_at_registered(x) for x in real), f"{len(real)} records")
+    x = real[0]
+    bad = {"T2 at the base setting": dict(x, settings=dict(x["settings"], T2=[50, "0.35", 50, 50])),
+           "read-back K differs": dict(x, readback=dict(x["readback"], T3=dict(x["readback"]["T3"], K=[50]))),
+           "read-back NW not the implied order": dict(x, readback=dict(x["readback"], T2=dict(x["readback"]["T2"], NW=1))),
+           "no read-back": {k: v for k, v in x.items() if k != "readback"}}
+    for nm, rec in bad.items():
+        check(f"B6f a gate record with {nm} fails the check", K.gate_record_at_registered(rec) is False)
 
 
 def b7(spin):
@@ -383,6 +468,36 @@ def b7(spin):
         check("B7e control: the former 53-bit arb containment accepts that point (so B7e discriminates)",
               arb(a).contains(arb(b)), f"arb({a}).contains(arb({b[:40]}...))")
         check("B7c no order-70 record -> n/a", K.nesting(dict(seg="1/320..1/160", nodef=S1_R140)) == "n/a")
+
+        # B7f (A4, finding 5, option (a)): nodes are matched by exact position j/n, not by key.
+        def renumber(name, f, src=S1_R140):
+            """A copy of src (n=22) with node j renamed by f(j) -> (n', j') or None (dropped)."""
+            out = []
+            for r in lines(src):
+                if "|node" in r["key"]:
+                    pre, rest = r["key"].split("|n=")
+                    m = f(int(rest.split("|node")[1]))
+                    if m is None:
+                        continue
+                    r = dict(r, key=f"{pre}|n={m[0]}|node{m[1]}")
+                out.append(r)
+            p = os.path.join(BD, name)
+            open(p, "w").write("".join(json.dumps(r) + "\n" for r in out))
+            return p
+        for nm, f, want, wantn in (("n=44 with node 2j (the same positions)", lambda j: (44, 2 * j), True, 23),
+                                   ("n=11 with the even nodes only (positions j/22 = (j/2)/11)",
+                                    lambda j: (11, j // 2) if j % 2 == 0 else None, True, 12),
+                                   ("no node at a common position (inner nodes renamed onto n=23)",
+                                    lambda j: (23, j) if 0 < j < 22 else None, False, 0)):
+            info = {}
+            got = K.nesting(dict(seg="1/640..1/320", nodef=renumber(f"b7_{nm.split()[0]}.jsonl", f)), info)
+            check(f"B7f {nm}: {want}{', not n/a' if want is False else ''}, {wantn} nodes compared",
+                  got is want and info.get("compared") == wantn, f"{got}; compared {info.get('compared')}")
+        info = {}
+        check("B7f no order-70 record: n/a, compared None",
+              K.nesting(dict(seg="1/320..1/160", nodef=S1_R140), info) == "n/a" and info.get("compared") is None)
+        p44 = renumber("b7_n44_planted.jsonl", lambda j: (44, 2 * j), src=bad)
+        check("B7f the B7b plant, renumbered to n=44, is still caught", K.nesting(dict(seg="1/640..1/320", nodef=p44)) is False)
     else:
         check("B7d S2: phase 0's R140 balls inside the R70 balls", K.nesting(dict(seg="1/160..1/80", nodef=S2_R140)) is True)
 
@@ -394,7 +509,7 @@ def all_():
     import nk_p1 as K
     ch = K.codehash()
     res, t0 = {}, time.time()
-    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
+    for name in ("b6", "b7_3_10", "b7_9_10", "b9", "b10", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
         t = time.time()
         rc, o = run([PY313, "-I", "-u", os.path.abspath(__file__), name], dict(os.environ))
         open(os.path.join(BD, f"{name}.out"), "w").write(o)
@@ -404,7 +519,7 @@ def all_():
     allp = all(res.values())
     json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
                    when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)
-    print(f"BATTERIES B1-B9: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
+    print(f"BATTERIES B1-B10: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
     return 0 if allp else 1
 
 
@@ -416,6 +531,6 @@ if __name__ == "__main__":
     if cmd.startswith("b7_"):
         b7(cmd[3:].replace("_", "/"))
     else:
-        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9)[cmd]()
+        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8, b9=b9, b10=b10)[cmd]()
     print(f"{cmd} RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)
