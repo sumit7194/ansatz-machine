@@ -10,7 +10,7 @@ L=$D/tests.log
 note() { echo "$(date '+%F %T') $*" >> $L }
 jc() { note "jetcheck $1 plant '$2' start"; NVE_SPIN=$1 C3_R0=$3 C3_U0=0 C3_PLANT=$2 C3_MODE=jetcheck C3_OUT=$D/jetcheck_${1/\//_}${2:+_$2}.json ${=PY} -I -u scripts/_nve_c3_certify.py > $D/jetcheck_${1/\//_}${2:+_$2}.out 2>&1; note "jetcheck $1 '$2' rc $?" }
 r35() { note "3/5 plant '$1' revert '$2' start"; NVE_SPIN=3/5 C3_R0=1.35 C3_U0=0 C3_PLANT=$1 C3_REVERT=$2 C3_MODE=run C3_TARGET=1/80 C3_NC=1600 C3_HL=0.006 C3_MATCH=$D/bound_3_5_float.json C3_OUT=$D/cert_3_5_${1:-none}_${2:-none}.json ${=PY} -I -u scripts/_nve_c3_certify.py > $D/cert_3_5_${1:-none}_${2:-none}.out 2>&1; note "3/5 '$1' '$2' rc $?" }
-jc 9/10 "" 1.2639; jc 9/10 binom 1.2639; jc 3/10 "" 1.1492; jc 227/250 "" 1.3
+if [[ $1 != rest ]]; then jc 9/10 "" 1.2639; jc 9/10 binom 1.2639; jc 3/10 "" 1.1492; jc 227/250 "" 1.3; fi
 r35 "" ""; r35 even ""; r35 s1flip ""; r35 bigbeta ""; r35 branchflip ""
 r35 s1flip k4; r35 bigbeta homotopy; r35 branchflip closure
 note "TESTS_DONE"

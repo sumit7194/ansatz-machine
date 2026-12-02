@@ -1023,11 +1023,9 @@ def build(t_target, nc, hl):
     Ll = lasso_integrals(hl, al, be, mc, frb, b, t_target)
     if REVERT != "closure" and not (Ll["sq_end"] / sqb - 1).contains(0):
         raise CertFail("sqrt(ND) does not return to itself round L (branch)")
-    if REVERT != "closure":
-        okw = has_overlap_omega(kw)
-        if not okw:
-            raise CertFail("the U increment round L is not +-kappa omega of the omega certificate")
     kw = (Ll["U_end"] - Ub) * KAP
+    if REVERT != "closure" and not has_overlap_omega(kw):
+        raise CertFail("the U increment round L is not +-kappa omega of the omega certificate")
     log(f"  lasso: {Ll['pieces']} pieces, l1hat {Ll['G'][1].str(6)}, G2 {Ll['G'][2].str(6)}, crude {Ll['crude'].str(4)}, "
         f"kappa dU {kw.str(10)}  [{time.time() - t0:.0f} s]")
     # walk
