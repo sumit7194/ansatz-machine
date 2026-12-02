@@ -385,6 +385,7 @@ def tail_factor(ratio, n):
 def disc_sup(coeffs, rad, mout, rout):
     """Upper bound of |s| on |u| <= rad (box rad*UNIT, corner rad*sqrt2) for s = sum c_n u^n whose coefficients beyond
     the given ones obey |c_n| <= mout rout^-n (Cauchy on a disc of radius rout)."""
+    coeffs = coeffs or [acb(0)]
     val = P.horner(coeffs, arb(rad) * UNIT)
     tl = arb(mout) * tail_factor(arb(rad) * arb(2).sqrt() / arb(rout), len(coeffs))
     return (val.abs_upper() + tl).upper()
@@ -392,6 +393,7 @@ def disc_sup(coeffs, rad, mout, rout):
 
 def disc_ball(coeffs, rad, mout, rout):
     """Enclosure (acb) of s on the box rad*UNIT (same tail rule as disc_sup)."""
+    coeffs = coeffs or [acb(0)]
     val = P.horner(coeffs, arb(rad) * UNIT)
     tl = (arb(mout) * tail_factor(arb(rad) * arb(2).sqrt() / arb(rout), len(coeffs))).upper()
     return val + tl * UNIT
@@ -824,7 +826,7 @@ def step_jets(zc, hvec, rho, kord):
         return None
     Q = arb(0)
     for x in qb:
-        v = x.coeffs()[0]
+        v = (x.coeffs() or [acb(0)])[0]                    # an identically zero jet (K1's odd orders) has no coefficients
         if not v.is_finite():
             return None
         Q = Q + v.abs_upper()
