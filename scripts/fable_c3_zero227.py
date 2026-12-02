@@ -17,6 +17,7 @@ import _nve_spin_scan as S      # noqa: E402  (sets mp.dps = 50, E = 4/5, spin f
 assert S.SPIN == "227/250", "K2 is registered at spin 227/250"
 D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "nve", "fable_c3")
 fr = [json.loads(l) for l in open(os.path.join(D, "formula.jsonl")) if json.loads(l)["spin"] == S.SPIN][-1]
+D = os.environ.get("C3_RUNDIR") or D                          # where this run writes its zero (inputs stay in fable_c3/)
 c2, c3 = mp.mpc(*fr["c2"]), mp.mpc(*fr["c3"])
 lau = S.LauA(mp.mpf(13) / 10)
 st = S.kerr_points()

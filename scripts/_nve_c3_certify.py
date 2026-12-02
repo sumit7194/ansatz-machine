@@ -15,11 +15,16 @@ Structure:
             from c0 = c_K + sum k^m c_m, c_m'' = c_K'' binom(1/2, m) (-phi)^m (values at the centre from the Laurent
             series at infinity with its Cauchy tail, as _nve_route1_segment_v2.c0_at);
   centres   every box is a disc |z - zc| <= r about an exact point zc; a quantity is enclosed on it by Horner on the
-            ball + a Cauchy z-tail from a crude sup on the disc of radius ROUT = 8 r (direct ball evaluation);
+            ball + a Cauchy z-tail from a crude sup on the disc of radius ROUTF * r (ROUTF = 4);
   frame     sqrt(ND) and U = int_0^z dz/sqrt(ND) continued centre to centre (branch decided by containment);
   walk      the variational equations (orders 0..2) by v2's Taylor step with the jets, in Arb, for X, Y, Xi, m;
   bound     E_C + E_L assembled in balls; (Z1)-(Z3) checked at t, which covers 0 < |k| <= t (§2.5).
-Environment: NVE_SPIN, C3_R0, C3_U0, C3_PLANT (controls), C3_MODE (jetcheck | run).
+Loops: the jets walk runs on v2's 96-gon (vertices on |z| = R0) and the box sums on the true circle |z| = R0; the two
+are homotopic with the base point fixed, and the strip between them (at most R0 (1 - cos(pi/96)), about 7e-4 wide) is
+covered by the circle's outer boxes, on which N, D != 0 and q is holomorphic for |k| <= R_k are certified, so the jets
+(X, Y) are the Taylor coefficients of the same monodromy the bound integrates (independent code read, item d).
+Environment: NVE_SPIN, C3_R0, C3_U0, C3_PLANT (controls), C3_REVERT (revert tests only; refused in a main run),
+C3_RUNDIR (where a run reads its run-specific inputs and the K2 zero), C3_MODE (jetcheck | run | selftest_npb).
 """
 import json
 import math
@@ -52,6 +57,7 @@ UNIT = V2.UNIT
 ROOT = os.path.dirname(HERE)
 OUTD = os.path.join(ROOT, "data", "nve", "fable_c3")
 TAG = SPIN.replace("/", "_")
+RUNDIR = os.environ.get("C3_RUNDIR") or OUTD
 N2, N1 = E2 - 1, 2 - 4 * E2
 N0 = E2 * (4 + A * A) - A * A
 
@@ -499,18 +505,6 @@ RS = arb(1) / 10                                            # R_S (plan §3(e))
 ROUTF = 4                                                   # outer box radius / box radius (z-tail ratio sqrt2/4)
 
 
-def kboxes(R, nside=16):
-    """Closed squares covering the disc |k| <= R (those that meet it), side 2R/nside."""
-    s = 2 * float(R.upper()) / nside
-    out = []
-    for i in range(nside):
-        for j in range(nside):
-            cx, cy = -float(R.upper()) + s * (i + 0.5), -float(R.upper()) + s * (j + 0.5)
-            if math.hypot(max(abs(cx) - s / 2, 0), max(abs(cy) - s / 2, 0)) <= float(R.upper()):
-                out.append(acb(arb(cx, s / 2), arb(cy, s / 2)))
-    return out
-
-
 _EC = None
 
 
@@ -579,7 +573,8 @@ def matching_constants():
     """rho1, rho2, pi1, pi2 as exact rationals: the grade's floats (bound_<spin>.json, Newton + Cauchy) rounded to
     denominators <= 1e16. Any values are valid (the bound holds for every analytic alpha, beta with the identity at 0);
     these only make it tight."""
-    src = os.environ.get("C3_MATCH") or os.path.join(OUTD, f"bound_{TAG}.json")
+    rd = os.path.join(RUNDIR, f"bound_{TAG}.json")
+    src = os.environ.get("C3_MATCH") or (rd if os.path.exists(rd) else os.path.join(OUTD, f"bound_{TAG}.json"))
     rec = json.load(open(src))["roots"]
     def q_(v):
         fr = Fraction(v).limit_denominator(10 ** 16)
@@ -909,6 +904,31 @@ def walk_jets(vertices, kord):
 
 
 
+def npb_norm(Phb):
+    """||Phi_K(b) T||_F, T = diag(e^-kappa u0, e^kappa u0), from the k = 0 jets of Phi_K(b) (unscaled vp, vm).
+    FIX after the independent code read (item a): the sigma, sigma_A tails need the u0-SCALED basis. C3_REVERT=nPb_unscaled
+    restores the old line (revert test only)."""
+    if REVERT == "nPb_unscaled":
+        return fro([[Phb[i][j][0] for j in range(2)] for i in range(2)])
+    eTb = (KAP * U0).exp()
+    return fro([[Phb[i][0][0] / eTb, Phb[i][1][0] * eTb] for i in range(2)])
+
+
+def selftest_npb():
+    """The test for the fix: npb_norm(Phb) must equal ||Phs||_F, Phs = Phi_b T the scaled Kerr basis built independently
+    by kerr_basis(); FAIL under C3_REVERT=nPb_unscaled (ratio about 1.1 at 9/10)."""
+    b, sqb, Ub = chain_to_b()
+    frb = Frame(b, sqb, Ub, rout=ROUTF * 0.001)
+    mc = matching_constants()
+    al, be = alpha_beta_jets(mc, 1 / 80)
+    _, _, Phb = s_jets(frb, b, al, be)
+    Phs, _ = kerr_basis(frb, b)
+    a_, ref = npb_norm(Phb), sum((abs(Phs[i][j]) ** 2 for i in range(2) for j in range(2)), arb(0)).sqrt()
+    ok = bool(abs(a_ - ref).upper() < arb("1e-20") * ref.upper())
+    return dict(spin=SPIN, revert=REVERT or None, npb=float(a_), ref_scaled=float(ref.mid()), ratio=float(a_ / ref.mid()),
+                PASS=ok)
+
+
 # ================================================================================ assembly (plan §2, §4)
 def kerr_basis(fr_b, b):
     """Phi_b T (the u0-scaled Kerr basis at b) and its inverse via det = W."""
@@ -988,6 +1008,24 @@ def has_overlap_omega(kw):
     return ovl(kw, w) or ovl(kw, -w)
 
 
+def homotopy_check(mc, t, t_target, hl):
+    """[CR1] at radius t: sup over L x |k| <= t of |eta(z, k)| < dist(L, {r+-, p+-}) (straight-line homotopy off the
+    singular set; at z = b it also covers the base path b -> zeta_b). Plant 'homplant' adds k/(5 t_target) here only."""
+    kT = kdisc(arb(t))
+    _, etaT0 = alpha_eta_ball(mc, kT, t_target)
+    etaT = (lambda zb: etaT0(zb) + kT / (5 * t_target)) if PLANT == "homplant" else etaT0
+    pieces, _, _ = lasso_pieces(hl)
+    eta_sup, dist_lo = arb(0), arb(10)
+    for (z0, z1) in pieces:
+        zc = (acb(z0) + acb(z1)) / 2
+        r = (acb(z1) - acb(z0)).abs_upper() / 2
+        eta_sup = max(eta_sup, etaT(box(zc, float(r.upper()))).abs_upper())
+        for x in ROOTS:
+            dist_lo = min(dist_lo, ((zc - x).abs_lower() - r).lower())
+    return dict(t=t, ok=bool(eta_sup < dist_lo), eta_sup=float(eta_sup.upper()), dist_lo=float(dist_lo.lower()),
+                eta_sup_arb=eta_sup, dist_lo_arb=dist_lo)
+
+
 # ================================================================================ the run
 def ovl(a, b):
     """True if the acb balls a and b may hold the same value (their difference contains 0)."""
@@ -1063,23 +1101,17 @@ def build(t_target, nc, hl):
     S1 = [[S[i][j][1] for j in range(2)] for i in range(2)]
     S1D = [[S1[i][j] * (Dm[j][j] / Dm[i][i]) for j in range(2)] for i in range(2)]
     alS, nPz = s_crude(frb, b, mc, Dm, t_target)
-    nPb = fro([[Phb[i][j][0] for j in range(2)] for i in range(2)])
+    nPb = npb_norm(Phb)
+    eTb = (KAP * U0).exp()
+    rec_nPb = dict(used=float(nPb), scaled=float(fro([[Phb[i][0][0] / eTb, Phb[i][1][0] * eTb] for i in range(2)])),
+                   unscaled=float(fro([[Phb[i][j][0] for j in range(2)] for i in range(2)])))
     mu2 = max((m.abs_upper()) ** 2, (1 / m).abs_upper() ** 2)
     crudeS = (nPz * max(arb(1), (1 / alS).abs_upper()) * nPb / (2 * KAP)).upper()
     crudeSA = (mu2 * nPb * max(arb(1), alS.abs_upper()) * nPz / (2 * KAP)).upper()
-    # [CR1] homotopy: sup over L x |k| <= t of |eta| < dist(L, singular set)
-    alT, etaT0 = alpha_eta_ball(mc, kdisc(arb(t_target)), t_target)
-    kT = kdisc(arb(t_target))
-    # plant 'homplant' (K5, the homotopy check alone): a shift of size 1/5 at |k| = t added ONLY here
-    etaT = (lambda zb: etaT0(zb) + kT / (5 * t_target)) if PLANT == "homplant" else etaT0
-    pieces, _, _ = lasso_pieces(hl)
-    eta_sup, dist_lo = arb(0), arb(10)
-    for (z0, z1) in pieces:
-        zc = (acb(z0) + acb(z1)) / 2
-        r = (acb(z1) - acb(z0)).abs_upper() / 2
-        eta_sup = max(eta_sup, etaT(box(zc, float(r.upper()))).abs_upper())
-        for x in ROOTS:
-            dist_lo = min(dist_lo, ((zc - x).abs_lower() - r).lower())
+    # [CR1] homotopy: sup over L x |k| <= t of |eta| < dist(L, singular set), at the target (and again in run() at
+    # every grid radius it reports)
+    hc = homotopy_check(mc, t_target, t_target, hl)
+    eta_sup, dist_lo = hc["eta_sup_arb"], hc["dist_lo_arb"]
     homotopy = bool(eta_sup < dist_lo) or REVERT == "homotopy"
     # K4: two routes
     Ip, Im, I0, _err = EC_.first_order_certificate()
@@ -1108,7 +1140,7 @@ def build(t_target, nc, hl):
               ax12=X[0][1].abs_upper(), ax21=X[1][0].abs_upper(), ay12=Y[0][1].abs_upper(), ay21=Y[1][0].abs_upper(),
               sh2=sh2.abs_upper(), mu2=mu2, c2lo=c2.abs_lower(), c3up=c3.abs_upper(), tau1=tau1,
               nD=((m.abs_upper()) ** 2 + (1 / m).abs_upper() ** 2).sqrt(), imtr=abs(trM1.imag).lower())
-    rec.update(c2_contains_0=bool(c2.contains(0)), c3_contains_0=bool(c3.contains(0)), c2=c2.str(20), c3=c3.str(20), c3_circle=c3c.str(12), c3_lasso=c3l.str(12), m=m.str(15),
+    rec.update(nPb=rec_nPb, revert=REVERT or None, c2_contains_0=bool(c2.contains(0)), c3_contains_0=bool(c3.contains(0)), c2=c2.str(20), c3=c3.str(20), c3_circle=c3c.str(12), c3_lasso=c3l.str(12), m=m.str(15),
                kappa_dU_lasso=kw.str(15), omega_cert=str(w.re) + " + i " + str(w.im),
                norms=dict(X=float(C_["nX"]), Y=float(C_["nY"]), Xi=float(C_["nXi"]), Xihat=float(C_["nXh"]),
                           S1=float(C_["nS1"]), D_S1_D=float(C_["nS1D"]), l1=float(Cc["Q"][1].upper()),
@@ -1145,8 +1177,11 @@ def run():
     nc = int(os.environ.get("C3_NC", "4000"))
     hl = float(os.environ.get("C3_HL", "0.002"))
     tlow = float(Fraction(os.environ.get("C3_TLOW", "1/100000")))
-    log(f"c3 certificate: spin {SPIN}, R0 {R0S}, u0 {float(U0.mid())}, target {t_target}, plant '{PLANT or 'none'}'")
-    out = dict(kind="c3_certificate")
+    log(f"c3 certificate: spin {SPIN}, R0 {R0S}, u0 {float(U0.mid())}, target {t_target}, plant '{PLANT or 'none'}', "
+        f"revert '{REVERT or 'none'}'")
+    out = dict(kind="c3_certificate", revert=REVERT or None)
+    if REVERT and os.environ.get("C3_MAIN") == "1":
+        raise SystemExit("REFUSE: C3_REVERT is set in a main run")
     try:
         C_, rec = build(tT, nc, hl)
     except CertFail as e:
@@ -1169,10 +1204,12 @@ def run():
             tt *= 21 / 20
             if tt >= float(RS.mid()) * 0.9:
                 break
-            # the homotopy condition is certified at the target; a larger t needs it again
+            # [CR1] again at every reported radius (independent code read, item e)
             a2 = assemble(C_, arb(tt))
+            hc = homotopy_check(matching_constants(), tt, tT, hl)
+            a2["homotopy_ok"], a2["homotopy_eta_sup"], a2["homotopy_dist_lo"] = hc["ok"], hc["eta_sup"], hc["dist_lo"]
             rows.append(a2)
-            if not a2["ok"]:
+            if not (a2["ok"] and (hc["ok"] or REVERT == "homotopy")):
                 break
             r_cert = tt
     else:
@@ -1180,8 +1217,10 @@ def run():
         while tt > tlow:
             tt *= 19 / 20
             a2 = assemble(C_, arb(tt))
+            hc = homotopy_check(matching_constants(), tt, tT, hl)
+            a2["homotopy_ok"] = hc["ok"]
             rows.append(a2)
-            if a2["ok"]:
+            if a2["ok"] and (hc["ok"] or REVERT == "homotopy"):
                 r_cert = tt
                 break
     out["grid"] = rows
@@ -1206,7 +1245,7 @@ def run():
     except FileNotFoundError:
         out["K3"] = "no engine records for this spin"
     if SPIN == "227/250":                                   # K2: a true zero inside
-        z = json.load(open(os.path.join(OUTD, "zero_227_250.json")))
+        z = json.load(open(os.path.join(RUNDIR, "zero_227_250.json")))
         az = float(z["abs_zero"])
         out["K2"] = dict(abs_zero=az, target_refused=not out["target_passed"],
                          r_below_zero=(r_cert is None or r_cert < az),
@@ -1219,6 +1258,10 @@ def run():
 
 if __name__ == "__main__":
     mode = os.environ.get("C3_MODE", "jetcheck")
+    if mode == "selftest_npb":
+        r = selftest_npb()
+        log(json.dumps(r))
+        sys.exit(0 if r["PASS"] else 1)
     if mode == "run":
         res = run()
         os.makedirs(OUTD, exist_ok=True)

@@ -6,7 +6,8 @@ import json
 import os
 import sys
 
-D = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "nve", "fable_c3")
+G = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "nve", "fable_c3")
+D = os.environ.get("C3_RUNDIR") or G                          # the run's records; the grade's floats stay in fable_c3/
 
 
 def load(name):
@@ -27,6 +28,10 @@ def controls():
     rows["K5 branchflip 9_10"] = bool(r and r.get("verdict") == "NO_R" and "branch" in str(r.get("why", "")))
     r = load("cert_227_250.json")                              # K2: the true zero inside
     rows["K2 227_250"] = bool(r and r.get("K2", {}).get("behaves") is True and r.get("verdict") != "" )
+    for nm in ("cert_9_10_even.json", "cert_3_10_even.json", "cert_9_10_s1flip.json", "cert_9_10_homplant.json",
+               "cert_9_10_branchflip.json", "cert_227_250.json"):
+        r = load(nm)
+        rows[f"no revert in {nm}"] = bool(r is not None and r.get("revert") is None)
     ok = all(rows.values())
     out = dict(controls=rows, all_refused_as_registered=ok, verdict="OK" if ok else "ALARM")
     json.dump(out, open(os.path.join(D, "controls_verdict.json"), "w"), indent=1)
@@ -37,7 +42,9 @@ def controls():
 def k6():
     out = {}
     for sp in ("9_10", "3_10"):
-        c, f = load(f"cert_{sp}.json"), load(f"bound_{sp}.json")
+        c = load(f"cert_{sp}.json")
+        fp = os.path.join(G, f"bound_{sp}.json")
+        f = json.load(open(fp)) if os.path.exists(fp) else None
         if not (c and f and "norms" in c):
             out[sp] = "missing"
             continue
