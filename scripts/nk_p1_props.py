@@ -90,7 +90,8 @@ def test_ball_q(tag, ball_q):
                 refused.append(True)
     check(f"B11 {tag}.ball_q refuses inf / nan in the midpoint or radius", all(refused), f"{sum(refused)}/{len(refused)}")
     refused = []                                               # A6: malformed brackets are refused, not parsed
-    for form in ("[1.25 +/- 1e-30", "1.25 +/- 1e-30]", "[1.25", "1.25]", "[[1.25 +/- 1e-3]", "[1.25 +/- 1e-3]]"):
+    for form in ("[1.25 +/- 1e-30", "1.25 +/- 1e-30]", "[1.25", "1.25]", "[[1.25 +/- 1e-3]", "[1.25 +/- 1e-3]]",
+                 "", "   ", "[]", "[ ]", "+/-", "[+/-]", "[1.25 +/- ]", "1.25 +/-"):           # A7: the empty forms
         try:
             ball_q(form)
             refused.append(False)

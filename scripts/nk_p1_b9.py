@@ -28,6 +28,8 @@ Cases, on a 3-segment plan [1/160, 1/80], [1/320, 1/160], [1/640, 1/320] (segmen
   (vii) with this file taken out of nk_p1_code.FILES, main stops with UNHASHED CODE (rc 2) and no reach.
   A6: lane floats files start EMPTY (no production seeding), so (vi) expects each lane file to hold only its own k_c.
   A5 adds: (vi) also requires the gate's FLOATS (which the gate reads; it ignores R1_FLOATS) to be the lane's file;
+  A7: (ix) a lane floats file without the code hash in its name is ignored, and an entry for another R0 stops the
+        lane; the simulated floats entries carry R0 and spin.
   (viii) the code hash differing at the end of the run from its start stops the lane (rc 2, CODE CHANGED, no reach).
     NVE_SPIN=9/10 PY313=... PY314=... <.venv313 python> -I -u scripts/nk_p1_b9.py
 """
@@ -87,7 +89,7 @@ class Sim:
             assert env["R1_FLOATS"] == K.floats_name(), f"floats run against {env['R1_FLOATS']}, not the lane's file"
             fl = K.floats_path()
             d = json.load(open(fl)) if os.path.exists(fl) else {}
-            d[kc] = dict(geometry_ok=True)
+            d[kc] = dict(geometry_ok=True, R0=env["R1_R0"], spin=env["NVE_SPIN"])
             json.dump(d, open(fl, "w"))
         elif what == "prove":
             json.dump(dict(chosen=dict(n=4), rows=[]), open(mjson, "w"))
@@ -123,7 +125,7 @@ def setup(tmp):
     K.BATTERIES = os.path.join(tmp, "batteries.json")
     json.dump(dict(codehash=K.codehash(), all_pass=True), open(K.BATTERIES, "w"))
     K.R70 = {}                                                # nesting n/a in the simulation
-    os.environ.update(NK_SEGS=PLAN, NK_EPS="1e-4")
+    os.environ.update(NK_SEGS=PLAN, NK_EPS="1e-4", R1_R0="1.1")
     json.dump({"9/1": dict(geometry_ok=True)}, open(os.path.join(tmp, P.FLOATS), "w"))   # a stand-in production file
 
 
@@ -317,6 +319,28 @@ def c8(tmp):
           f"rc {rc}; stopped {str(out.get('stopped'))[:90]}")
 
 
+def c9(tmp):
+    """A7: (a) a lane floats file WITHOUT the code hash in its name (as A4-A6 wrote them) is ignored: every k_c is
+    computed through the wrapper; (b) an entry under the current name whose R0 differs from the run's stops the lane."""
+    old = os.path.join(tmp, f"nk_p1_floats_{P.TAGS}_{K.LANE}.json")
+    json.dump({k: dict(geometry_ok=True, R0="1.1", spin="9/10") for k in ("3/320", "3/640", "3/1280")}, open(old, "w"))
+    sim = Sim(tmp)
+    rc = go(sim)
+    computed = sorted(c[0] for c in sim.calls if c[1] == "floats")
+    check("B9(ix) a lane floats file without the code hash in its name is ignored (all three k_c computed)",
+          rc == 0 and computed == ["3/1280", "3/320", "3/640"], f"rc {rc}; floats computed for {computed}")
+    tmp2 = tempfile.mkdtemp(prefix="nk_b9_ix_")
+    try:
+        setup(tmp2)
+        json.dump({"3/320": dict(geometry_ok=True, R0="9.9", spin="9/10")}, open(K.floats_path(), "w"))
+        rc = go(Sim(tmp2))
+        out = json.load(open(K.OUTCOME))
+        check("B9(ix) a floats entry for another R0 stops the lane (rc 2, the R0 named)",
+              rc == 2 and "is for R0 9.9" in (out.get("stopped") or ""), f"rc {rc}; {str(out.get('stopped'))[:90]}")
+    finally:
+        shutil.rmtree(tmp2)
+
+
 def c4(tmp):
     # the uninterrupted reference, in its own directory
     ref = tempfile.mkdtemp(prefix="nk_b9_ref_")
@@ -354,7 +378,7 @@ def c5(tmp):
 
 if __name__ == "__main__":
     for nm, fn in (("i", c1), ("ii", c2), ("iii", c3), ("iv", c4), ("iv_bcd", c4bc), ("v", c5), ("vi", c6), ("vii", c7),
-                   ("viii", c8)):
+                   ("viii", c8), ("ix", c9)):
         case(nm, fn)
     print("b9 RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
     sys.exit(0 if RES and all(RES) else 1)

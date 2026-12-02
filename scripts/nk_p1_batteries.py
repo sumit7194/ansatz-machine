@@ -458,11 +458,17 @@ def b10():
          "runpy.run_path('scripts/nk_floats.py', run_name='__main__')")
     lanef = os.path.join(E, rel)
     h0 = sha(lanef) if os.path.exists(lanef) else None
+    i0 = os.stat(lanef).st_ino if os.path.exists(lanef) else None
     rc, o = run([PY314, "-I", "-u", "-c", g], dict(env, R1_FLOATS=rel))
     h1 = sha(lanef) if os.path.exists(lanef) else None
+    i1 = os.stat(lanef).st_ino if os.path.exists(lanef) else None
+    part_left = os.path.exists(lanef + ".partial")
+    # A7: the bytes alone cannot tell (the recomputed entry is byte-identical, its timing rounds the same); a replace
+    # is a rename, so the lane file's inode changes and the .partial disappears
     check("B10g the floats wrapper's guard can fail: an engine file outside the definition gives exit 4, and the lane "
-          "file is NOT replaced (A6)", rc == 4 and "UNHASHED CODE" in o and h0 is not None and h1 == h0,
-          f"rc {rc}; lane file unchanged {h0 is not None and h1 == h0}")
+          "file is NOT replaced (same bytes, same inode, the .partial left in place)",
+          rc == 4 and "UNHASHED CODE" in o and h0 is not None and h1 == h0 and i1 == i0 and part_left,
+          f"rc {rc}; bytes same {h1 == h0}; inode same {i1 == i0}; partial left {part_left}")
 
 
 def b11():
@@ -637,7 +643,9 @@ def all_():
              "try:\n    B.fresh(p); print('FRESH accepted')\nexcept AssertionError:\n    print('FRESH refused')\n"
              "B.RES.clear(); B.b1(); print('B1', B.RES)")
     rc3, o3 = run([PY313, "-I", "-u", "-c", probe], dict(os.environ))
-    b1_refused = "B1 no stage record of this code exists before prove (a battery never resumes): FAIL" in o3
+    b1_line = next((l for l in o3.splitlines() if l.startswith("B1 no stage record")), "")
+    b1_refused = (": FAIL" in b1_line and "existing [" in b1_line and "existing []" not in b1_line
+                  and "(no stamp)" not in b1_line)                    # A7: refused BECAUSE records exist
     res["b0"] = (rc1 == 3 and "REFUSE" in o1 and rc2 == 3 and "REFUSE" in o2 and "FRESH refused" in o3 and b1_refused)
     print(f"   B0 fresh() refuses an existing file: {'PASS' if 'FRESH refused' in o3 else 'FAIL'}\n"
           f"   B0 B1 refuses when its own stage records already exist: {'PASS' if b1_refused else 'FAIL'}", flush=True)

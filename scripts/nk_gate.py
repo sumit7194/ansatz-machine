@@ -126,14 +126,19 @@ def ball_q(s):
     """A decimal ball string -> exact (lo, hi) Fractions (A4; the same rule as nk_p1.ball_q, kept here so the gate
     imports no driver code). The production gate's parse_ball rounds to nearest at the working dps; at 90 digits that
     is about 1e-91 off, harmless against radii of 1e-29 or larger, but the decision is now exact."""
+    s0 = s
     s = s.strip()
     if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
         if not (s.startswith("[") and s.endswith("]")):
-            raise ValueError(f"malformed ball string {s!r}")
+            raise ValueError(f"malformed ball string {s0!r}")
         s = s[1:-1]
-    m, _, r = s.partition("+/-")
-    m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
-    assert r >= 0, f"negative radius in {s!r}"
+    m, sep, r = (t.strip() for t in s.partition("+/-"))
+    # A7: the only forms are "m", "[m]", "[m +/- r]" and "[+/- r]"; an empty string, "[]", a "+/-" without a radius,
+    # or nothing at all is refused (they used to read as exact points)
+    if (sep and not r) or (not sep and not m):
+        raise ValueError(f"malformed ball string {s0!r}")
+    m, r = Q(m) if m else Q(0), Q(r) if r else Q(0)
+    assert r >= 0, f"negative radius in {s0!r}"
     return m - r, m + r
 
 
@@ -233,6 +238,9 @@ def main():
                    requested=dict(T2=rq2, T3=rq3), sec=round(time.time() - t0, 1),
                    T3={x: [mp.nstr(mp.re(v3[x]), 60), mp.nstr(mp.im(v3[x]), 60)] for x in NAMES},
                    T2={x: [mp.nstr(mp.re(v2[x]), 60), mp.nstr(mp.im(v2[x]), 60)] for x in NAMES})
+        if CODEDEF.unhashed():                    # A7: never write a record from a process running unhashed code
+            print(f"  UNHASHED CODE before writing {key}: no record written", flush=True)
+            return 2
         with open(outj, "a") as fh:
             fh.write(json.dumps(out) + "\n")
             fh.flush()

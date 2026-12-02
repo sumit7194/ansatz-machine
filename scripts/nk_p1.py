@@ -69,9 +69,15 @@ def codehash():
 
 def floats_name():
     """A4 (the cold read's finding 3): each lane has its OWN floats file, so parallel lanes never write one shared file
-    (the floats script reads, computes for minutes, then truncates and rewrites). Seeded read-only from the
-    production floats file at lane start; phase 1 never writes the production file."""
-    return f"nk_p1_floats_{P.TAGS}_{LANE}.json"
+    (the floats script reads, computes for minutes, then truncates and rewrites). Phase 1 never writes the production
+    file. A7: the name carries the code hash, so each code version starts its own (empty, A6) file and an entry from
+    older code (production-seeded or computed before an engine edit) is never reused."""
+    if "ch" not in _FLOATS_CH:
+        _FLOATS_CH["ch"] = codehash()
+    return f"nk_p1_floats_{P.TAGS}_{LANE}_{_FLOATS_CH['ch']}.json"
+
+
+_FLOATS_CH = {}
 
 
 def floats_path():
@@ -129,7 +135,11 @@ class NkStage(P.Real):
         if not (os.path.exists(fl) and kc in json.load(open(fl))):
             if P.run([os.environ["PY314"], "-I", "-u", "scripts/nk_floats.py", kc], env, f"floats k_c {kc}"):   # A5
                 raise P.Stop(f"floats failed at k_c {kc}")
-        if not json.load(open(fl))[kc]["geometry_ok"]:
+        ent = json.load(open(fl))[kc]
+        if str(ent.get("R0")) != env.get("R1_R0") or str(ent.get("spin")) != env.get("NVE_SPIN"):   # A7
+            raise P.Stop(f"floats entry at k_c {kc} is for R0 {ent.get('R0')}, spin {ent.get('spin')}; this run has "
+                         f"R0 {env.get('R1_R0')}, spin {env.get('NVE_SPIN')}")
+        if not ent["geometry_ok"]:
             raise P.Stop(f"floats geometry_ok False at k_c {kc}")
         base, mjson, nodef, vjson = self.paths(lo, hi, mode)
         rc = P.run([os.environ["PY313"], "-I", "-u", "scripts/nk_v6p1.py", "prove"], env, f"prove {base}")
@@ -237,14 +247,19 @@ def ball_q(s):
     The strings in the node files ARE the certified enclosures, so containment is decided on them exactly. (Parsing
     them as python-flint arbs at its default 53 bits rounded the midpoints and inflated the radii by about 1e-16 of
     the midpoint, which could accept a ball lying just outside; found 2026-12-02 via B5's plant, see A2.)"""
+    s0 = s
     s = s.strip()
     if s.startswith("[") or s.endswith("]"):                 # A6: both brackets or neither
         if not (s.startswith("[") and s.endswith("]")):
-            raise ValueError(f"malformed ball string {s!r}")
+            raise ValueError(f"malformed ball string {s0!r}")
         s = s[1:-1]
-    m, _, r = s.partition("+/-")
-    m, r = Q(m.strip()) if m.strip() else Q(0), Q(r.strip()) if r.strip() else Q(0)
-    assert r >= 0, f"negative radius in {s!r}"
+    m, sep, r = (t.strip() for t in s.partition("+/-"))
+    # A7: the only forms are "m", "[m]", "[m +/- r]" and "[+/- r]"; an empty string, "[]", a "+/-" without a radius,
+    # or nothing at all is refused (they used to read as exact points)
+    if (sep and not r) or (not sep and not m):
+        raise ValueError(f"malformed ball string {s0!r}")
+    m, r = Q(m) if m else Q(0), Q(r) if r else Q(0)
+    assert r >= 0, f"negative radius in {s0!r}"
     return m - r, m + r
 
 
@@ -277,6 +292,10 @@ def main(S=None, _plant_top_shift=0):
         except Exception as e:                                  # noqa: BLE001
             return f"error: {type(e).__name__}: {str(e)[:160]}"
     ch = safe_start(codehash)                                   # A6: inside the error handling too
+    if str(ch).startswith("error:"):                            # A7: fail fast, never run a chain without a code hash
+        P.say(f"REFUSE: the code hash cannot be computed ({ch}); nothing run")
+        json.dump(dict(lane=LANE, stopped=f"no code hash: {ch}", reach=None, segments=[]), open(OUTCOME, "w"), indent=1)
+        return 2
     P.say(f"== near-Kerr phase 1, lane {LANE} == spin {P.SPIN}; NT {NT}, NW {NW}; plan {[f'[{a}, {b}]' for a, b in segs]}; "
           f"eps {float(eps):.4e}; code hash {ch}; batteries for this code: {safe_start(batteries_ok)}; {len(st)} outcomes "
           f"on disk")
