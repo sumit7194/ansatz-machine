@@ -209,3 +209,52 @@ needed at R_k, not only at r.
   in §2 here. Its strength is that of that derivation plus the interval code.
 - The scalar forms of y12 and y21 (Fable part 1 §1.3) are not used. The walk encloses Y as a matrix.
 - Spins other than 3/10 and 9/10 are not in this plan.
+
+## Amendment A1 (2026-12-03, before any certificate code; APPROVED by the Bridge with additions 6 and 7)
+**Why (measured).** A float probe on the grade's frame at spin 9/10 (scratch, not a registered run; R0 1.2639,
+u0 −0.4) shows that §3(c), as written, cannot reach 1/80:
+- **As written:** the k-tail on the circle is the Cauchy majorant of the order-3 remainder with M(z) ≥ sup over
+  |k| = R_k of |Δq|. At t = 1/80 it is 280 times the true ε3 (R_k = 0.2) and 1,180 times (R_k = 0.1). The reason:
+  sup|Δq| is first-order in R_k, so the majorant behaves like |q1| t³/R_k² rather than |q3| t³.
+- **Effect:** it raises ε3/t³ from 0.2 to about 55, ν/t³ from 2.2 to about 57, and E_C about 25-fold. That is far
+  past the 3.9× budget. The lasso's ε̂2 tail and the σ tails have the same structure.
+- **The remainder's own sup:** with the sup taken of the remainder itself, the majorant is only 1.18 times the true
+  ε3. But enclosing that remainder on k-boxes cancels badly (the k-wrapping of Δq is about |q1|·(arc width), which is
+  comparable to the remainder).
+
+**Change.**
+1. **Exact k-jets to order K = 8.** On every box, the k-Taylor coefficients up to order 8 of every k-dependent
+   integrand are computed exactly, by truncated-series arithmetic in k. This applies to:
+   - Δq on the circle;
+   - f(z, k) V(αz + β)/W on the lasso, with V(z + η) composed through the z-series of √(ND) and U, and q_K(z + η)
+     through q_K's derivatives;
+   - S(k), and D⁻¹S⁻¹D.
+   The input is c0 = c_K + Σ k^m c_m with c_m″ = c_K″ · binom(1/2, m)(−φ)^m.
+2. **ε-type bounds.** Each is Σ over m from j to 8 of t^m ∫‖m-th coefficient‖ψ, plus a Cauchy tail beyond order 8:
+   (sup over |k| = R_k of ‖f‖ + Σ R_k^m ‖f_m‖)·(t/R_k)^9/(1 − t/R_k), with R_k = 0.2 as before.
+   - The tail is about 1e-11 relative here (an estimate from the probe's sup|Δq|).
+   - Every term is a positive monomial in t times a constant, so §2.5's monotonicity holds unchanged.
+   - The sup over |k| = R_k is crude (moduli), as before; only its weight changes.
+3. **Tool for the box enclosures: centred z-series in Arb, not direct mpmath.iv box evaluation.**
+   - At each box centre, the z-series (order N) of every quantity is built in Arb (python-flint). It is evaluated on
+     the box disc by Horner with a ball argument, plus a Cauchy z-tail from a crude sup on an outer box. This is the
+     method of `_nve_route1_segment_v3.py` (centred enclosure).
+   - Measured reason (data/nve/ROUTE1_9_10_OFFICE_DIAG.md, committed in 7dd8c18, its table at lines 42–43; quoted in
+     v3's docstring): direct box evaluation inflated dq/dk 19-fold at spin 3/5 and up to 5,900-fold at 9/10.
+   - mpmath.iv stays only where the plan reuses existing certified pieces (I±, ω, L's winding and branch pinning),
+     unedited.
+4. **Nothing else changes:** the targets, the reading R1–R3, the controls K1–K6, R_k, the boxes rule, the jets walk
+   of §3(a) and the cold-read requirements.
+5. **K6 gains one check:** the certified ε3/t³ at 1/80 must lie within 1.5× of the float value (0.196). If it does
+   not, the A1 tightness claim is reported as failed; this does not void the run.
+6. **The jets are checked before they carry a bound (the Bridge's addition (a)).**
+   - At sampled points (at least 16 on C and 16 on L, including the lasso points nearest r+ and p+), the series
+     arithmetic's coefficients of Δq of orders 1, 2 and 3 must agree with two independent sources:
+     - Fable's q1, q2, q3 formulas (part 1 §1.4 and its code's q-orders, transcribed and run separately);
+     - Cauchy means in k of the 50-digit engine's Δq(z; k) on a small k-circle.
+   - The agreement must reach the series' own precision: relative 1e-30 at 60 digits, or the stated limit of the
+     Cauchy mean, whichever is larger.
+   - The same check is applied to orders 4 to 8 against the Cauchy means only.
+   - **Plant:** binom(1/2, 2) replaced by a wrong value in the jet code (−1/8 → −1/6) must break the order-2 agreement
+     by orders of magnitude more than the tolerance. If it does not, the check has no power: ALARM.
+7. **Citation (the Bridge's addition (b)):** the inflation numbers of item 3 are cited by file and commit (7dd8c18).
