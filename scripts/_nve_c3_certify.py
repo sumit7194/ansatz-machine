@@ -805,7 +805,7 @@ def s_crude(fr_b, b, mc, Dm, t_target=None):
 
 
 def jet_norm(M, m):
-    return sum((abs(M[i][j][m]) ** 2 for i in range(2) for j in range(2)), arb(0)).sqrt().upper()
+    return sum((M[i][j][m].abs_upper() ** 2 for i in range(2) for j in range(2)), arb(0)).sqrt().upper()
 
 
 
@@ -928,7 +928,8 @@ def kerr_basis(fr_b, b):
 
 
 def fro(Mx):
-    return sum((abs(Mx[i][j]) ** 2 for i in range(2) for j in range(2)), arb(0)).sqrt().upper()
+    """upper bound of the Frobenius norm (entry moduli rounded up first: sqrt of a ball round 0 would be nan)."""
+    return sum((Mx[i][j].abs_upper() ** 2 for i in range(2) for j in range(2)), arb(0)).sqrt().upper()
 
 
 def poly_bound(coefs, t, lo, crude, R):
@@ -1067,7 +1068,10 @@ def build(t_target, nc, hl):
     crudeS = (nPz * max(arb(1), (1 / alS).abs_upper()) * nPb / (2 * KAP)).upper()
     crudeSA = (mu2 * nPb * max(arb(1), alS.abs_upper()) * nPz / (2 * KAP)).upper()
     # [CR1] homotopy: sup over L x |k| <= t of |eta| < dist(L, singular set)
-    alT, etaT = alpha_eta_ball(mc, kdisc(arb(t_target)), t_target)
+    alT, etaT0 = alpha_eta_ball(mc, kdisc(arb(t_target)), t_target)
+    kT = kdisc(arb(t_target))
+    # plant 'homplant' (K5, the homotopy check alone): a shift of size 1/5 at |k| = t added ONLY here
+    etaT = (lambda zb: etaT0(zb) + kT / (5 * t_target)) if PLANT == "homplant" else etaT0
     pieces, _, _ = lasso_pieces(hl)
     eta_sup, dist_lo = arb(0), arb(10)
     for (z0, z1) in pieces:
