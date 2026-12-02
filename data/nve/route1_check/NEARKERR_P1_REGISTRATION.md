@@ -396,3 +396,80 @@ is NW against the order the digit target implies, recomputed in the gate.
 Its records are kept and labelled non-counting, like pass 1's.
 
 **A fresh cold read of the A4 diff only**, by a new non-author reader, goes with the counting pass (the Bridge).
+
+## Amendment A5 (2026-12-02; the cold read of the A4 diff; append-only; committed BEFORE the code it describes)
+
+**The cold read of the A4 diff** (a new non-author reader, Opus, reading only 22a3564..903fdc4) **found a blocker in
+A4's own code.** It was confirmed at source, and the counting pass at 903fdc4 showed it.
+- A4's exact gate parse `qf()` built its Fraction from mpmath's `mpf.man_exp`, which drops the sign: qf(−1.25) = +5/4.
+  inf and nan map to 0.
+- So a sign-flipped engine value would test as inside a ball around +x, and an overflowed |T3 − T2| would pass the
+  floor test as 0.
+- On the real data it failed the other way. T1's real part is about −1.744 at every S1 node, so the gate read its own
+  correct value as outside: node 0 MISS, with T1 inside False.
+- The counting pass at 903fdc4 failed B8a this way. Its records are kept in
+  `data/nve/route1_check/nk/p1_batteries_pass3_903fdc4_stopped/` (B8 and the log). Its B6, B7, B9 and B10 outputs were
+  overwritten by A5 development runs and are not kept.
+- The pass was stopped at B1 (my processes, argv-checked).
+- **Why development did not see it:** B5t and B5u resumed already-finished gate files, so the inside test never ran,
+  and every plant shifted a positive component. B5 and B8 were not in the development run.
+
+**Changes (no registered bar changes; all tighten):**
+1. **`qf` from `mpf._mpf_` = (sign, mantissa, exponent, bitcount), with the sign.** Zero is exact. inf, −inf and nan
+   raise `NonFinite`, and the node reads ENGINE-UNRESOLVED (no verdict). |T3 − T2| is computed exactly from the two
+   Fractions.
+2. **Sign plants in B5.** T1's real part (negative) is shifted 1.5× its radius away from the engine value, and T1's real
+   ball is mirrored to +1.744, the direct sign test. Each must MISS at node 1, with T1 inside False. B5a's 23/23 PASS is
+   itself a sign test now, because every node has negative components.
+   - **B5q** checks, in the gate's interpreter, that `qf` keeps signs, is exact at 0 and refuses inf and nan, and that
+     containment tells −1.744 from +1.744.
+   - B5's node matches are exact (`|node1:`); `|node1` also matched node10–19.
+3. **The code definition grows** (A4 cold read, findings 3, 4 and 7).
+   - `FILES` adds the batteries' helpers (`_nve_route1_t6`, `_nve_route1_production_test`) and the new floats
+     wrapper.
+   - The environment part of the hash adds mpmath's arithmetic backend and the sympy, numpy, numba and gmpy2 versions
+     ("absent" if not installed), for both interpreters.
+   - Every battery subcommand ends with the unhashed check.
+4. **Floats run through `scripts/nk_floats.py`** (findings 4 and 8). It runs the production floats script unchanged,
+   on a `.partial` copy of the lane file, and only a clean finish replaces the lane file (fsync, then rename). It ends
+   with the unhashed check (exit 4).
+   - **B10f** runs it for S1's k_c into a battery-only file. Measured in development: rc 0, no partial file left, and
+     the entry equal to the production entry apart from its timing field. So the floats path is deterministic, and its
+     lazy imports are covered.
+   - **B10g:** its guard exits 4 when an engine file is taken out of the list.
+5. **nk_gate runs the unhashed check on every exit path** (finding 5). A REFUSE, an exit 6 or a MISS with unhashed
+   code becomes exit 2.
+6. **B9 (vi) also requires the gate's `FLOATS` variable to be the lane's file** (finding 2). The gate reads `FLOATS`,
+   not `R1_FLOATS`.
+7. **The driver** (finding 6) puts `batteries_ok` inside the error handling, and compares the code hash at the end of
+   the run with the start. If it differs, the lane stops with CODE CHANGED and no reach.
+   - **B9 (viii):** a hash that drifts during the run stops the lane.
+8. **B6f** also plants T3 settings, a T3 step, a T2 dps and a T3 D mismatch (finding 9).
+
+**Two mechanisms for this class of slip (the Bridge's additions to A5):**
+9. **B11, a property test of every exact parser** (`scripts/nk_p1_props.py`). It covers `nk_p1.ball_q`,
+   `ball_contains` and `node_id`, the plant builder's `qdec` (PY313), and `nk_gate.qf`, `ball_q` and `inside_exact`
+   (PY314).
+   - Inputs: a few thousand random values each, with random signs, magnitudes 1e−40 to 1e40, 1 to 40 significant
+     digits, exact zeros, −0 and −0.0, values straddling zero, and mirrored signs for containment.
+   - Reference: the independent `Fraction(Decimal(s))` of the same string.
+   - inf and nan must be refused. Both containment outcomes must each make up at least 10% of cases, so the test is
+     not one-sided.
+   - **Its control:** A4's sign-dropping `qf` must FAIL the same test. In development it failed on 1975 of 4006 values
+     and on all three non-finite inputs.
+10. **Batteries never resume (B0).**
+   - `all` starts only from an absent or empty battery directory.
+   - Each subcommand runs in its own new directory and refuses an existing one.
+   - `fresh()` refuses an existing file instead of deleting it.
+   - B1 refuses if any stage record of this code's stamp already exists.
+   - Checked at the end of `all`: a rerun of a finished subcommand, and a second `all`, must both refuse (exit 3).
+   - This is what let B5t and B5u pass in A4 without ever running the inside test.
+
+**Development runs on the A5 code:** B6 21/21, B7 11/11 and 2/2, B9 15/15, B10 12/12, B11 15/15, and a second b7_9_10 refused. And the sign fix on real data: the mirror plant run against
+the real gate (400 s) gave **node 0 PASS**, with T3 inside for F, T0 and T1 even though T1's real part is negative, and
+**node 1 MISS** with T1 inside False, exit 2. That is what A4's gate got wrong at node 0.
+
+**Not changed:** finding 10 is addressed by change 1 (the change is now exact).
+
+**The counting pass is B1–B10 at the code commit that follows.** A cold read of the A5 diff by a new non-author reader
+goes with it.
