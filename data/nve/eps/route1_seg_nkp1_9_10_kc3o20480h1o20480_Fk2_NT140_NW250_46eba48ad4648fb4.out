@@ -1,0 +1,88 @@
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls False
+== v6 prove == spin 9/10|k in [1/10240, 1/5120]; mode Fk2, tol rel; |F(k_c)| (engine) 3.410810e-10; code 46eba48ad4648fb4
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/10240, 1/5120]; circle 1.2639; code 46eba48ad4648fb4; python 3.13.12, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 1.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 5.1e-16, |D1 - FD| <= 4.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.5e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.5e-16, |D1 - FD| <= 2.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 27644 steps, lasso 900 steps; F1 checks so far {'step': 247988, 'series': 0}  [656 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.865E+0   [760 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.937E+1   [763 s]
+  rho = 4.0: M_F <= 4.787E+2, n = 26; coverage {'circle': {'steps': 27644, 'bounds': 27644, 'ksub': 25, 'pairs': 691100}, 'lasso': {'steps': 900, 'bounds': 900, 'ksub': 25, 'pairs': 22500}}; F1 checks {'step': 247988, 'series': 742144}   [1516 s]
+  CHOSEN: rho = 4.0, n = 26
+  prove v5: 2279 s, peak rss 64 MB
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls False
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 0; full controls False
+  node0: 696.21 s, steps [27644, 900], radius of F 6.2e-17
+  node1: 716.59 s, steps [27644, 900], radius of F 6.2e-17
+  node2: 770.66 s, steps [27644, 900], radius of F 6.2e-17
+  node3: 795.96 s, steps [27644, 900], radius of F 6.2e-17
+  node4: 817.29 s, steps [27644, 900], radius of F 6.2e-17
+  node5: 903.56 s, steps [27644, 900], radius of F 6.2e-17
+  node6: 719.49 s, steps [27644, 900], radius of F 6.2e-17
+  node7: 687.27 s, steps [27644, 900], radius of F 6.2e-17
+  node8: 790.88 s, steps [27644, 900], radius of F 6.2e-17
+  node9: 1036.74 s, steps [27644, 900], radius of F 6.2e-17
+  node10: 1167.41 s, steps [27644, 900], radius of F 6.2e-17
+  node11: 771.67 s, steps [27644, 900], radius of F 6.2e-17
+  node12: 834.85 s, steps [27644, 900], radius of F 6.2e-17
+  node13: 1008.25 s, steps [27644, 900], radius of F 6.2e-17
+  node14: 1009.27 s, steps [27644, 900], radius of F 6.2e-17
+  node15: 885.7 s, steps [27644, 900], radius of F 6.2e-17
+  node16: 859.27 s, steps [27644, 900], radius of F 6.2e-17
+  node17: 738.35 s, steps [27644, 900], radius of F 6.2e-17
+  node18: 702.68 s, steps [27644, 900], radius of F 6.2e-17
+  node19: 735.2 s, steps [27644, 900], radius of F 6.2e-17
+  node20: 671.49 s, steps [27644, 900], radius of F 6.2e-17
+  node21: 1041.52 s, steps [27644, 900], radius of F 6.2e-17
+  node22: 1105.43 s, steps [27644, 900], radius of F 6.2e-17
+  node23: 674.12 s, steps [27644, 900], radius of F 6.2e-17
+  node24: 733.2 s, steps [27644, 900], radius of F 6.2e-17
+  node25: 680.44 s, steps [27644, 900], radius of F 6.2e-17
+  node26: 633.9 s, steps [27644, 900], radius of F 6.2e-17
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held t=1/8: 702.28 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 706.48 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse4/8 rho=4.0: 709.35 s, steps [27644, 900], radius of F 6.2e-17
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 30; peak rss 38 MB
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls True
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 30; full controls True
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held t=-5/8: 684.44 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = -5/8: |p - f| in [0.0e+00, 3.3e-07] (F/k^2), [0.0e+00, 6.9e-17] (tr M0), [0.0e+00, 1.0e-17] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  held t=3/4: 645.86 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.7e-07] (F/k^2), [0.0e+00, 5.9e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse1/8 rho=4.0: 647.22 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse2/8 rho=4.0: 691.41 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse3/8 rho=4.0: 663.51 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse5/8 rho=4.0: 724.49 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse6/8 rho=4.0: 767.78 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse7/8 rho=4.0: 774.98 s, steps [27644, 900], radius of F 6.2e-17
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 8; peak rss 36 MB
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls True
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 38; full controls True
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 3.3e-07] (F/k^2), [0.0e+00, 6.9e-17] (tr M0), [0.0e+00, 1.0e-17] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.7e-07] (F/k^2), [0.0e+00, 5.9e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 36 MB
