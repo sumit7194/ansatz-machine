@@ -1,0 +1,9 @@
+2026-12-02 15:02:54 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkpb HEAD 7e63d6a865d2 launch-hash 7e63d6a files ['tools/nk_lane.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh tools/nk_lane.sh c0bf2a0 pb 1/10240:1/5120 1.06e-4 140 250
+lane pb in /Users/sumit/Github/conjecture_machine-nkpb at 7e63d6a, pinned to c0bf2a0; code read-only; 2026-12-02 15:02:54
+[2026-12-02 15:02:56] == near-Kerr phase 1, lane pb == spin 9/10; NT 140, NW 250; plan ['[1/10240, 1/5120]']; eps 1.0600e-04; code hash 67a3a335d648ba40; pinned at c0bf2a0 (HEAD 7e63d6a865d2, same code), scripts/ and tools/ clean; batteries for this code: True; 0 outcomes on disk
+[2026-12-02 15:02:56]   lane floats file: nk_p1_floats_9_10_pb_67a3a335d648ba40.json: created (0 entries, empty)
+[2026-12-02 15:02:56] down chain: segment [1/10240, 1/5120] (k_c 3/20480, depth 0, mode Fk2, full controls if it certifies)
+[2026-12-03 03:41:15]   CERTIFIED [1/10240, 1/5120]: n = 26, |f| >= 0.015817052 (full controls passed)  (45499 s)
+[2026-12-03 03:41:18]   [1/10240, 1/5120]: CERTIFIED; rerun identical
+[2026-12-03 03:41:18] LANE pb REACH (CERTIFIED in phase 1's sense only): [1/10240, 1/5120] = [9.7656e-05, 1.9531e-04]; reaches eps 1.0600e-04: True
+lane pb rc 0; 2026-12-03 03:41:18

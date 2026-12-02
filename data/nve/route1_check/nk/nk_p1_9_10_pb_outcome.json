@@ -1,0 +1,42 @@
+{
+ "lane": "pb",
+ "spin": "9/10",
+ "NT": "140",
+ "NW": "250",
+ "codehash": "67a3a335d648ba40",
+ "plan": [
+  [
+   "1/10240",
+   "1/5120"
+  ]
+ ],
+ "segments": [
+  {
+   "seg": "1/10240..1/5120",
+   "lo": "1/10240",
+   "hi": "1/5120",
+   "outcome": "CERTIFIED",
+   "missing": [],
+   "items": {
+    "verdict_certified": true,
+    "gate_pass": true,
+    "full_controls": true,
+    "rerun_identical": true,
+    "batteries_ok": true,
+    "nesting_ok": "n/a"
+   },
+   "rerun": "identical",
+   "nesting_compared": null,
+   "n": 26,
+   "abs_f_ge": "0.015817052",
+   "base": "nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4"
+  }
+ ],
+ "stopped": null,
+ "chain_stopped": false,
+ "reach": [
+  "1/10240",
+  "1/5120"
+ ],
+ "covers": true
+}

@@ -1,0 +1,130 @@
+[2026-12-02 15:02:56] == near-Kerr phase 1, lane pb == spin 9/10; NT 140, NW 250; plan ['[1/10240, 1/5120]']; eps 1.0600e-04; code hash 67a3a335d648ba40; pinned at c0bf2a0 (HEAD 7e63d6a865d2, same code), scripts/ and tools/ clean; batteries for this code: True; 0 outcomes on disk
+[2026-12-02 15:02:56]   lane floats file: nk_p1_floats_9_10_pb_67a3a335d648ba40.json: created (0 entries, empty)
+[2026-12-02 15:02:56] down chain: segment [1/10240, 1/5120] (k_c 3/20480, depth 0, mode Fk2, full controls if it certifies)
+--- floats k_c 3/20480: scripts/nk_floats.py 3/20480
+3/20480 F (3.39323580090416e-10 - 3.45801800566754e-11j) T0 (1.99999999965058 - 9.24970404563539e-33j) T1 (0.247164941834415 + 3.79416460006479j) geo True 32s
+--- prove nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4: scripts/nk_v6p1.py prove
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls False
+== v6 prove == spin 9/10|k in [1/10240, 1/5120]; mode Fk2, tol rel; |F(k_c)| (engine) 3.410810e-10; code 46eba48ad4648fb4
+== prove (v5 = v4 + F1 branch assert, F2 code-hash keys, F3 coverage counts) == spin 9/10|k in [1/10240, 1/5120]; circle 1.2639; code 46eba48ad4648fb4; python 3.13.12, python-flint 0.9.0; rows (4.0,); checkpoint records of this code already on disk: dq 0, rows 0
+    z = (0.3+1.3162j): |D0 - FD| <= 1.3e-15, |D1 - FD| <= 3.3e-15; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (-1.35+0j): |D0 - FD| <= 5.1e-16, |D1 - FD| <= 4.7e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (1.757-0.003j): |D0 - FD| <= 3.5e-16, |D1 - FD| <= 3.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.05-0.03j): |D0 - FD| <= 2.8e-16, |D1 - FD| <= 2.2e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+    z = (2.11+0.55j): |D0 - FD| <= 2.5e-16, |D1 - FD| <= 2.0e-16; |FD dq/dk| / sup = 1.000000; second derivative enclosure overlaps its FD: True  -> ok
+  self-test True; reference: circle 27644 steps, lasso 900 steps; F1 checks so far {'step': 247988, 'series': 0}  [656 s]
+  circle, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 2.865E+0   [760 s]
+  lasso, K a point (z-direction control; v3 printed 4.153E-1 / 9.325E+0 at 3/5, 7.734E-1 / 2.179E+1 at 9/10): v4 <= 1.937E+1   [763 s]
+  rho = 4.0: M_F <= 4.787E+2, n = 26; coverage {'circle': {'steps': 27644, 'bounds': 27644, 'ksub': 25, 'pairs': 691100}, 'lasso': {'steps': 900, 'bounds': 900, 'ksub': 25, 'pairs': 22500}}; F1 checks {'step': 247988, 'series': 742144}   [1516 s]
+  CHOSEN: rho = 4.0, n = 26
+  prove v5: 2279 s, peak rss 64 MB
+--- verdict nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4: scripts/nk_v6p1.py verdict
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls False
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 0; full controls False
+  node0: 696.21 s, steps [27644, 900], radius of F 6.2e-17
+  node1: 716.59 s, steps [27644, 900], radius of F 6.2e-17
+  node2: 770.66 s, steps [27644, 900], radius of F 6.2e-17
+  node3: 795.96 s, steps [27644, 900], radius of F 6.2e-17
+  node4: 817.29 s, steps [27644, 900], radius of F 6.2e-17
+  node5: 903.56 s, steps [27644, 900], radius of F 6.2e-17
+  node6: 719.49 s, steps [27644, 900], radius of F 6.2e-17
+  node7: 687.27 s, steps [27644, 900], radius of F 6.2e-17
+  node8: 790.88 s, steps [27644, 900], radius of F 6.2e-17
+  node9: 1036.74 s, steps [27644, 900], radius of F 6.2e-17
+  node10: 1167.41 s, steps [27644, 900], radius of F 6.2e-17
+  node11: 771.67 s, steps [27644, 900], radius of F 6.2e-17
+  node12: 834.85 s, steps [27644, 900], radius of F 6.2e-17
+  node13: 1008.25 s, steps [27644, 900], radius of F 6.2e-17
+  node14: 1009.27 s, steps [27644, 900], radius of F 6.2e-17
+  node15: 885.7 s, steps [27644, 900], radius of F 6.2e-17
+  node16: 859.27 s, steps [27644, 900], radius of F 6.2e-17
+  node17: 738.35 s, steps [27644, 900], radius of F 6.2e-17
+  node18: 702.68 s, steps [27644, 900], radius of F 6.2e-17
+  node19: 735.2 s, steps [27644, 900], radius of F 6.2e-17
+  node20: 671.49 s, steps [27644, 900], radius of F 6.2e-17
+  node21: 1041.52 s, steps [27644, 900], radius of F 6.2e-17
+  node22: 1105.43 s, steps [27644, 900], radius of F 6.2e-17
+  node23: 674.12 s, steps [27644, 900], radius of F 6.2e-17
+  node24: 733.2 s, steps [27644, 900], radius of F 6.2e-17
+  node25: 680.44 s, steps [27644, 900], radius of F 6.2e-17
+  node26: 633.9 s, steps [27644, 900], radius of F 6.2e-17
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held t=1/8: 702.28 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse0/8 rho=4.0: 706.48 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse4/8 rho=4.0: 709.35 s, steps [27644, 900], radius of F 6.2e-17
+  proved M >= sampled on the ellipse rho = 4.0 (2 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 30; peak rss 38 MB
+--- verdict (full controls) nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4: scripts/nk_v6p1.py verdict
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls True
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 30; full controls True
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held t=-5/8: 684.44 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = -5/8: |p - f| in [0.0e+00, 3.3e-07] (F/k^2), [0.0e+00, 6.9e-17] (tr M0), [0.0e+00, 1.0e-17] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  held t=3/4: 645.86 s, steps [27644, 900], radius of F 6.2e-17
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.7e-07] (F/k^2), [0.0e+00, 5.9e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  ellipse1/8 rho=4.0: 647.22 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse2/8 rho=4.0: 691.41 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse3/8 rho=4.0: 663.51 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse5/8 rho=4.0: 724.49 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse6/8 rho=4.0: 767.78 s, steps [27644, 900], radius of F 6.2e-17
+  ellipse7/8 rho=4.0: 774.98 s, steps [27644, 900], radius of F 6.2e-17
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 8; peak rss 36 MB
+--- nk gate nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4: -u scripts/nk_gate.py
+== nk gate == spin 9/10, R0 1.2639; segment k_c 3/20480, half 1/20480; 27 node records; settings {'T2': [110, '0.20', 90, 70], 'T3': [140, '0.15', 110, 90]}; sabotage none; 0 done
+  node0: PASS; |T3 - T2| 1.108e-69 vs smallest radius 9.23e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 530.0 s
+  node1: PASS; |T3 - T2| 1.733e-69 vs smallest radius 3.54e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 533.3 s
+  node2: PASS; |T3 - T2| 9.777e-70 vs smallest radius 2.11e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 588.1 s
+  node3: PASS; |T3 - T2| 2.028e-70 vs smallest radius 9.2e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 582.2 s
+  node4: PASS; |T3 - T2| 1.043e-69 vs smallest radius 9.04e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 509.3 s
+  node5: PASS; |T3 - T2| 1.054e-69 vs smallest radius 8.48e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 515.1 s
+  node6: PASS; |T3 - T2| 2.115e-69 vs smallest radius 9.16e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 492.7 s
+  node7: PASS; |T3 - T2| 1.462e-69 vs smallest radius 4.02e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 478.5 s
+  node8: PASS; |T3 - T2| 1.132e-69 vs smallest radius 2.48e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 474.6 s
+  node9: PASS; |T3 - T2| 9.125e-70 vs smallest radius 9.26e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 477.6 s
+  node10: PASS; |T3 - T2| 1.307e-69 vs smallest radius 2.63e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 479.8 s
+  node11: PASS; |T3 - T2| 7.31e-70 vs smallest radius 3.12e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 475.9 s
+  node12: PASS; |T3 - T2| 3.094e-69 vs smallest radius 2.5e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 476.4 s
+  node13: PASS; |T3 - T2| 1.395e-69 vs smallest radius 8.92e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 473.4 s
+  node14: PASS; |T3 - T2| 1.298e-69 vs smallest radius 3.95e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 467.2 s
+  node15: PASS; |T3 - T2| 1.923e-69 vs smallest radius 4.12e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 461.5 s
+  node16: PASS; |T3 - T2| 1.462e-69 vs smallest radius 9.27e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 469.6 s
+  node17: PASS; |T3 - T2| 8.975e-70 vs smallest radius 4.32e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 478.1 s
+  node18: PASS; |T3 - T2| 2.031e-69 vs smallest radius 9.05e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 482.2 s
+  node19: PASS; |T3 - T2| 2.475e-70 vs smallest radius 8.58e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 480.5 s
+  node20: PASS; |T3 - T2| 1.274e-69 vs smallest radius 9.3e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 480.4 s
+  node21: PASS; |T3 - T2| 3.029e-69 vs smallest radius 5.41e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 477.0 s
+  node22: PASS; |T3 - T2| 1.858e-69 vs smallest radius 9.37e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 476.4 s
+  node23: PASS; |T3 - T2| 7.816e-70 vs smallest radius 1.73e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 477.1 s
+  node24: PASS; |T3 - T2| 2.464e-69 vs smallest radius 3.34e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 476.7 s
+  node25: PASS; |T3 - T2| 1.586e-69 vs smallest radius 1.61e-19; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 478.5 s
+  node26: PASS; |T3 - T2| 3.901e-70 vs smallest radius 8.84e-20; T3 inside {'F': True, 'T0': True, 'T1': True}; read-back T2 {'K': [110], 'dps': [70], 'step': ['0.2'], 'NW': 712, 'NW_expected': 712, 'D': 90}, T3 {'K': [140], 'dps': [90], 'step': ['0.15'], 'NW': 866, 'NW_expected': 866, 'D': 110}; 477.0 s
+  NK GATE: 27/27 nodes PASS
+[2026-12-03 03:41:15]   CERTIFIED [1/10240, 1/5120]: n = 26, |f| >= 0.015817052 (full controls passed)  (45499 s)
+--- batch rerun nkp1_9_10_kc3o20480h1o20480_Fk2_NT140_NW250_46eba48ad4648fb4: scripts/nk_v6p1.py verdict
+== nk_v6p1 (near-Kerr phase 1) == spin 9/10|k in [1/10240, 1/5120]; production code 7936ecc48d860092; walk Taylor order NT 140, Laurent order NW 250; stamp 46eba48ad4648fb4; full controls True
+== v6 verdict == spin 9/10|k in [1/10240, 1/5120]; mode Fk2; rho = 4.0, n = 26; code 46eba48ad4648fb4; node records on disk 38; full controls True
+  F/k^2: min |p| >= 0.015894692; proved error bound <= 7.764E-5 -> |F/k^2| >= 0.015817052; != 0: True
+  tr M0: min |p| >= 1.999999999; bound <= 5.923E-16 -> |tr M0| >= 1.999999999; != 0: True
+  tr M1: min |Im p| >= 3.794162033; bound <= 1.996E-15 -> |Im tr M1| >= 3.794162033; not in [-2, 2]: True
+  held-out t = -5/8: |p - f| in [0.0e+00, 3.3e-07] (F/k^2), [0.0e+00, 6.9e-17] (tr M0), [0.0e+00, 1.0e-17] (tr M1)
+  held-out t = 1/8: |p - f| in [0.0e+00, 2.8e-07] (F/k^2), [0.0e+00, 6.2e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  held-out t = 3/4: |p - f| in [0.0e+00, 2.7e-07] (F/k^2), [0.0e+00, 5.9e-17] (tr M0), [0.0e+00, 9.2e-18] (tr M1)
+  control, planted zero (F/k^2 - F/k^2(t = 1/8), between nodes): certificate REFUSED (as it must be)
+  proved M >= sampled on the ellipse rho = 4.0 (8 points): True (overestimate x1.6e+13, x1.0e+00, x1.8e+00)
+  shrunken M (/1e12): verdict still passes True; held-out breaks none; below the sampled max for ['tr M0', 'tr M1']; planted precondition at 4.2 fires: True
+  node balls: largest radius of F/k^2 4.85e-08, smallest |F/k^2| 1.59e-02; conditions failing even at e = 0 (splitting cannot cure): none
+  OUTCOME: CERTIFIED  (F/k^2 != 0, tr M0 != 0, tr M1 not in [-2, 2] for every real k in the segment); new evaluations 0; peak rss 36 MB
+[2026-12-03 03:41:18]   [1/10240, 1/5120]: CERTIFIED; rerun identical
+[2026-12-03 03:41:18] LANE pb REACH (CERTIFIED in phase 1's sense only): [1/10240, 1/5120] = [9.7656e-05, 1.9531e-04]; reaches eps 1.0600e-04: True
