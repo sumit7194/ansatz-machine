@@ -1,0 +1,1 @@
+2026-12-03 00:17:40 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-nkh8 HEAD caad0c2b188c launch-hash caad0c2 files ['tools/fable_c3_lane.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh tools/fable_c3_lane.sh fable_copy formula engine_9_10 bound_9_10 engine_3_10 bound_3_10 engine_rest
