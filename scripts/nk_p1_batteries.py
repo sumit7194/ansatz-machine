@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Near-Kerr phase 1 batteries B1-B8 (NEARKERR_P1_REGISTRATION.md §2), on the committed phase 1 code, at the new
+order. Every battery states its pass criterion and can fail. Each runs as its own subcommand (its own process, so no
+module state leaks between them); `all` runs them in order and writes data/nve/route1_check/nk/p1_batteries.json with
+the phase 1 code hash (nk_p1.codehash()). nk_p1 accepts a segment as CERTIFIED only if that file says all_pass for the
+same code hash.
+
+  b1   (u3) Fk2 known answer on [1, 1.1] at spin 3/5, through nk_v6p1 at NT 140 (NW 190), full controls: prove and
+       verdict run here; then T6's u3 on those files: CERTIFIED, derived |F| <= min node |F|, controls true, tol_F as
+       its formula.
+  b2   (u6) T6's u6 on b1's files: a foreign-code record in the rows file stops prove, in the node file stops verdict
+       ("F2 gate", nothing written); the untampered verdict rerun is byte-identical and evaluates nothing new.
+  b3   F2 on the dq checkpoint (prove) and on the proof JSON (verdict); F3: the chosen row's circle pair count + 1 and
+       lasso bound count + 1 each make the verdict exit with "F3 gate", the node file unchanged; F1 in-process at
+       NT 140: a point with Re(1 - k phi) <= 0 raises AssertionError "F1 gate" in v2's safe_step and v4's dq-series,
+       and a point on the reference circle passes.
+  b4   T6's fk2files on b1's files (bounds >= errF/d^2, M_F/d^2), and T6's synth (n = 2 NOT certified, n = 8 certified),
+       both through nk_v6p1.
+  b5   nk_gate on phase 0's S1 R140 node file: 23/23 PASS. On copies with node 1's F real part shifted by 10x and by
+       1.5x its half-width (away from the engine's value, so the true value is outside): exit 2, "MISS at ...node1".
+       With NKG_LOW=base (A1's base setting standing in for T2): exit 6, ENGINE-UNRESOLVED at node 0.
+  b6   nk_p1.outcome_for: all items true -> CERTIFIED; each single item false -> UNCONTROLLED naming exactly that item;
+       nesting "n/a" -> CERTIFIED. batteries_ok() is False without the file and for a wrong code hash. And the
+       production driver's simulated test (U5), unchanged: rc 0.
+  b7   nk_p1.nesting: phase 0's R140 node balls lie inside the R70 balls at S1 (3/10) and at S2 (9/10): True; a copy
+       of the S1 R140 file with one node's F ball moved outside its R70 ball: False.
+  b8   nk_gate's read-back: on node 0 alone, the records' read-back equals the requested T2 and T3 (Taylor orders, dps,
+       step factor, Laurent digits, NW = the order the digit target implies). Other direction: NKG_SABOTAGE=keepK
+       (T3 requested, the step's order left at 50) exits 2 with "READBACK REFUSED".
+    PY313=<.venv313 python> PY314=<.venv python> <.venv313 python> -I -u scripts/nk_p1_batteries.py all
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+E = os.path.join(ROOT, "data", "nve", "eps")
+NKD = os.path.join(ROOT, "data", "nve", "route1_check", "nk")
+BD = os.path.join(NKD, "p1_batteries")
+PY313, PY314 = os.environ["PY313"], os.environ["PY314"]
+RES = []
+ENV35 = dict(NVE_SPIN="3/5", R1_R0="1.35", R1_KC="21/20", R1_HALF="1/20", R1_FLOATS="route1_floats.json", R1_RHOS="4",
+             R1_MODE="Fk2", R1_TOLMODE="rel", R1_FULLCTL="1", NK_NT="140", NK_NW="190")
+ENVS1 = dict(NVE_SPIN="3/10", R1_R0="1.1492", R1_KC="3/1280", R1_HALF="1/1280")
+S1_R140 = os.path.join(E, "route1_seg_nodes_nk_3_10_kc3o1280h1o1280_Fk2_NT140_NW190_d1818de00eb5fb14.jsonl")
+S1_R70 = os.path.join(E, "route1_seg_nodes_nk_3_10_kc3o1280h1o1280_Fk2_NT70_NW190_6caff5c3eceec328.jsonl")
+S2_R140 = os.path.join(E, "route1_seg_nodes_nk_9_10_kc3o320h1o320_Fk2_NT140_NW190_5d7f68404151642a.jsonl")
+A1 = os.path.join(NKD, "engine_floor_S1.jsonl")
+
+
+def check(name, ok, note=""):
+    ok = bool(ok)
+    RES.append(ok)
+    print(f"{name}: {'PASS' if ok else 'FAIL'}  ({note})", flush=True)
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
+
+
+def lines(p):
+    return [json.loads(l) for l in open(p) if l.strip()]
+
+
+def run(cmd, env):
+    p = subprocess.run(cmd, env=env, cwd=ROOT, capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def env35(**kw):
+    return dict(os.environ, **ENV35, **kw)
+
+
+def t6():
+    """T6's module with v6() and its subprocess target pointed at nk_v6p1 (phase 1's stamp, NT/NW from NK_NT/NK_NW)."""
+    sys.path.insert(0, HERE)
+    import _nve_route1_t6 as T
+
+    def v6():
+        import nk_v6p1 as N
+        return N.S6
+    T.v6, T.V6, T.PY313 = v6, os.path.join(HERE, "nk_v6p1.py"), PY313
+    return T
+
+
+# ------------------------------------------------------------------------------------------------------------ B1-B4
+def b1():
+    for stage in ("prove", "verdict"):
+        rc, out = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", stage], env35())
+        open(os.path.join(BD, f"b1_{stage}.log"), "w").write(out)
+        check(f"B1 nk_v6p1 {stage} at NT 140 (spin 3/5, [1, 1.1], full controls) exits 0", rc == 0, f"rc {rc}")
+        if rc:
+            return
+    os.environ.update(ENV35)
+    T = t6()
+    T.u3()
+    RES.extend(T.RES)
+
+
+def b2():
+    os.environ.update(ENV35)
+    T = t6()
+    T.u6()
+    RES.extend(T.RES)
+
+
+def planted(name, path, mutate, stage, gate, watch):
+    bak = path + ".p1bak"
+    shutil.copy2(path, bak)
+    h0 = sha(path)
+    before = {p: sha(p) for p in watch if p != path}
+    try:
+        mutate(path)
+        assert sha(path) != h0, "the plant changed nothing"
+        rc, out = run([PY313, "-I", "-u", "scripts/nk_v6p1.py", stage], env35())
+        same = all(sha(p) == h for p, h in before.items())
+        line = next((l for l in out.splitlines() if gate in l), out.strip().splitlines()[-1] if out.strip() else "")
+        check(name, rc != 0 and gate in out and same, f"rc {rc}; other files unchanged {same}; {line.strip()[:150]}")
+    finally:
+        shutil.move(bak, path)
+        assert sha(path) == h0, f"restore of {path} failed"
+
+
+def b3():
+    os.environ.update(ENV35)
+    sys.path.insert(0, HERE)
+    import nk_v6p1 as N
+    S6, S5, S4, V = N.S6, N.S5, N.S4, N.V
+    assert V.NT == 140 and V.NW == 190, (V.NT, V.NW)
+    watch = [S4.CKFILE, S5.ROWS, S5.MJSON, S6.NODEF, S6.VJSON]
+    for p in watch:
+        assert os.path.exists(p), f"b1's output missing: {p}"
+    FOREIGN = "0" * 16
+
+    def foreign_line(path):
+        recs = [l for l in open(path, "rb").read().split(b"\n") if l.strip()]
+        r = json.loads(recs[0])
+        if "key" in r and "|code=" in r["key"]:
+            head, tail = r["key"].split("|code=", 1)
+            r["key"] = head + "|code=" + FOREIGN + tail[16:]
+        if "code" in r:
+            r["code"] = FOREIGN
+        with open(path, "ab") as fh:
+            fh.write((json.dumps(r) + "\n").encode())
+
+    def edit_json(fn):
+        def f(path):
+            J = json.load(open(path))
+            fn(J)
+            json.dump(J, open(path, "w"), indent=1)
+        return f
+
+    def bump(loop, field):
+        def fn(J):
+            J["chosen"]["coverage"][loop][field] += 1
+        return fn
+
+    planted("B3a F2: foreign record in the dq checkpoint stops prove", S4.CKFILE, foreign_line, "prove", "F2 gate", watch)
+    planted("B3b F2: foreign code in the proof JSON stops verdict", S5.MJSON,
+            edit_json(lambda J: J.__setitem__("code", FOREIGN)), "verdict", "F2 gate", watch)
+    planted("B3c F3: circle pair count + 1 refused", S5.MJSON, edit_json(bump("circle", "pairs")), "verdict", "F3 gate", watch)
+    planted("B3d F3: lasso bound count + 1 refused", S5.MJSON, edit_json(bump("lasso", "bounds")), "verdict", "F3 gate", watch)
+    from flint import acb, arb
+    kb = acb(S6.KC)
+    zbad = V.A * acb(arb(1) / 3, arb("0.1")).sqrt()
+    vbad = S5.one_minus_kphi(zbad, kb)
+    for nm, call in (("B3e F1: v2 step via safe_step raises at a bad point", lambda: V.safe_step(zbad, None, kb, None, None)),
+                     ("B3f F1: v4 dq-series raises at a bad point", lambda: S4.series_from_init(zbad, kb, None))):
+        try:
+            call()
+            check(nm, False, "no exception")
+        except AssertionError as e:
+            check(nm, "F1 gate" in str(e) and not (vbad.real > 0), f"AssertionError: {str(e)[:100]}")
+        except Exception as e:
+            check(nm, False, f"{type(e).__name__}: {str(e)[:100]}")
+    cv = V.circle_vertices()
+    zgood, znext = acb(cv[0].real, cv[0].imag), acb(cv[1].real, cv[1].imag)
+    n0 = S5.F1_COUNT["step"]
+    try:
+        r = V.safe_step(zgood, (znext - zgood) / 8, kb, V.laurent(kb), 0.05)
+        check("B3g F1 control: the gate passes on the reference circle at NT 140", r is not None
+              and S5.F1_COUNT["step"] == n0 + 1, f"F1 step checks {n0} -> {S5.F1_COUNT['step']}")
+    except AssertionError as e:
+        check("B3g F1 control: the gate passes on the reference circle at NT 140", False, str(e)[:120])
+
+
+def b4():
+    os.environ.update(ENV35)
+    T = t6()
+    T.fk2files()
+    RES.extend(T.RES)
+
+
+def b4synth():
+    os.environ.update(NVE_SPIN="3/5", R1_R0="1.35", NK_NT="140", NK_NW="190")
+    T = t6()
+    T.synth()
+    RES.extend(T.RES)
+
+
+# ------------------------------------------------------------------------------------------------------------ B5, B8
+def gate_env(nodes, outj, **kw):
+    e = dict(os.environ, **ENVS1, R1_CODE="b5", NODES=nodes, FLOATS=os.path.join(E, "route1_floats_prod_3_10.json"),
+             OUTJ=outj, **kw)
+    for k in ("NKG_LOW", "NKG_SABOTAGE"):
+        if k not in kw:
+            e.pop(k, None)
+    return e
+
+
+def fresh(p):
+    if os.path.exists(p):
+        os.remove(p)
+    return p
+
+
+def plant_shift(src, dst, j, factor):
+    """Copy src with node j's F real part moved by factor x its half-width, AWAY from the engine's value (A1's T2
+    record), so the true value lies outside the planted ball."""
+    from flint import arb
+    eng = {r["j"]: r for r in lines(A1)}[j]["values"]["T2"]["F"][0]
+    recs = lines(src)
+    for r in recs:
+        if r["key"].endswith(f"|node{j}"):
+            x = arb(r["F"][0])
+            sgn = -1 if arb(eng) > x.mid() else 1
+            r["F"][0] = (x + sgn * factor * x.rad()).str(40, radius=True)
+    open(dst, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+
+
+def b5():
+    out = fresh(os.path.join(BD, "b5_pass.jsonl"))
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(S1_R140, out))
+    open(os.path.join(BD, "b5_pass.log"), "w").write(o)
+    recs = lines(out) if os.path.exists(out) else []
+    check("B5a nk gate passes on S1's R140 nodes (23/23 PASS)", rc == 0 and "NK GATE: 23/23 nodes PASS" in o
+          and len(recs) == 23 and all(r["cls"] == "PASS" for r in recs), f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
+    for factor, tag in ((10, "10x"), (1.5, "1.5x")):
+        tam = os.path.join(BD, f"b5_nodes_{tag}.jsonl")
+        plant_shift(S1_R140, tam, 1, factor)
+        outj = fresh(os.path.join(BD, f"b5_{tag}.jsonl"))
+        rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(tam, outj))
+        open(os.path.join(BD, f"b5_{tag}.log"), "w").write(o)
+        check(f"B5 plant {tag}: node 1's F shifted {tag} its radius is a MISS (exit 2)", rc == 2 and "MISS at" in o
+              and o.count("|node1") >= 1, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+    outj = fresh(os.path.join(BD, "b5_low.jsonl"))
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(S1_R140, outj, NKG_LOW="base"))
+    open(os.path.join(BD, "b5_low.log"), "w").write(o)
+    check("B5 floor check can fail: base standing in for T2 reads ENGINE-UNRESOLVED (exit 6) at node 0", rc == 6
+          and "ENGINE-UNRESOLVED at" in o and "|node0" in o, f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+
+
+def b8():
+    one = os.path.join(BD, "b8_node0.jsonl")
+    open(one, "w").write(json.dumps(next(r for r in lines(S1_R140) if r["key"].endswith("|node0"))) + "\n")
+    outj = fresh(os.path.join(BD, "b8.jsonl"))
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(one, outj))
+    open(os.path.join(BD, "b8.log"), "w").write(o)
+    r = lines(outj)[0] if os.path.exists(outj) and lines(outj) else {}
+    rb, rq = r.get("readback", {}), r.get("requested", {})
+    want = {"T2": dict(K=[110], dps=[70], step=["0.2"], D=90), "T3": dict(K=[140], dps=[90], step=["0.15"], D=110)}
+    ok = rc == 0 and r.get("cls") == "PASS" and all(
+        rb[s]["K"] == want[s]["K"] and rb[s]["dps"] == want[s]["dps"] and rb[s]["step"] == want[s]["step"]
+        and rb[s]["D"] == want[s]["D"] and rb[s]["NW"] == rb[s]["NW_expected"] and rq[s] == want[s] for s in ("T2", "T3"))
+    check("B8a settings read back from inside the engine equal T2 and T3", ok, f"rc {rc}; read-back {rb}")
+    outj = fresh(os.path.join(BD, "b8_sabotage.jsonl"))
+    rc, o = run([PY314, "-I", "-u", "scripts/nk_gate.py"], gate_env(one, outj, NKG_SABOTAGE="keepK"))
+    open(os.path.join(BD, "b8_sabotage.log"), "w").write(o)
+    check("B8b a mismatched request (T3 asked, step order left at 50) is refused", rc == 2 and "READBACK REFUSED" in o,
+          f"rc {rc}; {o.strip().splitlines()[-1][:140]}")
+
+
+# ------------------------------------------------------------------------------------------------------------ B6, B7
+def b6():
+    sys.path.insert(0, HERE)
+    import nk_p1 as K
+    allt = {k: True for k in K.ITEMS}
+    oc, miss = K.outcome_for(allt)
+    check("B6a all items present -> CERTIFIED", oc == "CERTIFIED" and miss == [], f"{oc} {miss}")
+    for k in K.ITEMS:
+        oc, miss = K.outcome_for(dict(allt, **{k: False}))
+        check(f"B6 missing {k} -> UNCONTROLLED naming it", oc == "UNCONTROLLED" and miss == [k], f"{oc} {miss}")
+    oc, miss = K.outcome_for(dict(allt, nesting_ok="n/a"))
+    check("B6b nesting n/a -> CERTIFIED", oc == "CERTIFIED", f"{oc} {miss}")
+    oc, miss = K.outcome_for(dict(allt, gate_pass="n/a"))
+    check("B6c n/a is accepted only for nesting", oc == "UNCONTROLLED" and miss == ["gate_pass"], f"{oc} {miss}")
+    saved = K.BATTERIES
+    K.BATTERIES = os.path.join(BD, "no_such_file.json")
+    a = K.batteries_ok()
+    K.BATTERIES = os.path.join(BD, "wrong_hash.json")
+    json.dump(dict(codehash="0" * 16, all_pass=True), open(K.BATTERIES, "w"))
+    b = K.batteries_ok()
+    K.BATTERIES = saved
+    check("B6d batteries_ok False without the file and for a wrong code hash", a is False and b is False, f"{a} {b}")
+    rc, o = run([sys.executable, "-I", "scripts/_nve_route1_production_test.py"], dict(os.environ))
+    open(os.path.join(BD, "b6_u5.log"), "w").write(o)
+    check("B6e the production driver's simulated test (U5), unchanged", rc == 0, f"rc {rc}; {o.strip().splitlines()[-1][:120]}")
+
+
+def b7(spin):
+    os.environ["NVE_SPIN"] = spin
+    sys.path.insert(0, HERE)
+    import nk_p1 as K
+    if spin == "3/10":
+        check("B7a S1: phase 0's R140 balls inside the R70 balls", K.nesting(dict(seg="1/640..1/320", nodef=S1_R140)) is True)
+        from flint import arb
+        recs = lines(S1_R140)
+        r70 = {r["key"]: r for r in lines(S1_R70)}
+        for r in recs:
+            if r["key"].endswith("|node5"):
+                x = arb(r70[r["key"]]["F"][0])
+                r["F"][0] = (x.mid() + 3 * x.rad()).str(40)          # a point ball outside the R70 ball
+        bad = os.path.join(BD, "b7_planted.jsonl")
+        open(bad, "w").write("".join(json.dumps(r) + "\n" for r in recs))
+        check("B7b a ball moved outside its R70 ball is caught", K.nesting(dict(seg="1/640..1/320", nodef=bad)) is False)
+        check("B7c no order-70 record -> n/a", K.nesting(dict(seg="1/320..1/160", nodef=S1_R140)) == "n/a")
+    else:
+        check("B7d S2: phase 0's R140 balls inside the R70 balls", K.nesting(dict(seg="1/160..1/80", nodef=S2_R140)) is True)
+
+
+# ------------------------------------------------------------------------------------------------------------ all
+def all_():
+    os.makedirs(BD, exist_ok=True)
+    sys.path.insert(0, HERE)
+    import nk_p1 as K
+    ch = K.codehash()
+    res, t0 = {}, time.time()
+    for name in ("b6", "b7_3_10", "b7_9_10", "b8", "b1", "b2", "b3", "b4", "b4synth", "b5"):
+        t = time.time()
+        rc, o = run([PY313, "-I", "-u", os.path.abspath(__file__), name], dict(os.environ))
+        open(os.path.join(BD, f"{name}.out"), "w").write(o)
+        res[name] = rc == 0
+        print(f"== {name}: {'PASS' if rc == 0 else 'FAIL'} (rc {rc}, {time.time() - t:.0f} s)", flush=True)
+        print("\n".join("   " + l for l in o.strip().splitlines() if ": PASS" in l or ": FAIL" in l), flush=True)
+    allp = all(res.values())
+    json.dump(dict(codehash=ch, all_pass=allp, results=res, sec=round(time.time() - t0),
+                   when=time.strftime("%F %T")), open(K.BATTERIES, "w"), indent=1)
+    print(f"BATTERIES B1-B8: {'ALL PASS' if allp else 'FAIL'} {res}; code hash {ch}", flush=True)
+    return 0 if allp else 1
+
+
+if __name__ == "__main__":
+    os.makedirs(BD, exist_ok=True)
+    cmd = sys.argv[1]
+    if cmd == "all":
+        sys.exit(all_())
+    if cmd.startswith("b7_"):
+        b7(cmd[3:].replace("_", "/"))
+    else:
+        dict(b1=b1, b2=b2, b3=b3, b4=b4, b4synth=b4synth, b5=b5, b6=b6, b8=b8)[cmd]()
+    print(f"{cmd} RESULT:", "PASS" if RES and all(RES) else "FAIL", f"({sum(RES)}/{len(RES)})")
+    sys.exit(0 if RES and all(RES) else 1)
