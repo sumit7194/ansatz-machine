@@ -1,5 +1,5 @@
 % Appendix I: the order-4 remainder bound near Kerr at spins 9/10 and 3/10. Sources: data/nve/fable_c3/CERT_PLAN.md (with
-% Amendment A1), scripts/_nve_c3_certify.py (cf355c1), records data/nve/fable_c3/run3/. DRAFT, not published.
+% Amendments A1, A2, A3), scripts/_nve_c3_certify.py, records data/nve/fable_c3/run4/ (see CERT_RESULT.md). DRAFT, not published.
 \section{The small-$k$ stretches at spins 0.9 and 0.3: an order-4 remainder bound}\label{app:order4}
 
 Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
@@ -14,7 +14,10 @@ Let $M=\mu=1$, $E=4/5$. For every complex $k$ with $0<|k|\le1/80$ at spin $9/10$
 \end{theorem}
 The loops are those of Statement A. Every matrix is written in the Kerr basis $\Phi_K=(v_+,v_-)$ scaled by
 $T=\operatorname{diag}(e^{-\kappa u_0},e^{\kappa u_0})$, norms are Frobenius, $t=|k|$, $D=M_1(0)=-\operatorname{diag}(m,1/m)$,
-$\mu^2=\max(|m|^2,|m|^{-2})$, and $V=\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-\end{psmallmatrix}$ in the scaled basis.
+$\mu^2=\max(|m|^2,|m|^{-2})$, and $V=\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-\end{psmallmatrix}$ in the scaled basis. In that basis
+$S$ below means $T^{-1}S\,T$, which leaves Lemma~\ref{lem:lasso4} unchanged since $D$ is diagonal. The loops, the
+plan's amendments A1--A3 (exact $k$-jets to order 8; an outward conversion; outward enclosures and pinned inputs) and the
+three earlier runs are in the archive.
 
 \paragraph{The coefficients.} Let $M_0=I+N$, $N=kX+k^2Y+O(k^3)$, and $M_1=D(I+k\Xi+O(k^2))$, with $\tr X=\tr\Xi=0$ and
 $\tr Y=-\det X$ from the determinants. Expanding the identity $F=\tr N^2-\tr(M_1NM_1^{-1}N)$ gives
@@ -42,12 +45,14 @@ $\sum_{j\ge3}\ell^j/j!\le\ell^3e^\ell/6$.
 \end{proof}
 
 \begin{lemma}[lasso, moved frame]\label{lem:lasso4}
-Let $\alpha,\beta$ be analytic near $|k|\le t$ with $\alpha(0)=1$, $\beta(0)=0$, $\alpha\ne0$, and suppose that
+Let $\alpha,\beta$ be analytic near $|k|\le t$ with $\alpha(0)=1$, $\beta(0)=0$, $\alpha\ne0$; let $q(z;k)$ be holomorphic for $z$ in
+a neighbourhood of $L$ and $|k|\le t$; and suppose that
 \begin{equation}\label{eq:hom}
 \sup_{z\in L,\,|k|\le t}|(\alpha-1)z+\beta|<\operatorname{dist}(L,\{r_\pm,p_\pm\}).
 \end{equation}
 Put $\zeta_b=\alpha b+\beta$ and $S(k)=\Phi_K(\zeta_b)^{-1}\operatorname{diag}(1,1/\alpha)\,\Phi_K(b)$. Then
-$M_1(k)=S^{-1}D\widehat ZS$, where $\widehat Z$ is the ordered exponential over $L$ of
+$M_1(k)=S^{-1}D\widehat ZS$, where $\Phi_K(\zeta_b)$ is continued from $b$ along the segment $[b,\zeta_b]$, $V(\alpha z+\beta)$ is continued along $L$ from its value at
+$\zeta_b$, and $\widehat Z$ is the ordered exponential over $L$ of
 $G=\big(\alpha^{-1}q(z;k)-\alpha\,q_K(\alpha z+\beta)\big)V(\alpha z+\beta)/W$.
 \end{lemma}
 \begin{proof}
@@ -62,7 +67,8 @@ would not suffice: a commutator loop has the same winding numbers.) Comparing th
 Since $\det S=1/\alpha$, $S^{-1}$ is formed directly and not as $\operatorname{adj}S$. Write $\widehat Z=I+k\widehat\Xi+\cdots$
 and $S=I+kS_1+\cdots$. Let $\hat\ell_1=\int\|G_1\|$, $\hat\varepsilon_2\ge\int\|G-kG_1\|$, $\hat\ell=t\hat\ell_1+\hat\varepsilon_2$,
 $\rho_Z=\hat\varepsilon_2+\hat\ell^2e^{\hat\ell}/2$, $\sigma\ge\|S-I-kS_1\|$ and
-$\sigma_A\ge\|D^{-1}S^{-1}D-I+kD^{-1}S_1D\|$. Then $\|\widehat Z-I-k\widehat\Xi\|\le\rho_Z$. Multiplying out
+$\sigma_A\ge\|D^{-1}S^{-1}D-I+kD^{-1}S_1D\|$. (Here and in Lemma~\ref{lem:circle4} each quantity is a supremum over
+$|k|=t$; by the maximum principle it bounds the whole disc.) Then $\|\widehat Z-I-k\widehat\Xi\|\le\rho_Z$. Multiplying out
 $Z_1:=D^{-1}M_1=(D^{-1}S^{-1}D)\,\widehat Z\,S$ gives $Z_1=I+k\Xi+R_1$ with $\Xi=\widehat\Xi+S_1-D^{-1}S_1D$ and
 \[
 \|R_1\|\le\zeta:=\sigma_A+\rho_Z+\sigma+a'b'+a'c'+b'c'+a'b'c',
@@ -90,21 +96,39 @@ with $\|N-kX\|\le n_2$, $|\tr(DAD^{-1}B)|\le\mu^2\|A\|\|B\|$ and $\|[\Xi,A]\|\le
 \end{proof}
 
 \paragraph{One radius covers the disc.} Each of $\varepsilon_2,\varepsilon_3,\hat\varepsilon_2,\sigma,\sigma_A$ is bounded by
-$\sum_{m=j}^8t^m\|f_m\|$ plus a Cauchy tail $K(t/R)^9/(1-t/R)$, with $R=1/5$ ($1/10$ for $S$). Every term of $E_C+E_L$ is then
+$\sum_{m=j}^8t^mF_m$ plus a Cauchy tail $K(t/R)^9/(1-t/R)$, where $f_m$ is the $k^m$ coefficient of the integrand, $F_m$ is the sum over
+boxes of (length)$\times\sup$ of the norm of $f_m$ (with the weight $\psi$ on the circle), $K=K_0+\sum_{m\le8}R^mF_m$ with $K_0$ the same sum for
+a modulus bound of the whole integrand on $|k|\le R$, and $R=1/5$ ($1/10$ for $S$ and $D^{-1}S^{-1}D$, where $F_m$ is the norm itself). Every term of $E_C+E_L$ is then
 $t^4$ or a higher power times a nondecreasing function of $t$, and $(|c_3|t^3+E_C+E_L)/t^2$ is nondecreasing. So
 $|c_2|t^2>|c_3|t^3+E_C+E_L$ at $t=r$ proves (Z1) for $0<|k|\le r$. Likewise (Z2) follows from
 $\sqrt2\,(t\|X\|+t^2\|Y\|+\nu)<2$, and (Z3) from $|\operatorname{Im}\tr M_1(0)|>t\,|(m-m^{-1})\xi_{11}|+\sqrt{|m|^2+|m|^{-2}}\,\rho_Z$,
 because $\tr M_1=\tr(D\widehat Z)$ and $\hat\xi_{11}=\xi_{11}$; (Z3) gives $\tr M_1\ne0$.
 
-\paragraph{The choice of $\alpha$, $\beta$.} They match the Taylor polynomials of degree two of $r_+(k)$ and $p_+(k)$, as exact
-rational functions of $k$ with rounded rational coefficients. Any admissible choice is valid; this one makes the bound small,
-since $G_1$ then has no inverse-cube growth at $r_+$ and $p_+$.
+\paragraph{Where the $k$-analyticity of the tails is certified.} The Cauchy tails need each integrand to be analytic on
+$|k|\le1/5$ (for $S$, $|k|\le1/10$), which is more than \eqref{eq:hom} at $|k|\le t$. Four box checks give it, and each
+raises if it fails: (a) on the outer box of every arc of $C$, and (b) of every piece of $L$, the bound of
+Appendix~\ref{app:A} certifies $G_1,G_2,P\ne0$ for $|k|\le1/5$, hence that $q$ is holomorphic there; (c) for every piece
+of $L$, $P_J-R_J\ne0$ and $N,D\ne0$ on a box that contains $\alpha z+\beta$ for all $z$ of the outer box and all
+$|k|\le1/5$, so $q_K$, $\sqrt{ND}$ and $U$ continue to $\alpha z+\beta$ inside one convex box; (d) $\alpha\ne0$ and $N,D\ne0$ on a box that
+contains $\zeta_b$ for $|k|\le1/10$. The bound of (a) and (b) also keeps the branch points of $c_0$ inside $|z|=R_0$.
 
-\paragraph{What is enclosed.} $X,Y,\Xi$ and $m$ come from a ball-arithmetic Taylor integration of the variational equations
-at $k=0$ (Arb, 256 bits). On 4000 boxes of $C$ and pieces of length $0.002$ of $L$, the $k$-jets of order up to 8
-are computed as centred $z$-series of order 32 with Cauchy tails; the bound that certifies holomorphy for $|k|\le1/5$ on every
-box is that of Appendix~\ref{app:A}. The branch of $\sqrt{ND}$ is continued by containment and must return to itself
-round both loops, Kerr's frame must be single-valued in $|z|\le R_0$, and \eqref{eq:hom} is checked at every radius used.
+\paragraph{The choice of $\alpha$, $\beta$.} $\alpha=(p_+-r_+)/(P_J-R_J)$ and $\beta=r_+-\alpha R_J$, where $R_J,P_J$ approximate the
+Taylor polynomials of degree two of $r_+(k)$ and $p_+(k)$: their $k$ and $k^2$ coefficients are rounded rationals, and $r_+$ is
+enclosed as a ball. Any admissible choice is valid; this one makes the bound small, since $G_1$ then has no
+inverse-cube growth at $r_+$ and $p_+$. The compositions use $s(z+\eta)=\sum_{i\le8}s^{(i)}(z)\eta^i/i!$, $\eta=(\alpha-1)z+\beta=O(k)$,
+which is exact through $k^8$.
+
+\paragraph{What is enclosed.} $X,Y,\Xi$ and $m$ come from a ball-arithmetic Taylor integration of the variational equations at
+$k=0$ (Arb, 256 bits). For the jets $V_m''=-\sum_lq_lV_{m-l}$ let $Q$ bound $\sum_l\sup|q_l|$ on the box of half-side $\rho$. If
+$Q\rho^2\le2n(n+1)$, where $n$ is the order of the last coefficient computed, the Taylor coefficients satisfy
+$|V_{m,j}|\le K_w(2/\rho)^j$ for every $j$, $K_w$ being the maximum over the computed ones: $\sum_i2^{-i}\le2$ and $(2/\rho)^2=4/\rho^2$ give
+the step. (The code asks for $0.9$ of this, and halves $\rho$ otherwise; the factor is slack.) On 4000 boxes of $C$ and pieces of length
+$0.002$ of $L$, the $k$-jets of order up to 8 are centred $z$-series with Cauchy tails from an outer box four times as large: order 32
+on $C$, and on $L$ the 24 coefficients that remain exact after composition. The walk runs on the inscribed 96-gon and the box sums on the circle itself; the strip between
+them has width at most $R_0(1-\cos(\pi/96))\approx7\times10^{-4}$, and the code asserts that it lies inside the outer boxes of (a), where
+$N,D\ne0$ and $q$ is holomorphic, so the two loops are homotopic with $b$ fixed and have the same $X$ and $Y$. The branch of $\sqrt{ND}$ is continued by
+containment and must return to itself, and not to its negative, round both loops; Kerr's frame must be single-valued in $|z|\le R_0$;
+the winding of $L$ about $(r_+,r_-,p_+,p_-)$ is certified to be $(1,0,1,0)$; and \eqref{eq:hom} is checked at every radius used.
 
 \begin{table}[h]
 \centering\small
@@ -121,17 +145,24 @@ Larger radii passed too, which makes the ranges overlap the first segments; they
 \label{tab:order4}
 \end{table}
 
-\paragraph{Checks.} (i) At spin $227/250$, $F$ has a true zero at $|k|=1.6253\times10^{-4}$ (50-digit engine). The certificate
-refuses $1/80$ and reaches only $1.4417\times10^{-4}$. (ii) With the twist replaced by $k\mapsto k^2$ the true $c_2$ and $c_3$
-vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) At spin $0.9$ a sign flip of $S_1$, a lasso
-shifted too far and a branch flipped on one piece are each refused by their own check. (iv) The certified bound lies above the
-50-digit engine's remainder at all 16 points of every radius tested, by factors of 2,480--3,004 at spin $0.9$; at spin $0.3$,
-radii of $1/10$ and above could not be evaluated. (v) One tightness control, which asks each certified constant to bound an
-earlier float, did not: $\hat\ell_1$ at spin $0.9$ is $0.02\%$ below a float computed on a different, homotopic polygon,
-and bounds the float on the same polygon. That control tests tightness and not validity. (vi) A read of the code by an AI
-session that did not write it found one defect (a tail in the wrong scaling); it was fixed, a test that fails on the old line
-was added, and the whole run was repeated with the same verdicts. A later check found that one conversion
-used only in two cross-checks was not rounded outward; it was fixed in the same way, and the repeated run gave
-identical numbers. (vii) The segment certificate on
-$[1/10240,1/5120]$ at spin $0.9$, a different method, agrees. There is no second interval implementation, and the proof
-above is not machine-checked.
+\paragraph{Checks, and what they cannot see.} (i) At spin $227/250$, $F$ has a true zero at $|k|=1.6253\times10^{-4}$ (50-digit
+engine). The certificate refuses $1/80$ and reaches only $1.4416\times10^{-4}$. (ii) With the twist replaced by $k\mapsto k^2$ the true
+$c_2$ and $c_3$ vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) Planted errors at spin $0.9$:
+a sign flip of $S_1$ in the cross-check of $\Xi$ is refused by that overlap check; an over-large shift in the homotopy check is
+refused by that check; a branch flipped on one piece is refused by the closure test or by the existing branch test. The first two change
+only the check itself and leave the bound unaltered. (iv) The certified bound lies above the 50-digit engine's remainder at every
+radius tested: the ratio of the bound to the largest of the 16 remainders there is at least $2{,}479$ at spin $0.9$ and $316$ at spin $0.3$
+(radii of $1/10$ and above could not be evaluated there). (v) One tightness control, which compares nine constants of the bound
+with earlier floats within a relative $10^{-9}$, fails for one of them: $\hat\ell_1$ at spin $0.9$ is $0.02\%$ below a float computed on a different, homotopic
+polygon, and bounds the float on the same polygon. It tests the transcription of the constants and not the derivation. The $c_2$
+and $c_3$ balls contain 60-digit values computed by a separate route. (vi) Reads by AI sessions that had not written the code found one defect that
+mattered to a bound (a tail in the wrong scaling), and the author's checklist found a conversion, used only in
+cross-checks, that was not rounded outward. Later reads of the text and of the reused code found no wrong step, and lines that were not
+rigorous as written (Amendment A3); each was fixed with a test that fails on the old line, and the whole sequence was rerun each time.
+(vii) The segment certificate on $[1/10240,1/5120]$ at spin $0.9$, a different method, agrees.
+
+\emph{Limits of these checks.} The bound exceeds the true remainder by a factor of about $2{,}500$ at spin $0.9$ ($300$--$60{,}000$ at
+spin $0.3$), so no planted-error control can see an error in the remainder bound smaller than about a factor of $300$. Check (ii) would
+hold for any sound assembly. Check (i) does not test $E_C+E_L$: with both set to zero the certificate would still stop before the zero, at $1.597\times10^{-4}$.
+No control alters a $k$-tail, a $z$-tail, the walk, the Laurent data or (Z2) and (Z3). So the order-4 bound rests on the proof above and on
+the reads, not on the controls. There is no second interval implementation, and the proof is not machine-checked.

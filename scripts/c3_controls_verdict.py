@@ -27,11 +27,12 @@ def controls():
     rows["K5 homplant 9_10"] = bool(r and r.get("verdict") == "NO_R" and r.get("homotopy", {}).get("ok") is False)
     r = load("cert_9_10_branchflip.json")                      # K5: the branch must not return round L, NO r
     rows["K5 branchflip 9_10"] = bool(r and r.get("verdict") == "NO_R" and "branch" in str(r.get("why", "")))
-    for pl in ("epsbranch", "epsbranch0"):                     # K5 (A3 item 6): lasso_boxes' own branch test must refuse
+    # K5 (A3 item 6): lasso_boxes must refuse each plant by its OWN test (the vertex sum; the pin at b)
+    for pl, own in (("epsbranch", "the branch may flip"), ("epsbranch0", "is not pinned to sqND")):
         r = load(f"cert_9_10_{pl}.json")
         why = str(r.get("why", "")) if r else ""
         rows[f"K5 {pl} 9_10"] = bool(r and r.get("verdict") == "NO_R" and why.startswith("lasso_boxes")
-                                     and "branch" in why)
+                                     and own in why)
     r = load("cert_227_250.json")                              # K2: the true zero inside
     rows["K2 227_250"] = bool(r and r.get("K2", {}).get("behaves") is True and r.get("verdict") != "" )
     for nm in ("cert_9_10_even.json", "cert_3_10_even.json", "cert_9_10_s1flip.json", "cert_9_10_homplant.json",

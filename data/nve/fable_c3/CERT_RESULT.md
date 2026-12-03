@@ -11,7 +11,7 @@ gate and K4's overlaps of X and m. Amendment 592380e, then code cf355c1, then th
 
 **Reading: R1 at spin 9/10 and at spin 3/10.** Every control was refused as registered, and no control carries a revert.
 - 9/10: certified on 0 < |k| ≤ 1/80, (Z1) margin 3.521. 3/10: certified on 0 < |k| ≤ 1/320, margin 1950.47.
-- K2: 1/80 is refused; certified only to 1.4417e-4, below the zero at 1.6253e-4.
+- K2: 1/80 is refused; certified only to 1.4416e-4, below the zero at 1.6253e-4.
 - **K6: ALARM (K6, literal), again, for the same item only** (ℓ̂1 at 9/10, 0.9998 of the grade float; the cross-loop
   cause is below).
 
@@ -37,7 +37,7 @@ gate and K4's overlaps of X and m. Amendment 592380e, then code cf355c1, then th
   committed at a76a0ab.
 
 **Controls:** all refused as registered, and no control carries a revert (run2/controls_verdict.json: OK).
-- K2: 1/80 is refused; the run certifies only to 1.4417e-4, below the zero at 1.6253e-4.
+- K2: 1/80 is refused; the run certifies only to 1.4416e-4, below the zero at 1.6253e-4.
 
 **Reading: R1 at spin 9/10 and at spin 3/10.**
 - 9/10: certified on 0 < |k| ≤ 1/80.
@@ -47,7 +47,7 @@ gate and K4's overlaps of X and m. Amendment 592380e, then code cf355c1, then th
   - The largest grid radius is 4.3558e-2, with margin 1.1864 (homotopy checked there). The reader predicted about 1.186.
 
 **K3:**
-- 9/10: holds at all four radii (bound/truth 2,480–3,004), with power.
+- 9/10: holds at all four radii (bound/truth 2,479–3,004), with power.
 - 3/10: holds at 1/320, 1/100, 1/50 and 1/20; not evaluable at 1/10, 1/5 and 0.28.
 
 **K6: ALARM (K6, literal), again, for the same item.**
@@ -79,10 +79,10 @@ niced gate, controls first; nothing was edited while it ran (`cert_lane.log` hol
 - K5, branchflip, at 9/10: √(ND) does not return round L; NO r.
 - K2 at 227/250:
   - The true zero is at |k| = 1.6253e-4 (`zero_227_250.json`).
-  - 1/80 is refused. The certificate reaches only r = 1.4417e-4, below the zero.
+  - 1/80 is refused. The certificate reaches only r = 1.4416e-4, below the zero.
 
 ## K3: the certified bound against the engine's true remainder
-- 9/10, at 1/200, 1/80, 1/50 and 0.0236: the bound holds at every radius (bound/truth 2,480–2,980), and bound/1e4
+- 9/10, at 1/200, 1/80, 1/50 and 0.0236: the bound holds at every radius (bound/truth 2,479–2,980), and bound/1e4
   falls below the truth (power).
 - 3/10, at 1/320, 1/100, 1/50 and 1/20: the bound holds at every radius.
 - 3/10, at 1/10, 1/5 and 0.28: NOT EVALUABLE, being outside R_S (accepted by the Bridge before the run).

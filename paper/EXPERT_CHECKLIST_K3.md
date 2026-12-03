@@ -38,13 +38,13 @@ a read is never the only reason for "done". Paths are in this repository; run re
 | C2 | Is the order-4 remainder bound proved? | **done by hand**; an independent cold read found no failing step and five unstated hypotheses, all now certified. Written out as Appendix I of the draft. **Open:** Appendix I has not been read against the code; no human check |
 | C3 | det S = 1/α (S is not unimodular): is the adjugate used wrongly anywhere? | **done**: S⁻¹ is formed directly; the adjugate is used only on unimodular matrices |
 | C4 | Is the bound monotone, so that one radius covers the whole disc? | **done**: each term is t to a power ≥ 4 times a nondecreasing function; the k-tails are Cauchy majorants on fixed circles (1/5 and 1/10) |
-| C5 | Does the bound really lie above the remainder, and could the test fail? | **checked**: above the engine's remainder at all 16 points of every radius tested (9/10: factor 2,480–3,004; 3/10: 317–62,812). Divided by 1e4 it falls below at 9/10, so the test can fail. At 3/10 that power test is not met at radius 1/20, and radii ≥ 1/10 could not be evaluated |
+| C5 | Does the bound really lie above the remainder, and could the test fail? | **checked**: above the engine's remainder at all 16 points of every radius tested (9/10: factor 2,479–3,004; 3/10: 316–62,812). Divided by 1e4 it falls below at 9/10, so the test can fail. At 3/10 that power test is not met at radius 1/20, and radii ≥ 1/10 could not be evaluated |
 | C6 | Is the margin comfortable? | 9/10: 3.52 at the claimed radius. 3/10: 1950. **The larger radii (margins 1.027 and 1.19) are not claimed** |
 
 ## D. Computer-assisted proof: known failure modes
 | # | the question | status |
 |---|---|---|
-| D1 | Does it refuse when the statement is false? | **checked**: at spin 227/250, F has a true zero at \|k\| = 1.6253e-4 (50-digit engine); 1/80 is refused and the certificate stops at 1.4417e-4 |
+| D1 | Does it refuse when the statement is false? | **checked**: at spin 227/250, F has a true zero at \|k\| = 1.6253e-4 (50-digit engine); 1/80 is refused and the certificate stops at 1.4416e-4 |
 | D2 | Does it refuse when the k² and k³ coefficients vanish? | **checked**: twist k → k², both spins: no radius, and both enclosures contain 0 |
 | D3 | Which check catches each planted error? | **checked**: sign flip, shifted loop, branch flip, each refused by its own check at 9/10. Switch-off tests, at spin 3/5 only: with its check off, the sign flip and the shifted loop pass, so that check does the work. The branch flip is still refused, by the overlap checks (a second line). A larger shift is refused earlier, by the box test. **So "switching off a check lets its error through" holds for two of the four; the summary of 2026-12-03 overstated it** |
 | D4 | One implementation confirming itself | **checked in part**: X, Ξ and m each come by two routes that overlap. **But** the second routes share the box code, and there is **no second interval implementation**. The adopted engine comparison (C5) is floating point |
