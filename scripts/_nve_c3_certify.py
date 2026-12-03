@@ -24,7 +24,7 @@ are homotopic with the base point fixed, and the strip between them (at most R0 
 covered by the circle's outer boxes, on which N, D != 0 and q is holomorphic for |k| <= R_k are certified, so the jets
 (X, Y) are the Taylor coefficients of the same monodromy the bound integrates (independent code read, item d).
 Environment: NVE_SPIN, C3_R0, C3_U0, C3_PLANT (controls), C3_REVERT (revert tests only; refused in a main run),
-C3_RUNDIR (where a run reads its run-specific inputs and the K2 zero), C3_MODE (jetcheck | run | selftest_npb).
+C3_RUNDIR (where a run reads its run-specific inputs and the K2 zero), C3_MODE (jetcheck | run | selftest_npb | selftest_ivconv).
 """
 import json
 import math
@@ -1032,11 +1032,64 @@ def ovl(a, b):
     return bool((a - b).contains(0))
 
 
+def _arb_of_iv(x):
+    """Arb ball containing the mpmath.iv interval x: the hull of its exact dyadic endpoints (_mpi_)."""
+    ends = []
+    for s_, man, ex, _bc in x._mpi_:
+        if man == 0 and ex != 0:                            # mpmath's inf / nan have a zero mantissa and a nonzero exponent
+            raise CertFail("iv_to_acb: non-finite endpoint")
+        ends.append(arb((-int(man) if s_ else int(man), int(ex))))
+    return ends[0].union(ends[1])
+
+
 def iv_to_acb(z):
+    """An acb ball containing the mpmath.iv complex box z. FIX (CERT_PLAN Amendment A2): outward, from the exact dyadic
+    endpoints; used only in the omega gate and K4's overlaps. C3_REVERT=iv_to_acb restores the old line (test only)."""
     re, im = z.re, z.im
-    mid = lambda x: (float(x.a) + float(x.b)) / 2
-    rad = lambda x: (float(x.b) - float(x.a)) / 2 * (1 + 1e-12) + 1e-300
-    return acb(arb(mid(re), rad(re)), arb(mid(im), rad(im)))
+    if REVERT == "iv_to_acb":
+        mid = lambda x: (float(x.a) + float(x.b)) / 2
+        rad = lambda x: (float(x.b) - float(x.a)) / 2 * (1 + 1e-12) + 1e-300
+        return acb(arb(mid(re), rad(re)), arb(mid(im), rad(im)))
+    return acb(_arb_of_iv(re), _arb_of_iv(im))
+
+
+def _arb_frac(x):
+    """(lower, upper) of the arb x as exact Fractions (mid - rad, mid + rad)."""
+    def fr(y):
+        man, ex = y.man_exp()
+        return Fraction(int(man)) * Fraction(2) ** int(ex)
+    return fr(x.mid()) - fr(x.rad()), fr(x.mid()) + fr(x.rad())
+
+
+def _iv_frac(x):
+    def fr(t):
+        s_, man, ex, _bc = t
+        return Fraction(-int(man) if s_ else int(man)) * Fraction(2) ** int(ex)
+    return fr(x._mpi_[0]), fr(x._mpi_[1])
+
+
+def selftest_ivconv():
+    """A2's test: the ball must contain the interval, exactly (Fractions). Cases: the omega certificate, the first-order
+    certificate's three integrals, and planted intervals. FAIL under C3_REVERT=iv_to_acb."""
+    E = EC()
+    iv, C = E.iv, E.C
+    Ip, Im, I0, _ = E.first_order_certificate()
+    cases = [("omega", E.omega_certificate()), ("Iplus", Ip), ("Iminus", Im), ("I0", I0)]
+    thin = iv.mpf(1) / 10
+    neg = -(iv.mpf(1) / 3) * iv.pi
+    zero = iv.mpf([-iv.mpf(1) / 7, iv.mpf(1) / 9])
+    wide = iv.mpf([iv.mpf(1) / 10, iv.mpf(7) / 3])
+    cases += [("thin_neg", C(thin, neg)), ("zero_wide", C(zero, wide)), ("point", C(iv.mpf(2), iv.mpf(-3)))]
+    rows = {}
+    for nm, z in cases:
+        b = iv_to_acb(z)
+        ok = True
+        for x, y in ((z.re, b.real), (z.im, b.imag)):
+            lo, hi = _iv_frac(x)
+            bl, bh = _arb_frac(y)
+            ok = ok and bl <= lo and hi <= bh
+        rows[nm] = ok
+    return dict(spin=SPIN, revert=REVERT or None, contains=rows, PASS=all(rows.values()))
 
 
 def build(t_target, nc, hl):
@@ -1260,6 +1313,10 @@ if __name__ == "__main__":
     mode = os.environ.get("C3_MODE", "jetcheck")
     if mode == "selftest_npb":
         r = selftest_npb()
+        log(json.dumps(r))
+        sys.exit(0 if r["PASS"] else 1)
+    if mode == "selftest_ivconv":
+        r = selftest_ivconv()
         log(json.dumps(r))
         sys.exit(0 if r["PASS"] else 1)
     if mode == "run":
