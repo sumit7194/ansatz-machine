@@ -1,8 +1,8 @@
 # Referee guide: claim → file → expected output → run time
 
-For the preprint `paper/main.pdf`, version 3 (December 2026). Paths are relative to the repository root
+For the preprint `paper/main.pdf`, version 4 (December 2026), a correction to versions 2 and 3 (`RELEASE_NOTES_v4.md`). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
-- **One tree:** every path below exists in Ansatz Machine v1.5.0, the archive of this paper (tag `v1.5.0`, doi:10.5281/zenodo.24784223). The marks say where each record was first written, for its history only:
+- **One tree:** every path below exists in Ansatz Machine v1.5.0 (tag `v1.5.0`, doi:10.5281/zenodo.24784223), except `data/ext/domain/` (§5b), which is newer and is on the repository's main branch. That archive's copy of the paper is version 3's text apart from §7. The marks say where each record was first written, for its history only:
   - `main`: the counts, the end sliver and Statement A (also in the earlier v1.2.0 archive, doi:10.5281/zenodo.24593416);
   - `[branch]`: the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4, from
     `personal/2026-11-26-route1-check` at `d0cab6c`; the commits named per row are where each record was first written;
@@ -97,9 +97,16 @@ The paper now contains every proof (Appendices A–I). The repo sources are the 
 | 3a | Statement A | Appendix E | `main` `scripts/_nve_c2_certify.py`, `_nve_eps_certify.py`; §2 of this guide | computer-assisted (outward rounding, branch certified; `[rigour]` `data/nve/rigour/RIGOUR_FIXES_RESULT.md`) |
 | 3a′ | the order-4 bound at spins 0.9 and 0.3 | Appendix I | §2b of this guide; `data/nve/fable_c3/CERT_RESULT.md` | computer-assisted (Arb); **proof by hand, AI reads only, not machine-checked; one implementation** |
 | 3b | the segment certificates | Appendix G | `[branch]` `scripts/_nve_route1_segment_v6.py`, `_nve_route1_production.py`, `_nve_route1_engine_gate.py`; §3 of this guide | computer-assisted (Arb) |
-| 3c | the end sliver and k = 30/7 | Appendix H | `[rigour]` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` (`*_r2.txt`) | certified (junction jumps enclosed) |
+| 3c | the end sliver and k = 30/7 | Appendix H | `[rigour]` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` (`*_r2.txt`) | certified (junction jumps enclosed); **the domain is corrected in version 4** (§5b), by hand |
 | 4 | the [3, 4] piece | Appendix F | `[branch]` `scripts/_nve_c2an.py`; §4 of this guide | inputs certified by box covers; lemmas by hand, **not machine-checked** |
 | 5 | scope | §6 (Limits) | — | stated limits |
+
+## 5b. The correction of version 4: the end sliver's domain (Appendices B, C, H)
+
+| claim | where | expected output | run time |
+|---|---|---|---|
+| the half-plane's real piece carries another branch of the twist than the physical lower axis; the squares differ; the loops lie to the right of the tree; the tree avoids the [3, 4] domain at spin 0.9 | `.venv/bin/python data/ext/domain/domain_check_v2.py` (from the repository root) | `data/ext/domain/domain_check_v2.out`: every line OK, `VERDICT PASS` (planted cases refused) | about 20 s |
+| the argument, with verdicts stated before the script, and its corrections | `data/ext/domain/DOMAIN_ARGUMENT.md` | hand argument; read by AI sessions only | read |
 
 **Literature check (F13).** The Zipoy–Voorhees references were read at source (abstracts via the arXiv API, DOIs at
 Crossref, 2026-11-29). A reader's suggested arXiv:1311.6281 is "Adjusting chaotic indicators to curved spacetimes",

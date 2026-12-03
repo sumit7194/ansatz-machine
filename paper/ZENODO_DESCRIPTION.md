@@ -1,14 +1,15 @@
-# Zenodo record, version 3 (a new version of concept DOI 10.5281/zenodo.24623410; for upload on the go)
+# Zenodo record, version 4 (a new version of concept DOI 10.5281/zenodo.24623410; for upload on the go)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof
   for most of the twist range (finitely many possible exceptions), numerical on the rest (AI-assisted)
 - **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
 - **Publication date:** at publication
-- **Version:** 3 (new version of the same record; version 2 was 2026-11-29, doi:10.5281/zenodo.24659299)
+- **Version:** 4 (new version of the same record; version 3 was 2026-12-03, doi:10.5281/zenodo.24784707)
 - **Language:** English
-- **Notes (disclosure):** This PDF differs from the copy archived in Ansatz Machine v1.5.0 (doi:10.5281/zenodo.24784223, `paper/main.pdf`) only in §7 (the
-  archive's DOI).
+- **Notes (disclosure):** Correction to versions 2 and 3. The copy of the paper archived in Ansatz Machine v1.5.0 (doi:10.5281/zenodo.24784223, `paper/main.pdf`) is version 3's
+  text apart from §7; this PDF differs from it in the passages named after the abstract (`RELEASE_NOTES_v4.md`). The scripts of the correction are in
+  `data/ext/domain` of the repository, not in that archive.
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
@@ -19,11 +20,18 @@
   - `checks/nve_derivation_check.py` (Appendix A's independent check; on Zenodo it appears as
     `nve_derivation_check.py`);
   - `checks/c3_algebra_check.py` and `checks/flint_series_check.py` (Appendix I's exact checks);
-  - `RELEASE_NOTES_v3.md` and `RELEASE_NOTES_v2.md`;
+  - `RELEASE_NOTES_v4.md`, `RELEASE_NOTES_v3.md` and `RELEASE_NOTES_v2.md`;
   - `EXPERT_CHECKLIST.md` is internal and is NOT uploaded.
   - The record has few files, with no ZIP, so the preview works. The code lives in the software record below.
 
 ## Description (sections as they will appear)
+
+**Correction to versions 2 and 3.** Versions 2 and 3 contain an error in the proof of one piece of the theorem, the end sliver (30/7 − δ_a, 30/7] at all four
+spins. They said that the half-plane used there contains a piece of the physical lower axis; it does not, because the twist there is a different branch.
+So the step from the differential Galois group to "no additional integral" was not proved as printed on that piece. Version 4 uses a bounded domain that
+goes round all the singular points of the twist, and proves the step relative to the same chain. The price is that on the end sliver the excluded integrals must be
+meromorphic near a larger surface than the text suggested (its size is in the Limits, and grows without bound as k → 30/7 from below). Every certificate,
+loop and number, and the set K_a, are unchanged. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
 
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
 symmetry axis and deform only the twist (k = 0 is Kerr; the axis data are real exactly for 0 ≤ k ≤ 30/7), at energy
@@ -78,7 +86,8 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 
 **Limits.**
 - Four spins and one energy.
-- Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos.
+- Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos. On the end sliver that surface is continued round all the
+  singular points of the twist (the outermost pair is at |z| = a·s_k, with s_k between 4.8e4 and 1.05e7 at the slivers' lower ends, unbounded as k → 30/7), so fewer integrals are excluded there.
 - Nothing off the axis is checked, and these are not black holes.
 - Part of the applicability chain is our own unrefereed proof (Proposition 2).
 - The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite
@@ -111,9 +120,10 @@ AI-assisted research
 ## Related identifiers
 | relation | identifier | what |
 |---|---|---|
-| isSupplementedBy | 10.5281/zenodo.24784223 (DOI) | Ansatz Machine v1.5.0: the code, certificates, logs and records of this paper, in one tree |
+| isSupplementedBy | 10.5281/zenodo.24784223 (DOI) | Ansatz Machine v1.5.0: the code, certificates, logs and records, in one tree (its copy of the paper is version 3's text apart from §7) |
 | isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the archive of version 2 |
 | isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.5.0 (URL) | repository at tag v1.5.0 |
+| isNewVersionOf | 10.5281/zenodo.24784707 (DOI) | preprint version 3, which this version corrects |
 | cites | 10.5281/zenodo.24678955 | Ansatz Machine v1.4.0 (spin 0.6 certificates) |
 | cites | 10.5281/zenodo.24705100 | Ansatz Machine v1.4.1 (spin 0.6 certificates, last stretch) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
