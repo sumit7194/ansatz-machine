@@ -348,3 +348,9 @@ verdict; the two targets; K6. Targets, reading R1–R3, grid, box counts and tol
 file, one core, own process group, pause-only. run4 becomes the reading only if every selftest and control behaves;
 otherwise ALARM. All earlier runs stay. K6's literal ALARM is expected for the known item only.
 **Not changed:** the claims and the radii. The reader of the diff comes after run4.
+
+**A3, dated note (2026-12-03, after run4; the text above is as written before the code).** The expectation "about 1e-16
+relative" was wrong for one field, `homotopy_eta_sup` at spin 3/10, at two of its 55 grid radii. It rose by 1.89e-9 (grid row 7)
+and 2.87e-9 (grid row 55). Cause, isolated: the 1.0000001 factor on the homotopy box radius. With that factor set to 1, or
+with only that line reverted, run3's value comes back exactly at all 55 radii
+(`post_result/a3_homotopy_factor.{py,out}`). The shift is outward. Every other recorded change is at most 4e-16.
