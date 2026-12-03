@@ -258,3 +258,31 @@ u0 −0.4) shows that §3(c), as written, cannot reach 1/80:
    - **Plant:** binom(1/2, 2) replaced by a wrong value in the jet code (−1/8 → −1/6) must break the order-2 agreement
      by orders of magnitude more than the tolerance. If it does not, the check has no power: ALARM.
 7. **Citation (the Bridge's addition (b)):** the inflation numbers of item 3 are cited by file and commit (7dd8c18).
+
+## Amendment A2 (2026-12-03, before any code change; on the Bridge's ruling of 2026-12-03)
+**Why.** The field checklist (item D7, df444cd) found that `iv_to_acb`, which turns an mpmath.iv enclosure into an Arb
+ball, is not outward. It rounds the midpoint to a double and does not add the rounding error to the radius. Measured on
+the ω certificate at spin 9/10: the interval is 2.4e-27 wide, the ball's radius is 1e-300, and its midpoint is 2.0e-16
+(real) and 1.5e-16 (imaginary) away. So the ball does not contain the interval.
+
+**Where it is used.** Three lines: the ω gate (`has_overlap_omega`) and K4's overlaps of X and of m. It never enters
+E_C, E_L, c2, c3 or any constant of the bound. I therefore EXPECT the same verdicts. That is an expectation, not a
+measurement, and this amendment exists to measure it.
+
+**Change.**
+1. `iv_to_acb` takes the exact dyadic endpoints of the interval (mpmath's `_mpi_`), and returns an Arb ball that contains both.
+   It is the only change to the function of the code. The containment is checked exactly, in rationals, in the test.
+2. `C3_REVERT=iv_to_acb` restores the old line, for the test only (recorded in the JSON, refused in a main run, as before).
+3. `selftest_ivconv` (mode C3_MODE=selftest_ivconv): for the ω certificate and the first-order certificate's three
+   integrals at the run's spin, and for planted intervals (endpoints not representable as doubles, a negative one, one
+   around 0, a wide one), the ball must contain the interval exactly (Fractions). It must PASS on the new code and FAIL
+   under the revert.
+
+**The run.** The FULL registered sequence on the fixed code, controls first, as run2: selftest_npb and its revert,
+selftest_ivconv and its revert, the K2 inputs as in run2, K1 at both spins, K4 s1flip, K5 homplant and branchflip, K2 at
+227/250, the controls verdict, then the two targets, then K6. Into run3/. Targets, reading R1–R3, grid, boxes and
+tolerances are unchanged.
+- Launch: the niced gate with the limit file (8 during the office rule), one core, its own process group, pause-only.
+- **Reading.** Both earlier runs stay in the record. run3 becomes the reading only if both selftests and every control
+  behave as registered. If any control misbehaves: ALARM, and run2 is not quietly kept as the reading; the Bridge rules.
+- K6's literal ALARM (ℓ̂1, cross-loop) is expected to recur, for the cause on record; any OTHER K6 item failing is an ALARM.
