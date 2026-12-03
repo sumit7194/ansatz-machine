@@ -28,7 +28,9 @@ spin 9/10**, and 0 < |k| ≤ 1/320 at spin 3/10. The run took about 40 minutes o
   only to 1.44e-4. It stops just short of the real zero.
 - **Planted errors are refused by the check meant to catch each one:** a twist with no k³ term, a sign flip, a shifted
   loop and a branch flip.
-- **Revert tests:** switching off a check lets its plant through, so each check is what does the work.
+- **Revert tests (at spin 3/5; corrected 2026-12-03):** with its check switched off, the sign flip and the shifted loop
+  pass, so that check does the work. The branch flip is still refused (by the overlap checks), and the larger shift is
+  refused earlier (by the box test). The first version of this line said every plant passes; that was wrong.
 - **The certified bound against the truth:** it lies above the engine's true remainder by a factor of 2,500–3,000 at
   9/10.
 - **The earlier brute-force segment P-b agrees.** It finished at 03:41, CERTIFIED on [1/10240, 1/5120], which lies
