@@ -46,3 +46,13 @@ the paper's full-block lemma. Reduce by t only (t(x) is multivalued round the lo
 The theorem's text (covering step, removed points, block, involution), an attack on it, a fresh literature check (section 9 of the registration is not exhaustive), and a person who knows the field. **No priority is claimed.**
 
 **Environment:** Python 3.14.5 (`.venv`), mpmath 1.3.0, sympy 1.14.0, macOS arm64, one core, nice 15 (10 asked; the shell adds 5).
+
+## Correction (4 December 2026, while writing the theorem text)
+The paragraph above on the class says that an integral "with an essential singularity or a branch cut" at x = -1/lambda or -1/nu is not excluded. That is right for a branch cut (not single-valued round the point) and **wrong for an
+essential singularity with single-valued continuation**: those points are removed from the curve, the theorem asks for nothing there, and the monodromy lies in the Galois group over the meromorphic functions on the open curve. So the latter is excluded.
+The draft theorem text says this (`text/ring_theorem.tex`, section 5).
+
+## Rerun on fresh parameters (4 December 2026; registered in RERUN_REGISTRATION.md at 0a029ca, before its script f8e2237)
+**PASS.** One run, one core, through the gate, 485 s (`rerun/`). Balanced (7/43, 301/949) and unbalanced (9/28, 3/4), E = 7/5 and 9/10, p_phi = 2/3 for O2. **12 of 12 predictions**, 18 of 18 checks; `ring_test.py` unchanged since 12b97df.
+Gates over the 12 cases: closure below 6e-43, determinant 5e-48, 50 against 70 digits 2e-44. D1 at most 2e-16 (bar 1e-12); both planted errors refused at both pairs (0.017 and 0.32 for the second). O3's even commutators below 2e-40.
+This removes weak point 1 above (the amendment was not blind), not the others.
