@@ -1,13 +1,13 @@
-% Appendix I: the order-4 remainder bound near Kerr at a = 0.9 and 0.3. Sources: data/nve/fable_c3/CERT_PLAN.md (with
+% Appendix I: the order-4 remainder bound near Kerr at spins 9/10 and 3/10. Sources: data/nve/fable_c3/CERT_PLAN.md (with
 % Amendment A1), scripts/_nve_c3_certify.py (a76a0ab), records data/nve/fable_c3/run2/ (9866eb5). DRAFT, not published.
-\section{The small-$k$ stretches at $a=0.9$ and $a=0.3$: an order-4 remainder bound}\label{app:order4}
+\section{The small-$k$ stretches at spins 0.9 and 0.3: an order-4 remainder bound}\label{app:order4}
 
 Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
 the motion of $r_+(k)$ and $p_+(k)$ under a fixed Kerr frame. Here the lasso is compared with Kerr at a moved point, the
 $k^3$ coefficient is kept, and the remainder is bounded at order $4$.
 
 \begin{theorem}[computer-assisted]\label{thm:order4}
-Let $M=\mu=1$, $E=4/5$. For every complex $k$ with $0<|k|\le1/80$ at $a=9/10$, and $0<|k|\le1/320$ at $a=3/10$,
+Let $M=\mu=1$, $E=4/5$. For every complex $k$ with $0<|k|\le1/80$ at spin $9/10$, and $0<|k|\le1/320$ at spin $3/10$,
 \[
 \text{(Z1) } F(k)\ne0,\qquad\text{(Z2) } \tr M_0\ne0 \text{ and } \tr M_1\ne0,\qquad\text{(Z3) } \tr M_1\notin[-2,2].
 \]
@@ -121,15 +121,15 @@ Larger radii passed too, which makes the ranges overlap the first segments; they
 \label{tab:order4}
 \end{table}
 
-\paragraph{Checks.} (i) At $a=227/250$, $F$ has a true zero at $|k|=1.6253\times10^{-4}$ (50-digit engine). The certificate
+\paragraph{Checks.} (i) At spin $227/250$, $F$ has a true zero at $|k|=1.6253\times10^{-4}$ (50-digit engine). The certificate
 refuses $1/80$ and reaches only $1.4417\times10^{-4}$. (ii) With the twist replaced by $k\mapsto k^2$ the true $c_2$ and $c_3$
-vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) At $a=0.9$ a sign flip of $S_1$, a lasso
+vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) At spin $0.9$ a sign flip of $S_1$, a lasso
 shifted too far and a branch flipped on one piece are each refused by their own check. (iv) The certified bound lies above the
-50-digit engine's remainder at all 16 points of every radius tested, by factors of 2,480--3,004 at $a=0.9$; at $a=0.3$,
+50-digit engine's remainder at all 16 points of every radius tested, by factors of 2,480--3,004 at spin $0.9$; at spin $0.3$,
 radii of $1/10$ and above could not be evaluated. (v) One tightness control, which asks each certified constant to bound an
-earlier float, did not: $\hat\ell_1$ at $a=0.9$ is $0.02\%$ below a float computed on a different, homotopic polygon,
+earlier float, did not: $\hat\ell_1$ at spin $0.9$ is $0.02\%$ below a float computed on a different, homotopic polygon,
 and bounds the float on the same polygon. That control tests tightness and not validity. (vi) A read of the code by an AI
 session that did not write it found one defect (a tail in the wrong scaling); it was fixed, a test that fails on the old line
 was added, and the whole run was repeated with the same verdicts. (vii) The segment certificate on
-$[1/10240,1/5120]$ at $a=0.9$, a different method, agrees. There is no second interval implementation, and the proof
+$[1/10240,1/5120]$ at spin $0.9$, a different method, agrees. There is no second interval implementation, and the proof
 above is not machine-checked.
