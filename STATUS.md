@@ -1,6 +1,6 @@
 # Ansatz Machine: status (plain language; updated only when something changes)
 
-*Last change: 2026-12-04 (preprint version 4, a correction to versions 2 and 3, published). Owner of the running work: the office ansatz-machine session.*
+*Last change: 2026-12-04 (the black ring preprint published; preprint version 4, a correction to versions 2 and 3, published). Owner of the running work: the office ansatz-machine session.*
 
 ## What we know (with grades)
 - **Published (preprint version 2, doi:10.5281/zenodo.24659299; sources in `paper/`).** A computer-assisted theorem,
@@ -14,6 +14,12 @@
   interval certificates. v1.4.0 covered [4, 30/7] except U28; v1.4.1 (B2-7) closed U28. See
   `data/nve/route1_check/release/COVERAGE_3_5_REGION_B.md`. Any change to the theorem's coverage waits for a
   preprint version 3.
+
+## Published (2026-12-04): a second preprint, the black ring
+- **10.5281/zenodo.24798058** (all versions 10.5281/zenodo.24798057; `paper_ring/`, `data/ext/ring/`). Near a complexified orbit through the hole of the neutral
+  black ring, the geodesic flow has no five meromorphic integrals in involution; no irreducible Killing tensor, of any rank, with components rational in x and y.
+  A proof by AI on paper, with exact checks and numerical evidence; read by AI sessions and Gemini only. The class is limited (the orbit is continued round spatial
+  infinity and unphysical points); nothing about chaos, null orbits, or integrals that are only smooth outside the ring. No priority claimed; the search was not exhaustive.
 
 ## Published (2026-12-04): preprint version 4, a correction to versions 2 and 3
 - **10.5281/zenodo.24794461.** Versions 2 and 3 had an error in the proof of one piece of the theorem, the end sliver (30/7 − δ_a, 30/7] at the four spins: the
@@ -46,6 +52,7 @@
   - version 3 (the two small-k stretches closed; software archive v1.5.0, 10.5281/zenodo.24784223): 2026-12-03,
     10.5281/zenodo.24784707;
   - version 4 (a correction to versions 2 and 3): 2026-12-04, 10.5281/zenodo.24794461.
+- **Second preprint** (the black ring; concept 10.5281/zenodo.24798057): version 1, 2026-12-04, 10.5281/zenodo.24798058. No software release.
 - Every release and tag goes out on Sumit's go, relayed by the Bridge.
 
 ## Practices in force
