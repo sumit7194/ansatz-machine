@@ -68,6 +68,5 @@ a read is never the only reason for "done". Paths are in this repository; run re
 1. D7: done (A2, A3). 2. C2: done (Appendix I, read against the code). 3. D8: done. 4. E1: done for this pass; four items
 unread and uncited.
 
-Left to the release itself: the software record and its DOI (then the paper's §7, the Zenodo notes and the software's
-metadata files), and Sumit's word. The other open items (A5, D12, no human check, E2) are limits to state. **What to
+Released on 2026-12-03: software v1.5.0 (10.5281/zenodo.24784223) and preprint version 3 (10.5281/zenodo.24784707). The other open items (A5, D12, no human check, E2) are limits to state. **What to
 judge hardest:** the order-4 bound's proof, because the controls cannot see an error of a factor of 300 in it (C5, Appendix I).
