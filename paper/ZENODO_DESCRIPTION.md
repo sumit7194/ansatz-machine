@@ -33,7 +33,8 @@ Galois group with identity component SL(2, C); the full first variational equati
 component, and by the Morales–Ramis theorem the geodesic flow has no additional functionally independent first
 integral, in involution with H, p_t and p_φ, meromorphic near the complexified orbit. K_a contains all of (0, 3] at
 spins 0.3, 0.6 and 0.8; all of (0, 2] at spin 0.9; every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The
-rest of (0, 30/7] is numerical only, and at
+rest of (0, 30/7] is outside the theorem: numerical only, except that at spin 0.6 every real k in [4, 30/7] is covered by interval certificates
+published in the software releases v1.4.0 and v1.4.1, which the theorem does not use; and at
 a = 0.3 the stretch (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither. The chain includes our own proof that
 the off-axis metric exists near the orbit (Proposition 2, not yet independently checked) and the assumption that an
 asymptotically flat solution with these axis data exists. The proofs are in the paper's appendices.
@@ -49,7 +50,7 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
   The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.
 - **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (every junction jump of
   the interpolant enclosed).
-- **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
+- **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] in this paper (at spin 0.6, see the software releases v1.4.0 and v1.4.1), and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
 
 **Method.**
 - Monodromy of the axis variational equation around two loops, with
@@ -79,7 +80,9 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 - Part of the applicability chain is our own unrefereed proof (Proposition 2).
 - The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite
   but not shown to be empty.
-- (4, 30/7 − δ_a] is numerical only.
+- (4, 30/7 − δ_a] is numerical only in this paper. At spin 0.6, interval certificates for every real k in [4, 30/7] (the same conditions, the
+  same chain) are published in the software releases v1.4.0 and v1.4.1. They are separate from the theorem, which has not been extended to them, and the
+  possible finitely many exceptions on [3, 4] remain.
 - The order-4 bound rests on its proof (by hand) and on reads by AI sessions: an error of a factor of 300 in it would not be visible to its
   controls, and it has one implementation.
 - No external expert has reviewed this work.
@@ -107,6 +110,8 @@ AI-assisted research
 |---|---|---|
 | isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the code, certificates, logs and records of this paper, in one tree |
 | isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.3.0 (URL) | repository at tag v1.3.0 |
+| cites | 10.5281/zenodo.24678955 | Ansatz Machine v1.4.0 (spin 0.6 certificates) |
+| cites | 10.5281/zenodo.24705100 | Ansatz Machine v1.4.1 (spin 0.6 certificates, last stretch) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
 | cites | 10.1103/PhysRevLett.11.237 | Kerr 1963 |
 | cites | 10.1103/PhysRev.167.1175 | Ernst 1968 |

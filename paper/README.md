@@ -6,7 +6,7 @@ https://github.com/sumit7194/ansatz-machine (tag v1.3.0).
 
 | file | what it is |
 |---|---|
-| `main.pdf` | the preprint (25 pages): Theorem 1 with its hypotheses, the pieces, arithmetic per piece, limits, reproducibility, process, AI assistance; Appendices A–I with the proofs |
+| `main.pdf` | the preprint (26 pages): Theorem 1 with its hypotheses, the pieces, arithmetic per piece, limits, reproducibility, process, AI assistance; Appendices A–I with the proofs |
 | `checks/nve_derivation_check.py` | the independent symbolic check of Appendix A (36 identities, PASS/FAIL) |
 | `checks/c3_algebra_check.py`, `checks/flint_series_check.py` | exact checks behind Appendix I (the algebra of the k² and k³ coefficients; the series library) |
 | `SUMMARY.pdf` | one page for non-specialists, including what we do not claim |

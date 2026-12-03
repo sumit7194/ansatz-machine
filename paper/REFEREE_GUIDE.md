@@ -107,8 +107,9 @@ Crossref, 2026-11-29). A reader's suggested arXiv:1311.6281 is "Adjusting chaoti
 which does not concern ZV in its abstract; the ZV paper cited is arXiv:1206.0660 (PRD 86, 044013).
 
 ## 6. Not in the paper's results (in progress, or out of scope)
-- **(4, 30/7 − δ_a] at spin 0.6:** interval certificates are published in the software releases v1.4.0 and v1.4.1 (not in this
-  paper's theorem).
+- **(4, 30/7 − δ_a] at spin 0.6:** every real k in [4, 30/7] is covered by interval certificates published in the software releases v1.4.0
+  (10.5281/zenodo.24678955) and v1.4.1 (10.5281/zenodo.24705100): `data/nve/route1_check/release/COVERAGE_3_5_REGION_B.md`. They are
+  not part of Theorem 1, which does not use them.
 - **(4, 30/7 − δ_a] at the other spins:** numerical only.
 
 **Literature (version 3).** The papers added to the introduction were read at source on 2026-12-03: Salnikov 2013 and 2014, Ishige and Takayasu 2026,

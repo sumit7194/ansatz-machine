@@ -31,4 +31,4 @@ The software DOI, `.zenodo.json`, `CITATION.cff`, the raw-evidence dataset (if a
 
 ## Not changed
 Everything certified earlier. The limits of the paper's Theorem 1 (the applicability chain; four spins; one energy; [3, 4]
-except possibly finitely many k; nothing off the axis) all stand.
+except possibly finitely many k; nothing off the axis) all stand. At spin 0.6, the certificates of v1.4.0 and v1.4.1 on [4, 30/7] are unchanged and stay separate from Theorem 1.

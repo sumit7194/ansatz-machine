@@ -16,7 +16,11 @@ Version 2: doi:10.5281/zenodo.24659299 (29 November 2026).
 ## Not changed
 Everything else in Theorem 1, including its limits: the applicability chain (Proposition 2 is our own and not independently
 checked; Assumption (A) is assumed); four spins and one energy; finitely many possible exceptions on [3, 4] ([2, 4] at 0.9);
-(4, 30/7 − δ_a] numerical only. The statement made for these is the same as in version 2.
+(4, 30/7 − δ_a] numerical only in this paper. The statements made for these are the same as in version 2.
+
+**One remark is new (not a new claim):** at spin 0.6, every real k in [4, 30/7] is covered by interval certificates in the software
+releases v1.4.0 and v1.4.1 (10.5281/zenodo.24678955, 10.5281/zenodo.24705100). Theorem 1 does not use them and has not been extended to
+them; the possible exceptions on [3, 4] remain.
 
 ## Limits of the new piece
 - Its proof is by hand and not machine-checked, and it was read by AI sessions only.
