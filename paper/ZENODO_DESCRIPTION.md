@@ -73,8 +73,8 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 - The [3, 4] argument had two further hostile reads by AI sessions; both returned minor revisions, now made.
 - Predictions were fixed before each run and committed, with hits and misses reported.
 - Independent checks were made by separate AI sessions, as described below.
-- The order-4 certificate: its must-fail controls (planted errors) were refused as intended, and the tests of its fixes fail when the fix is
-  undone; one tightness control raised its alarm in every run, for a recorded reason. The record is in the software release.
+- The order-4 certificate: its must-fail controls (planted errors) were refused as intended; one tightness control raised its alarm in every run,
+  for a recorded reason. The record is in the software release.
 
 **Limits.**
 - Four spins and one energy.
