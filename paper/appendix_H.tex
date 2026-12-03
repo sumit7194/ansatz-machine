@@ -18,11 +18,14 @@ larger modulus for $4<k<30/7$, and $s_k=1$ at $k=4$ and at $k=30/7$), fix a fini
 D_k=\{|u|<R_k,\ \operatorname{dist}(u,K_k/a)>\eta_k\}\setminus\big(\{f_0=0\}\cup\{G_1G_2=0\}\big)\subset W .
 \]
 $D_k$ is bounded and connected (a disc minus a compact set that is star-shaped about $9/10$, minus finitely many points), and $c_0$,
-$c_0'$ are single-valued on it (Appendix~\ref{app:prop2}). It contains the loops: every box on which the coefficient is enclosed has
-$\operatorname{Re}u>1$, namely $\operatorname{Re}u\ge6.41$, $2.90$, $1.90$, $1.51$ at $a=0.3,0.6,0.8,0.9$ (from the certificates' logs), to
-the right of $K_k$, and the points $f_0G_1G_2=0$ are removed as in Appendix~\ref{app:reduction}. It contains $(-R_ka,1-\sqrt{1-a^2})$
-(which has positive distance from $K_k$), a piece of the real lower outer axis, reached from the loops by going
-round all the singular points at $s_k<|u|<R_k$; there $c_0$ is the branch continued through $\infty$ that Lemma~\ref{lem:eminus} requires
+$c_0'$ are single-valued on it (Appendix~\ref{app:prop2}). It contains the loops: their vertices have
+$\operatorname{Re}u\ge6.41$, $2.90$, $1.90$, $1.51$ at $a=0.3,0.6,0.8,0.9$ (the certificates' logs; $2.96$ at $a=0.6$, $E=1.5$), the boxes on which
+the coefficient is enclosed lie in the hull of the edges up to outward rounding, so in $\operatorname{Re}u>1$, to
+the right of $K_k$, and the points $f_0G_1G_2=0$ are removed as in Appendix~\ref{app:reduction}. It contains the part of the real lower outer axis in
+$(-R_ka,1-\sqrt{1-a^2})$ (which has positive distance from $K_k$) minus the zeros of $G_1$ there; in particular it contains $(r_-,1-\sqrt{1-a^2})$, where $P>0$ and the
+physical orbit runs ($r_-$ is the turning point, in floating point the only zero of $G_1$ on the lower axis; next to the rod $P\to E^2>0$). That piece is reached from the
+loops by going round all the singular points at $s_k<|u|<R_k$, and not through the gap near $u=0$: a path that enters the gap from the left ends in the wedge of $K_k$ at
+$u=9/10$. On it $c_0$ is the branch continued through $\infty$ that Lemma~\ref{lem:eminus} requires
 ($U_a$ is simply connected). On $\operatorname{Re}u>9/10$, where the certificates work, this $c_0$ is the one obtained by integrating from
 $+\infty$ in that half-plane.
 
@@ -35,8 +38,16 @@ numbers are the same.
 \emph{The size of the surface.} For $k<30/7$ the surface $\Gamma_0$ over $D_k$ is continued round the outermost pair at $|u|=s_k$, with
 $s_k^2\sim120/(7L)$ as $L\to0$; at the lower ends $k=30/7-\delta_a$ this is $s_k\approx1.05\times10^7$, $2.4\times10^5$,
 $5.8\times10^4$, $4.8\times10^4$ at $a=0.3,0.6,0.8,0.9$. It grows without bound as $k\to30/7^-$, so nothing is uniform there, and nothing below needs
-uniformity; at $k=30/7$ the pair is absent and $D_k$ is of fixed size. A path from the loops to the lower axis that crosses the imaginary
-axis at most once, and at $|u|<s_k$, arrives on another branch ($c_H$, or one with $c_0''$ of the opposite sign), so such a shortcut is not available.
+uniformity; at $k=30/7$ the pair is absent and $D_k$ is of fixed size. The argument applies to any connected subdomain of $D_k$ that contains the loops and a piece of the
+lower axis on which the orbit runs.
+
+\emph{No shortcut of the simplest kind.} Let $4\le k\le30/7$, and let $y_1\le1$ be the modulus of the inner zeros $\pm iy_1$ of $B$. A path from the loops to the lower axis that crosses the imaginary
+axis at most once, and at $|u|<s_k$, arrives on a branch with $c_0^2\ne c_L^2$ at every real $z\ne0$ of the lower axis that it reaches, so the equation there is not the physical one. With no crossing, or
+one between $\pm iy_1$, the branch is $c_H$. There $c_H-c_L=-zI\ne0$ and $c_H+c_L<0$ for $k<30/7$, and $c_H+c_L=-zI\ne0$ and $c_H-c_L<0$ at $k=30/7$. With a crossing at $iy$ with
+$y\in(y_1,1)$, or $y\in(1,s_k)$ for $k<30/7$, or at its mirror image, $c_0''$ is imaginary on that stretch, so by Schwarz reflection the continued second derivative
+is $-c_H''(-z)$ on the left, and $c_G(z)=-c_H(-z)+A+i\beta z$ with $A$, $\beta$ real and $\beta=\pm2a\int_0^{y_1}c_0''(iat)\,dt$, respectively
+$\pm2a\int_{s_k}^\infty c_0''(iat)\,dt$. Each integrand is real and of one sign, so $\beta\ne0$ and $c_G$ is not real at real $z\ne0$, while $c_L$ is. (A path that winds
+several times round the inner points is not considered.)
 
 \paragraph{The loops.} In $u=z/a$, all loops are based at a real point $u_0$ and lie in $\operatorname{Re}u>1$: two
 squares around the poles $u_{p,\pm}$ of the equation (mirror images) and a rectangle around the turning point
@@ -44,7 +55,7 @@ $u_{\rm tp}$, with vertices fixed per spin from the endpoint geometry (\texttt{d
 At $a=0.6$, $E=0.8$: $u_0=3.25$; squares of half-side $0.044$ about $3.005534\pm0.089019\,i$; the rectangle
 $[2.90,3.10]\times[-0.04,0.04]$. At the other spins: squares of half-side $0.49\operatorname{Im}u_{p,+}$ about
 $u_{p,\pm}$, and $u_0=\max(\operatorname{Re}u_{p,+},u_{\rm tp})+\max(0.25,2\operatorname{Im}u_{p,+})$. Every box on
-which the coefficient is enclosed lies in $\operatorname{Re}u>1$ (the four minima are above); a box
+which the coefficient is enclosed lies in $\operatorname{Re}u>1$ (see above); a box
 meeting a singular point of the coefficient
 cannot be enclosed, so the enclosures also certify that the loops avoid them.
 

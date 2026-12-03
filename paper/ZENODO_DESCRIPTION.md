@@ -28,10 +28,11 @@
 
 **Correction to versions 2 and 3.** Versions 2 and 3 contain an error in the proof of one piece of the theorem, the end sliver (30/7 − δ_a, 30/7] at all four
 spins. They said that the half-plane used there contains a piece of the physical lower axis; it does not, because the twist there is a different branch.
-So the step from the differential Galois group to "no additional integral" was not proved as printed on that piece. Version 4 uses a bounded domain that
-goes round all the singular points of the twist, and proves the step relative to the same chain. The price is that on the end sliver the excluded integrals must be
-meromorphic near a larger surface than the text suggested (its size is in the Limits, and grows without bound as k → 30/7 from below). Every certificate,
-loop and number, and the set K_a, are unchanged. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
+So on that piece neither the statement on the differential Galois group (over the meromorphic functions on the complexified orbit) nor the step to "no additional
+integral" was proved as printed. Version 4 uses a bounded domain that goes round all the singular points of the twist, and proves both there relative to the same chain, over a
+different surface. The exclusion on that interval is weaker than versions 2 and 3 implied: an integral is excluded only if it continues meromorphically along a surface that
+reaches |z| of about 4e4 to 3e6 at the lower ends of the slivers, without bound as k → 30/7 from below. Every certificate (none was rerun), loop and number, and the set K_a, are unchanged.
+Versions 1 and 1.1 do not have the error. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
 
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
 symmetry axis and deform only the twist (k = 0 is Kerr; the axis data are real exactly for 0 ≤ k ≤ 30/7), at energy
@@ -87,7 +88,7 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 **Limits.**
 - Four spins and one energy.
 - Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos. On the end sliver that surface is continued round all the
-  singular points of the twist (the outermost pair is at |z| = a·s_k, with s_k between 4.8e4 and 1.05e7 at the slivers' lower ends, unbounded as k → 30/7), so fewer integrals are excluded there.
+  singular points of the twist (the outermost pair is at |z| = a·s_k, with s_k between 4.8e4 and 1.05e7 at the slivers' lower ends, unbounded as k → 30/7): an integral is excluded there only if it continues meromorphically along a surface that reaches that far.
 - Nothing off the axis is checked, and these are not black holes.
 - Part of the applicability chain is our own unrefereed proof (Proposition 2).
 - The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite
@@ -123,7 +124,6 @@ AI-assisted research
 | isSupplementedBy | 10.5281/zenodo.24784223 (DOI) | Ansatz Machine v1.5.0: the code, certificates, logs and records, in one tree (its copy of the paper is version 3's text apart from §7) |
 | isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the archive of version 2 |
 | isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.5.0 (URL) | repository at tag v1.5.0 |
-| isNewVersionOf | 10.5281/zenodo.24784707 (DOI) | preprint version 3, which this version corrects |
 | cites | 10.5281/zenodo.24678955 | Ansatz Machine v1.4.0 (spin 0.6 certificates) |
 | cites | 10.5281/zenodo.24705100 | Ansatz Machine v1.4.1 (spin 0.6 certificates, last stretch) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |

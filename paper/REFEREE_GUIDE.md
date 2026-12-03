@@ -89,7 +89,7 @@ The paper now contains every proof (Appendices A–I). The repo sources are the 
 | # | hypothesis | proved in the paper | repo source / check | status |
 |---|---|---|---|---|
 | 0 | equation (2) is the L_z = 0 block of the first variational equation | Appendix A | `paper/checks/nve_derivation_check.py` (independent re-derivation; 36 identities, PASS/FAIL, ~25 s) | derived independently; symbolic check |
-| 1a | Proposition 2: the off-axis Ernst potentials near the orbit | Appendix B, Prop. B.1 | `[branch]` `data/nve/MRS_SECTION.md` §4b; control `scripts/_nve_prop2_majorant_control.py` | **our own proof, not independently checked** |
+| 1a | Proposition 2: the off-axis Ernst potentials near the orbit | Appendix B, Prop. B.1 | `[branch]` `data/nve/MRS_SECTION.md` §4b (with dated notes of 2026-12-04 on the tree); control `scripts/_nve_prop2_majorant_control.py` | **our own proof, not independently checked** |
 | 1b | ω, γ = O(ρ²), holomorphic in ρ²; metric and H_E holomorphic in (x, y) | Appendix B, Lemma B.2 | — | **new, by hand, unread** |
 | 1c | e₋ = 1/e₊ on the lower axis | Appendix D, Lemma D.1, under Assumption (A) | `[branch]` `data/nve/MRS_SECTION.md` §5; `scripts/_nve_t51_axis_check.py` | (A) assumed, not established |
 | 1d | the reduction by t, the covering and gauge | Appendix C, Lemma C.2 | `[branch]` `MRS_SECTION.md` §1, §6 | Morales-Ruiz–Ramis 2001, Thm 5 |
@@ -106,6 +106,7 @@ The paper now contains every proof (Appendices A–I). The repo sources are the 
 | claim | where | expected output | run time |
 |---|---|---|---|
 | the half-plane's real piece carries another branch of the twist than the physical lower axis; the squares differ; the loops lie to the right of the tree; the tree avoids the [3, 4] domain at spin 0.9 | `.venv/bin/python data/ext/domain/domain_check_v2.py` (from the repository root) | `data/ext/domain/domain_check_v2.out`: every line OK, `VERDICT PASS` (planted cases refused) | about 20 s |
+| the exact bound on the branch points, the turning point, and that a path crossing the imaginary axis once inside the far pair arrives on another branch | `.venv/bin/python data/ext/domain/text_check.py` | `data/ext/domain/text_check.out`: every line OK, `VERDICT PASS` | about 40 s |
 | the argument, with verdicts stated before the script, and its corrections | `data/ext/domain/DOMAIN_ARGUMENT.md` | hand argument; read by AI sessions only | read |
 
 **Literature check (F13).** The Zipoy–Voorhees references were read at source (abstracts via the arXiv API, DOIs at

@@ -36,7 +36,7 @@ $\SL$; hence the identity component for the full first variational equation is n
 Morales--Ramis theorem the geodesic flow has no additional functionally independent first integral, in involution
 with $H$, $p_t$ and $p_\phi$, meromorphic near the complexified orbit. $K_a$ contains every $k$ in $(0,3]$ at
 $a=0.3$, $0.6$ and $0.8$; every $k$ in $(0,2]$ at $a=0.9$; every $k\in[3,4]$ ($[2,4]$ at $a=0.9$) except possibly
-finitely many; and the end sliver $(30/7-\delta_a,30/7]$. The rest of the
+finitely many; and the end sliver $(30/7-\delta_a,30/7]$ (there over the surface of Appendix~\ref{app:sliver}; see the corrections below). The rest of the
 range is outside the theorem: numerical only (50-digit counts), except that at spin $0.6$ interval certificates for
 $[4,30/7]$ are published separately and are not used here; and at $a=0.3$ a stretch just below $30/7$ is covered by neither. The
 chain includes our own proof that the off-axis metric exists near the orbit (Proposition~\ref{prop:2}, not yet
@@ -48,16 +48,21 @@ work is AI-assisted; no external expert has reviewed it.
 version~3 (\nolinkurl{doi:10.5281/zenodo.24784707}) contain an error in the proof of one piece of Theorem~\ref{thm:main}, found on 4~December 2026 by an AI session
 re-examining the loops' domains and confirmed by a second AI session that had not seen the finding.
 \emph{What was wrong:} Appendix~\ref{app:sliver} said that the open half-plane used for the end sliver contains a piece of the physical lower
-axis, and Appendix~\ref{app:reduction} repeated it. It does not: the twist there is a different branch from the physical one. So the step
-from the differential Galois group to ``no additional integral'' on $(30/7-\delta_a,30/7]$, at all four spins, was not proved as printed.
+axis, and Appendix~\ref{app:reduction} repeated it. It does not: the twist there is a different branch from the physical one. So on
+$(30/7-\delta_a,30/7]$, at all four spins, neither the statement on the differential Galois group over the meromorphic functions on the complexified $\Gamma_0$ nor the step to
+``no additional integral'' was proved as printed.
 \emph{The repair:} a bounded domain that goes round all the singular points of $c_0$ (Appendices~\ref{app:prop2}, \ref{app:reduction}
-and~\ref{app:sliver}). It proves the step relative to the same chain, for integrals meromorphic near a larger surface (Limits; the same
-holds for the remark on spin $0.6$).
+and~\ref{app:sliver}). Both are now proved there, relative to the same chain, over a different surface. \emph{The exclusion on that interval is weaker than versions~2 and~3 implied:} an
+integral is excluded only if it continues meromorphically along a surface that reaches $|z|\approx4\times10^4$ to $3\times10^6$ at the lower ends of the slivers, without bound as
+$k\to30/7^-$ (Limits; the same holds for the remark on spin $0.6$).
+\emph{Versions~1 and~1.1} do not have the error: they name no domain for this piece.
 \emph{Also corrected:} the tree in Appendix~\ref{app:prop2}, which at $a=0.9$ met the square of Appendix~\ref{app:analytic}; the statement
-that the half-plane is free of $c_0$'s singularities, which fails for $k<4$ and for complex $k$ (it concerns the numerical counts only); and a
+that the half-plane is free of $c_0$'s singularities, which fails for $k<4$ and for complex $k$ (it concerns the numerical counts only); the
+domains of the other three loop families, now cut off at a large radius as Appendix~\ref{app:reduction} requires; and a
 remark on the sign of the twist at $k=30/7$ (Appendix~\ref{app:lower}).
-\emph{Unchanged:} every certificate, loop and number, the set $K_a$, and the other pieces of the theorem, whose domains already
-reach the physical lower axis at large negative $z$.
+\emph{Unchanged:} every certificate (none was rerun), loop and number, the set $K_a$, and the other pieces of the theorem, whose domains already
+reach the physical lower axis at large negative $z$. The working record
+\nolinkurl{data/nve/MRS_SECTION.md} (\S\S1 and 4) had the right domain (up to the tree's crossing at $a=0.9$); the error entered when Appendix~\ref{app:sliver} was written.
 
 \section{Introduction}
 Geodesics of the Kerr metric~\cite{Kerr1963} are integrable because of Carter's constant~\cite{Carter1968}, a hidden
@@ -179,7 +184,7 @@ for each such $k$ they prove $F\ne0$, $\tr M_0\ne0$ and $\tr M_1\notin[-2,2]$, t
 to the same chain of applicability results; Theorem~\ref{thm:main} does not use them, this text has not been extended to them, and the
 possible finitely many exceptions on $[3,4]$ remain. For these $k$ the surface is the one over the domain $D_k$ of
 Appendix~\ref{app:sliver}, continued round the outermost singular points of $c_0$ (Limits); the loops of those certificates lie in
-$\operatorname{Re}z>1.47$, to the right of $K_k$.
+$\operatorname{Re}z>1.47$ (the recorded loops, in floating point), to the right of $K_k$.
 
 \begin{table}[h]
 \centering\small
@@ -213,7 +218,8 @@ certificates (Appendix~\ref{app:segments}) and the end sliver (Appendix~\ref{app
 \S\ref{sec:methods}.
 \item \textbf{The piece on $[3,4]$} (Appendix~\ref{app:analytic}): its analyticity inputs are certified by box covers
 at all four spins; its lemmas are proofs by hand, read by two AI readers, \textbf{not machine-checked}.
-\item \textbf{Scope:} one energy and four spins; only integrals meromorphic near the complexified orbit are excluded;
+\item \textbf{Scope:} one energy and four spins; only integrals meromorphic near the complexified orbit are excluded (on the end sliver, near the surface of
+Appendix~\ref{app:sliver}; see Limits);
 nothing off the axis is checked; these are not black holes; non-integrability is not chaos.
 \end{enumerate}
 
@@ -393,10 +399,11 @@ factor of $2{,}479$--$3{,}004$ at spin $0.9$ and $316$--$62{,}812$ at spin $0.3$
 the planted-error controls: \textbf{it rests on the proof and on the reads, not on the controls}. The claimed ranges include the
 points $1/320$ and $1/80$, where the first segments start; larger radii were certified but are not claimed.
 \item On the end sliver (and, at spin $0.6$, on $[4,30/7]$ in the remark after Theorem~\ref{thm:main}) ``the complexified orbit'' is
-the surface over the domain $D_k$ of Appendix~\ref{app:sliver}, continued round all the singular points of $c_0$. For $k<30/7$ the outermost pair is
-at $|z|=a\,s_k$, between $4.8\times10^4$ and $1.05\times10^7$ times $a$ at the lower ends of the slivers and unbounded as $k\to30/7^-$, so
-the class of excluded integrals is smaller than one would expect from the loops alone; at $k=30/7$ the pair is absent. Versions~2 and~3 described a half-plane instead, which does not
-contain a piece of the physical orbit (Appendix~\ref{app:sliver}).
+the surface over the domain $D_k$ of Appendix~\ref{app:sliver}, continued round all the singular points of $c_0$ (the theorem holds over any connected subdomain of $D_k$ that contains the loops and a
+piece of the lower axis on which the orbit runs). For $k<30/7$ the outermost pair is
+at $|z|=a\,s_k$, between $4.8\times10^4$ and $1.05\times10^7$ times $a$ at the lower ends of the slivers and unbounded as $k\to30/7^-$: an integral is excluded there only if it continues
+meromorphically along a surface that reaches that far. At $k=30/7$ the pair is absent. Versions~2 and~3 used a half-plane instead; its real points next to the rod
+carry another branch of $c_0$ than the physical lower axis (Appendix~\ref{app:sliver}). The two surfaces are not nested; the exclusion is weaker than those versions implied.
 \item Only integrals meromorphic near the complexified orbit are excluded; integrals real-analytic on the physical
 exterior that do not continue meromorphically are not. Non-integrability in this sense is not a proof of chaos.
 \item Nothing off the axis is checked: horizons, the rod, singularities and causality are unexamined. These are not
@@ -409,8 +416,8 @@ All code, logs, certificates and records are archived as Ansatz Machine~v1.5.0,
 \url{https://github.com/sumit7194/ansatz-machine}), which includes version~2's archive, v1.3.0
 (\href{https://doi.org/10.5281/zenodo.24658556}{\nolinkurl{doi:10.5281/zenodo.24658556}}). \nolinkurl{paper/REFEREE_GUIDE.md} maps
 each claim and each hypothesis to its proof or script, expected output and run time. The copy of this paper in that archive is
-version~3's text; this version differs from it in the passages listed after the abstract, and the scripts behind the correction are in
-\nolinkurl{data/ext/domain} of the repository. Software: the counts and
+version~3's text apart from this section; this version differs from it in the passages named after the abstract and in this section. The scripts and records behind the
+correction are not in that archive: they are in \nolinkurl{data/ext/domain} of the repository, at commit \texttt{48291cc}. Software: the counts and
 Statement A use mpmath 1.3.0~\cite{mpmath}, SymPy 1.14.0~\cite{SymPy2017} and NumPy 2.4.6~\cite{NumPy2020} under Python
 3.14.5; the end sliver also uses SciPy 1.18.0~\cite{SciPy2020}, whose DOP853 integrator~\cite{HairerNorsettWanner1993}
 only seeds the interval enclosures; the order-4 bound, the segment certificates and the $[3,4]$ inputs use Arb ball
