@@ -30,7 +30,7 @@
 spins. They said that the half-plane used there contains a piece of the physical lower axis; it does not, because the twist there is a different branch.
 So on that piece neither the statement on the differential Galois group (over the meromorphic functions on the complexified orbit) nor the step to "no additional
 integral" was proved as printed. Version 4 uses a bounded domain that goes round all the singular points of the twist, and proves both there relative to the same chain, over a
-different surface. The exclusion on that interval is weaker than versions 2 and 3 implied: an integral is excluded only if it continues meromorphically along a surface that
+different surface. The exclusion on that interval is weaker than versions 2 and 3 implied: this argument excludes an integral only if it continues meromorphically along a surface that
 reaches |z| of about 4e4 to 3e6 at the lower ends of the slivers, without bound as k → 30/7 from below. Every certificate (none was rerun), loop and number, and the set K_a, are unchanged.
 Versions 1 and 1.1 do not contain the false sentence, and do not spell out the domain. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
 
@@ -88,7 +88,7 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 **Limits.**
 - Four spins and one energy.
 - Only integrals meromorphic near the complexified orbit are excluded; non-integrability is not chaos. On the end sliver that surface is continued round all the
-  singular points of the twist (the outermost pair is at |z| = a·s_k, with s_k between 4.8e4 and 1.05e7 at the slivers' lower ends, unbounded as k → 30/7): an integral is excluded there only if it continues meromorphically along a surface that reaches that far.
+  singular points of the twist (the outermost pair is at |z| = a·s_k, with s_k between 4.8e4 and 1.05e7 at the slivers' lower ends, unbounded as k → 30/7): the argument excludes an integral there only if it continues meromorphically along a surface that reaches that far.
 - Nothing off the axis is checked, and these are not black holes.
 - Part of the applicability chain is our own unrefereed proof (Proposition 2).
 - The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite

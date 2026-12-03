@@ -14,10 +14,10 @@ the loops' domains, and confirmed by a second AI session that had not seen the f
 ## What changed
 1. **The domain (Appendices B, C, H).** A bounded domain that goes round all the singular points of the twist, contains every loop and contains a piece
    of the physical lower axis. Over it both are proved, relative to the same chain of applicability results.
-2. **What is excluded on the end sliver is weaker than versions 2 and 3 implied (after Theorem 1, Limits, and the spin 0.6 remark).** An integral is excluded
-   only if it continues meromorphically along a different surface, which for k < 30/7 goes round a pair of singular points at |z| = a·s_k, with s_k between
+2. **What is excluded on the end sliver is weaker than versions 2 and 3 implied (after Theorem 1, Limits, and the spin 0.6 remark).** The argument
+   excludes an integral only if it continues meromorphically along a different surface, which for k < 30/7 goes round a pair of singular points at |z| = a·s_k, with s_k between
    4.8e4 and 1.05e7 at the lower ends of the slivers (|z| from about 4e4 to 3e6) and without bound as k → 30/7; at k = 30/7 the pair is absent. The theorem holds over
-   any connected subdomain that contains the loops and a piece of the lower axis on which the orbit runs. A path that crosses the imaginary axis at most once, inside the
+   any connected open subdomain that contains the loops and a piece of the lower axis on which the orbit runs. A path that crosses the imaginary axis at most once, inside the
    pair, does not give one (proved in Appendix H).
 3. **Smaller corrections.** The tree of Appendix B met the square of Appendix F at spin 0.9 (it is now explicit and avoids it at every spin, with an exact bound). The half-plane is not free of
    the twist's singularities for k < 4 or for complex k, which concerns the numerical counts only. The twist's sign on the lower axis jumps at
