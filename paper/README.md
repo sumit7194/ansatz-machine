@@ -1,7 +1,7 @@
 # Preprint bundle, version 3: Twisted Kerr-mass vacuum fields
 
 The files below form the planned Zenodo Publication/Preprint record. The software, data and logs are in the separate
-software record, Ansatz Machine v1.5.0 (all versions: doi:10.5281/zenodo.24431694). Repository:
+software record, Ansatz Machine v1.5.0 (doi:10.5281/zenodo.24784223; all versions: doi:10.5281/zenodo.24431694). Repository:
 https://github.com/sumit7194/ansatz-machine (tag v1.5.0).
 
 | file | what it is |

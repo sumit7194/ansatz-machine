@@ -7,7 +7,7 @@
 - **Publication date:** at publication
 - **Version:** 3 (new version of the same record; version 2 was 2026-11-29, doi:10.5281/zenodo.24659299)
 - **Language:** English
-- **Notes (disclosure):** to be written when the software record exists: this PDF differs from the copy archived in Ansatz Machine v1.5.0 only in §7 (the
+- **Notes (disclosure):** This PDF differs from the copy archived in Ansatz Machine v1.5.0 (doi:10.5281/zenodo.24784223, `paper/main.pdf`) only in §7 (the
   archive's DOI).
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
@@ -109,7 +109,7 @@ AI-assisted research
 ## Related identifiers
 | relation | identifier | what |
 |---|---|---|
-| isSupplementedBy | [v1.5.0's version DOI, once it exists] | Ansatz Machine v1.5.0: the code, certificates, logs and records of this paper, in one tree |
+| isSupplementedBy | 10.5281/zenodo.24784223 (DOI) | Ansatz Machine v1.5.0: the code, certificates, logs and records of this paper, in one tree |
 | isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the archive of version 2 |
 | isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.5.0 (URL) | repository at tag v1.5.0 |
 | cites | 10.5281/zenodo.24678955 | Ansatz Machine v1.4.0 (spin 0.6 certificates) |

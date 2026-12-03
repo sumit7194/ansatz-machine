@@ -26,8 +26,11 @@ authors:
     orcid: "https://orcid.org/0009-0000-9541-2793"
     alias: sumit7194
 version: 1.5.0
-doi: "10.5281/zenodo.24431694"
+doi: "10.5281/zenodo.24784223"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24784223"
+    description: "Ansatz Machine v1.5.0 (this version)"
   - type: doi
     value: "10.5281/zenodo.24705100"
     description: "Ansatz Machine v1.4.1 (previous version)"
