@@ -35,7 +35,9 @@
 - **Preprint** (concept 10.5281/zenodo.24623410):
   - version 1: 2026-11-28, 10.5281/zenodo.24623411;
   - version 1.1 (corrections only): 2026-11-29, 10.5281/zenodo.24646332;
-  - version 2 (the computer-assisted theorem, with its proofs): 2026-11-29, 10.5281/zenodo.24659299.
+  - version 2 (the computer-assisted theorem, with its proofs): 2026-11-29, 10.5281/zenodo.24659299;
+  - version 3 (the two small-k stretches closed; software archive v1.5.0, 10.5281/zenodo.24784223): 2026-12-03,
+    10.5281/zenodo.24784707.
 - Every release and tag goes out on Sumit's go, relayed by the Bridge.
 
 ## Practices in force

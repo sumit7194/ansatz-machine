@@ -47,6 +47,9 @@ identifiers:
     value: "10.5281/zenodo.24623410"
     description: "The preprint (all versions; version 3 is the paper archived here), Publication/Preprint record"
   - type: doi
+    value: "10.5281/zenodo.24784707"
+    description: "The preprint, version 3 (the copy archived in v1.5.0 differs from it in section 7 only)"
+  - type: doi
     value: "10.5281/zenodo.24659299"
     description: "The preprint, version 2 (the paper archived in v1.3.0 and, unchanged, in v1.4.0)"
   - type: doi
