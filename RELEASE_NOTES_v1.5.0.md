@@ -1,11 +1,11 @@
-# Ansatz Machine v1.5.0: release notes (DRAFT, 2026-12-03; not released; the version number is proposed and waits for confirmation)
+# Ansatz Machine v1.5.0: release notes (December 2026)
 
 **Status: the two small-k gaps of the paper's Theorem 1 are closed by a new certificate.**
 
 ## New
 1. **The order-4 certificate near Kerr** (`scripts/_nve_c3_certify.py`; records `data/nve/fable_c3/run5/`, history in `CERT_RESULT.md`): for every complex
    k with 0 < |k| ≤ 1/80 at spin 9/10 and 0 < |k| ≤ 1/320 at spin 3/10, F ≠ 0, tr M0 ≠ 0, tr M1 ∉ [−2, 2]. It keeps the
-   k³ coefficient and compares the lasso with Kerr at a moved point. The proof is Appendix I of the preprint draft.
+   k³ coefficient and compares the lasso with Kerr at a moved point. The proof is Appendix I of preprint version 3, in `paper/`.
 2. **Two checks:** `paper/checks/c3_algebra_check.py` (exact algebra for the k² and k³ coefficients) and
    `paper/checks/flint_series_check.py` (python-flint's series against exact references).
 3. **A segment certificate** on [1/10240, 1/5120] at spin 9/10, with its held-out check. It agrees with the new
@@ -26,9 +26,15 @@
 Its proof is by hand and read by AI sessions only; there is one interval implementation; and an error of a factor of 300 in its
 remainder bound would not be visible to its controls (`paper/appendix_I.tex`).
 
-## To do at release
-The software DOI, `.zenodo.json`, `CITATION.cff`, the raw-evidence dataset (if any), `docs/zenodo_description_v1.5.0.html`, a full `verify.sh`.
+## The paper
+`paper/` holds preprint version 3 (concept DOI 10.5281/zenodo.24623410); its published copy differs in §7 only (this archive's DOI).
 
 ## Not changed
 Everything certified earlier. The limits of the paper's Theorem 1 (the applicability chain; four spins; one energy; [3, 4]
 except possibly finitely many k; nothing off the axis) all stand. At spin 0.6, the certificates of v1.4.0 and v1.4.1 on [4, 30/7] are unchanged and stay separate from Theorem 1.
+
+## AI assistance
+This work was carried out with AI assistance: Claude (Anthropic) for derivations, code, analysis, literature checks and drafting, and Gemini
+(Google) for hostile referee reads and cross-checks of earlier parts (not of the new certificate). AI outputs were treated as unverified
+until checked; the checks, and what has no second implementation, are stated in the paper (§9, Appendix I) and above. The reads by AI
+sessions are not human peer review. No external expert has reviewed this work. The author takes full responsibility for the content.

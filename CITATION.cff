@@ -6,13 +6,14 @@ abstract: >-
   solutions, exact Killing-tensor (hidden-symmetry) searches over finite fields, and Morales-Ramis
   (differential Galois) integrability tests of geodesic motion, with predictions fixed before the runs and
   failed runs kept.
-  v1.3.0 is the archive of preprint version 2 (paper/main.pdf): its code, certificates, logs and records in one
+  v1.5.0 is the archive of preprint version 3 (paper/main.pdf): its code, certificates, logs and records in one
   tree. For a one-parameter family of stationary axisymmetric vacuum fields with Kerr's mass profile on the axis
   and a deformed twist k, along the lower-axis timelike geodesic at E = 0.8 and spins 0.3, 0.6, 0.8 and 0.9, the
   preprint proves by a computer-assisted argument, relative to a stated chain of applicability results, that the
   monodromy of the transverse first-order variational equation is Zariski-dense for k in most of the range
-  (0, 30/7]: near Kerr, from small k up to 3 (2 at spin 0.9), on [3, 4] except possibly finitely many k, and at
-  the end of the range; the rest is numerical (50-digit counts). By the Morales-Ramis theorem, no additional
+  (0, 30/7]: (0, 3] at spins 0.3, 0.6 and 0.8 and (0, 2] at spin 0.9, on [3, 4] ([2, 4] at spin 0.9) except possibly
+  finitely many k, and at the end of the range; the rest is outside the theorem (numerical, 50-digit counts;
+  at spin 0.6 the interval certificates of v1.4.0 and v1.4.1 cover [4, 30/7] separately). By the Morales-Ramis theorem, no additional
   first integral meromorphic near the complexified orbit exists for those k. The chain includes the author's own
   unrefereed proof that the off-axis metric exists near the orbit, and an assumption that an asymptotically flat
   solution with these axis data exists.
@@ -24,30 +25,30 @@ authors:
     affiliation: Independent researcher
     orcid: "https://orcid.org/0009-0000-9541-2793"
     alias: sumit7194
-version: 1.4.1
-doi: "10.5281/zenodo.24705100"
+version: 1.5.0
+doi: "10.5281/zenodo.24431694"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24705100"
-    description: "Ansatz Machine v1.4.1 (this version)"
+    description: "Ansatz Machine v1.4.1 (previous version)"
   - type: doi
     value: "10.5281/zenodo.24704963"
     description: "Dataset, new version for v1.4.1: the raw per-cell CAPD outputs, including v1.4.1's F1-F3 (checked against data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST_v1.4.1_additions.sha256)"
   - type: doi
     value: "10.5281/zenodo.24678955"
-    description: "Ansatz Machine v1.4.0 (previous version)"
+    description: "Ansatz Machine v1.4.0"
   - type: doi
     value: "10.5281/zenodo.24679069"
     description: "Dataset: the raw per-cell CAPD outputs of v1.4.0's spin-0.6 segments (6108 files, checked against data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST.sha256)"
   - type: doi
     value: "10.5281/zenodo.24623410"
-    description: "The preprint (all versions; version 2 is the paper archived here), Publication/Preprint record"
+    description: "The preprint (all versions; version 3 is the paper archived here), Publication/Preprint record"
   - type: doi
     value: "10.5281/zenodo.24659299"
     description: "The preprint, version 2 (the paper archived in v1.3.0 and, unchanged, in v1.4.0)"
   - type: doi
     value: "10.5281/zenodo.24658556"
-    description: "Ansatz Machine v1.3.0 (previous version)"
+    description: "Ansatz Machine v1.3.0"
   - type: doi
     value: "10.5281/zenodo.24593416"
     description: "Ansatz Machine v1.2.0"
@@ -60,7 +61,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24431695"
     description: "Ansatz Machine v1.0.0"
-date-released: "2026-12-01"
+date-released: "2026-12-03"
 type: software
 repository-code: "https://github.com/sumit7194/ansatz-machine"
 license: MIT

@@ -18,8 +18,8 @@
 ## Prepared, not published (2026-12-03)
 - **The two small-k gaps are closed by a new certificate** (an order-4 remainder bound; `data/nve/fable_c3/CERT_RESULT.md`):
   0 < |k| ≤ 1/80 at spin 0.9 and 0 < |k| ≤ 1/320 at spin 0.3, every complex k. Sumit has decided that the theorem adopts it.
-- A preprint version 3 and a software release are drafted on `personal/2026-12-03-preprint-v3` (`paper/EXPERT_CHECKLIST_K3.md`). Nothing public moves
-  before Sumit's word.
+- Preprint version 3 and software v1.5.0 are prepared on `personal/2026-12-03-preprint-v3` (`paper/EXPERT_CHECKLIST_K3.md`); publishing is
+  decided (2026-12-03) and done step by step.
 - **The brute-force chain is not launched;** it stays on file as an option. Its pilot segment at spin 0.9, [1/10240, 1/5120], is
   certified, and its held-out check passed (`data/nve/route1_check/NEARKERR_P1_PB_RESULT.md`).
 

@@ -1,4 +1,4 @@
-# Zenodo record, version 3 DRAFT (a new version of concept DOI 10.5281/zenodo.24623410; NOT for upload until the go)
+# Zenodo record, version 3 (a new version of concept DOI 10.5281/zenodo.24623410; for upload on the go)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof
@@ -7,7 +7,8 @@
 - **Publication date:** at publication
 - **Version:** 3 (new version of the same record; version 2 was 2026-11-29, doi:10.5281/zenodo.24659299)
 - **Language:** English
-- **Notes (disclosure):** to be written when the software record of version 3 exists (its DOI goes in §7).
+- **Notes (disclosure):** to be written when the software record exists: this PDF differs from the copy archived in Ansatz Machine v1.5.0 only in §7 (the
+  archive's DOI).
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
@@ -88,11 +89,11 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 - No external expert has reviewed this work.
 
 **AI assistance.**
-- This work was carried out with AI assistance: Claude (Anthropic) for code, analysis and drafting, and Gemini
-  (Google) for hostile referee reads.
-- AI outputs were treated as unverified until checked. Every result reported as established was verified by
-  interval-arithmetic certificates with must-fail controls, an independent 50-digit implementation, exact symbolic
-  checks and sources read at source.
+- This work was carried out with AI assistance: Claude (Anthropic) for derivations, code, analysis and drafting, and Gemini
+  (Google) for hostile referee reads of the version 2 argument (not of the new Appendix I).
+- AI outputs were treated as unverified until checked: by interval-arithmetic certificates with must-fail controls, exact symbolic
+  checks, sources read at source and, where one exists, an independent 50-digit implementation. Where a piece has no second
+  implementation (the order-4 bound among them), the paper says so.
 - The readers are AI systems, so their reads are not independent verification. No external expert has reviewed this
   work.
 - The author takes full responsibility for the content.
@@ -108,8 +109,9 @@ AI-assisted research
 ## Related identifiers
 | relation | identifier | what |
 |---|---|---|
-| isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the code, certificates, logs and records of this paper, in one tree |
-| isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.3.0 (URL) | repository at tag v1.3.0 |
+| isSupplementedBy | [v1.5.0's version DOI, once it exists] | Ansatz Machine v1.5.0: the code, certificates, logs and records of this paper, in one tree |
+| isSupplementedBy | 10.5281/zenodo.24658556 (DOI) | Ansatz Machine v1.3.0: the archive of version 2 |
+| isSupplementedBy | https://github.com/sumit7194/ansatz-machine/tree/v1.5.0 (URL) | repository at tag v1.5.0 |
 | cites | 10.5281/zenodo.24678955 | Ansatz Machine v1.4.0 (spin 0.6 certificates) |
 | cites | 10.5281/zenodo.24705100 | Ansatz Machine v1.4.1 (spin 0.6 certificates, last stretch) |
 | cites | 10.1103/PhysRev.174.1559 | Carter 1968 |
@@ -140,6 +142,7 @@ AI-assisted research
 | cites | 10.1088/0264-9381/9/11/013 | Manko and Novikov 1992 |
 | cites | 10.1088/0264-9381/12/8/019 | Meinel and Neugebauer 1995 |
 | cites | 10.1088/0264-9381/24/9/004 | Bäckdahl 2007 |
+| cites | 10.1016/0022-0396(76)90028-0 | Baouendi and Goulaouic 1976 (not read; see the reference list) |
 | cites | 10.1098/rspa.1981.0095 | Beig and Simon 1981 |
 | cites | arXiv:0806.0016 | Chruściel and Costa 2008 |
 | cites | 10.1137/130932132 | Trefethen and Weideman 2014 |
@@ -156,4 +159,5 @@ Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv
 at Crossref and the arXiv API on 2026-11-29; Audin 2003
 (new in version 2) on 2026-11-29. Titles, venues and years match the reference list. Meinel–Neugebauer 1995, Bäckdahl 2007 and Beig–Simon 1981 (in the reference list, added here as identifiers) and the software and method entries (SymPy, NumPy, SciPy, Hairer–Nørsett–Wanner) were resolved at Crossref on 2026-11-29, and mpmath and FLINT in the forms their own sites request (mpmath.org, flintlib.org/citation.html), checked the same day.
 
-The eight entries new in version 3 were looked up at Crossref or the arXiv API on 2026-12-03 and read at source (passages or abstracts; see the referee guide).
+Every DOI in this table was resolved again at Crossref, the arXiv identifiers at the arXiv API, the Zenodo DOIs at doi.org and the software sites, on
+2026-12-03. The eight entries new in version 3 were looked up at Crossref or the arXiv API that day and read at source (passages or abstracts; see the referee guide).

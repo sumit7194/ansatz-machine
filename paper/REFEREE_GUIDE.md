@@ -1,9 +1,8 @@
 # Referee guide: claim → file → expected output → run time
 
-For the preprint `paper/main.pdf`, version 3 DRAFT (December 2026; not published). Paths are relative to the repository root
+For the preprint `paper/main.pdf`, version 3 (December 2026). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
-- **One tree:** every path below except §2b exists in Ansatz Machine v1.3.0, the archive of version 2 (tag `v1.3.0`). Version 3's
-  archive is not released yet; §2b's paths are on `personal/2026-12-03-preprint-v3`. The marks say where each record was first written, for its history only:
+- **One tree:** every path below exists in Ansatz Machine v1.5.0, the archive of this paper (tag `v1.5.0`). The marks say where each record was first written, for its history only:
   - `main`: the counts, the end sliver and Statement A (also in the earlier v1.2.0 archive, doi:10.5281/zenodo.24593416);
   - `[branch]`: the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4, from
     `personal/2026-11-26-route1-check` at `d0cab6c`; the commits named per row are where each record was first written;

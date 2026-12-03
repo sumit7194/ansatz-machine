@@ -20,6 +20,7 @@ goes into a message, and lines are cited by number. Publication still waits for 
 The check also stops `ZENODO_DESCRIPTION.md` on two changed lines (35 and 52). Both carry over version 2's clauses that write a spin as a
 decimal, on rejoined lines. **Ruling (the Bridge, 2026-12-03): false positives; the lines stay as they are.** It covers these two lines.
 
-## Third list (2026-12-03, the spin 0.6 sentence): for ruling
+## Third ruling (2026-12-03): the spin 0.6 sentence
 The sentence itself (the remark after Theorem 1, `main.tex` lines 158–162) passes the check. Four changed lines that only carry over version 2's
-decimal spins are blocked: `main.tex` 41, 300 and 364, and `ZENODO_DESCRIPTION.md` 53.
+decimal spins are blocked: `main.tex` 41, 300 and 364, and `ZENODO_DESCRIPTION.md` 53. **Ruling (the Bridge,
+2026-12-03): false positives; unchanged.** The embargo hits of origin/main..HEAD were cleared to go public the same day.

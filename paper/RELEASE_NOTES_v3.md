@@ -1,4 +1,4 @@
-# Preprint version 3 (DRAFT, December 2026; not published): what changed since version 2
+# Preprint version 3 (December 2026): what changed since version 2
 
 Version 2: doi:10.5281/zenodo.24659299 (29 November 2026).
 

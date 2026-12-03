@@ -1,0 +1,84 @@
+<p><b>AI-assisted software and certificates.</b> This work is AI-assisted; no external expert has reviewed it. Start with the paper: <a href="https://doi.org/10.5281/zenodo.24623410">Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis</a> (preprint, all versions: doi:10.5281/zenodo.24623410). This record is the archive of its version 3: the code, certificates, logs and records, in one tree.</p>
+
+<p><b>What this is.</b> Ansatz Machine is a research codebase for exact computations in general relativity. The preprint considers a family of stationary axisymmetric vacuum fields with Kerr's mass profile on the axis and a deformed twist k, and the timelike geodesic along the lower axis at E = 0.8 and spins 0.3, 0.6, 0.8 and 0.9. For most of the range (0, 30/7] (on [3, 4], or [2, 4] at spin 0.9, with finitely many possible exceptions) it proves, by a computer-assisted argument and relative to a stated chain of applicability results, that the geodesic flow has no additional first integral meromorphic near the complexified orbit.</p>
+
+<p><b>New in v1.5.0: the order-4 certificate near Kerr.</b> Version 2 of the preprint left a small stretch of k open at two spins. An interval certificate (<code>scripts/_nve_c3_certify.py</code>, Arb ball arithmetic) now proves F ≠ 0, tr M0 ≠ 0 and tr M1 ∉ [−2, 2] for every complex k with 0 &lt; |k| ≤ 1/80 at spin 0.9 and 0 &lt; |k| ≤ 1/320 at spin 0.3, which meets the first segment certificates. So the theorem covers (0, 3] at spins 0.3, 0.6 and 0.8, and (0, 2] at spin 0.9. The method keeps the k³ coefficient, compares the lasso with Kerr at an affinely moved point, and bounds the remainder at order 4; the proof is Appendix I of the paper. The margins in the main condition are 3.52 at spin 0.9 and 1950 at spin 0.3. Nothing certified earlier has changed, and the spin-0.6 certificates on [4, 30/7] of v1.4.0 and v1.4.1 are unchanged; they remain separate from the paper's Theorem 1.</p>
+
+<p><b>What failed on the way, and the fixes</b> (<code>data/nve/fable_c3/CERT_RESULT.md</code>, plan and amendments in <code>CERT_PLAN.md</code> there; the plan and the fixes were written down before the code):</p>
+<ul>
+<li>The first run had one defect, a tail in the wrong scaling, found by a read of the code; fixed, with a test that fails on the old line, and rerun.</li>
+<li>A conversion used only in cross-checks was not rounded outward, found by our own checklist; fixed and rerun.</li>
+<li>Reads of the text, of the reused code and of the changes found no wrong step, but lines not rigorous as written and checks weaker than stated; closed, with tests, in two further runs. Five full runs are kept. No verdict changed.</li>
+<li>Three of our own new tests were at first weaker than they said; each was found before the run it served, and is recorded.</li>
+<li>One tightness control raises its alarm in every run, for a known reason (a float computed on a different, homotopic polygon).</li>
+</ul>
+
+<p><b>What's in the archive</b> (open these first):</p>
+<ul>
+<li><code>ARCHIVE_INDEX.md</code>: which file proves, computes or certifies each piece of the theorem.</li>
+<li><code>paper/main.pdf</code> and <code>paper/REFEREE_GUIDE.md</code>: for each claim and hypothesis, the file, the command, the expected output and the run time (new: its section 2b).</li>
+<li><code>RELEASE_NOTES_v1.5.0.md</code>; <code>paper/RELEASE_NOTES_v3.md</code>.</li>
+<li><code>data/nve/fable_c3/</code>: the plan, the five runs (<code>run5/</code> is the reported one), the engine records and <code>CERT_RESULT.md</code>.</li>
+<li><code>data/nve/route1_check/NEARKERR_P1_PB_RESULT.md</code>: a segment certificate on [1/10240, 1/5120] at spin 0.9 by the earlier method, which agrees; it adds no coverage.</li>
+<li><code>verify.sh</code>: the local gate, where known results must pass and planted errors must fail.</li>
+</ul>
+
+<p><b>How to verify.</b></p>
+<ul>
+<li><code>./verify.sh</code>: about 2 h on one laptop core. It does not include the new certificate, which needs python-flint.</li>
+<li>The new certificate: the commands in section 2b of the referee guide, 4 to 6 min per spin; or the whole sequence, controls first, with <code>tools/c3_cert_lane5.sh</code>, about 40 min (its interpreter paths are set at the top).</li>
+<li><code>python paper/checks/c3_algebra_check.py</code> and <code>python paper/checks/flint_series_check.py</code>: the algebra of the k² and k³ coefficients and the series library, exactly, in seconds; <code>python paper/checks/nve_derivation_check.py</code>: the variational equation, about 25 s.</li>
+<li>Environments: Python 3.14.5 with mpmath 1.3.0, sympy 1.14.0, numpy 2.4.6 and scipy 1.18.0; Python 3.13 with python-flint 0.9.0 (Arb) for the interval certificates, including the new one; CAPD (own build) linked against MPFR 4.2.2 and GMP 6.3.0 for the spin-0.6 certificates of v1.4.0 and v1.4.1.</li>
+</ul>
+
+<p><b>Limits and known issues.</b></p>
+<ul>
+<li><b>Not covered by the theorem:</b> the stretch from k = 4 to just below 30/7 (at spin 0.6, see v1.4.0 and v1.4.1), where the result is numerical only (50-digit counts), and a tiny stretch at spin 0.3 that the counts do not reach either; the possible finitely many exceptions on [3, 4] ([2, 4] at spin 0.9). One energy and four spins. Only integrals meromorphic near the complexified orbit are excluded.</li>
+<li><b>The new certificate:</b> its proof is by hand, read by AI sessions only, and not machine-checked; there is one interval implementation; and an error of a factor of 300 in its remainder bound would not be visible to its planted-error controls. It rests on the proof and on the reads.</li>
+<li><b>The chain of applicability results:</b> it relies on the author's own unrefereed Proposition 2 and on an assumption (A) that an asymptotically flat solution with these axis data exists. These are not black holes, and non-integrability is not chaos.</li>
+<li>The raw per-cell outputs of the v1.4.0 and v1.4.1 certificates are not in this tree: dataset, all versions <a href="https://doi.org/10.5281/zenodo.24679068">doi:10.5281/zenodo.24679068</a>.</li>
+<li>Verify battery 122 needs its signature cache (<code>data/s122_cache</code>) to finish inside <code>--quick</code>'s 900 s. On a cold tree it reports UNDECIDED, which fails closed; run <code>python scripts/122_ck_order2.py</code> once (about 80 min) to build the cache.</li>
+</ul>
+
+<p><b>References and software.</b> Papers whose methods or results the code implements or relies on:</p>
+<ul>
+<li>F. J. Ernst, New formulation of the axially symmetric gravitational field problem, Phys. Rev. 167 (1968) 1175. <a href="https://doi.org/10.1103/PhysRev.167.1175">doi:10.1103/PhysRev.167.1175</a></li>
+<li>R. P. Kerr, Gravitational field of a spinning mass as an example of algebraically special metrics, Phys. Rev. Lett. 11 (1963) 237. <a href="https://doi.org/10.1103/PhysRevLett.11.237">doi:10.1103/PhysRevLett.11.237</a></li>
+<li>B. Carter, Global structure of the Kerr family of gravitational fields, Phys. Rev. 174 (1968) 1559. <a href="https://doi.org/10.1103/PhysRev.174.1559">doi:10.1103/PhysRev.174.1559</a></li>
+<li>J. J. Morales-Ruiz, Differential Galois Theory and Non-Integrability of Hamiltonian Systems, Birkhäuser (1999). <a href="https://doi.org/10.1007/978-3-0348-8718-2">doi:10.1007/978-3-0348-8718-2</a></li>
+<li>J. J. Morales-Ruiz and J.-P. Ramis, Galoisian obstructions to integrability of Hamiltonian systems, Methods Appl. Anal. 8 (2001) 33. <a href="https://doi.org/10.4310/MAA.2001.v8.n1.a3">doi:10.4310/MAA.2001.v8.n1.a3</a></li>
+<li>J. J. Kovacic, An algorithm for solving second order linear homogeneous differential equations, J. Symb. Comput. 2 (1986) 3. <a href="https://doi.org/10.1016/S0747-7171(86)80010-4">doi:10.1016/S0747-7171(86)80010-4</a></li>
+<li>R. Meinel and G. Neugebauer, Asymptotically flat solutions to the Ernst equation with reflection symmetry, Class. Quantum Grav. 12 (1995) 2045. <a href="https://doi.org/10.1088/0264-9381/12/8/019">doi:10.1088/0264-9381/12/8/019</a></li>
+<li>L. N. Trefethen and J. A. C. Weideman, The exponentially convergent trapezoidal rule, SIAM Rev. 56 (2014) 385. <a href="https://doi.org/10.1137/130932132">doi:10.1137/130932132</a></li>
+<li>L. N. Trefethen, Approximation Theory and Approximation Practice, extended edition, SIAM (2019). <a href="https://doi.org/10.1137/1.9781611975949">doi:10.1137/1.9781611975949</a></li>
+<li>E. Hairer, S. P. Nørsett and G. Wanner, Solving Ordinary Differential Equations I: Nonstiff Problems, 2nd ed., Springer (1993) [the DOP853 method]. <a href="https://doi.org/10.1007/978-3-540-78862-1">doi:10.1007/978-3-540-78862-1</a></li>
+</ul><p>Prior work on the method and its nearest applications, discussed in the paper (no code of it is used; no priority is claimed):</p>
+<ul>
+<li>V. Salnikov, Effective algorithm of analysis of integrability via the Ziglin's method, J. Dyn. Control Syst. 20 (2014) 465 (arXiv:1208.6252). <a href="https://doi.org/10.1007/s10883-014-9213-z">doi:10.1007/s10883-014-9213-z</a></li>
+<li>V. Salnikov, Integrability of the double pendulum: the Ramis' question (2013). <a href="https://arxiv.org/abs/1303.4904">arXiv:1303.4904</a></li>
+<li>T. Ishige and A. Takayasu, Computer-assisted proofs for finding the monodromy of Picard–Fuchs differential equations for a family of K3 toric hypersurfaces, Commun. Nonlinear Sci. Numer. Simul. 152 (2026) 109408. <a href="https://doi.org/10.1016/j.cnsns.2025.109408">doi:10.1016/j.cnsns.2025.109408</a></li>
+<li>J. van der Hoeven, Around the numeric–symbolic computation of differential Galois groups, J. Symb. Comput. 42 (2007) 236. <a href="https://doi.org/10.1016/j.jsc.2006.03.007">doi:10.1016/j.jsc.2006.03.007</a></li>
+<li>M. Mezzarobba, Rigorous multiple-precision evaluation of D-finite functions in SageMath (2016). <a href="https://arxiv.org/abs/1607.01967">arXiv:1607.01967</a></li>
+<li>F. Chyzak, A. Goyer and M. Mezzarobba, Symbolic-numeric factorization of differential operators, Proc. ISSAC 2022, 73. <a href="https://doi.org/10.1145/3476446.3535503">doi:10.1145/3476446.3535503</a></li>
+<li>A. J. Maciejewski, M. Przybylska and T. Stachowiak, Nonexistence of the final first integral in the Zipoy–Voorhees space-time, Phys. Rev. D 88 (2013) 064003. <a href="https://doi.org/10.1103/PhysRevD.88.064003">doi:10.1103/PhysRevD.88.064003</a></li>
+<li>G. Lukes-Gerakopoulos, Comment on the paper above, Phys. Rev. D 88 (2013) 108501 (arXiv:1310.1097). <a href="https://doi.org/10.1103/PhysRevD.88.108501">doi:10.1103/PhysRevD.88.108501</a></li>
+<li>G. Georgiev, Non-integrability of geodesic dynamics of Chazy–Curzon space-time, AIP Conf. Proc. 2172 (2019) 030001. <a href="https://doi.org/10.1063/1.5133490">doi:10.1063/1.5133490</a></li>
+</ul>
+
+<p>Software the results depend on (the versions used, cited as each project asks; where a project makes no citation request, as cited from its own pages):</p>
+<ul>
+<li>SymPy 1.14.0: A. Meurer et al., SymPy: symbolic computing in Python, PeerJ Comput. Sci. 3 (2017) e103. <a href="https://doi.org/10.7717/peerj-cs.103">doi:10.7717/peerj-cs.103</a></li>
+<li>mpmath 1.3.0: The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic (version 1.3.0), 2023. <a href="http://mpmath.org/">http://mpmath.org/</a></li>
+<li>NumPy 2.4.6: C. R. Harris et al., Array programming with NumPy, Nature 585 (2020) 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">doi:10.1038/s41586-020-2649-2</a></li>
+<li>SciPy 1.18.0: P. Virtanen et al., SciPy 1.0: fundamental algorithms for scientific computing in Python, Nat. Methods 17 (2020) 261–272. <a href="https://doi.org/10.1038/s41592-019-0686-2">doi:10.1038/s41592-019-0686-2</a></li>
+<li>FLINT 3.6.0 (through python-flint 0.9.0): The FLINT team, FLINT: Fast Library for Number Theory, 2026, version 3.6.0. <a href="https://flintlib.org">https://flintlib.org</a></li>
+<li>Arb ball arithmetic (in FLINT): F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans. Comput. 66 (2017) 1281–1292. <a href="https://doi.org/10.1109/TC.2017.2690633">doi:10.1109/TC.2017.2690633</a></li>
+<li>CAPD (own build of master at commit 2f06098): T. Kapela, M. Mrozek, D. Wilczak and P. Zgliczyński, CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems, Commun. Nonlinear Sci. Numer. Simul. 101 (2021) 105578. <a href="https://doi.org/10.1016/j.cnsns.2020.105578">doi:10.1016/j.cnsns.2020.105578</a></li>
+<li>MPFR 4.2.2 (linked by the CAPD driver): L. Fousse, G. Hanrot, V. Lefèvre, P. Pélissier and P. Zimmermann, MPFR: a multiple-precision binary floating-point library with correct rounding, ACM Trans. Math. Softw. 33 (2007) 13. <a href="https://doi.org/10.1145/1236463.1236468">doi:10.1145/1236463.1236468</a></li>
+<li>GMP 6.3.0 (linked by the CAPD driver): T. Granlund and contributors, The GNU Multiple Precision Arithmetic Library, version 6.3.0 (released 2023-07-30). <a href="https://gmplib.org">https://gmplib.org</a> (the site makes no citation request; author and version as given on its own pages)</li>
+</ul>
+<p>The new certificate uses no new library: python-flint (Arb), mpmath, and Python's standard library.</p>
+
+<p><b>AI assistance.</b> This work was carried out with AI assistance: Claude (Anthropic) for derivations, code, analysis, literature checks and drafting, and Gemini (Google) for hostile referee reads and cross-checks of earlier parts (not of the new certificate). AI outputs were treated as unverified until checked. Results reported as established were checked by exact symbolic computation, exact linear algebra over two finite fields, independent reimplementations and 50-digit numerics with must-fail controls, interval-arithmetic certificates where stated, and sources read at source; where a piece has no second implementation (the new certificate among them), it says so. Results not verified this way are labelled as relayed, numerical or unverified. The reads by AI sessions share failure modes with the AI that wrote the work; they are not human peer review. The author takes full responsibility for the content.</p>
+
+<p><b>Licence and how to cite.</b> MIT licence. Cite all versions as <a href="https://doi.org/10.5281/zenodo.24431694">doi:10.5281/zenodo.24431694</a> (it resolves to the latest version). Cite the paper as <a href="https://doi.org/10.5281/zenodo.24623410">doi:10.5281/zenodo.24623410</a>.</p>
