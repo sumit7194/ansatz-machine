@@ -1,0 +1,35 @@
+PASS product, cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 5
+PASS sqrt, cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS inverse, cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS integral, cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS exp, cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS derivative, cap 32: 31 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 31
+PASS phi (rational), cap 32: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS product, cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 5
+PASS sqrt, cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 73
+PASS inverse, cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 73
+PASS integral, cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 73
+PASS exp, cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 73
+PASS derivative, cap 73: 72 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 72
+PASS phi (rational), cap 73: 73 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 73
+PASS Laurent data, phi^0, cap 422: 422 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 421
+PASS Laurent data, phi^1, cap 422: 422 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 421
+PASS Laurent data, phi^8, cap 422: 422 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 421
+PASS eta_series, k^1: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^2: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^3: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^4: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^5: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^6: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^7: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS eta_series, k^8: 32 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 2
+PASS compose, k^0 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^1 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^2 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^3 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^4 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^5 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^6 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^7 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+PASS compose, k^8 (valid below cap - KJ): 24 coefficients, 0 outside, 0 too wide for a 1e-25 shift, len 32
+ALL PASS

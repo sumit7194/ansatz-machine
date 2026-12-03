@@ -1,0 +1,6 @@
+{
+ "kind": "c3_certificate",
+ "revert": null,
+ "verdict": "NO_R",
+ "why": "lasso_boxes, branch or winding: vertex 619: 0 in s_k(z*) + s_k+1(z*) (the branch may flip)"
+}

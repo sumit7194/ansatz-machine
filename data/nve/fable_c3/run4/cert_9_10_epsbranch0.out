@@ -1,0 +1,3 @@
+c3 certificate: spin 9/10, R0 1.2639, u0 -0.4, target 1/80, plant 'epsbranch0', revert 'none'
+VERDICT spin 9/10: NO r (lasso_boxes, branch or winding: the first branch at b is not pinned to sqND (0 in s_0(b) + sqND(b)))
+wrote data/nve/fable_c3/run4/cert_9_10_epsbranch0.json

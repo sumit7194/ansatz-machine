@@ -1,0 +1,5 @@
+PASS identity F = tr N^2 - tr(M1 N M1^-1 N)
+PASS k^2 coefficient
+PASS k^3 coefficient = c3 formula
+PASS control: dropped xi11 term disagrees
+PASS control: flipped sign disagrees

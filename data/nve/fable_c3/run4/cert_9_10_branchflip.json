@@ -1,0 +1,6 @@
+{
+ "kind": "c3_certificate",
+ "revert": null,
+ "verdict": "NO_R",
+ "why": "sqrt(ND) does not return to itself round L (branch)"
+}

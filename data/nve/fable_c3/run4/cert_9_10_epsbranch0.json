@@ -1,0 +1,6 @@
+{
+ "kind": "c3_certificate",
+ "revert": null,
+ "verdict": "NO_R",
+ "why": "lasso_boxes, branch or winding: the first branch at b is not pinned to sqND (0 in s_0(b) + sqND(b))"
+}
