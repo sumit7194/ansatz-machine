@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Black ring one-day test, as registered in RING_REGISTRATION.md (fe7ae8b). Builder, Ricci check, D1, group test, controls, plants.
+"""Black ring one-day test, as registered in RING_REGISTRATION.md (fe7ae8b, amendment A1 7be1fde). Builder, Ricci check, D1, group test, controls, plants.
     python data/ext/ring/ring_test.py OUT.json          (one core; stdout is the log)"""
 import itertools, json, os, sys, time
 import mpmath as mp
@@ -155,11 +155,11 @@ ID = [[mp.mpc(1), mp.mpc(0)], [mp.mpc(0), mp.mpc(1)]]
 comm = lambda A, B: mul(mul(A, B), mul(inv(A), inv(B)))
 
 
-def monodromies(Q, var, dps, K, frac, base):
+def monodromies(Q, var, dps, K, frac, base, oldkey=False):
     mp.mp.dps = dps
     eq = Eq(Q, var, K, frac)
     b = mp.mpc(base)
-    S = sorted(eq.sing, key=lambda s: float(mp.arg((s - b)/mp.mpc(0, 1))))     # by argument seen from b, cut pointing up
+    S = sorted(eq.sing, key=lambda s: float(mp.arg((s - b)/mp.mpc(0, 1 if oldkey else -1))))     # A1: argument seen from b, cut pointing UP (old key: down)
     Ms, clear = [], mp.inf
     for s in S:
         r = min(abs(s - o) for o in S if o is not s)/4
@@ -180,8 +180,8 @@ def monodromies(Q, var, dps, K, frac, base):
 
 
 def group_test(name, Q, var, base=1j):
-    a = monodromies(Q, var, 50, 80, mp.mpf("0.4"), base)
-    b = monodromies(Q, var, 70, 110, mp.mpf("0.3"), base)
+    a = monodromies(Q, var, 50, 130, mp.mpf("0.4"), base)
+    b = monodromies(Q, var, 70, 150, mp.mpf("0.3"), base)
     agree = max(dist(A, B)/(1 + dist(B, [[0, 0], [0, 0]])) for A, B in zip(a["M"], b["M"]))
     mp.mp.dps = 50
     Ms = a["M"]
@@ -202,7 +202,7 @@ def group_test(name, Q, var, base=1j):
     verdict = "INDETERMINATE" if not gates_ok else ("SL2" if sl2 else ("ABELIAN" if worst < mp.mpf("1e-25") else "INDETERMINATE"))
     say(f"group {name}: {len(a['S'])} finite points {[mp.nstr(s, 6) for s in a['S']]}; traces {[mp.nstr(tr(M), 6) for M in Ms]}; gates {gates} "
         f"{'PASS' if gates_ok else 'FAIL'}; worst even commutator {mp.nstr(worst, 5)}; witness {wit} -> {verdict}")
-    REC["cases"][name] = dict(points=[mp.nstr(s, 30) for s in a["S"]], traces=[mp.nstr(tr(M), 30) for M in Ms], gates=gates, gates_ok=bool(gates_ok),
+    REC["cases"][name] = dict(points=[mp.nstr(s, 30) for s in a["S"]], traces=[mp.nstr(tr(M), 30) for M in Ms], M=[[[mp.nstr(e, 30) for e in row] for row in M] for M in Ms], gates=gates, gates_ok=bool(gates_ok),
                               worst=mp.nstr(worst, 10), witness=wit, verdict=verdict)
     return verdict, Ms, a
 
@@ -308,11 +308,17 @@ def main():
     v2 = group_test("PLANT 2 in the group test (expected not to notice)", nform(blds[("O1", E)]["p"], q2, x), x)[0]
     REC["plant2_group"] = v2
     say(f"plant 2 in the group test: {v2} (registered: expected not to notice, i.e. SL2)")
+    # A1: revert controls on O1, E = 5/4; each must FAIL its own gate
+    Q1 = nform(blds[("O1", E)]["p"], blds[("O1", E)]["q"], x)
+    r1 = monodromies(Q1, x, 50, 130, mp.mpf("0.4"), 1j, oldkey=True)
+    ok &= check("R1 (old order key) fails the closure gate", r1["closure"] > mp.mpf("1e-30"), mp.nstr(r1["closure"], 4))
+    r2 = monodromies(Q1, x, 50, 80, mp.mpf("0.4"), 1j)
+    ok &= check("R2 (order 80) fails the det gate", r2["det"] > mp.mpf("1e-40"), mp.nstr(r2["det"], 4))
     # flat
     gf, cf = ring(R(0), R(0), R(0))
     bf = build(gf, cf, 0, y_sub, R(5, 4), 0, 0)
     mp.mp.dps = 50
-    eqf = Eq(nform(bf["p"], bf["q"], x), x, 80, mp.mpf("0.4"))
+    eqf = Eq(nform(bf["p"], bf["q"], x), x, 130, mp.mpf("0.4"))
     Y = eqf.walk([mp.mpc(0), mp.mpc(0.5)])
     # v = rho * exp(int p/2); p = -1/(1-x^2): exp(int_0^x p/2) = ((1-x)/(1+x))^(1/4)
     h = lambda t: ((1 - t)/(1 + t))**(mp.mpf(1)/4)
@@ -338,7 +344,7 @@ def main():
                              ("A3", M158.CASES[4][1], R(7, 10), "NON-SOLVABLE"), ("B3", M158.CASES[5][1], R(3, 5), "NON-SOLVABLE")):
         Pz = sp.cancel(E_**2 - f0)
         Q = sp.cancel(R(3, 16)*(sp.diff(Pz, z)/Pz)**2)
-        r = monodromies(Q, z, 50, 80, mp.mpf("0.4"), mp.mpc("2.3", "3.1"))
+        r = monodromies(Q, z, 50, 130, mp.mpf("0.4"), mp.mpc("2.3", "3.1"))
         an = M158.analyse(r["M"])
         say(f"RESULTS 158 {nm}: {len(r['S'])} points, closure {mp.nstr(r['closure'], 3)}, worst second commutator {an['worst_comm']:.3e} -> {an['verdict']} (recorded: {want})")
         REC["cases"]["158 " + nm] = dict(verdict=an["verdict"], worst=an["worst_comm"], closure=float(r["closure"]))
