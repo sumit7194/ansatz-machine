@@ -1,6 +1,6 @@
 # Ansatz Machine: status (plain language; updated only when something changes)
 
-*Last change: 2026-12-03 (the order-4 certificate read; version 3 drafted). Owner of the running work: the office ansatz-machine session.*
+*Last change: 2026-12-04 (preprint version 4, a correction to versions 2 and 3, published). Owner of the running work: the office ansatz-machine session.*
 
 ## What we know (with grades)
 - **Published (preprint version 2, doi:10.5281/zenodo.24659299; sources in `paper/`).** A computer-assisted theorem,
@@ -14,6 +14,12 @@
   interval certificates. v1.4.0 covered [4, 30/7] except U28; v1.4.1 (B2-7) closed U28. See
   `data/nve/route1_check/release/COVERAGE_3_5_REGION_B.md`. Any change to the theorem's coverage waits for a
   preprint version 3.
+
+## Published (2026-12-04): preprint version 4, a correction to versions 2 and 3
+- **10.5281/zenodo.24794461.** Versions 2 and 3 had an error in the proof of one piece of the theorem, the end sliver (30/7 − δ_a, 30/7] at the four spins: the
+  half-plane used there contains no piece of the physical lower axis. Version 4 uses a bounded domain that does, and the step is proved relative to the same chain;
+  what is excluded on that piece is weaker than versions 2 and 3 implied. No certificate, loop or number changes (`paper/RELEASE_NOTES_v4.md`, `data/ext/domain/`).
+- No new software release: v1.5.0's copy of the paper is version 3's text apart from §7.
 
 ## Published (2026-12-03): preprint version 3 and software v1.5.0
 - **The two small-k gaps are closed by a new certificate** (an order-4 remainder bound; `data/nve/fable_c3/CERT_RESULT.md`):
@@ -38,7 +44,8 @@
   - version 1.1 (corrections only): 2026-11-29, 10.5281/zenodo.24646332;
   - version 2 (the computer-assisted theorem, with its proofs): 2026-11-29, 10.5281/zenodo.24659299;
   - version 3 (the two small-k stretches closed; software archive v1.5.0, 10.5281/zenodo.24784223): 2026-12-03,
-    10.5281/zenodo.24784707.
+    10.5281/zenodo.24784707;
+  - version 4 (a correction to versions 2 and 3): 2026-12-04, 10.5281/zenodo.24794461.
 - Every release and tag goes out on Sumit's go, relayed by the Bridge.
 
 ## Practices in force

@@ -6,7 +6,8 @@ abstract: >-
   solutions, exact Killing-tensor (hidden-symmetry) searches over finite fields, and Morales-Ramis
   (differential Galois) integrability tests of geodesic motion, with predictions fixed before the runs and
   failed runs kept.
-  v1.5.0 is the archive of preprint version 3 (paper/main.pdf): its code, certificates, logs and records in one
+  v1.5.0 is the archive of preprint version 3 (paper/main.pdf at tag v1.5.0; version 4 of the preprint corrects
+  versions 2 and 3): its code, certificates, logs and records in one
   tree. For a one-parameter family of stationary axisymmetric vacuum fields with Kerr's mass profile on the axis
   and a deformed twist k, along the lower-axis timelike geodesic at E = 0.8 and spins 0.3, 0.6, 0.8 and 0.9, the
   preprint proves by a computer-assisted argument, relative to a stated chain of applicability results, that the
@@ -45,13 +46,16 @@ identifiers:
     description: "Dataset: the raw per-cell CAPD outputs of v1.4.0's spin-0.6 segments (6108 files, checked against data/nve/route1_check/release/RAW_EVIDENCE_MANIFEST.sha256)"
   - type: doi
     value: "10.5281/zenodo.24623410"
-    description: "The preprint (all versions; version 3 is the paper archived here), Publication/Preprint record"
+    description: "The preprint (all versions, resolves to the latest; version 3 is the paper archived in v1.5.0), Publication/Preprint record"
+  - type: doi
+    value: "10.5281/zenodo.24794461"
+    description: "The preprint, version 4 (2026-12-04), a correction to versions 2 and 3"
   - type: doi
     value: "10.5281/zenodo.24784707"
-    description: "The preprint, version 3 (the copy archived in v1.5.0 differs from it in section 7 only)"
+    description: "The preprint, version 3 (corrected by version 4; the copy archived in v1.5.0 differs from it in section 7 only)"
   - type: doi
     value: "10.5281/zenodo.24659299"
-    description: "The preprint, version 2 (the paper archived in v1.3.0 and, unchanged, in v1.4.0)"
+    description: "The preprint, version 2 (corrected by version 4; the paper archived in v1.3.0 and, unchanged, in v1.4.0)"
   - type: doi
     value: "10.5281/zenodo.24658556"
     description: "Ansatz Machine v1.3.0"
