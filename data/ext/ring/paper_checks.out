@@ -1,0 +1,21 @@
+OK   A: coefficient of p_rho^2 is b 
+OK   A: coefficient of p_psi^2, with p_psi = kappa l, is b/rho^2 
+OK   A: Omega (the p_t p_psi term, p_t = -E) 
+OK   A: A0 
+OK   A: m (the rho^2 terms of g^xx p_x^2 + g^tt E^2 on the orbit) 
+OK   A: PLANT 2C^2 in m is refused 
+OK   B: one irreducible quintic of singular points 
+OK   B: at its five roots residue of p = 1/2 and no double pole of q (difference 1/2) 
+OK   B: at R = 0 the squared difference is 9/4 
+OK   B: at infinity the squared difference is 1 (ordinary) 
+OK   C: run2 O1 E = 5/4: loops round x_P, -1, 1 generate a dense group F = (-1078.1396 + 5.1530999e-26j)
+OK   C: run2 O1 E = 4/5: loops round x_P, -1, 1 generate a dense group F = (-75.368534 + 6.8407037e-27j)
+OK   C: rerun balanced O1 E = 7/5: loops round x_P, -1, 1 generate a dense group F = (-131.19131 - 6.1025017e-28j)
+OK   C: rerun balanced O1 E = 9/10: loops round x_P, -1, 1 generate a dense group F = (-12.220766 - 4.215061e-28j)
+OK   C: rerun unbalanced O1 E = 7/5: loops round x_P, -1, 1 generate a dense group F = (-3560.4442 + 4.1974452e-26j)
+OK   C: rerun unbalanced O1 E = 9/10: loops round x_P, -1, 1 generate a dense group F = (-214.32837 - 1.7959896e-26j)
+OK   C: (nu, lambda) = (7/20, 3/5), E = 4/5: dense; closure and determinant gates F = (-92.88914 - 1.1221335e-45j), closure 1.45e-46, det 3.42e-49
+OK   C: (nu, lambda) = (7/20, 3/5), E = 13/10: dense; closure and determinant gates F = (-1501.1324 + 1.7801745e-42j), closure 1.53e-44, det 6.84e-49
+OK   C: (nu, lambda) = (1/2, 1/2), E = 4/5: dense; closure and determinant gates F = (-669.98354 - 2.4084817e-46j), closure 2.14e-48, det 1.71e-49
+OK   C: CONTROL two loops only (the words in one product) commute 
+VERDICT PASS

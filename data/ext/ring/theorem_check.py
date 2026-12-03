@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact checks for the theorem text (ring_theorem.tex): exponents of the O1 normal equation at every singular point, symbolically in
+"""Exact checks for the paper (paper_ring/main.tex, sections 3 and 4): exponents of the O1 normal equation at every singular point, symbolically in
 (lambda, nu, E), in the generic and in every degenerate case, and Kovacic's degree counts from them. Seconds, exact."""
 import itertools
 import sympy as sp
@@ -54,7 +54,7 @@ def kovacic(D2s, D2inf):
 
 
 def criterion(D2s, D2inf):
-    """Lemma 2 of draft 2: sum over finite points of (1 - Re D)/2 > (1 + Re D_inf)/2"""
+    """Lemma 2, inequality (7): sum over finite points of (1 - Re D)/2 > (1 + Re D_inf)/2"""
     re_ = lambda d2: sp.re(sp.sqrt(d2))
     return sum(sp.Rational(1, 2)*(1 - re_(d)) for d in D2s) > sp.Rational(1, 2)*(1 + re_(D2inf))
 
@@ -86,7 +86,7 @@ for nm, sub, pts, want, winf in CASES:
     roots = {sp.simplify(sp.solve(f, x)[0]) for f in facs}
     check(f"   its poles are exactly the listed points ({len(roots)})", len(roots) == len(pts) and all(any(sp.simplify(a - sp.sympify(b).subs(sub)) == 0 for b in pts) for a in roots))
     check("   Kovacic's three cases fail by degree, so the group is SL(2)", kovacic(want, winf))
-    check("   Lemma 2 (self-contained criterion) applies", criterion(want, winf))
+    check("   Lemma 2 (inequality (7)) applies", criterion(want, winf))
 # controls: the counter must say "possible" where the group is known to be smaller
 check("CONTROL four half points (three finite and infinity): cases are possible", not kovacic([q_]*3, q_))
 check("CONTROL four finite half points, infinity ordinary (difference 1): possible", not kovacic([q_]*4, 1))
