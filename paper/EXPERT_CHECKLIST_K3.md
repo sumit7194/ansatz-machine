@@ -60,7 +60,7 @@ a read is never the only reason for "done". Paths are in this repository; run re
 ## E. Literature
 | # | the question | status |
 |---|---|---|
-| E1 | Prior art for certified monodromy and for rigorous Morales–Ramis arguments by interval arithmetic | **partly done**: three found and read at source (abstract and the relevant passages): Salnikov 2013 and 2014 (numerical monodromy generators, controlled precision, called computer-assisted proof), Ishige–Takayasu 2026 (interval-enclosed monodromy; names non-integrability as an application). Now cited in the introduction. **Open:** no systematic search; van der Hoeven 2007 and Chyzak–Goyer–Mezzarobba 2022 seen but not read, so not cited. No priority claim |
+| E1 | Prior art for certified monodromy and for rigorous Morales–Ramis arguments by interval arithmetic | **done, not exhaustive** (2026-12-03): web and arXiv searches (the 159 hits of one arXiv query filtered on abstracts), and the citing papers of six (OpenAlex). Read at source, passages or abstract: Salnikov 2013, 2014; Ishige–Takayasu 2026; van der Hoeven 2007; Mezzarobba 2016; Chyzak–Goyer–Mezzarobba 2022; the Comment on the Zipoy–Voorhees paper (arXiv version in full: it leaves the algebraic proof unaffected); Georgiev 2019. All now cited. **Nothing found** that combines interval-enclosed monodromy with Morales–Ramis for a specific system, or that applies it to a twisted Kerr axis; that is not a proof of absence. **Not read:** Aparicio-Monforte–Dreyfus–Weil 2015, Morales-Ruiz 2014 (Picard–Vessiot theory and integrability), Kokkinos 2026 (Weyl class, rank 2; abstract only), Morales-Ruiz–Simó–Simon on Hill's problem (search summary only); not cited |
 | E2 | Prior art for this family or this orbit | unchanged from version 2 (its E3): no systematic search |
 | E3 | Every reference read at its source | version 2's list carries over; **any new reference: open** until read |
 
@@ -68,6 +68,6 @@ a read is never the only reason for "done". Paths are in this repository; run re
 1. D7: fix the conversion and rerun the two checks.
 2. C2: Appendix I (written) to be read against the code.
 3. D8: one fresh read of the reused pieces in this use.
-4. E1: a systematic literature search, at source.
+4. E1: done for this pass; the four unread items above remain.
 
 The rest of the open items (A5, D12, no human check, E2) are limits to state, not work that blocks a draft.

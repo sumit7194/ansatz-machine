@@ -55,12 +55,18 @@ then there is no complete set of first integrals meromorphic near that orbit. Mo
 have been used in this way, with controlled precision and described as computer-assisted proofs~\cite{Salnikov2013,Salnikov2014};
 monodromy matrices of a Picard--Fuchs equation have been enclosed in interval arithmetic by a validated integrator, and
 non-integrability proofs through Morales--Ramis theory are named there as a possible application~\cite{IshigeTakayasu2026}.
-We have made no systematic search of this literature and claim no priority for the method.
+High-precision monodromy with rigorous error bounds, and its use for Galois groups and for factoring operators, goes back
+further~\cite{vdHoeven2007,Mezzarobba2016,ChyzakGoyerMezzarobba2022}. We searched arXiv and the papers citing
+\cite{MPS2013,LukesGerakopoulos2012,Salnikov2014,IshigeTakayasu2026,vdHoeven2007}, and the geodesic papers citing
+\cite{MoralesRamis2001}; the search was not exhaustive, and we claim no priority for the method.
 
 The static Zipoy--Voorhees fields show how these routes interact. Orbit pictures suggested that such spacetimes might
 admit a quartic fourth constant~\cite{Brink2008}; integrals polynomial in momenta of degree below 7 were then
 excluded at $\delta=2$~\cite{KruglikovMatveev2012}; chaotic orbits were found numerically~\cite{LukesGerakopoulos2012};
-and the Morales--Ramis route excluded every additional meromorphic first integral~\cite{MPS2013}. For the
+and the Morales--Ramis route excluded every additional meromorphic first integral~\cite{MPS2013} (a Comment on a
+comparison of figures there leaves the algebraic proof unaffected~\cite{LukesGerakopoulosComment2013}). For the
+Chazy--Curzon field, the absence of an additional analytic first integral is argued in another way, from the branching of
+the period function of a family of periodic orbits~\cite{Georgiev2019}. For the
 Hartle--Thorne slowly rotating metric, non-integrability has been shown numerically~\cite{DestounisKokkotas2023}. For
 undeformed Kerr with a non-spinning orbiting body carrying a tidally induced quadrupole, an analytic proof shows that
 no deformation of the geodesic Carter constant stays conserved, for generic tidal couplings and spin, with numerical
@@ -352,6 +358,9 @@ $(30/7-10^{-12},30/7-7.37\times10^{-15}]$ is not covered at all. The circle pict
 enclosing all branch points ($k\approx4.05$--$4.23$ by spin), so Appendix~\ref{app:analytic} does not extend there.
 \item Four spins and one energy ($E=1.5$ only on the end sliver at $a=0.6$). The obstruction weakens roughly like
 $a^7$--$a^8$ toward low spin; spins below $0.3$ are untested.
+\item \textbf{Appendix~\ref{app:order4}} (spins $0.3$ and $0.9$ only) covers the claimed ranges and no more. Its proof is by
+hand, its certificate has one interval implementation, and nothing is machine-checked. The claimed ranges include $k=1/320$ and $k=1/80$, where the first segments start, and larger radii were
+certified but are not claimed.
 \item Only integrals meromorphic near the complexified orbit are excluded; integrals real-analytic on the physical
 exterior that do not continue meromorphically are not. Non-integrability in this sense is not a proof of chaos.
 \item Nothing off the axis is checked: horizons, the rod, singularities and causality are unexamined. These are not
@@ -476,6 +485,17 @@ Control Syst.\ 20 (2014) 465; arXiv:1208.6252. \href{https://doi.org/10.1007/s10
 \bibitem{IshigeTakayasu2026} T.~Ishige and A.~Takayasu, Computer-assisted proofs for finding the monodromy of
 Picard--Fuchs differential equations for a family of K3 toric hypersurfaces, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 152
 (2026) 109408; arXiv:2501.03792. \href{https://doi.org/10.1016/j.cnsns.2025.109408}{doi:10.1016/j.cnsns.2025.109408}
+\bibitem{vdHoeven2007} J.~van der Hoeven, Around the numeric--symbolic computation of differential Galois groups,
+J.\ Symb.\ Comput.\ 42 (2007) 236. \href{https://doi.org/10.1016/j.jsc.2006.03.007}{doi:10.1016/j.jsc.2006.03.007}
+\bibitem{Mezzarobba2016} M.~Mezzarobba, Rigorous multiple-precision evaluation of D-finite functions in SageMath,
+arXiv:1607.01967 (2016).
+\bibitem{ChyzakGoyerMezzarobba2022} F.~Chyzak, A.~Goyer and M.~Mezzarobba, Symbolic-numeric factorization of differential
+operators, Proc.\ ISSAC 2022, 73; arXiv:2205.08991. \href{https://doi.org/10.1145/3476446.3535503}{doi:10.1145/3476446.3535503}
+\bibitem{LukesGerakopoulosComment2013} G.~Lukes-Gerakopoulos, Comment on ``Nonexistence of the final first integral in
+the Zipoy--Voorhees space-time'', Phys.\ Rev.\ D 88 (2013) 108501; arXiv:1310.1097 (there with A.~J.~Maciejewski,
+M.~Przybylska and T.~Stachowiak). \href{https://doi.org/10.1103/PhysRevD.88.108501}{doi:10.1103/PhysRevD.88.108501}
+\bibitem{Georgiev2019} G.~Georgiev, Non-integrability of geodesic dynamics of Chazy--Curzon space-time, AIP Conf.\ Proc.\
+2172 (2019) 030001; arXiv:1906.07379. \href{https://doi.org/10.1063/1.5133490}{doi:10.1063/1.5133490}
 \bibitem{Arb2017} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\
 Comput.\ 66 (2017) 1281. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}
 \bibitem{MankoNovikov1992} V.~S.~Manko and I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics
