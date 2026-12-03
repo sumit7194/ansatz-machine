@@ -106,3 +106,15 @@ The wording of `WORDING_PROPOSAL.md` was applied to `paper/`, with these differe
 finitely many points are removed); the three other loop families are stated to miss the tree (Appendix B); "Re u > 1" with the four logged minima is given in
 Appendix H; a sentence after Theorem 1, a "Corrections in version 4" paragraph and a sentence in section 7 were added; the sign remark says "jumps".
 The disc guard of the counts (M2) is in the code (reach at most 0.6 of the distance to the nearest singular point), and the records show no failures of it.
+
+## 11. After the second cold read (4 December 2026; the paper's text for version 4)
+`text_check.py`, output `text_check.out` (**PASS**, about 40 s). I recomputed each of the reader's points before using it.
+- **The turning point.** D_k removes G_1 = 0, which has a zero on the lower axis: the orbit's turning point r_-. On a grid of 241 points of (-60, rod end), at four spins and
+  k = 0.01, 2, 4, 30/7 - 1e-9 and 30/7, there is exactly one sign change, between -3.5393 and -3.3112, and P > 0 next to the rod (floating point).
+- **The exact bound.** Re u <= 1/sqrt3 for 0 < k <= 4 is (30-5k)^2 >= (10-k)(90-21k), and the difference is exactly 4k^2. It replaces the sampled 0.517.
+- **The shortcut sentence is now proved,** for paths that cross the imaginary axis at most once, at |u| < s_k. My own derivation agrees with the reader's: through
+  the gap (-i y1, i y1), or with no crossing, the branch is c_H and the squares differ; through (y1, 1) or (1, s_k) the continued branch is -c_H(-z) + A + i beta z with A real and beta not
+  zero (a one-signed integral), so it is not real at real z != 0, while c_L is. The same at 30/7, where only the gap (y1, 1) exists. Direct continuation gives Im c_G = beta z to
+  nine digits at spins 0.6 and 0.9, k = 4.02, 4.1, 4.28 and 30/7. Section 9 item 6 ("I have not excluded a path that winds several times") still holds.
+- **Versions 1 and 1.1:** I read the text. They name no domain for the end piece; they state Zariski density there, and apply Morales-Ramis at the numerical grade. The false sentence is not in them.
+- `data/nve/MRS_SECTION.md` carries dated notes at the three places (sections 1 and 4); the old lines are kept.

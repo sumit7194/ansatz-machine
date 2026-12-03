@@ -64,6 +64,9 @@ field K of meromorphic functions on a Riemann surface X, with Galois group G.
 
 **On the tree K_k.** It crosses ℝ at u = 1 because the rod endpoints (1 ± √(1 − a²))/a have product 1 and so straddle
 u = 1. A crossing at u = 0 would instead cut the physical lower axis.
+**[Note, 2026-12-04: the crossing at u = 1 is kept above as written, but it is not usable at spin 9/10: there z = a = 0.9 lies in the square S of the
+[3, 4] argument (Re z > 0.85). Preprint version 4 uses the star of straight segments from z* = 0.9 a to every singular point, which meets ℝ only at z*
+and misses S at every spin (`data/ext/domain/DOMAIN_ARGUMENT.md`).]**
 
 **Excluded:** every complete set of integrals in involution that is complex-meromorphic in a neighbourhood of the
 complexified orbit. This includes all Carter-type, polynomial and rational-in-momenta integrals with coefficients
@@ -159,6 +162,7 @@ meromorphic there.
 - **U_a:**
   - Let K_k be a compact tree joining every finite branch point of c0 (the zeros of B and ±i). It crosses ℝ only at
     u = 1, inside the horizon rod for every 0 < a < 1. Set U_a = P¹ ∖ K_k.
+    **[Note, 2026-12-04: crossing at z* = 0.9 a instead, see the note in §1; the rest of this paragraph is unchanged.]**
   - **Proposition 1.** On U_a the functions c0″, c0′ and c0 (the asymptotically-flat integrals from ∞) are
     single-valued and holomorphic. Then e₊, e₋ and the NVE and VE coefficients on both axes are single-valued and
     meromorphic.
@@ -167,6 +171,9 @@ meromorphic there.
   - U_a contains both physical outer axis segments and a neighbourhood of ∞.
   - [Consistent with our computations: the circle picture |z| > ρ_c and the half-plane picture both lie in U_a. T49's
     loop-return control (1e−55 inside U_a; a loop around +i alone fails) agrees.]
+    **[Note, 2026-12-04: "the half-plane picture lies in U_a" is true of its LOOPS (they lie to the right of the tree), not of the open half-plane Re z > 0, which
+    the tree enters. The half-plane's real piece next to the rod carries another branch of c0 than the physical lower axis. Appendix H of preprint
+    versions 2 and 3 used the half-plane as the domain; version 4 corrects it.]**
 - **Scope note.** A small loop around u = ±i alone leaves U_a, because of the log branch point. That would matter only
   for an upper-axis VE3 test of family (ii). **The proof does not use one:** family (ii) is obstructed at FIRST order
   on the lower axis, by loops inside U_a. For the rational-twist class, c0 is rational and has no logs, so the issue

@@ -1,0 +1,74 @@
+OK   2/3 - Re w = (30 - 5k)/(90 - 21k)
+OK   (30 - 5k)^2 - (10 - k)(90 - 21k) = 4k^2 (so |w| <= 2/3 - Re w)
+OK   PLANT refused: the same with 1/sqrt(3) replaced by 1/2 fails at k = 1/10
+OK   0.9/sqrt(3) < 0.5197 < 0.5641 (the rod end at spin 0.9) and 0.9 a <= 0.81 < 0.85
+spin 3/10, k = 0.01: zeros of G1 on (-60, rod end) (grid of 241): ['-3.539287']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/10, k = 2: zeros of G1 on (-60, rod end) (grid of 241): ['-3.53501']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/10, k = 4: zeros of G1 on (-60, rod end) (grid of 241): ['-3.530684']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/10, k = 30/7 - 1e-9: zeros of G1 on (-60, rod end) (grid of 241): ['-3.530063']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/10, k = 30/7: zeros of G1 on (-60, rod end) (grid of 241): ['-3.530063']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/5, k = 0.01: zeros of G1 on (-60, rod end) (grid of 241): ['-3.489894']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/5, k = 2: zeros of G1 on (-60, rod end) (grid of 241): ['-3.472216']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/5, k = 4: zeros of G1 on (-60, rod end) (grid of 241): ['-3.453963']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/5, k = 30/7 - 1e-9: zeros of G1 on (-60, rod end) (grid of 241): ['-3.451302']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 3/5, k = 30/7: zeros of G1 on (-60, rod end) (grid of 241): ['-3.451302']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 4/5, k = 0.01: zeros of G1 on (-60, rod end) (grid of 241): ['-3.437703']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 4/5, k = 2: zeros of G1 on (-60, rod end) (grid of 241): ['-3.405135']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 4/5, k = 4: zeros of G1 on (-60, rod end) (grid of 241): ['-3.3707']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 4/5, k = 30/7 - 1e-9: zeros of G1 on (-60, rod end) (grid of 241): ['-3.365587']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 4/5, k = 30/7: zeros of G1 on (-60, rod end) (grid of 241): ['-3.365587']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 9/10, k = 0.01: zeros of G1 on (-60, rod end) (grid of 241): ['-3.405509']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 9/10, k = 2: zeros of G1 on (-60, rod end) (grid of 241): ['-3.363354']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 9/10, k = 4: zeros of G1 on (-60, rod end) (grid of 241): ['-3.318072']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 9/10, k = 30/7 - 1e-9: zeros of G1 on (-60, rod end) (grid of 241): ['-3.311262']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+spin 9/10, k = 30/7: zeros of G1 on (-60, rod end) (grid of 241): ['-3.311262']; G1 > 0 next to the rod: True
+OK      exactly one sign change on the grid, G1 > 0 (P > 0) next to the rod
+r_- over these spins and k: from -3.53929 to -3.31126
+OK   a = 0.6, k = 4.02: integrand one-signed on (0, y1), beta = -29.716864 != 0
+OK      and on (s, infinity): one-signed, |beta| = 7.4922805 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 8.91505922, |beta z| = 8.91505922
+OK      gap (1, s): Im c_G(-0.3) = -2.24768416, |beta z| = 2.24768416
+OK   a = 0.6, k = 4.1: integrand one-signed on (0, y1), beta = -16.082263 != 0
+OK      and on (s, infinity): one-signed, |beta| = 0.88932491 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 4.82467901, |beta z| = 4.82467901
+OK      gap (1, s): Im c_G(-0.3) = -0.266797472, |beta z| = 0.266797472
+OK   a = 0.6, k = 4.28: integrand one-signed on (0, y1), beta = -10.587457 != 0
+OK      and on (s, infinity): one-signed, |beta| = 0.00028633671 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 3.17623695, |beta z| = 3.17623695
+OK      gap (1, s): Im c_G(-0.3) = -8.59010123e-5, |beta z| = 8.59010123e-5
+OK   a = 0.6, k = 4.28571: integrand one-signed on (0, y1), beta = -10.495324 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 3.14859733, |beta z| = 3.14859733
+OK   a = 0.9, k = 4.02: integrand one-signed on (0, y1), beta = -13.207495 != 0
+OK      and on (s, infinity): one-signed, |beta| = 3.3299025 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 3.96224854, |beta z| = 3.96224854
+OK      gap (1, s): Im c_G(-0.3) = -0.998970739, |beta z| = 0.998970739
+OK   a = 0.9, k = 4.1: integrand one-signed on (0, y1), beta = -7.1476726 != 0
+OK      and on (s, infinity): one-signed, |beta| = 0.39525551 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 2.14430178, |beta z| = 2.14430178
+OK      gap (1, s): Im c_G(-0.3) = -0.118576654, |beta z| = 0.118576654
+OK   a = 0.9, k = 4.28: integrand one-signed on (0, y1), beta = -4.7055362 != 0
+OK      and on (s, infinity): one-signed, |beta| = 0.00012726076 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 1.41166087, |beta z| = 1.41166087
+OK      gap (1, s): Im c_G(-0.3) = -3.81782277e-5, |beta z| = 3.81782277e-5
+OK   a = 0.9, k = 4.28571: integrand one-signed on (0, y1), beta = -4.6645886 != 0
+OK      gap (y1, 1): Im c_G(-0.3) = 1.39937659, |beta z| = 1.39937659
+VERDICT PASS
