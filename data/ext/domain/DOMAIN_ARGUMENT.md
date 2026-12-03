@@ -58,3 +58,13 @@ One core, seconds. A verdict of PASS needs (a), (b), (c) and (d).
 ## 7. What it does not say
 Not a claim that the segments themselves are right (that is the audit), nor that the theorem is extended: the paper is unchanged. The [3, 4] part, D_a, and spins
 other than 0.6 on (4, 30/7 - delta_a] are untouched. The repair of section 4 is mine, one hand argument, not yet attacked.
+
+## 8. Result of the script (4 December 2026, after it ran; sections 1 to 7 are unchanged)
+`domain_check.out`: **PASS.** V1 YES, V2 NO, V3 YES, as predicted.
+- All 59 segments that the published audit counts have loops among the 63 entries; the smallest Re z over all loop vertices and bases is 1.4758
+  (against 0.6). **Correction:** section 3 says 1.5, taken from the pilots; the segments reach 1.4758. The argument needs only more than 0.6.
+- Sliver loops: smallest Re u = 6.50, 2.90, 1.92, 1.49 at spins 0.3, 0.6, 0.8, 0.9.
+- c_H and c_L at z = 0.1 differ by 1.35, 1.34, 1.31 at k = 4, 4.1, 4.28 (formula matched to 1e-6) and by -4.6 at 30/7.
+- **Two script faults, fixed before this result:** a root finder that cannot handle the double root at k = 4 (replaced by the
+  quadratic formula), and a name pattern that missed one segment label with a space (so the first coverage count was 58, and the check failed as it should).
+  A plant written so that it could not fail was replaced before the first run. The first two runs' outputs were overwritten, not kept.

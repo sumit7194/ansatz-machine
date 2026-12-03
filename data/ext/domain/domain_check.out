@@ -1,0 +1,31 @@
+OK   discriminant = 240 k (k - 4)
+OK   B at k = 4 is 6 (w + 1)^2
+OK   B at k = 30/7 is linear, root -1/3
+OK   root sum < 0 and product > 0 on [4, 30/7) (exact samples and signs)
+OK   numerators/denominator have fixed sign there
+OK   B(-1) = 160 - 40 k: one root each side of w = -1 for k > 4 (y1 < 1 < y2)
+region B, spin 3/5: 63 floats entries, min Re z over all loop vertices and bases = 1.4757529
+OK   every spin 3/5 region-B loop vertex has Re z > a = 0.6
+audit: 59 counted segments; without a loop entry inside: []
+OK   every counted segment has its loops among the entries
+end sliver, spin 3/10: min Re u >= 6.49609 (u_0 is further right)
+OK   end sliver, spin 3/10: Re u > 1
+end sliver, spin 3/5: min Re u >= 2.9 (u_0 is further right)
+OK   end sliver, spin 3/5: Re u > 1
+end sliver, spin 4/5: min Re u >= 1.92462 (u_0 is further right)
+OK   end sliver, spin 4/5: Re u > 1
+end sliver, spin 9/10: min Re u >= 1.49395 (u_0 is further right)
+OK   end sliver, spin 9/10: Re u > 1
+k = 4.0: c_H(0.1) = -1.97709446006, c_L(0.1) = -3.32902068539 (round T_k), imag 1.23e-15; -z*int c0'' = 1.35192622532
+OK   c_H - c_L equals -z int c0'' (1e-6)
+OK   PLANT refused: c_H = c_L
+k = 4.1: c_H(0.1) = -1.88300334769, c_L(0.1) = -3.2229539594 (round T_k), imag 6.45e-16; -z*int c0'' = 1.33995061171
+OK   c_H - c_L equals -z int c0'' (1e-6)
+OK   PLANT refused: c_H = c_L
+k = 4.28: c_H(0.1) = -1.65506622125, c_L(0.1) = -2.96760721741 (round T_k), imag 8.44e-18; -z*int c0'' = 1.31254099598
+OK   c_H - c_L equals -z int c0'' (1e-6)
+OK   PLANT refused: c_H = c_L
+k = 4.2857143: c_H(0.1) = -1.64367640048, c_L(0.1) = 2.95506879483 (round T_k), imag 5.06e-18; -z*int c0'' = (1.31139239435 + 1.45261937257e-82j)
+OK   PLANT refused: c_H = c_L
+OK   PLANT refused: a tree crossing the line at u = 3 is not cleared by the loops
+VERDICT PASS
