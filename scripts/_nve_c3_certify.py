@@ -1126,11 +1126,12 @@ def selftest_a3():
     for nm, extra in (("EPS_DELTA", "wide"), ("EPS_R0", "1.30"), ("C2_PLANT", "holo")):
         env = {k_: v_ for k_, v_ in os.environ.items() if not k_.startswith(("EPS_", "C2_"))}
         env.update({nm: extra, "C3_MODE": "modhash"})
-        rc[nm] = subprocess.run([sys.executable, "-I", os.path.abspath(__file__)], env=env, capture_output=True).returncode
+        pr_ = subprocess.run([sys.executable, "-I", os.path.abspath(__file__)], env=env, capture_output=True)
+        rc[nm] = [pr_.returncode, "REFUSE: environment variables set" in pr_.stderr.decode()]
     env = {k_: v_ for k_, v_ in os.environ.items() if not k_.startswith(("EPS_", "C2_"))}
     env["C3_MODE"] = "modhash"
     clean = subprocess.run([sys.executable, "-I", os.path.abspath(__file__)], env=env, capture_output=True).returncode
-    rows["envpin"] = all(v_ != 0 for v_ in rc.values()) and clean == 0
+    rows["envpin"] = all(v_[0] != 0 and v_[1] for v_ in rc.values()) and clean == 0
     def rout_of(n):
         return ROUTF * circle_centres(n)[0][1]
     rows["strip"] = strip_ok(4000, rout_of(4000)) and not strip_ok(60000, rout_of(60000))
@@ -1425,7 +1426,7 @@ def build(t_target, nc, hl):
                K4=dict(X=ok_X, m=ok_m, Xi=ok_Xi, S1_vs_fable_closed_form=ok_S1F),
                closure=dict(circle_dU=Cc["closure"]["dU"].str(10), circle_ratio=Cc["closure"]["sq_ratio"].str(30),
                             lasso_ratio=(Ll["sq_end"] / sqb).str(30)),
-               modules=module_hashes(), steps=dict(circle=nC, lasso=nL), build_time=round(time.time() - t0, 1))
+               steps=dict(circle=nC, lasso=nL), build_time=round(time.time() - t0, 1))
     return C_, rec
 
 
@@ -1446,6 +1447,40 @@ def truth_rows(radii):
     return out
 
 
+KNOWN_PLANTS = ("", "even", "binom", "bigbeta", "s1flip", "homplant", "branchflip", "epsbranch", "epsbranch0")
+REG_TARGET = {"9/10": Fraction(1, 80), "3/10": Fraction(1, 320), "227/250": Fraction(1, 80)}
+
+
+def pin_run(t_target, nc, hl):
+    """A4 item 4: a registered run (C3_REG=1) takes nothing but the registered inputs."""
+    if REVERT == "envpin":
+        return
+    if PLANT not in KNOWN_PLANTS:
+        raise SystemExit(f"REFUSE: unknown plant {PLANT!r}")
+    if os.environ.get("C3_REG") == "1":
+        stray = [k_ for k_ in ("C3_TLOW", "C3_NZ", "C3_NW", "C3_MATCH") if k_ in os.environ]
+        inside = os.path.realpath(RUNDIR).startswith(os.path.realpath(OUTD))
+        if stray or t_target != REG_TARGET.get(SPIN) or (nc, hl) != (4000, 0.002) or not inside:
+            raise SystemExit(f"REFUSE: a registered run takes the registered inputs only (stray {stray}, target {t_target}, "
+                             f"boxes {nc}, {hl}, run directory inside fable_c3: {inside})")
+
+
+def input_hashes():
+    """sha256 of the data files this run reads (A4 item 4)."""
+    rd = os.path.join(RUNDIR, f"bound_{TAG}.json")
+    fs = [os.environ.get("C3_MATCH") or (rd if os.path.exists(rd) else os.path.join(OUTD, f"bound_{TAG}.json")),
+          os.path.join(OUTD, "formula.jsonl"), os.path.join(OUTD, f"engine_{TAG}.jsonl")]
+    if SPIN == "227/250":
+        fs.append(os.path.join(RUNDIR, "zero_227_250.json"))
+    return {os.path.relpath(f_, ROOT): hashlib.sha256(open(f_, "rb").read()).hexdigest() for f_ in fs if os.path.exists(f_)}
+
+
+def versions():
+    import flint
+    import mpmath
+    return dict(python=sys.version.split()[0], python_flint=flint.__version__, mpmath=mpmath.__version__)
+
+
 def run():
     t_target = Fraction(os.environ.get("C3_TARGET", "1/80" if SPIN == "9/10" else "1/320"))
     tT = target_float(t_target)
@@ -1454,18 +1489,27 @@ def run():
     tlow = float(Fraction(os.environ.get("C3_TLOW", "1/100000")))
     log(f"c3 certificate: spin {SPIN}, R0 {R0S}, u0 {float(U0.mid())}, target {t_target}, plant '{PLANT or 'none'}', "
         f"revert '{REVERT or 'none'}'")
-    out = dict(kind="c3_certificate", revert=REVERT or None)
+    pin_run(t_target, nc, hl)
+    EC()
+    out = dict(kind="c3_certificate", spin=SPIN, plant=PLANT, revert=REVERT or None, modules=module_hashes(),
+               inputs=input_hashes(), versions=versions())
     if REVERT and os.environ.get("C3_MAIN") == "1":
         raise SystemExit("REFUSE: C3_REVERT is set in a main run")
     if os.environ.get("C3_MAIN") == "1" and (NZ, NWC, nc, hl) != (32, 420, 4000, 0.002) or \
             (os.environ.get("C3_MAIN") == "1" and os.environ.get("C3_MATCH")):
         raise SystemExit("REFUSE: a main run uses the registered NZ, NW, boxes and matching")
     try:
-        C_, rec = build(tT, nc, hl)
-    except (CertFail, ValueError, ZeroDivisionError) as e:    # A3 item 7: series errors get their own reason
+        out = run_inner(out, t_target, tT, nc, hl, tlow)
+    except (CertFail, ValueError, ZeroDivisionError) as e:    # A3 item 7, A4 item 5: every step, with its own reason
         out.update(verdict="NO_R", why=(str(e) if isinstance(e, CertFail) else f"{type(e).__name__}: {e}"))
         log(f"VERDICT spin {SPIN}: NO r ({e})")
-        return out
+    if module_hashes() != out["modules"]:
+        raise SystemExit("REFUSE: a module changed on disk, or was imported late, during the run")
+    return out
+
+
+def run_inner(out, t_target, tT, nc, hl, tlow):
+    C_, rec = build(tT, nc, hl)
     out.update(rec)
     geo_ok = rec["homotopy"]["ok"]
     k4 = rec["K4"]
@@ -1554,9 +1598,11 @@ if __name__ == "__main__":
         log(json.dumps(r))
         sys.exit(0 if r["PASS"] else 1)
     if mode == "run":
-        res = run()
         os.makedirs(OUTD, exist_ok=True)
         fn = os.environ.get("C3_OUT") or os.path.join(OUTD, f"cert_{TAG}{('_' + PLANT) if PLANT else ''}.json")
+        if os.path.exists(fn):                              # A4 item 5: no stale record can be judged
+            os.remove(fn)
+        res = run()
         with open(fn, "w") as fh:
             json.dump(res, fh, indent=1, default=str)
         log(f"wrote {fn}")

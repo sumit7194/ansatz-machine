@@ -1,5 +1,5 @@
 % Appendix I: the order-4 remainder bound near Kerr at spins 9/10 and 3/10. Sources: data/nve/fable_c3/CERT_PLAN.md (with
-% Amendments A1, A2, A3), scripts/_nve_c3_certify.py, records data/nve/fable_c3/run4/ (see CERT_RESULT.md). DRAFT, not published.
+% Amendments A1 to A4), scripts/_nve_c3_certify.py, records and the reading: data/nve/fable_c3/CERT_RESULT.md. DRAFT, not published.
 \section{The small-$k$ stretches at spins 0.9 and 0.3: an order-4 remainder bound}\label{app:order4}
 
 Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
@@ -16,8 +16,8 @@ The loops are those of Statement A. Every matrix is written in the Kerr basis $\
 $T=\operatorname{diag}(e^{-\kappa u_0},e^{\kappa u_0})$, norms are Frobenius, $t=|k|$, $D=M_1(0)=-\operatorname{diag}(m,1/m)$,
 $\mu^2=\max(|m|^2,|m|^{-2})$, and $V=\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-\end{psmallmatrix}$ in the scaled basis. In that basis
 $S$ below means $T^{-1}S\,T$, which leaves Lemma~\ref{lem:lasso4} unchanged since $D$ is diagonal. The loops, the
-plan's amendments A1--A3 (exact $k$-jets to order 8; an outward conversion; outward enclosures and pinned inputs) and the
-three earlier runs are in the archive.
+plan's amendments A1--A4 (exact $k$-jets to order 8; an outward conversion; outward enclosures and pinned inputs; tests and records) and
+the earlier runs are in the archive.
 
 \paragraph{The coefficients.} Let $M_0=I+N$, $N=kX+k^2Y+O(k^3)$, and $M_1=D(I+k\Xi+O(k^2))$, with $\tr X=\tr\Xi=0$ and
 $\tr Y=-\det X$ from the determinants. Expanding the identity $F=\tr N^2-\tr(M_1NM_1^{-1}N)$ gives
@@ -157,12 +157,14 @@ with earlier floats within a relative $10^{-9}$, fails for one of them: $\hat\el
 polygon, and bounds the float on the same polygon. It tests the transcription of the constants and not the derivation. The $c_2$
 and $c_3$ balls contain 60-digit values computed by a separate route. (vi) Reads by AI sessions that had not written the code found one defect that
 mattered to a bound (a tail in the wrong scaling), and the author's checklist found a conversion, used only in
-cross-checks, that was not rounded outward. Later reads of the text and of the reused code found no wrong step, and lines that were not
-rigorous as written (Amendment A3); each was fixed with a test that fails on the old line, and the whole sequence was rerun each time.
+cross-checks, that was not rounded outward. Later reads of the text, of the reused code and of the changes found no wrong step. They found lines that were not
+rigorous as written and checks that were weaker than stated (Amendments A3 and A4). Each was fixed. Eight of A3's fixes have a test that fails on
+the old line, and A4 adds a test at each call site that fails when that call is undone. The whole sequence was rerun each time.
 (vii) The segment certificate on $[1/10240,1/5120]$ at spin $0.9$, a different method, agrees.
 
-\emph{Limits of these checks.} The bound exceeds the true remainder by a factor of about $2{,}500$ at spin $0.9$ ($300$--$60{,}000$ at
-spin $0.3$), so no planted-error control can see an error in the remainder bound smaller than about a factor of $300$. Check (ii) would
+\emph{Limits of these checks.} By check (iv) the bound exceeds the true remainder by a factor of $2{,}479$--$3{,}004$ at spin $0.9$ and
+$316$--$62{,}812$ at spin $0.3$. So an error that made the remainder bound too small by a factor of up to $2{,}479$ at spin $0.9$, or $316$ at spin
+$0.3$, would not be visible in it; a factor of $300$ is not visible at either spin, and no planted-error control sees it. Check (ii) would
 hold for any sound assembly. Check (i) does not test $E_C+E_L$: with both set to zero the certificate would still stop before the zero, at $1.597\times10^{-4}$.
 No control alters a $k$-tail, a $z$-tail, the walk, the Laurent data or (Z2) and (Z3). So the order-4 bound rests on the proof above and on
 the reads, not on the controls. There is no second interval implementation, and the proof is not machine-checked.
