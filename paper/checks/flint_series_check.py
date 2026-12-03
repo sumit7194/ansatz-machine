@@ -1,71 +1,188 @@
 #!/usr/bin/env python3
-"""Does python-flint's acb_series, used as scripts/_nve_c3_certify.py uses it (ctx.cap, products, division, sqrt, exp,
-integral, derivative, coeffs), give every coefficient it claims? Independent reference: exact Taylor coefficients by
-mpmath contour means at 80 digits. Each ball must contain the reference. Control: a reference shifted by 1e-25 must be
-flagged. Run with the certificate's interpreter (python-flint 0.9.0)."""
+"""python-flint's acb_series, used as scripts/_nve_c3_certify.py uses it, against EXACT rational references (Fractions,
+written here, no FLINT): every ball must contain its exact coefficient, compared exactly. Caps 32 (box series), 73 (the
+walk) and 422 (the Laurent data). Operations: product, division, powers, sqrt, exp, integral, derivative; and the
+certificate's own recentring s(z + eta), compose() and eta_series() (imported). Control: each reference shifted by 1e-25
+must fall outside its ball. Run with the certificate's interpreter (python-flint 0.9.0)."""
+import os
 import sys
-import mpmath as mp
-from flint import acb, acb_series, arb, ctx
+from fractions import Fraction as Q
+
+os.environ.update(NVE_SPIN="9/10", C3_R0="1.2639", C3_U0="-0.4")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+import _nve_c3_certify as C                                  # noqa: E402
+from flint import acb, acb_series, arb, ctx                  # noqa: E402
+
 ctx.prec = 256
-CAP = 32
-mp.mp.dps = 80
-zc = mp.mpc("1.2639", "0.31")
+BAD = []
 
 
-def ref(f, n, R, npts=512):
-    zs = [zc + R * mp.expjpi(mp.mpf(2) * j / npts) for j in range(npts)]
-    v = [f(z) for z in zs]
-    return [mp.fsum(v[j] * mp.expjpi(-mp.mpf(2) * j * i / npts) for j in range(npts)) / npts / R ** i for i in range(n)]
+def ball(x):
+    lo, hi = C._arb_frac(x)
+    return lo, hi
 
 
-def a(x):
-    return acb(mp.nstr(x.real, 90), mp.nstr(x.imag, 90)) if isinstance(x, mp.mpc) else acb(mp.nstr(x, 90))
+def aq(q):
+    return arb(q.numerator) / q.denominator
 
 
-ctx.cap = CAP
-t = acb_series([a(zc), 1])
-A2 = arb(81) / 100
-u2 = t * t / A2
-ND = ((t * t) * (arb(16) / 25 - 1) + t * (2 - arb(64) / 25) + 2) * ((t - 2) * (t - 2) + A2)
-sq = ND.sqrt()
-isq = 1 / sq
-U = isq.integral()
-ctx.cap = CAP
-U = acb_series(U.coeffs()[:CAP])
-ep = (U * 2).exp()
-phi = (21 * u2 * u2 - 18 * u2 + 1) / (10 * (3 * u2 - 1) * (3 * u2 - 1))
-dsq = sq.derivative()
-ND_f = lambda z: (z * z * (mp.mpf(16) / 25 - 1) + z * (2 - mp.mpf(64) / 25) + 2) * ((z - 2) ** 2 + mp.mpf(81) / 100)
-s0 = mp.sqrt(ND_f(zc))
-def sqf(z):                                             # the branch continued from zc (radius small)
-    w = mp.sqrt(ND_f(z))
-    return w if abs(w - s0) < abs(w + s0) else -w
-R = mp.mpf("0.05")
-rs = ref(sqf, CAP, R)
-ris = ref(lambda z: 1 / sqf(z), CAP, R)
-rU = [mp.mpf(0)] + [ris[n] / (n + 1) for n in range(CAP - 1)]
-# exp(2U) by the ODE e' = 2 U' e on the reference coefficients
-rep = [mp.mpc(1)]
-for n in range(1, CAP):
-    rep.append(mp.fsum(2 * j * rU[j] * rep[n - j] for j in range(1, n + 1)) / n)
-phif = lambda z: (21 * (z * z / mp.mpf("0.81")) ** 2 - 18 * z * z / mp.mpf("0.81") + 1) / (10 * (3 * z * z / mp.mpf("0.81") - 1) ** 2)
-rphi = ref(phif, CAP, R)
-tests = dict(sqrt=(sq, rs, CAP), inverse=(isq, ris, CAP), integral=(U, rU, CAP), exp=(ep, rep, CAP), rational=(phi, rphi, CAP),
-             derivative=(dsq, [(n + 1) * rs[n + 1] for n in range(CAP - 1)], CAP - 1))
-bad = 0
-sgn = 1 if abs(complex(sq.coeffs()[0].real.mid(), sq.coeffs()[0].imag.mid()) - complex(s0)) < 1e-9 else -1
-tol = mp.mpf(10) ** -45                                  # the reference's own error (alias (R/Rsing)^512 and 80 digits)
-for name, (s, r, n) in tests.items():
-    c = s.coeffs()
-    miss, far = 0, 0
+def check(name, series, ref, n):
+    c = series.coeffs()
+    miss = weak = wide = 0
     for i in range(n):
-        ball = c[i] if i < len(c) else acb(0)
-        rr = r[i] * (sgn if name in ("sqrt", "derivative") else 1)
-        pad = acb(arb(0, 1), arb(0, 1)) * arb(str(tol)) * arb(mp.nstr(max(abs(rr), 1), 20)) * arb(str(1 / R ** 0))
-        if not (ball + pad).overlaps(a(mp.mpc(rr))):
-            miss += 1
-    ball = c[5]
-    flagged = not (ball + acb(arb(0, 1), arb(0, 1)) * arb(str(tol))).overlaps(a(mp.mpc(r[5] * (sgn if name in ("sqrt", "derivative") else 1))) + arb("1e-25"))
-    print(f"{'PASS' if miss == 0 and flagged else 'FAIL'} {name}: {n} coefficients, {miss} outside; shifted reference flagged: {flagged}; len(coeffs) {len(c)}")
-    bad += (miss != 0) or (not flagged)
-sys.exit(1 if bad else 0)
+        x = c[i] if i < len(c) else acb(0)
+        r = ref[i] if i < len(ref) else Q(0)
+        lo, hi = ball(x.real)
+        ilo, ihi = ball(x.imag)
+        miss += not (lo <= r <= hi and ilo <= 0 <= ihi)
+        sc = max(abs(r), Q(1))
+        weak += lo <= r + sc / 10 ** 25 <= hi
+    ok = miss == 0 and weak == 0
+    print(("PASS " if ok else "FAIL ") + f"{name}: {n} coefficients, {miss} outside, {weak} too wide for a 1e-25 shift, len {len(c)}")
+    if not ok:
+        BAD.append(name)
+
+
+# ---- exact rational power series (plain lists of Fractions, length n)
+def mul(a, b, n):
+    out = [Q(0)] * n
+    for i, x in enumerate(a[:n]):
+        if x:
+            for j, y in enumerate(b[:n - i]):
+                out[i + j] += x * y
+    return out
+
+
+def inv(a, n):
+    r = [1 / a[0]]
+    for m in range(1, n):
+        r.append(-sum((a[i] * r[m - i] for i in range(1, min(m, len(a) - 1) + 1)), Q(0)) * r[0])
+    return r
+
+
+def sqrt1(a, n):                                             # a[0] = 1
+    r = [Q(1)]
+    for m in range(1, n):
+        am = a[m] if m < len(a) else Q(0)
+        r.append((am - sum((r[i] * r[m - i] for i in range(1, m)), Q(0))) / 2)
+    return r
+
+
+def integ(a, n):
+    return ([Q(0)] + [x / (i + 1) for i, x in enumerate(a)])[:n]
+
+
+def expo(u, n):                                              # u[0] = 0
+    r = [Q(1)]
+    for m in range(1, n):
+        r.append(sum((j * u[j] * r[m - j] for j in range(1, m + 1) if j < len(u)), Q(0)) / m)
+    return r
+
+
+A, E2 = Q(9, 10), Q(16, 25)
+z0 = Q(5, 4)
+for cap in (32, 73):
+    ctx.cap = cap
+    t = acb_series([aq(z0), 1])
+    T = [z0, Q(1)]
+    t2 = mul(T, T, cap)
+    Nq = [(E2 - 1) * x for x in t2]
+    Nq[0] += (2 - 4 * E2) * z0 + E2 * (4 + A * A) - A * A
+    Nq[1] += 2 - 4 * E2
+    Dq = mul([z0 - 2, Q(1)], [z0 - 2, Q(1)], cap)
+    Dq[0] += A * A
+    ND = mul(Nq, Dq, cap)
+    sc = ND[0]
+    ND1 = [x / sc for x in ND]
+    nd = ((t * t * aq(E2 - 1) + t * aq(2 - 4 * E2) + aq(E2 * (4 + A * A) - A * A)) * ((t - 2) * (t - 2) + aq(A * A))) / aq(sc)
+    check(f"product, cap {cap}", nd, ND1, cap)
+    sq = nd.sqrt()
+    S = sqrt1(ND1, cap)
+    check(f"sqrt, cap {cap}", sq, S, cap)
+    check(f"inverse, cap {cap}", 1 / sq, inv(S, cap), cap)
+    U = (1 / sq).integral()
+    Uq = integ(inv(S, cap), cap)
+    check(f"integral, cap {cap}", U, Uq, cap)
+    ctx.cap = cap
+    Ut = acb_series(U.coeffs()[:cap])
+    check(f"exp, cap {cap}", (Ut * aq(Q(27, 25))).exp(), expo([x * Q(27, 25) for x in Uq], cap), cap)
+    check(f"derivative, cap {cap}", sq.derivative(), [(i + 1) * S[i + 1] for i in range(cap - 1)], cap - 1)
+    u2 = [x / (A * A) for x in t2]
+    num = [21 * x for x in mul(u2, u2, cap)]
+    num = [x - 18 * y for x, y in zip(num, u2)]
+    num[0] += 1
+    d3 = [3 * x for x in u2]
+    d3[0] -= 1
+    ph = mul(num, inv([10 * x for x in mul(d3, d3, cap)], cap), cap)
+    ub = t * t / aq(A * A)
+    check(f"phi (rational), cap {cap}", (21 * ub * ub - 18 * ub + 1) / (10 * (3 * ub - 1) * (3 * ub - 1)), ph, cap)
+# cap 422: the Laurent data of c_m, exactly as laurent_m builds it
+ctx.cap = 422
+w = acb_series([0, 1])
+x2 = w * w * aq(A * A)
+cK2 = w * w * w * w * aq(-4 * A) * (3 - x2) / ((1 + x2) * (1 + x2) * (1 + x2))
+phi = (21 - 18 * x2 + x2 * x2) / (10 * (3 - x2) * (3 - x2))
+H = 212                                                      # in x = a^2 w^2 (only even powers), length H
+
+
+def poly(cs):
+    return cs + [Q(0)] * (H - len(cs))
+
+
+k_x = mul([Q(3), Q(-1)], inv(poly([Q(1), Q(3), Q(3), Q(1)]), H), H)
+ph_x = mul([Q(21), Q(-18), Q(1)], inv(poly([Q(90), Q(-60), Q(10)]), H), H)
+
+
+def to_w(sx):                                                # sum sx_j (a w)^(2j) * (-4 a) w^4
+    out = [Q(0)] * 422
+    for j, v in enumerate(sx):
+        if 2 * j + 4 < 422:
+            out[2 * j + 4] = -4 * A * v * A ** (2 * j)
+    return out
+
+
+for m in (0, 1, 8):
+    g = cK2
+    gx = k_x
+    for _ in range(m):
+        g = g * phi
+        gx = mul(gx, ph_x, H)
+    check(f"Laurent data, phi^{m}, cap 422", g, to_w(gx), 422)
+# the certificate's eta_series and compose against exact substitution into a polynomial of degree 40 > cap
+KJ, NZ = C.KJ, 32
+al = [Q(1)] + [Q(1, 7 + m) * (-1) ** m for m in range(1, KJ + 1)]
+be = [Q(0)] + [Q(-1, 11 + m) for m in range(1, KJ + 1)]
+ctx.cap = NZ
+eta = C.eta_series([acb(aq(x)) for x in al], [acb(aq(x)) for x in be], acb(aq(z0)), NZ)
+for m in range(1, KJ + 1):
+    check(f"eta_series, k^{m}", eta[m], [al[m] * z0 + be[m], al[m]], NZ)
+deg = 40
+pc = [Q((-1) ** i, 3 + i) for i in range(deg + 1)]           # s(zc + u) = sum pc_i u^i
+ser = acb_series([acb(aq(x)) for x in pc[:NZ]])
+res = C.compose(ser, eta, NZ)
+# exact: u -> u + eta(u, k), eta = sum_m k^m (e_m0 + e_m1 u); bivariate polynomials as dict {(m, n): Q}, m <= KJ, n < NZ
+base = {(0, 1): Q(1)}
+for m in range(1, KJ + 1):
+    base[(m, 0)] = al[m] * z0 + be[m]
+    base[(m, 1)] = base.get((m, 1), Q(0)) + al[m]
+
+
+def bmul(p_, q_):
+    out = {}
+    for (m1, n1), v1 in p_.items():
+        for (m2, n2), v2 in q_.items():
+            if m1 + m2 <= KJ and n1 + n2 < NZ:
+                key = (m1 + m2, n1 + n2)
+                out[key] = out.get(key, Q(0)) + v1 * v2
+    return out
+
+
+tot, pw = {}, {(0, 0): Q(1)}
+for i in range(deg + 1):
+    for key, v in pw.items():
+        tot[key] = tot.get(key, Q(0)) + pc[i] * v
+    pw = bmul(pw, base)
+for m in range(0, KJ + 1):
+    check(f"compose, k^{m} (valid below cap - KJ)", res[m], [tot.get((m, n), Q(0)) for n in range(NZ - KJ)], NZ - KJ)
+print("ALL PASS" if not BAD else f"FAILED: {BAD}")
+sys.exit(1 if BAD else 0)

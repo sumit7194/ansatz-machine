@@ -24,12 +24,14 @@ are homotopic with the base point fixed, and the strip between them (at most R0 
 covered by the circle's outer boxes, on which N, D != 0 and q is holomorphic for |k| <= R_k are certified, so the jets
 (X, Y) are the Taylor coefficients of the same monodromy the bound integrates (independent code read, item d).
 Environment: NVE_SPIN, C3_R0, C3_U0, C3_PLANT (controls), C3_REVERT (revert tests only; refused in a main run),
-C3_RUNDIR (where a run reads its run-specific inputs and the K2 zero), C3_MODE (jetcheck | run | selftest_npb | selftest_ivconv).
+C3_RUNDIR (where a run reads its run-specific inputs and the K2 zero), C3_MODE (jetcheck | run | selftest_npb | selftest_ivconv | selftest_a3 | modhash).
 """
+import hashlib
 import json
 import math
 import os
 import resource
+import subprocess
 import sys
 import time
 from fractions import Fraction
@@ -38,9 +40,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SPIN = os.environ["NVE_SPIN"]
 R0S = os.environ["C3_R0"]
+PLANT = os.environ.get("C3_PLANT", "")
+REVERT = os.environ.get("C3_REVERT", "")                    # revert tests only: disable ONE named check
+# A3 item 5: the environment is pinned. EPS_* and C2_* steer the imported certifiers; none may be inherited.
+REGISTERED = {"9/10": ("1.2639", "-0.4"), "3/10": ("1.1492", "0.7"), "227/250": ("1.3", "-0.4"), "3/5": ("1.35", "0")}
+_STRAY = sorted(k_ for k_ in os.environ if k_.startswith(("EPS_", "C2_")))
+if REVERT != "envpin":
+    if _STRAY:
+        raise SystemExit(f"REFUSE: environment variables set: {_STRAY}")
+    if SPIN not in REGISTERED or (R0S, os.environ.get("C3_U0", "0")) != REGISTERED[SPIN]:
+        raise SystemExit(f"REFUSE: (C3_R0, C3_U0) is not the registered pair of spin {SPIN}")
+    os.environ["EPS_R0"] = R0S
+if PLANT in ("epsbranch", "epsbranch0"):                    # the existing certifier's own branch plants (plan K5)
+    os.environ["EPS_PLANT"] = PLANT[3:]
 os.environ["R1_R0"] = R0S                                   # read by the v2 module at import (only R0S, LIMZ use it)
 import _nve_route1_segment_v2 as V2                         # noqa: E402  (Arb point evaluator; imported, unedited)
 from flint import acb, acb_series, arb, ctx                 # noqa: E402
+from mpmath import iv as _IV                                # noqa: E402
 
 P = V2.P
 ctx.prec = 256
@@ -49,8 +65,6 @@ E2 = V2.E2
 KAP = A * 3 / 5
 W = -2 * KAP
 U0 = arb(Fraction(os.environ.get("C3_U0", "0")).numerator) / Fraction(os.environ.get("C3_U0", "0")).denominator
-PLANT = os.environ.get("C3_PLANT", "")
-REVERT = os.environ.get("C3_REVERT", "")                    # revert tests only: disable ONE named check
 KJ = 8                                                      # k-jet order (A1)
 NZ = int(os.environ.get("C3_NZ", "32"))                     # z-series order at a centre
 UNIT = V2.UNIT
@@ -64,6 +78,130 @@ N0 = E2 * (4 + A * A) - A * A
 
 def log(*a):
     print(*a, flush=True)
+
+
+class CertFail(Exception):
+    """A certification step could not be completed: the run reports NO r (or ALARM for a control)."""
+
+
+# ------------------------------------------------------------------------------- outward helpers (Amendment A3)
+def up_float(x):
+    """A double >= every point of the real ball x (A3 item 2). Raises on a non-finite ball."""
+    x = arb(x)
+    if not x.is_finite():
+        raise CertFail("non-finite value where an upper bound is needed")
+    if REVERT == "upfloat":
+        return float(x.upper())
+    return math.nextafter(float(x.upper()), math.inf)
+
+
+def target_float(fr):
+    """The double nearest fr if it is >= fr, else the next double above."""
+    f = float(fr)
+    return f if Fraction(f) >= fr else math.nextafter(f, math.inf)
+
+
+def fin_max(xs):
+    """The largest of the upper ends of real balls; raises on a non-finite one (A3 item 3: no NaN swallowing)."""
+    xs = list(xs)
+    if REVERT == "finite":
+        return max(xs)
+    if not xs or not all(arb(x).is_finite() for x in xs):
+        raise CertFail("non-finite value in a maximum")
+    return V2.amax([arb(x).upper() for x in xs])
+
+
+def fin_min(xs):
+    """The smallest of the lower ends of real balls; raises on a non-finite one."""
+    return -fin_max([-arb(x) for x in xs]) if REVERT != "finite" else min(xs)
+
+
+def closes(x):
+    """A ratio ball that must be +1 and cannot be -1 (A3 item 7)."""
+    if REVERT == "closure_sign":
+        return bool((x - 1).contains(0))
+    return bool((x - 1).contains(0)) and not bool((x + 1).contains(0))
+
+
+def one_sign(a, b):
+    """Exactly one of the two sign choices overlaps (A3 item 7)."""
+    return (a or b) if REVERT == "closure_sign" else (a != b)
+
+
+def winding_ok(wind):
+    """The interval winding numbers about (r+, r-, p+, p-) lie within 1/2 of (1, 0, 1, 0) (A3 item 6)."""
+    if REVERT == "winding":
+        return True
+    half = _IV.mpf(1) / 2
+    return all(bool((_IV.mpf(w) - half).b < tgt) and bool((_IV.mpf(w) + half).a > tgt)
+               for w, tgt in zip(wind, (1, 0, 1, 0)))
+
+
+def strip_ok(n, rout):
+    """The strip between the 96-gon (walk) and the circle lies in the outer boxes of n arcs (A3 item 8)."""
+    if REVERT == "strip":
+        return True
+    r0 = arb(float(Fraction(R0S)))
+    return bool(r0 * (1 - (arb.pi() / 96).cos()) + r0 * arb.pi() / n + arb("1e-12") < arb(rout))
+
+
+def harden_iv():
+    """A3 item 1: mpmath.iv's exp, log, atan2 replaced by enclosures from Arb at the interval's corners; cos, sin widened
+    by 2^-120 (a margin, not a proof; they feed only checks). Installed before the certifiers are imported."""
+    from mpmath.libmp import from_man_exp, round_ceiling, round_floor
+    raw = {f_: getattr(_IV, f_) for f_ in ("exp", "log", "atan2", "cos", "sin")}
+    if REVERT == "iv_harden":
+        return raw
+
+    def pts(x):
+        out = []
+        for s_, man, ex, _bc in _IV.mpf(x)._mpi_:
+            if man == 0 and ex != 0:
+                raise ValueError("iv: non-finite endpoint")
+            out.append(arb((-int(man) if s_ else int(man), int(ex))))
+        return out
+
+    def hull(vals):
+        if not all(v.is_finite() for v in vals):
+            raise ValueError("iv: non-finite value")
+        lo = -V2.amax([-(v.lower()) for v in vals])
+        hi = V2.amax([v.upper() for v in vals])
+        (ml, el), (mh, eh) = lo.man_exp(), hi.man_exp()
+        return _IV.make_mpf((from_man_exp(int(ml), int(el), _IV.prec, round_floor),
+                             from_man_exp(int(mh), int(eh), _IV.prec, round_ceiling)))
+
+    def h_exp(x):
+        a_, b_ = pts(x)
+        return hull([a_.exp(), b_.exp()])
+
+    def h_log(x):
+        a_, b_ = pts(x)
+        if not a_ > 0:
+            raise ValueError("iv.log of an interval that is not positive")
+        return hull([a_.log(), b_.log()])
+
+    def h_atan2(y, x):
+        (ya, yb), (xa, xb) = pts(y), pts(x)
+        if not xa > 0:
+            raise ValueError("iv.atan2 outside Re > 0")
+        return hull([(t / u).atan() for t in (ya, yb) for u in (xa, xb)])
+    pad = _IV.mpf([-_IV.mpf(2) ** -120, _IV.mpf(2) ** -120])
+    _IV.exp, _IV.log, _IV.atan2 = h_exp, h_log, h_atan2
+    _IV.cos, _IV.sin = (lambda x: raw["cos"](x) + pad), (lambda x: raw["sin"](x) + pad)
+    return raw
+
+
+IV_RAW = harden_iv()
+
+
+def module_hashes():
+    """sha256 of this script and of every imported module of this directory (A3 item 5)."""
+    files = {os.path.abspath(__file__)}
+    for m_ in list(sys.modules.values()):
+        f_ = getattr(m_, "__file__", None)
+        if f_ and os.path.dirname(os.path.abspath(f_)) == HERE:
+            files.add(os.path.abspath(f_))
+    return {os.path.basename(f_): hashlib.sha256(open(f_, "rb").read()).hexdigest() for f_ in sorted(files)}
 
 
 # ------------------------------------------------------------------------------------------ binomial and plants
@@ -335,10 +473,6 @@ def jetcheck(points):
 
 
 # ================================================================================ Kerr data, frame, boxes (Arb)
-class CertFail(Exception):
-    """A certification step could not be completed: the run reports NO r (or ALARM for a control)."""
-
-
 def kerr_roots():
     dsc = (N1 * N1 - 4 * N2 * N0).sqrt()
     return [acb((-N1 - dsc) / (2 * N2)), acb((-N1 + dsc) / (2 * N2)), acb(2, A), acb(2, -A)]
@@ -455,7 +589,7 @@ class Frame:
         sq = disc_sup(self.sq.coeffs(), rad, self.Msq, self.rout)
         ub = disc_ball(self.U.coeffs(), rad, self.Misq * arb(self.rout), self.rout)   # |U_n| <= rout Misq rout^-n
         x = (ub.real - U0) * (2 * KAP)
-        xm = max(abs(x.upper()), abs(x.lower()))
+        xm = fin_max([abs(x.upper()), abs(x.lower())])
         return (sq * arb(xm).cosh() / KAP).upper()
 
 
@@ -482,7 +616,7 @@ def circle_centres(n):
         tha = arb.pi() * 2 * i / n
         za = acb(R0 * tha.cos(), R0 * tha.sin())
         r = ((zc - za).abs_upper() + R0 * arb.pi() / n).upper() * arb("1.000001")
-        out.append((zc, float(r.upper()) * 1.0000001, R0 * arb.pi() * 2 / n))
+        out.append((zc, up_float(r) * 1.0000001, R0 * arb.pi() * 2 / n))
     return out
 
 
@@ -511,9 +645,14 @@ _EC = None
 def EC():
     global _EC
     if _EC is None:
-        os.environ.setdefault("EPS_R0", R0S)
         import _nve_eps_certify as m                    # the present Statement A certifier (imported, unedited)
         _EC = m
+        b_ = complex(float(Fraction(R0S)), 0.0)
+        if REVERT != "envpin":
+            poly_, _ = m.capsule_polygon()
+            verts = V2.circle_vertices(96)
+            if not (m.R0F == b_.real and poly_[0] == poly_[-1] == b_ and verts[0] == verts[-1] == b_):
+                raise SystemExit("REFUSE: the loops do not share the registered base point")
     return _EC
 
 
@@ -532,7 +671,7 @@ def crude_dq(zb):
     box_bounds (binomial majorants of the twist along the radial ray). It RAISES (NotRHP) if G1, G2 or P could vanish:
     a returned value also certifies holomorphy in k on the closed disc (plan §3(i)). Plant 'even' (K1): the twist is
     taken at k^2, so |k| <= R_k becomes |k'| <= R_k^2."""
-    rk = float((RK * RK).upper()) if PLANT == "even" else float(RK.upper())
+    rk = up_float(RK * RK) if PLANT == "even" else up_float(RK)
     try:
         _dq, alpha, _beta, _ = EC().box_bounds(iv_box(zb), rk)
     except Exception as e:                              # NotRHP and friends: holomorphy not certified
@@ -552,6 +691,8 @@ def circle_integrals(n):
     sq, U = prev.predict(cs[0][0])
     for idx, (zc, r, ln) in enumerate(cs):
         rout = ROUTF * r
+        if not strip_ok(n, rout):
+            raise CertFail("the 96-gon/circle strip is not covered by the outer boxes")
         fr = Frame(zc, sq, U, rout)
         ps = fr.psi_sup(r)
         q, _ = q_jets(zc, NZ)
@@ -673,7 +814,7 @@ def lasso_integrals(hmax, al, be, mc, fr_b, b, t_target=None):
         zc = (acb(z0) + acb(z1)) / 2
         h = acb(z1) - acb(z0)
         ln = h.abs_upper()
-        r = float((ln / 2).upper()) * 1.0000001
+        r = up_float(ln / 2) * 1.0000001
         rout = ROUTF * r
         if PLANT == "branchflip" and idx == len(pieces) // 2:
             Frame._flip_next = True
@@ -697,7 +838,7 @@ def lasso_integrals(hmax, al, be, mc, fr_b, b, t_target=None):
         dqc = crude_dq(zO)
         fq = (qK_ball(None, zc, rout).abs_upper() + dqc).upper()
         zeta = zO + etaD(zO)
-        rz = float((zeta - zc).abs_upper().upper()) * 1.0000001          # zeta lies in the box zc + rz*UNIT
+        rz = up_float((zeta - zc).abs_upper()) * 1.0000001          # zeta lies in the box zc + rz*UNIT
         qz = qK_ball(None, zc, rz).abs_upper()
         fabs = ((1 / alD).abs_upper() * fq + alD.abs_upper() * qz).upper()
         Nb, Db = ND_centred(zc, rz)
@@ -705,7 +846,7 @@ def lasso_integrals(hmax, al, be, mc, fr_b, b, t_target=None):
             raise CertFail("ND may vanish on the box round the shift")
         Uz = fr.U.coeffs()[0] + (arb(rz) * arb(2).sqrt() / (Nb.abs_lower() * Db.abs_lower()).sqrt()).upper() * UNIT
         x = (Uz.real - U0) * (2 * KAP)
-        Vn = ((Nb.abs_upper() * Db.abs_upper()).sqrt() * arb(max(abs(x.upper()), abs(x.lower()))).cosh() / KAP).upper()
+        Vn = ((Nb.abs_upper() * Db.abs_upper()).sqrt() * arb(fin_max([abs(x.upper()), abs(x.lower())])).cosh() / KAP).upper()
         MG = (fabs * Vn).upper()
         for m in range(1, KJ + 1):
             mo = MG / RK ** m
@@ -716,6 +857,8 @@ def lasso_integrals(hmax, al, be, mc, fr_b, b, t_target=None):
         # Xihat: int over the piece of G_1 (scaled basis), series integrated from -h/2 to h/2, plus the tail
         for (i, j), e in (((0, 0), e00), ((0, 1), e01), ((1, 0), e10), ((1, 1), e11)):
             c = e[1].coeffs()[:nt]
+            if len(c) != nt:
+                raise CertFail(f"Xihat series has {len(c)} of {nt} coefficients")
             hh = h / 2
             val = acb(0)
             for n_, cn in enumerate(c):
@@ -784,7 +927,7 @@ def s_crude(fr_b, b, mc, Dm, t_target=None):
     al, eta = alpha_eta_ball(mc, kD, t_target)
     if al.contains(0):
         raise CertFail("alpha may vanish on |k| <= R_S")
-    rz = float(eta(b).abs_upper().upper()) * 1.0000001
+    rz = up_float(eta(b).abs_upper()) * 1.0000001
     N, D = ND_centred(b, rz)
     if N.contains(0) or D.contains(0):
         raise CertFail("zeta_b may reach the singular set")
@@ -792,7 +935,7 @@ def s_crude(fr_b, b, mc, Dm, t_target=None):
     dND = ((2 * N2 * box(b, rz) + N1) * D + N * 2 * (box(b, rz) - 2)).abs_upper()
     Uz = fr_b.U.coeffs()[0] + (arb(rz) * arb(2).sqrt() / ND_lo.sqrt()).upper() * UNIT
     x = (Uz.real - U0) * KAP
-    ex = arb(max(abs(x.upper()), abs(x.lower()))).exp()
+    ex = arb(fin_max([abs(x.upper()), abs(x.lower())])).exp()
     v = ND_up.sqrt().sqrt() * ex                           # |v+- e^-+kappa u0| <= |ND|^(1/4) e^(|kappa (Re U - u0)|)
     dv = v * (dND / (4 * ND_lo) + KAP / ND_lo.sqrt())
     nPz = (2 * v * v + 2 * dv * dv).sqrt()
@@ -808,11 +951,20 @@ def jet_norm(M, m):
 NT = V2.NT
 
 
+def walk_K(rows, mu):
+    """max over j of (max over m of rows[j][m]) / mu^j, from upper ends only (A3 item 4)."""
+    if REVERT == "walkK":
+        return V2.amax(max(r_, key=float) / mu ** j for j, r_ in enumerate(rows))
+    return V2.amax([(fin_max(r_) / mu ** j).upper() for j, r_ in enumerate(rows)])
+
+
 def step_jets(zc, hvec, rho, kord):
     """One Taylor step of the variational system (k-orders 0..kord) from the exact point zc to zc + hvec, at k = 0.
     v_m'' = -sum_l q_l v_{m-l}; the z-Taylor recurrence of v2.step for the vector (v_0..v_kord). Tail: v2's majorant
     with Q = sup over the box of half-side rho of sum_l |q_l| (the block lower-triangular row sum): |V_j| <= K mu^j for
-    all j once Q rho^2 <= 0.9 * 2 NT (NT + 1) (same induction, sup norm over the jet components).
+    all j once Q rho^2 <= 0.9 * 2 NT (NT + 1) (same induction, sup norm over the jet components: |q_{l,i}| <= sup|q_l|
+    rho^-i, so sum_{l,i} |q_{l,i}| |V_{m-l,j-i}| <= Q K mu^j sum_i 2^-i <= 2 Q K mu^j, and mu^2 = 4/rho^2 gives the step for
+    j >= NT - 1; K is the maximum over j <= NT. The factor 0.9 is slack, not needed by the induction).
     -> list over m of the 2x2 transfer blocks T_m, or None (the caller halves rho)."""
     rb = arb(rho)
     try:
@@ -845,7 +997,7 @@ def step_jets(zc, hvec, rho, kord):
                     for i in range(j + 1):
                         s += ql[i] * vv[j - i]
                 V[m].append(-s / ((j + 1) * (j + 2)))
-        Kc = V2.amax(max((V[m][j].abs_upper() for m in range(kord + 1)), key=float) / mu ** j for j in range(NT + 1))
+        Kc = walk_K([[V[m][j].abs_upper() for m in range(kord + 1)] for j in range(NT + 1)], mu)
         tail = (Kc * x ** (NT + 1) / (1 - x)).upper()
         dtail = (Kc * mu * (NT + 1) * x ** NT / ((1 - x) * (1 - x))).upper()
         vals = [P.horner(V[m], hvec) + tail * UNIT for m in range(kord + 1)]
@@ -879,6 +1031,8 @@ def walk_jets(vertices, kord):
         pos = P0
         while pos != P1:
             dist = min([abs(pos - s_) for s_ in sing] + [abs(pos) - V2.LIMZ])
+            if not dist > 0:                                # A3 item 9
+                raise CertFail(f"the walk is not away from the singular set or the Laurent circle at {pos}")
             rho = 0.5 * dist
             rem = abs(P1 - pos)
             while True:
@@ -927,6 +1081,63 @@ def selftest_npb():
     ok = bool(abs(a_ - ref).upper() < arb("1e-20") * ref.upper())
     return dict(spin=SPIN, revert=REVERT or None, npb=float(a_), ref_scaled=float(ref.mid()), ratio=float(a_ / ref.mid()),
                 PASS=ok)
+
+
+def selftest_a3():
+    """A3's tests; each PASSES on the new code and FAILS under its revert (C3_REVERT = the test's name)."""
+    import random
+    from mpmath.libmp import from_man_exp, round_nearest
+    EC()                                                    # imports the certifiers; sets iv.dps = 40
+    rows = {}
+    rng = random.Random(20261203)
+    bad = 0
+    old = ctx.prec
+    for i in range(3000):
+        man, e1 = rng.getrandbits(_IV.prec) | 1, -_IV.prec - rng.randint(-3, 3)
+        man2, e2 = rng.getrandbits(_IV.prec) | 1, -_IV.prec - rng.randint(-3, 3)
+        sg = rng.choice((1, -1))
+        raw1, raw2 = from_man_exp(sg * man, e1, _IV.prec, round_nearest), from_man_exp(man2, e2, _IV.prec, round_nearest)
+        x, y = _IV.make_mpf((raw1, raw1)), _IV.make_mpf((raw2, raw2))
+        ax, ay = arb((sg * man, e1)), arb((man2, e2))
+        ctx.prec = 640
+        truth = (ax.exp(), ay.log(), (ax / ay).atan())
+        tr = [_arb_frac(t) for t in truth]
+        ctx.prec = old
+        for v, (lo, hi) in zip((_IV.exp(x), _IV.log(y), _IV.atan2(x, y)), tr):
+            a_, b_ = _iv_frac(v)
+            bad += not (a_ <= lo and hi <= b_)
+    rows["iv_harden"] = bad == 0
+    bad = 0
+    for i in range(2000):
+        x = arb((rng.getrandbits(200) | 1, -200 - rng.randint(-6, 6)))
+        bad += Fraction(up_float(x)) < _arb_frac(x)[1]
+    rows["upfloat"] = bad == 0
+    z_ = arb(0)
+    tie = [[arb(1), arb(1) + arb((1, -60))], [z_, z_]]
+    rows["walkK"] = bool(walk_K(tie, arb(1)) >= arb(1) + arb((1, -60)))
+    rows["closure_sign"] = (not closes(acb(arb(0, 2)))) and closes(acb(arb(1, "1e-9"))) and (not one_sign(True, True)) \
+        and one_sign(True, False)
+    try:
+        fin_max([arb(1), arb("nan")])
+        rows["finite"] = False
+    except CertFail:
+        rows["finite"] = True
+    rc = {}
+    for nm, extra in (("EPS_DELTA", "wide"), ("EPS_R0", "1.30"), ("C2_PLANT", "holo")):
+        env = {k_: v_ for k_, v_ in os.environ.items() if not k_.startswith(("EPS_", "C2_"))}
+        env.update({nm: extra, "C3_MODE": "modhash"})
+        rc[nm] = subprocess.run([sys.executable, "-I", os.path.abspath(__file__)], env=env, capture_output=True).returncode
+    env = {k_: v_ for k_, v_ in os.environ.items() if not k_.startswith(("EPS_", "C2_"))}
+    env["C3_MODE"] = "modhash"
+    clean = subprocess.run([sys.executable, "-I", os.path.abspath(__file__)], env=env, capture_output=True).returncode
+    rows["envpin"] = all(v_ != 0 for v_ in rc.values()) and clean == 0
+    def rout_of(n):
+        return ROUTF * circle_centres(n)[0][1]
+    rows["strip"] = strip_ok(4000, rout_of(4000)) and not strip_ok(60000, rout_of(60000))
+    f_ = lambda v: _IV.mpf([v - 1e-9, v + 1e-9])
+    rows["winding"] = winding_ok([f_(1), f_(0), f_(1), f_(0)]) and not winding_ok([f_(-1), f_(0), f_(-1), f_(0)]) \
+        and not winding_ok([f_(1), f_(1), f_(0), f_(0)])
+    return dict(spin=SPIN, revert=REVERT or None, tests=rows, env_rc=rc, PASS=all(rows.values()))
 
 
 # ================================================================================ assembly (plan §2, §4)
@@ -1005,7 +1216,7 @@ def has_overlap_omega(kw):
     """kappa * (U increment round L) must contain +w or -w of the present certifier's omega certificate."""
     import _nve_eps_certify as EC_
     w = iv_to_acb(EC_.omega_certificate())
-    return ovl(kw, w) or ovl(kw, -w)
+    return one_sign(ovl(kw, w), ovl(kw, -w))
 
 
 def homotopy_check(mc, t, t_target, hl):
@@ -1015,13 +1226,13 @@ def homotopy_check(mc, t, t_target, hl):
     _, etaT0 = alpha_eta_ball(mc, kT, t_target)
     etaT = (lambda zb: etaT0(zb) + kT / (5 * t_target)) if PLANT == "homplant" else etaT0
     pieces, _, _ = lasso_pieces(hl)
-    eta_sup, dist_lo = arb(0), arb(10)
+    sups, dists = [], []
     for (z0, z1) in pieces:
         zc = (acb(z0) + acb(z1)) / 2
         r = (acb(z1) - acb(z0)).abs_upper() / 2
-        eta_sup = max(eta_sup, etaT(box(zc, float(r.upper()))).abs_upper())
-        for x in ROOTS:
-            dist_lo = min(dist_lo, ((zc - x).abs_lower() - r).lower())
+        sups.append(etaT(box(zc, up_float(r) * 1.0000001)).abs_upper())
+        dists += [((zc - x).abs_lower() - r).lower() for x in ROOTS]
+    eta_sup, dist_lo = fin_max(sups), fin_min(dists)
     return dict(t=t, ok=bool(eta_sup < dist_lo), eta_sup=float(eta_sup.upper()), dist_lo=float(dist_lo.lower()),
                 eta_sup_arb=eta_sup, dist_lo_arb=dist_lo)
 
@@ -1106,16 +1317,25 @@ def build(t_target, nc, hl):
         raise CertFail("a zero of N or D lies in |z| <= R0")
     mc = matching_constants()
     al, be = alpha_beta_jets(mc, t_target)
+    # A3 item 6: the winding of L about (r+, r-, p+, p-), with the existing certifier's own branch test and pin
+    E = EC()
+    try:
+        _bx, _dl, _du, wind, _np = E.lasso_boxes()
+    except (E.BranchFail, E.NotRHP) as e:
+        raise CertFail(f"lasso_boxes, branch or winding: {e}")
+    if not winding_ok(wind):
+        raise CertFail("the winding of L is not (1, 0, 1, 0)")
+    rec["winding"] = [[float(_IV.mpf(w_).a), float(_IV.mpf(w_).b)] for w_ in wind]
     # circle
     Cc = circle_integrals(nc)
-    if REVERT != "closure" and not (Cc["closure"]["dU"].contains(0) and (Cc["closure"]["sq_ratio"] - 1).contains(0)):
+    if REVERT != "closure" and not (Cc["closure"]["dU"].contains(0) and closes(Cc["closure"]["sq_ratio"])):
         raise CertFail("the frame does not close round C")
     log(f"  circle: {nc} boxes, l1 {Cc['Q'][1].str(6)}, Q2 {Cc['Q'][2].str(6)}, Q3 {Cc['Q'][3].str(6)}, crude {Cc['crude'].str(4)}"
         f"  [{time.time() - t0:.0f} s]")
     # lasso
     frb = Frame(b, sqb, Ub, rout=ROUTF * hl / 2)
     Ll = lasso_integrals(hl, al, be, mc, frb, b, t_target)
-    if REVERT != "closure" and not (Ll["sq_end"] / sqb - 1).contains(0):
+    if REVERT != "closure" and not closes(Ll["sq_end"] / sqb):
         raise CertFail("sqrt(ND) does not return to itself round L (branch)")
     kw = (Ll["U_end"] - Ub) * KAP
     if REVERT != "closure" and not has_overlap_omega(kw):
@@ -1158,9 +1378,9 @@ def build(t_target, nc, hl):
     eTb = (KAP * U0).exp()
     rec_nPb = dict(used=float(nPb), scaled=float(fro([[Phb[i][0][0] / eTb, Phb[i][1][0] * eTb] for i in range(2)])),
                    unscaled=float(fro([[Phb[i][j][0] for j in range(2)] for i in range(2)])))
-    mu2 = max((m.abs_upper()) ** 2, (1 / m).abs_upper() ** 2)
-    crudeS = (nPz * max(arb(1), (1 / alS).abs_upper()) * nPb / (2 * KAP)).upper()
-    crudeSA = (mu2 * nPb * max(arb(1), alS.abs_upper()) * nPz / (2 * KAP)).upper()
+    mu2 = fin_max([(m.abs_upper()) ** 2, (1 / m).abs_upper() ** 2])
+    crudeS = (nPz * fin_max([arb(1), (1 / alS).abs_upper()]) * nPb / (2 * KAP)).upper()
+    crudeSA = (mu2 * nPb * fin_max([arb(1), alS.abs_upper()]) * nPz / (2 * KAP)).upper()
     # [CR1] homotopy: sup over L x |k| <= t of |eta| < dist(L, singular set), at the target (and again in run() at
     # every grid radius it reports)
     hc = homotopy_check(mc, t_target, t_target, hl)
@@ -1203,7 +1423,9 @@ def build(t_target, nc, hl):
                Sn=[float(x) for x in C_["Sn"]], SAn=[float(x) for x in C_["SAn"]],
                homotopy=dict(ok=homotopy, eta_sup=float(eta_sup.upper()), dist_lo=float(dist_lo.lower())),
                K4=dict(X=ok_X, m=ok_m, Xi=ok_Xi, S1_vs_fable_closed_form=ok_S1F),
-               steps=dict(circle=nC, lasso=nL), build_time=round(time.time() - t0, 1))
+               closure=dict(circle_dU=Cc["closure"]["dU"].str(10), circle_ratio=Cc["closure"]["sq_ratio"].str(30),
+                            lasso_ratio=(Ll["sq_end"] / sqb).str(30)),
+               modules=module_hashes(), steps=dict(circle=nC, lasso=nL), build_time=round(time.time() - t0, 1))
     return C_, rec
 
 
@@ -1226,7 +1448,7 @@ def truth_rows(radii):
 
 def run():
     t_target = Fraction(os.environ.get("C3_TARGET", "1/80" if SPIN == "9/10" else "1/320"))
-    tT = float(t_target)
+    tT = target_float(t_target)
     nc = int(os.environ.get("C3_NC", "4000"))
     hl = float(os.environ.get("C3_HL", "0.002"))
     tlow = float(Fraction(os.environ.get("C3_TLOW", "1/100000")))
@@ -1235,10 +1457,13 @@ def run():
     out = dict(kind="c3_certificate", revert=REVERT or None)
     if REVERT and os.environ.get("C3_MAIN") == "1":
         raise SystemExit("REFUSE: C3_REVERT is set in a main run")
+    if os.environ.get("C3_MAIN") == "1" and (NZ, NWC, nc, hl) != (32, 420, 4000, 0.002) or \
+            (os.environ.get("C3_MAIN") == "1" and os.environ.get("C3_MATCH")):
+        raise SystemExit("REFUSE: a main run uses the registered NZ, NW, boxes and matching")
     try:
         C_, rec = build(tT, nc, hl)
-    except CertFail as e:
-        out.update(verdict="NO_R", why=str(e))
+    except (CertFail, ValueError, ZeroDivisionError) as e:    # A3 item 7: series errors get their own reason
+        out.update(verdict="NO_R", why=(str(e) if isinstance(e, CertFail) else f"{type(e).__name__}: {e}"))
         log(f"VERDICT spin {SPIN}: NO r ({e})")
         return out
     out.update(rec)
@@ -1313,6 +1538,15 @@ if __name__ == "__main__":
     mode = os.environ.get("C3_MODE", "jetcheck")
     if mode == "selftest_npb":
         r = selftest_npb()
+        log(json.dumps(r))
+        sys.exit(0 if r["PASS"] else 1)
+    if mode == "modhash":
+        EC()
+        import _nve_lower_kc as _kc                         # noqa: F401  (hashed too: the engine of the jets check)
+        log(json.dumps(module_hashes()))
+        sys.exit(0)
+    if mode == "selftest_a3":
+        r = selftest_a3()
         log(json.dumps(r))
         sys.exit(0 if r["PASS"] else 1)
     if mode == "selftest_ivconv":

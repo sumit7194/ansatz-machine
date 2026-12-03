@@ -4,6 +4,7 @@
 Reads data/nve/fable_c3/cert_*.json; writes data/nve/fable_c3/controls_verdict.json or k6.json."""
 import json
 import os
+import re
 import sys
 
 G = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "nve", "fable_c3")
@@ -26,10 +27,16 @@ def controls():
     rows["K5 homplant 9_10"] = bool(r and r.get("verdict") == "NO_R" and r.get("homotopy", {}).get("ok") is False)
     r = load("cert_9_10_branchflip.json")                      # K5: the branch must not return round L, NO r
     rows["K5 branchflip 9_10"] = bool(r and r.get("verdict") == "NO_R" and "branch" in str(r.get("why", "")))
+    for pl in ("epsbranch", "epsbranch0"):                     # K5 (A3 item 6): lasso_boxes' own branch test must refuse
+        r = load(f"cert_9_10_{pl}.json")
+        why = str(r.get("why", "")) if r else ""
+        rows[f"K5 {pl} 9_10"] = bool(r and r.get("verdict") == "NO_R" and why.startswith("lasso_boxes")
+                                     and "branch" in why)
     r = load("cert_227_250.json")                              # K2: the true zero inside
     rows["K2 227_250"] = bool(r and r.get("K2", {}).get("behaves") is True and r.get("verdict") != "" )
     for nm in ("cert_9_10_even.json", "cert_3_10_even.json", "cert_9_10_s1flip.json", "cert_9_10_homplant.json",
-               "cert_9_10_branchflip.json", "cert_227_250.json"):
+               "cert_9_10_branchflip.json", "cert_9_10_epsbranch.json", "cert_9_10_epsbranch0.json",
+               "cert_227_250.json"):
         r = load(nm)
         rows[f"no revert in {nm}"] = bool(r is not None and r.get("revert") is None)
     ok = all(rows.values())
@@ -57,7 +64,16 @@ def k6():
         tgt = 1 / 80 if sp == "9_10" else 1 / 320
         g = c["grid"][0]
         fr = [x for x in f["radii"] if abs(x["t"] - tgt) < 1e-12]
-        row = dict(constants=inf, all_bound_float=all(v["bounds_float"] for v in inf.values()))
+        # A3 item 10: the c2, c3 balls must contain the grade's 60-digit values (no tolerance); the nine constants above
+        # are tightness checks against floats, with a 1e-9 relative tolerance
+        from flint import arb
+        gr = [json.loads(l) for l in open(os.path.join(G, "formula.jsonl")) if json.loads(l)["spin"] == sp.replace("_", "/")][-1]
+        cont = {}
+        for nm in ("c2", "c3"):
+            parts = re.findall(r"\[[^\]]*\]", c[nm])
+            cont[nm] = len(parts) == 2 and all(arb(pt).contains(arb(v)) for pt, v in zip(parts, gr[nm]))
+        row_c = dict(c2_c3_contain_grade=cont, note="the nine constants are tightness checks, 1e-9 relative tolerance")
+        row = dict(row_c, constants=inf, all_bound_float=all(v["bounds_float"] for v in inf.values()))
         if fr:
             fr = fr[0]
             row["at_target"] = dict(t=tgt, eps2=(g["eps2"], fr["eps2"]), eps3=(g["eps3"], fr["eps3"]),
