@@ -1,0 +1,17 @@
+# Blind check on the version 3 draft: ruling (2026-12-03; internal)
+
+**What was run:** `tools/blind_check.py "The Bridge"` on the added lines only (git diff 576e9f6 against 3f56476), for `main.tex` and
+`appendix_G.tex`. It blocked 12 lines of `main.tex` (38, 146, 165, 168, 182, 200, 236, 238, 239, 290, 356, 487) and 1 of
+`appendix_G.tex`. `appendix_I.tex` passes the check as a whole file.
+
+| matched string | lines | what it is |
+|---|---|---|
+| `a=0` | 10 of `main.tex`, 1 of `appendix_G.tex` | a spin written as a decimal (0.3 or 0.9), as in version 2; no line states a zero-spin result |
+| `1.06` | 165 | the published Statement A radius in Table 1, unchanged from version 2 |
+| `1.037` | 487 | digits of the arXiv number 2501.03792 |
+
+**Ruling (the Bridge, 2026-12-03, after checking the added lines at source and rerunning the check):** all false positives.
+The text, the table row and the arXiv number stay as they are.
+
+**What the ruling covers:** these added lines. Later added lines are checked again. The message hook stays on: no paper text
+goes into a message, and lines are cited by number. Publication still waits for Sumit.
