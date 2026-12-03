@@ -15,3 +15,7 @@ The text, the table row and the arXiv number stay as they are.
 
 **What the ruling covers:** these added lines. Later added lines are checked again. The message hook stays on: no paper text
 goes into a message, and lines are cited by number. Publication still waits for Sumit.
+
+## Second ruling (2026-12-03): the Zenodo description
+The check also stops `ZENODO_DESCRIPTION.md` on two changed lines (35 and 52). Both carry over version 2's clauses that write a spin as a
+decimal, on rejoined lines. **Ruling (the Bridge, 2026-12-03): false positives; the lines stay as they are.** It covers these two lines.

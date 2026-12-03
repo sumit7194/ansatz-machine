@@ -44,12 +44,13 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 ## 2b. The order-4 bound at small k, spins 0.9 and 0.3 (§4.2, Appendix I)
 
 Interpreter: Python 3.13 with python-flint 0.9.0 and mpmath 1.3.0. Plan and amendments: `data/nve/fable_c3/CERT_PLAN.md`.
-Results and the reading: `data/nve/fable_c3/CERT_RESULT.md`.
+Results: `data/nve/fable_c3/CERT_RESULT.md`. Run the commands from the repository root with that interpreter as `python`, and with no `C3_*`,
+`EPS_*` or `C2_*` variable set beyond those shown (the script refuses stray ones).
 
 | claim | command | expected output | run time |
 |---|---|---|---|
-| spin 0.9, 0 < \|k\| ≤ 1/80 | `NVE_SPIN=9/10 C3_R0=1.2639 C3_U0=-0.4 C3_MODE=run C3_TARGET=1/80 C3_OUT=out.json python -I -u scripts/_nve_c3_certify.py` | `VERDICT spin 9/10 ... CERTIFIED ...; target 1/80 passed: True`, margin 3.52 (records: `run5/cert_9_10.json/.out`) | about 6 min |
-| spin 0.3, 0 < \|k\| ≤ 1/320 | `NVE_SPIN=3/10 C3_R0=1.1492 C3_U0=0.7 ... C3_TARGET=1/320 ...` | `target 1/320 passed: True`, margin 1950 (`run5/cert_3_10.json/.out`) | about 4 min |
+| spin 0.9, 0 < \|k\| ≤ 1/80 | `NVE_SPIN=9/10 C3_R0=1.2639 C3_U0=-0.4 C3_MODE=run C3_TARGET=1/80 C3_OUT=out_9_10.json python -I -u scripts/_nve_c3_certify.py` | `VERDICT spin 9/10 ... CERTIFIED ...; target 1/80 passed: True`, margin 3.52 (records: `run5/cert_9_10.json/.out`) | about 6 min |
+| spin 0.3, 0 < \|k\| ≤ 1/320 | `NVE_SPIN=3/10 C3_R0=1.1492 C3_U0=0.7 C3_MODE=run C3_TARGET=1/320 C3_OUT=out_3_10.json python -I -u scripts/_nve_c3_certify.py` | `target 1/320 passed: True`, margin 1950 (`run5/cert_3_10.json/.out`) | about 4 min |
 | the whole sequence, controls first | `zsh tools/c3_cert_lane5.sh` (writes `run5/`; the paths at its top name the interpreters) | `controls all refused as registered`, then `LANE_DONE` (`run5/cert_lane.log`) | about 40 min |
 | a true zero inside (must refuse) | `run5/cert_227_250.json`, `run5/zero_227_250.json` | 1/80 refused; certified only to 1.4416e-4, below the zero at 1.6253e-4 | 5 min |
 | c2 and c3 algebra, exact | `python -I paper/checks/c3_algebra_check.py` | 5 lines, all PASS (two are controls) | seconds |

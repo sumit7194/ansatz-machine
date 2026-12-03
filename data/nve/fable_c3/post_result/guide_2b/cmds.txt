@@ -1,0 +1,2 @@
+NVE_SPIN=9/10 C3_R0=1.2639 C3_U0=-0.4 C3_MODE=run C3_TARGET=1/80 C3_OUT=out_9_10.json python -I -u scripts/_nve_c3_certify.py
+NVE_SPIN=3/10 C3_R0=1.1492 C3_U0=0.7 C3_MODE=run C3_TARGET=1/320 C3_OUT=out_3_10.json python -I -u scripts/_nve_c3_certify.py

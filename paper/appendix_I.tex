@@ -1,5 +1,5 @@
 % Appendix I: the order-4 remainder bound near Kerr at spins 9/10 and 3/10. Sources: data/nve/fable_c3/CERT_PLAN.md (with
-% Amendments A1 to A4), scripts/_nve_c3_certify.py, records and the reading: data/nve/fable_c3/CERT_RESULT.md. DRAFT, not published.
+% Amendments A1 to A4), scripts/_nve_c3_certify.py, records: data/nve/fable_c3/CERT_RESULT.md. DRAFT, not published.
 \section{The small-$k$ stretches at spins 0.9 and 0.3: an order-4 remainder bound}\label{app:order4}
 
 Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
@@ -149,13 +149,15 @@ Larger radii passed too, which makes the ranges overlap the first segments; they
 engine). The certificate refuses $1/80$ and reaches only $1.4416\times10^{-4}$. (ii) With the twist replaced by $k\mapsto k^2$ the true
 $c_2$ and $c_3$ vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) Planted errors at spin $0.9$:
 a sign flip of $S_1$ in the cross-check of $\Xi$ is refused by that overlap check; an over-large shift in the homotopy check is
-refused by that check; a branch flipped on one piece is refused by the closure test or by the existing branch test. The first two change
-only the check itself and leave the bound unaltered. (iv) The certified bound lies above the 50-digit engine's remainder at every
+refused by that check; a branch flipped on one piece of the lasso's frame is refused by the closure test. In the branch pass of
+Appendix~\ref{app:A}, which this certificate reruns for the winding of $L$, a branch flipped on one piece is refused by the test at the shared vertex,
+and a branch flipped on every piece by the pin at $b$. The sign flip, the over-large shift and these last two change only the check
+that refuses them and leave the bound unaltered. (iv) The certified bound lies above the 50-digit engine's remainder at every
 radius tested: the ratio of the bound to the largest of the 16 remainders there is at least $2{,}479$ at spin $0.9$ and $316$ at spin $0.3$
 (radii of $1/10$ and above could not be evaluated there). (v) One tightness control, which compares nine constants of the bound
 with earlier floats within a relative $10^{-9}$, fails for one of them: $\hat\ell_1$ at spin $0.9$ is $0.02\%$ below a float computed on a different, homotopic
 polygon, and bounds the float on the same polygon. It tests the transcription of the constants and not the derivation. The $c_2$
-and $c_3$ balls contain 60-digit values computed by a separate route. (vi) Reads by AI sessions that had not written the code found one defect that
+and $c_3$ balls contain values computed at 60 digits by a separate route and stored to 40. (vi) Reads by AI sessions that had not written the code found one defect that
 mattered to a bound (a tail in the wrong scaling), and the author's checklist found a conversion, used only in
 cross-checks, that was not rounded outward. Later reads of the text, of the reused code and of the changes found no wrong step. They found lines that were not
 rigorous as written and checks that were weaker than stated (Amendments A3 and A4). Each was fixed. Eight of A3's fixes have a test that fails on
@@ -166,5 +168,5 @@ the old line, and A4 adds a test at each call site that fails when that call is 
 $316$--$62{,}812$ at spin $0.3$. So an error that made the remainder bound too small by a factor of up to $2{,}479$ at spin $0.9$, or $316$ at spin
 $0.3$, would not be visible in it; a factor of $300$ is not visible at either spin, and no planted-error control sees it. Check (ii) would
 hold for any sound assembly. Check (i) does not test $E_C+E_L$: with both set to zero the certificate would still stop before the zero, at $1.597\times10^{-4}$.
-No control alters a $k$-tail, a $z$-tail, the walk, the Laurent data or (Z2) and (Z3). So the order-4 bound rests on the proof above and on
+No control plants an error in a $k$-tail, a $z$-tail, the walk, the Laurent data or (Z2) and (Z3). So the order-4 bound rests on the proof above and on
 the reads, not on the controls. There is no second interval implementation, and the proof is not machine-checked.

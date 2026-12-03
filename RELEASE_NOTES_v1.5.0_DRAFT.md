@@ -18,7 +18,7 @@
 - A second defect, found by our own checklist: `iv_to_acb` was not outward-rounded. It fed only cross-checks, not the
   bound. Fixed, tested, and the full sequence rerun: every record identical except timings.
 - Reads of the text, the reused code and the changes then found no wrong step, but lines not rigorous as written and checks weaker than stated.
-  Closed in two amendments, with tests, and the sequence rerun twice (run4, run5). run5, the reading, has no value different from run4; run4's
+  Closed in two amendments, with tests, and the sequence rerun twice (run4, run5). run5, the reported run, has no value different from run4; run4's
   largest move was 2.9e-9 relative, outward, in one diagnostic.
 - One hold check (H5) of the segment certificate could not be evaluated from its records.
 

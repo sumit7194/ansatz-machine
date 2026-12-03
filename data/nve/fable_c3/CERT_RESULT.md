@@ -11,7 +11,7 @@ controls first, into run5/ (741c2f3).
 - The winding of L about (r+, r−, p+, p−) is within 1e-15 of (1, 0, 1, 0). Closure ratios are 1 to within 8e-25 (circle)
   and 8e-20 (lasso), and −1 is excluded.
 - **K6: ALARM (K6, literal), for the same item only** (ℓ̂1 at 9/10; the cross-loop cause is below). The c2 and c3 balls
-  contain the grade's 60-digit values.
+  contain the grade's values (computed at 60 digits, stored to 40).
 - Tests: selftest_npb, selftest_ivconv and selftest_a3 pass and every revert fails; the call-site tests, 26 of 26; the
   series check, 40 of 40; the algebra check, 5 of 5.
 
