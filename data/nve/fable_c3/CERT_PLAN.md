@@ -354,3 +354,39 @@ relative" was wrong for one field, `homotopy_eta_sup` at spin 3/10, at two of it
 and 2.87e-9 (grid row 55). Cause, isolated: the 1.0000001 factor on the homotopy box radius. With that factor set to 1, or
 with only that line reverted, run3's value comes back exactly at all 55 radii
 (`post_result/a3_homotopy_factor.{py,out}`). The shift is outward. Every other recorded change is at most 4e-16.
+
+## Amendment A4 (2026-12-03, before any code change; on the Bridge's ruling after the read of the diff 18477cf..e5f2bc0)
+**Why.** The read of A3's diff found nothing wrong in the bound and no inward rounding, and nine gaps in controls, tests,
+records and text (G-a to G-i, in the Bridge's fleet/reads/). Each is closed here.
+
+**No bound, radius or margin changes.** No line that computes an enclosure is edited. **Expectation: run5 equals run4 to
+the printed digits,** except: timings; `modules` (taken at the start and again at the end), `inputs`, `versions` and `plant`
+now in every record, including the three NO_R ones; and the new test outputs. Anything else that moves is reported to the Bridge first.
+
+**Code.**
+1. **G-a:** the branchflip verdict requires the exact refusal string of the lasso's closure test.
+2. **G-b, call sites:** a new script, `scripts/c3_selftest_sites.py`. For each call site it replaces the helper by a
+   sentinel, calls the real caller, and requires the sentinel to surface; then it applies the named one-line mutation to a
+   copy of the source (the old line, or the call deleted) and requires the same test to FAIL. Sites: the homotopy radius,
+   the homotopy maximum on a non-finite shift, the strip check, the winding check, the Ξ̂ coefficient count, the walk's step guard,
+   the circle and lasso closures, the ω gate, the walk majorant, the double of R_k, the target's double, and the series-error
+   mapping. (The read names "two missing reverts" in summary form; I read them as the coefficient count and the step
+   guard, and cover the target double and the error mapping too.)
+   - Rows: wide intervals for exp, log, atan2, cos, sin, and for each function a planted inward raw version that the
+     un-hardened call fails; balls of positive radius for up_float; the real lasso reversed (refused) and widened
+     (accepted); the REFUSE text in the environment test.
+3. **G-c:** the series check gets complex centres (Gaussian rationals, exact), the certificate's own `laurent_m`,
+   `Frame.predict` (against 120-digit values), and the cap-1 path of `q_jets`.
+4. **G-d:** a registered run (C3_REG=1, set by the lane) refuses C3_TLOW, C3_NZ, C3_NW, C3_MATCH, an unregistered target, an unknown
+   plant, or a run directory outside fable_c3. The lane unsets every C3_*, EPS_*, C2_* and NVE_* variable first. Every record
+   carries its plant, the module hashes (start and end must agree), the sha256 of the files it read, and the python, python-flint and mpmath
+   versions. The lane also hashes `_nve_spin_scan.py` and the input files.
+5. **G-e:** everything after `build` is inside the same error handler. The old JSON is deleted before a run. In the lane a
+   nonzero rc from any certificate is an ALARM.
+6. **G-h:** the lane logs are committed (`git add -f`).
+
+**Text:** G-f, G-g, G-i.
+
+**The run (run5).** The full registered sequence on the new code, controls first, as run4, plus the call-site tests. If it
+equals run4 to the printed digits apart from the fields listed above, and every test and control behaves, it is THE READING;
+run3 and run4 are kept. Otherwise it is reported first. The Bridge reads this amendment's diff; there is no new cold read.
