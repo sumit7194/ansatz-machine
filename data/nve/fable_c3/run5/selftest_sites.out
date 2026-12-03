@@ -1,0 +1,26 @@
+PASS site homotopy_radius {"as_coded": true, "mutated": false}
+PASS site homotopy_finite {"as_coded": true, "mutated": false}
+PASS site strip {"as_coded": true, "mutated": false}
+PASS site winding {"as_coded": true, "mutated": false}
+PASS site xihat_len {"as_coded": true, "mutated": false}
+PASS site walk_guard {"as_coded": true, "mutated": false}
+PASS site circle_closure {"as_coded": true, "mutated": false}
+PASS site lasso_closure {"as_coded": true, "mutated": false}
+PASS site omega_gate {"as_coded": true, "mutated": false}
+PASS site walk_K {"as_coded": true, "mutated": false}
+PASS site rk {"as_coded": true, "mutated": false}
+PASS site target {"as_coded": true, "mutated": false}
+PASS site series_error {"as_coded": true, "mutated": false}
+PASS site after_build {"as_coded": true, "mutated": false}
+PASS site unknown_plant {"as_coded": true, "mutated": false}
+PASS up_float, balls of positive radius {"naive_sum_misses": 995}
+PASS winding, the real lasso {}
+PASS winding, the real lasso reversed, refused {}
+PASS winding, the real lasso widened, accepted {}
+PASS iv exp, wide and points {}
+PASS iv log, wide and points {}
+PASS iv atan2, wide and points {}
+PASS iv cos, wide and points {}
+PASS iv sin, wide and points {}
+PASS iv planted inward raw is caught un-hardened {"misses": {"exp": 200, "log": 200, "atan2": 300, "cos": 178, "sin": 184}}
+PASS iv planted inward raw is covered once hardened {"misses": {"exp": 0, "log": 0, "atan2": 0, "cos": 0, "sin": 0}}

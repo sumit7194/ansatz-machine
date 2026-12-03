@@ -1,0 +1,65 @@
+bound_227_250.json identical apart from timings
+cert_227_250.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_3_10.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_3_10_even.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_9_10.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_9_10_branchflip.json 
+     /inputs ADDED 
+     /modules ADDED 
+     /plant ADDED 
+     /spin ADDED 
+     /versions ADDED 
+cert_9_10_epsbranch.json 
+     /inputs ADDED 
+     /modules ADDED 
+     /plant ADDED 
+     /spin ADDED 
+     /versions ADDED 
+cert_9_10_epsbranch0.json 
+     /inputs ADDED 
+     /modules ADDED 
+     /plant ADDED 
+     /spin ADDED 
+     /versions ADDED 
+cert_9_10_even.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_9_10_homplant.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+cert_9_10_s1flip.json 
+     /inputs ADDED 
+     /modules/_nve_c3_certify.py CHANGED c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030b -> b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442
+     /versions ADDED 
+controls_verdict.json identical apart from timings
+k6.json identical apart from timings
+zero_227_250.json identical apart from timings
+out differs: bound_227_250.out
+out differs: cert_lane.out
+out differs: flint_series_check.out
+out differs: modhash.out
+out differs: selftest_a3_3_10.out
+out differs: selftest_a3_9_10.out
+out differs: selftest_a3_revert_closure_sign.out
+out differs: selftest_a3_revert_envpin.out
+out differs: selftest_a3_revert_finite.out
+out differs: selftest_a3_revert_iv_harden.out
+out differs: selftest_a3_revert_strip.out
+out differs: selftest_a3_revert_upfloat.out
+out differs: selftest_a3_revert_walkK.out
+out differs: selftest_a3_revert_winding.out
+fields changed, removed or only in one run (modules aside): 0

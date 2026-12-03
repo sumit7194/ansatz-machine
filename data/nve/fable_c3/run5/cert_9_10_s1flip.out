@@ -1,0 +1,11 @@
+c3 certificate: spin 9/10, R0 1.2639, u0 -0.4, target 1/80, plant 's1flip', revert 'none'
+  circle: 4000 boxes, l1 [2.01956 +/- 2.90e-6], Q2 [0.340551 +/- 9.07e-8], Q3 [0.204007 +/- 1.59e-7], crude [2.065 +/- 2.20e-4]  [129 s]
+  lasso: 1832 pieces, l1hat [2.63148 +/- 1.56e-7], G2 [0.759356 +/- 1.43e-7], crude [1.820e+4 +/- 2.80], kappa dU [1.39810427 +/- 6.17e-9] + [-1.62837404 +/- 5.80e-9]j  [209 s]
+  walk: 4516 + 935 steps; c2 [0.0158145357 +/- 7.70e-11] + [-0.0016175848 +/- 9.36e-11]j; c3 [-0.006217754 +/- 1.93e-10] + [0.041174652 +/- 1.58e-10]j  [396 s]
+  homotopy [CR1] True (sup|eta| 0.00293 < dist 0.1487); K4 overlaps X True, m True, Xi False; S1 vs Fable's closed form True
+  t = 0.0125: Z1 True (margin 3.521), Z2 True, Z3 True; E_C 2.316e-07, E_L 3.927e-07; nu/t^3 2.316, zeta/t^2 5.046
+  t = 0.013125: Z1 True (margin 3.200), Z2 True, Z3 True; E_C 2.818e-07, E_L 4.798e-07; nu/t^3 2.319, zeta/t^2 5.062
+  t = 0.0137813: Z1 True (margin 2.907), Z2 True, Z3 True; E_C 3.430e-07, E_L 5.866e-07; nu/t^3 2.321, zeta/t^2 5.079
+  t = 0.0235706: Z1 False (margin 0.906), Z2 True, Z3 True; E_C 2.997e-06, E_L 6.211e-06; nu/t^3 2.364, zeta/t^2 6.205
+VERDICT spin 9/10 (plant 's1flip'): NO_R; target 1/80 passed: True
+wrote data/nve/fable_c3/run5/cert_9_10_s1flip.json

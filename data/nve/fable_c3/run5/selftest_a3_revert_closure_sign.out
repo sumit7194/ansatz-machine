@@ -1,0 +1,1 @@
+{"spin": "9/10", "revert": "closure_sign", "tests": {"iv_harden": true, "upfloat": true, "walkK": true, "closure_sign": false, "finite": true, "envpin": true, "strip": true, "winding": true}, "env_rc": {"EPS_DELTA": [1, true], "EPS_R0": [1, true], "C2_PLANT": [1, true]}, "PASS": false}

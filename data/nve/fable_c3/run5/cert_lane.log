@@ -1,0 +1,44 @@
+2026-12-03 15:25:15 START at HEAD 25bb86c6bf578f519679f9350246033abce8d603; sha256 scripts/_nve_c3_certify.py=b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442eb20 scripts/fable_c3_zero227.py=3b02da39c3bcadfe479b4e83f6950e7b239f323608715f916a8d9b344b6e840f scripts/fable_c3_bound.py=bd18da80e21b80b83ba1fa929cf66831b5d8348e7ad6d5a944fe7fb20811d780 scripts/c3_controls_verdict.py=67e388b838d01f6e10b3fe6db9baeba4f41cf460ede28f7a7b95144be7247e88 tools/c3_cert_lane5.sh=52c7617ed7d281e82fb599d70d43a794a17f1a0288a9682339d6527a388bb0e3 tools/nk_niced_gate.sh=b9db99da9747319e409522fe90e96bfa117a54c1083c54beddeb924f67c243fb scripts/c3_selftest_sites.py=8d0055bef8b35d1bfd6e048f0ddaf3304104f675dd558e5da789bf63416ec8ad scripts/_nve_spin_scan.py=2716954475f6466f85be31dfe770d2ab94e1d8b4d8b4a594397c11cb5bab9821 scripts/fable_c3_engine.py=c528fa57a8f842b3d9779e80dcc5492790f42d88c4d69d3a93b1c49432554f2f data/nve/fable_c3/formula.jsonl=6fe43e15c484a2bf710d516e8bcb742dab13b98d23fccc75fb3943f7b7ea5017 data/nve/fable_c3/bound_9_10.json=b6c1a9a541a0f6b03a53f4860caf89c82ce98faa04b252903c8215e2ea9fed5d data/nve/fable_c3/bound_3_10.json=15d20695b78c2c2a63a144cdb4419de66e0cab2b3067345d264d86f6828e3a61 data/nve/fable_c3/engine_9_10.jsonl=de004e6c26d5ff46370a634aa20d21a3b0f0067c6a0691e5d0f2d376dbf2e6dc data/nve/fable_c3/engine_3_10.jsonl=d66d1e00d4a3087d59d8d7947bfb6385f7fdb8ad582eb031957c7ad8f276cba3 data/nve/fable_c3/engine_227_250.jsonl=431f8c0e7b3a765917f363a5e3d87dc8d61440750f4f84278e425fb90260c2b1 paper/checks/flint_series_check.py=4900c7001f060d22f558b738fd12dfc32ec1181c41671e609ee55e2cb6c6229b paper/checks/c3_algebra_check.py=b5d38b3fb7d0b49c480a9da51ee505f247ff37f47e375d316ee60b87bcc83a2e 
+2026-12-03 15:25:17 modhash rc 0: {"_nve_c2_certify.py": "7cedd3fb6558b44fbb1cf046efaab437e8128efce2ad8d1c3765da0d2c7ff6c7", "_nve_c3_certify.py": "b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442eb20", "_nve_eps_certify.py": "e6cd90a40e7e78a564cc5bd7bb62213c8b486b38275feda6463b5ce4cdad73aa", "_nve_lower.py": "bd99a886a1291b5ef59d6e774e9de2f02d44f2d85f9dc96a69cad6ddcffa55b8", "_nve_lower_kc.py": "cca58e5b6a66ea9d65dce8ba9c22cd632520e3f4331b5db22fc3e1ef320530f0", "_nve_monodromy.py": "651cb46adfa917fef3e3fb6b7cf791b0b2c4a430ef3c699e8062130cb3d770f8", "_nve_route1_proto.py": "48a8bd1d170d855ec5c624ba34e989d554bb50109c6d018c59d0ae5a0dda1004", "_nve_route1_segment_v2.py": "7fa91ccae3e592cd2beeb32fe72b76e51b66f25bbd7d4342d57b6b9c098646b3"}
+2026-12-03 15:25:17 selftest_npb rc 0 (must be 0); under revert rc 1 (must be 1)
+2026-12-03 15:25:37 selftest_ivconv rc 9/10 0, 3/10 0 (must be 0); under revert rc 1 (must be 1)
+2026-12-03 15:25:39 selftest_a3 9/10 revert 'none' rc 0
+2026-12-03 15:25:42 selftest_a3 3/10 revert 'none' rc 0
+2026-12-03 15:25:45 selftest_a3 9/10 revert 'iv_harden' rc 1
+2026-12-03 15:25:47 selftest_a3 9/10 revert 'upfloat' rc 1
+2026-12-03 15:25:50 selftest_a3 9/10 revert 'walkK' rc 1
+2026-12-03 15:25:53 selftest_a3 9/10 revert 'closure_sign' rc 1
+2026-12-03 15:25:56 selftest_a3 9/10 revert 'finite' rc 1
+2026-12-03 15:26:01 selftest_a3 9/10 revert 'envpin' rc 1
+2026-12-03 15:26:04 selftest_a3 9/10 revert 'strip' rc 1
+2026-12-03 15:26:06 selftest_a3 9/10 revert 'winding' rc 1
+2026-12-03 15:26:10 flint_series_check rc 0
+2026-12-03 15:26:11 c3_algebra_check rc 0
+2026-12-03 15:26:25 selftest_sites rc 0
+2026-12-03 15:26:25 K2 locator start
+2026-12-03 15:29:45 K2 locator rc 0
+2026-12-03 15:29:45 227/250 constants start
+2026-12-03 15:29:46 227/250 constants rc 0
+2026-12-03 15:29:46 cert 9/10 plant 'even' start
+2026-12-03 15:32:52 cert 9/10 plant 'even' rc 0
+2026-12-03 15:32:52 cert 3/10 plant 'even' start
+2026-12-03 15:35:25 cert 3/10 plant 'even' rc 0
+2026-12-03 15:35:25 cert 9/10 plant 's1flip' start
+2026-12-03 15:42:09 cert 9/10 plant 's1flip' rc 0
+2026-12-03 15:42:09 cert 9/10 plant 'homplant' start
+2026-12-03 15:49:12 cert 9/10 plant 'homplant' rc 0
+2026-12-03 15:49:12 cert 9/10 plant 'branchflip' start
+2026-12-03 15:52:29 cert 9/10 plant 'branchflip' rc 0
+2026-12-03 15:52:29 cert 9/10 plant 'epsbranch' start
+2026-12-03 15:52:31 cert 9/10 plant 'epsbranch' rc 0
+2026-12-03 15:52:31 cert 9/10 plant 'epsbranch0' start
+2026-12-03 15:52:32 cert 9/10 plant 'epsbranch0' rc 0
+2026-12-03 15:52:32 cert 227/250 plant 'none' start
+2026-12-03 15:58:50 cert 227/250 plant 'none' rc 0
+2026-12-03 15:58:50 controls all refused as registered
+2026-12-03 15:58:50 cert 9/10 plant 'none' start
+2026-12-03 16:03:27 cert 9/10 plant 'none' rc 0
+2026-12-03 16:03:27 cert 3/10 plant 'none' start
+2026-12-03 16:06:52 cert 3/10 plant 'none' rc 0
+2026-12-03 16:06:52 K6 rc 0
+2026-12-03 16:06:52 LANE_DONE

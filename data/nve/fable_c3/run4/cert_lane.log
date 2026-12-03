@@ -1,0 +1,43 @@
+2026-12-03 14:18:23 START at HEAD b9980ee36077504427e648358a44f08ba7aab6be; sha256 scripts/_nve_c3_certify.py=c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030bb9f2 scripts/fable_c3_zero227.py=3b02da39c3bcadfe479b4e83f6950e7b239f323608715f916a8d9b344b6e840f scripts/fable_c3_bound.py=bd18da80e21b80b83ba1fa929cf66831b5d8348e7ad6d5a944fe7fb20811d780 scripts/c3_controls_verdict.py=79985a959b955b957c098dda8193e8a5bae2cd8d8d0442d77d6dbc2f85514193 tools/c3_cert_lane4.sh=ea063fd9d19845461f40447c3cd929fdbd6b7b58f735d6d05a26a78c602346e0 tools/nk_niced_gate.sh=b9db99da9747319e409522fe90e96bfa117a54c1083c54beddeb924f67c243fb paper/checks/flint_series_check.py=576d8ac5ff590127a72671b66ee7db0d006d638cfa2c6bb1891667c6fbc86847 paper/checks/c3_algebra_check.py=b5d38b3fb7d0b49c480a9da51ee505f247ff37f47e375d316ee60b87bcc83a2e 
+2026-12-03 14:18:24 modhash rc 0: {"_nve_c2_certify.py": "7cedd3fb6558b44fbb1cf046efaab437e8128efce2ad8d1c3765da0d2c7ff6c7", "_nve_c3_certify.py": "c69bd8033041e9692ea3a5e6524b7bcd074eec5269889a33eb416564030bb9f2", "_nve_eps_certify.py": "e6cd90a40e7e78a564cc5bd7bb62213c8b486b38275feda6463b5ce4cdad73aa", "_nve_lower.py": "bd99a886a1291b5ef59d6e774e9de2f02d44f2d85f9dc96a69cad6ddcffa55b8", "_nve_lower_kc.py": "cca58e5b6a66ea9d65dce8ba9c22cd632520e3f4331b5db22fc3e1ef320530f0", "_nve_monodromy.py": "651cb46adfa917fef3e3fb6b7cf791b0b2c4a430ef3c699e8062130cb3d770f8", "_nve_route1_proto.py": "48a8bd1d170d855ec5c624ba34e989d554bb50109c6d018c59d0ae5a0dda1004", "_nve_route1_segment_v2.py": "7fa91ccae3e592cd2beeb32fe72b76e51b66f25bbd7d4342d57b6b9c098646b3"}
+2026-12-03 14:18:25 selftest_npb rc 0 (must be 0); under revert rc 1 (must be 1)
+2026-12-03 14:18:47 selftest_ivconv rc 9/10 0, 3/10 0 (must be 0); under revert rc 1 (must be 1)
+2026-12-03 14:18:50 selftest_a3 9/10 revert 'none' rc 0
+2026-12-03 14:18:53 selftest_a3 3/10 revert 'none' rc 0
+2026-12-03 14:18:56 selftest_a3 9/10 revert 'iv_harden' rc 1
+2026-12-03 14:18:59 selftest_a3 9/10 revert 'upfloat' rc 1
+2026-12-03 14:19:02 selftest_a3 9/10 revert 'walkK' rc 1
+2026-12-03 14:19:04 selftest_a3 9/10 revert 'closure_sign' rc 1
+2026-12-03 14:19:07 selftest_a3 9/10 revert 'finite' rc 1
+2026-12-03 14:19:14 selftest_a3 9/10 revert 'envpin' rc 1
+2026-12-03 14:19:17 selftest_a3 9/10 revert 'strip' rc 1
+2026-12-03 14:19:20 selftest_a3 9/10 revert 'winding' rc 1
+2026-12-03 14:19:21 flint_series_check rc 0
+2026-12-03 14:19:22 c3_algebra_check rc 0
+2026-12-03 14:19:22 K2 locator start
+2026-12-03 14:22:52 K2 locator rc 0
+2026-12-03 14:22:52 227/250 constants start
+2026-12-03 14:22:54 227/250 constants rc 0
+2026-12-03 14:22:54 cert 9/10 plant 'even' start
+2026-12-03 14:25:46 cert 9/10 plant 'even' rc 0
+2026-12-03 14:25:46 cert 3/10 plant 'even' start
+2026-12-03 14:28:02 cert 3/10 plant 'even' rc 0
+2026-12-03 14:28:02 cert 9/10 plant 's1flip' start
+2026-12-03 14:33:51 cert 9/10 plant 's1flip' rc 0
+2026-12-03 14:33:51 cert 9/10 plant 'homplant' start
+2026-12-03 14:40:13 cert 9/10 plant 'homplant' rc 0
+2026-12-03 14:40:13 cert 9/10 plant 'branchflip' start
+2026-12-03 14:43:45 cert 9/10 plant 'branchflip' rc 0
+2026-12-03 14:43:45 cert 9/10 plant 'epsbranch' start
+2026-12-03 14:43:47 cert 9/10 plant 'epsbranch' rc 0
+2026-12-03 14:43:47 cert 9/10 plant 'epsbranch0' start
+2026-12-03 14:43:48 cert 9/10 plant 'epsbranch0' rc 0
+2026-12-03 14:43:48 cert 227/250 plant 'none' start
+2026-12-03 14:49:13 cert 227/250 plant 'none' rc 0
+2026-12-03 14:49:13 controls all refused as registered
+2026-12-03 14:49:13 cert 9/10 plant 'none' start
+2026-12-03 14:55:28 cert 9/10 plant 'none' rc 0
+2026-12-03 14:55:28 cert 3/10 plant 'none' start
+2026-12-03 15:00:08 cert 3/10 plant 'none' rc 0
+2026-12-03 15:00:08 K6 rc 0
+2026-12-03 15:00:08 LANE_DONE

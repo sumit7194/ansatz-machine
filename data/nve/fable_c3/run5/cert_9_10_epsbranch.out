@@ -1,0 +1,3 @@
+c3 certificate: spin 9/10, R0 1.2639, u0 -0.4, target 1/80, plant 'epsbranch', revert 'none'
+VERDICT spin 9/10: NO r (lasso_boxes, branch or winding: vertex 619: 0 in s_k(z*) + s_k+1(z*) (the branch may flip))
+wrote data/nve/fable_c3/run5/cert_9_10_epsbranch.json

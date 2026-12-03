@@ -1,0 +1,25 @@
+{
+ "kind": "c3_certificate",
+ "spin": "9/10",
+ "plant": "epsbranch",
+ "revert": null,
+ "modules": {
+  "_nve_c2_certify.py": "7cedd3fb6558b44fbb1cf046efaab437e8128efce2ad8d1c3765da0d2c7ff6c7",
+  "_nve_c3_certify.py": "b26d87bf77a7e972866e23f6b333430741c54337dfdc9af2379272c87442eb20",
+  "_nve_eps_certify.py": "e6cd90a40e7e78a564cc5bd7bb62213c8b486b38275feda6463b5ce4cdad73aa",
+  "_nve_route1_proto.py": "48a8bd1d170d855ec5c624ba34e989d554bb50109c6d018c59d0ae5a0dda1004",
+  "_nve_route1_segment_v2.py": "7fa91ccae3e592cd2beeb32fe72b76e51b66f25bbd7d4342d57b6b9c098646b3"
+ },
+ "inputs": {
+  "data/nve/fable_c3/bound_9_10.json": "b6c1a9a541a0f6b03a53f4860caf89c82ce98faa04b252903c8215e2ea9fed5d",
+  "data/nve/fable_c3/formula.jsonl": "6fe43e15c484a2bf710d516e8bcb742dab13b98d23fccc75fb3943f7b7ea5017",
+  "data/nve/fable_c3/engine_9_10.jsonl": "de004e6c26d5ff46370a634aa20d21a3b0f0067c6a0691e5d0f2d376dbf2e6dc"
+ },
+ "versions": {
+  "python": "3.13.12",
+  "python_flint": "0.9.0",
+  "mpmath": "1.3.0"
+ },
+ "verdict": "NO_R",
+ "why": "lasso_boxes, branch or winding: vertex 619: 0 in s_k(z*) + s_k+1(z*) (the branch may flip)"
+}

@@ -1,0 +1,1 @@
+2026-12-03 15:25:15 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-v3pre HEAD 25bb86c6bf57 launch-hash 25bb86c6bf578f519679f9350246033abce8d603 files ['tools/c3_cert_lane5.sh'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd zsh tools/c3_cert_lane5.sh
