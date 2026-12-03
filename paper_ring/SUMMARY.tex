@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
+\usepackage{microtype}
+\pagestyle{empty}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries Orbits around a ring-shaped black hole: a proof that a complete set of hidden conserved quantities does not exist}\\[2pt]
+{\small Plain-language summary of a preprint (version 1) by Sumit Pal (independent researcher). AI-assisted; no human expert has reviewed it. December 2026.}
+
+\textbf{The question.} Orbits around an ordinary spinning black hole are unusually orderly. Besides the energy and the spin-like quantities that come from obvious symmetries, they conserve one more quantity that nobody can see in the symmetries (Carter's constant). With enough conserved quantities, an orbit can be solved. In a world with one more space dimension there are black holes shaped like rings. Do their orbits have such a hidden quantity too?
+
+\textbf{What was known.} Computer pictures from 2011 show chaotic orbits around the ring, which suggests that the answer is no. A paper from 2015 says that the mathematical proof was still an open problem.
+
+\textbf{What we prove.} There are five directions of motion, so a complete set would be five conserved quantities that fit together (``in involution''). We prove that no such set exists, of the ``well-behaved'' kind (\emph{meromorphic}: formulas that can become infinite but never ambiguous), near the orbits that fly straight through the hole of the ring. It holds for every ring in the family, thin or thick, and for every energy.
+It follows that the ring has no hidden symmetry of the kind Carter's constant comes from (a Killing tensor), of any degree of complexity, if its formula is built from fractions of polynomials in the two ring coordinates. Ordinary spinning black holes do have one.
+
+\textbf{How.} Follow one orbit, and ask how nearby orbits move. That gives a simple equation with six special points. A theorem (Morales--Ramis) turns the question into a property of that equation: if the ways its solutions change, when followed round the special points in the complex plane, mix together as much as possible, no complete set can exist. For the ring this can be read off from the six points alone.
+
+\textbf{What it does not say.}
+\begin{itemize}\itemsep1pt
+\item It is not a proof of chaos.
+\item It does not exclude a conserved quantity that is smooth outside the ring but cannot be continued into complex values. The proof follows the orbit in the complex plane, round infinitely distant and unphysical points.
+\item It says nothing about light rays, other orbits, or rings with charge or two spins.
+\item It is about a five-dimensional black hole in Einstein's theory without matter, not about a known object in the sky.
+\end{itemize}
+
+\textbf{How it was checked.} The equation was derived by hand, by computer algebra from the metric, and again by a separate AI session with its own code. High-precision computations, with predictions written down first, agree at every ring and energy tested; the first attempt gave no verdict because of two mistakes in the set-up, which are recorded. Deliberate errors were caught. AI sessions and Gemini read drafts of the proof as hostile referees; they found errors in the first drafts (in the statement of the limits and in one corollary), which were corrected.
+No human expert has read it. We found no earlier proof, but we did not search everything (theses especially), and we claim no priority.
+
+\textbf{How it was made.} AI assistance (Claude by Anthropic; Gemini by Google for derivation checks and critical reads) under the author's direction. The author takes full responsibility. Code and records: \url{https://github.com/sumit7194/ansatz-machine}, directory \texttt{data/ext/ring}.
+\end{document}
