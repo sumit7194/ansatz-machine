@@ -1,0 +1,40 @@
+OK   generic: squared exponent differences [1/4, 1/4, 1/4, 1/4, 1/4], at infinity 1/4 
+OK      its poles are exactly the listed points (5) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   E^2 = 1: squared exponent differences [0, 1/4, 1/4, 1/4], at infinity 1/4 
+OK      its poles are exactly the listed points (4) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   E^2 = (1-lambda)/(1+lambda): squared exponent differences [1/4, -1, 1/4, 1/4], at infinity 1/4 
+OK      its poles are exactly the listed points (4) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   E = 0: squared exponent differences [1/4, 1/4, 1/4, 1/4], at infinity 0 
+OK      its poles are exactly the listed points (4) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   static nu = lambda, generic E: squared exponent differences [1/4, 1/4, 0, 1/4], at infinity 1/4 
+OK      its poles are exactly the listed points (4) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   static, E^2 = 1: squared exponent differences [0, 1/4, 0], at infinity 1/4 
+OK      its poles are exactly the listed points (3) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   static, E^2 = (1-lambda)/(1+lambda): squared exponent differences [1/4, -1, 0], at infinity 1/4 
+OK      its poles are exactly the listed points (3) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   static, E = 0: squared exponent differences [1/4, 1/4, 0], at infinity 0 
+OK      its poles are exactly the listed points (3) 
+OK      Kovacic's three cases fail by degree, so the group is SL(2) 
+OK      Lemma 2 (self-contained criterion) applies 
+OK   CONTROL four half points (three finite and infinity): cases are possible 
+OK   CONTROL four finite half points, infinity ordinary (difference 1): possible 
+OK   CONTROL six points, one with difference 3/2: possible (so exactness matters) 
+OK   CONTROL five finite half points and an apparent-type point of difference 2: possible 
+OK   CONTROL criterion does not apply: four half points 
+OK   CONTROL criterion does not apply: Myers-Perry D = 6 (five of 1/2, one of 3/2, infinity ordinary) 
+OK   CONTROL criterion does not apply: null orbits (difference 1 at -1/lambda; half at -1, 1, -1/nu; infinity 1/2) 
+VERDICT PASS

@@ -50,7 +50,7 @@ The theorem's text (covering step, removed points, block, involution), an attack
 ## Correction (4 December 2026, while writing the theorem text)
 The paragraph above on the class says that an integral "with an essential singularity or a branch cut" at x = -1/lambda or -1/nu is not excluded. That is right for a branch cut (not single-valued round the point) and **wrong for an
 essential singularity with single-valued continuation**: those points are removed from the curve, the theorem asks for nothing there, and the monodromy lies in the Galois group over the meromorphic functions on the open curve. So the latter is excluded.
-The draft theorem text says this (`text/ring_theorem.tex`, section 5).
+The paper says this (`paper_ring/main.tex`, "Limits, and what was checked").
 
 ## Rerun on fresh parameters (4 December 2026; registered in RERUN_REGISTRATION.md at 0a029ca, before its script f8e2237)
 **PASS.** One run, one core, through the gate, 485 s (`rerun/`). Balanced (7/43, 301/949) and unbalanced (9/28, 3/4), E = 7/5 and 9/10, p_phi = 2/3 for O2. **12 of 12 predictions**, 18 of 18 checks; `ring_test.py` unchanged since 12b97df.
