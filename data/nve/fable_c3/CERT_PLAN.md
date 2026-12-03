@@ -286,3 +286,65 @@ tolerances are unchanged.
 - **Reading.** Both earlier runs stay in the record. run3 becomes the reading only if both selftests and every control
   behave as registered. If any control misbehaves: ALARM, and run2 is not quietly kept as the reading; the Bridge rules.
 - K6's literal ALARM (ℓ̂1, cross-loop) is expected to recur, for the cause on record; any OTHER K6 item failing is an ALARM.
+
+## Amendment A3 (2026-12-03, before any code change; on the Bridge's ruling after the two fresh reads of 18477cf)
+**Why.** Two independent reads (the Appendix I read and the reused-pieces read, "D8"; both in the Bridge's fleet/reads/) found no
+wrong step and no effect on any verdict. They found lines that are not rigorous as written, checks that are weaker than
+the text says, and inputs that are not pinned. Each is closed here. "App-I read, item n" and "D8:Gn" cite their items.
+
+**Expectation, stated before the code:** the same verdicts and radii. Numbers can move by about 1e-16 relative, because
+bounds are rounded outward by one more step (items 2–4). **Any change in a recorded value beyond added fields and
+timings is reported to the Bridge first, as a reading.** This is an expectation, not a measurement.
+
+**Code changes.** Only `scripts/_nve_c3_certify.py`, `scripts/c3_controls_verdict.py`, `paper/checks/` and a new lane. The
+imported certifiers (`_nve_eps_certify.py`, `_nve_c2_certify.py`, `_nve_route1_segment_v2.py`, `_nve_route1_proto.py`) are
+not edited: they carry published results.
+1. **[D8:G1] iv.atan2, iv.exp, iv.log** are replaced, inside this script's process and before the imports, by enclosures from
+   Arb at the interval's corners. exp and log are monotone (two endpoints); atan2 on Re > 0 is monotone in each
+   argument (four corners; any other call raises). **iv.cos, iv.sin** are widened by 2^-120 absolute: a margin, not a
+   proof. They enter only the overlap checks and, through `_branch`, the winding and branch check of item 6, never the
+   bound.
+2. **[D8:G2, G2b; App-I read, item 3] Outward floats.** One helper, `up_float(x)`, the next double above the upper end, raising on a
+   non-finite input. It replaces every float that is an upper bound used in an enclosure (box radii, R_k, the homotopy
+   radius). The target is the next double above when the double nearest the rational is below it (it is not, at
+   1/80 and 1/320: then nothing changes).
+3. **[App-I read, item 4] Non-finite values raise** in the homotopy check's max/min and in mu2, and wherever a Python max/min runs over
+   balls (frame, s_crude, assemble).
+4. **[D8:G3; App-I read, item 2] The walk's majorant** K is the maximum of upper ends (point numbers). Its 0.9 slack and the system's
+   row-sum form are in the docstring.
+5. **[D8:G4; App-I read, item 6] The environment is pinned.** The run refuses if any EPS_* or C2_* variable is set; EPS_R0 is then set by
+   the script. C3_R0 and C3_U0 must be the registered pair of the spin. It asserts poly[0] == b, the certifier's base
+   point equals C3_R0's double, and the gon's first vertex equals b. The sha256 of every imported module of this
+   repository goes into each JSON, and into the lane log at START (C3_MODE=modhash).
+6. **[D8:G5] The winding of L** about (r+, r−, p+, p−) is certified in `build`, by the existing `lasso_boxes` (exact
+   argument increments, branch test and pin): the enclosures must be within 1/2 of (1, 0, 1, 0). Plan 3(g) already
+   promised it. The plan's K5 also promised the existing branch plants; they now run, as C3_PLANT=epsbranch and
+   epsbranch0, and must be refused by `lasso_boxes`' own branch test. (The plan's "branch hull test" of 3(h) on
+   {b, ζ_b} was replaced in code by an ND ≠ 0 box; that replacement was not amended then, and is recorded here.)
+7. **[D8:G6; App-I read, item 1] Closure and sign.** A closure passes only if the ratio's ball contains 1 and excludes −1. The ω gate
+   requires exactly one sign to overlap. The balls are recorded. The Ξ̂ series must have exactly its 24 coefficients.
+   ValueError and ZeroDivisionError from the series code give NO_R with their own reason.
+8. **[App-I read, item 5] The 96-gon/circle strip:** R0 (1 − cos(π/96)) + R0 π/n < the outer radius, asserted per box.
+9. **The walk's step guard:** a non-positive distance to the singular set raises.
+10. **[App-I read, item 7] K6** also checks that the c2 and c3 balls contain the grade's 60-digit values (no tolerance), and its
+    1e-9 relative tolerance on the other nine constants is stated in its output: those are tightness checks against
+    floats.
+11. **[D8:G7] `flint_series_check.py`:** exact rational references, so containment is exact. Caps 32, 73 and 422;
+    sqrt, exp, inverse, products, integral, derivative; recentring and the code's own `compose` and `eta_series`.
+
+**Tests** (`C3_MODE=selftest_a3`; each must PASS, and FAIL under its revert, named in C3_REVERT):
+- iv_harden: 3,000 random points each, against exact Arb enclosures of the truth;
+- upfloat: random balls, exact comparison;
+- walkK: balls whose doubles tie;
+- closure_sign: a ball holding both 1 and −1; and the ω gate with both signs overlapping;
+- finite: a NaN in the homotopy maximum;
+- envpin: a process started with EPS_DELTA=wide (and another with EPS_R0) must be refused;
+- strip: refused with 60,000 boxes and passed with 4,000;
+- winding: enclosures for a reversed lasso are refused.
+
+**The run (run4).** The full registered sequence, controls first: selftests of npb, ivconv and a3 with their reverts; the
+K2 inputs; K1 at both spins; s1flip, homplant, branchflip, epsbranch and epsbranch0 at 9/10; K2 at 227/250; the controls
+verdict; the two targets; K6. Targets, reading R1–R3, grid, box counts and tolerances are unchanged. Niced gate, limit
+file, one core, own process group, pause-only. run4 becomes the reading only if every selftest and control behaves;
+otherwise ALARM. All earlier runs stay. K6's literal ALARM is expected for the known item only.
+**Not changed:** the claims and the radii. The reader of the diff comes after run4.
