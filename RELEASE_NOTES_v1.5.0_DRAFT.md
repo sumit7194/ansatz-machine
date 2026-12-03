@@ -3,7 +3,7 @@
 **Status: the two small-k gaps of the paper's Theorem 1 are closed by a new certificate.**
 
 ## New
-1. **The order-4 certificate near Kerr** (`scripts/_nve_c3_certify.py`; records `data/nve/fable_c3/run2/`): for every complex
+1. **The order-4 certificate near Kerr** (`scripts/_nve_c3_certify.py`; records `data/nve/fable_c3/run3/`): for every complex
    k with 0 < |k| ≤ 1/80 at spin 9/10 and 0 < |k| ≤ 1/320 at spin 3/10, F ≠ 0, tr M0 ≠ 0, tr M1 ∉ [−2, 2]. It keeps the
    k³ coefficient and compares the lasso with Kerr at a moved point. The proof is Appendix I of the preprint draft.
 2. **Two checks:** `paper/checks/c3_algebra_check.py` (exact algebra for the k² and k³ coefficients) and
@@ -13,10 +13,10 @@
 
 ## Recorded, not hidden
 - The first run had one defect (a tail in the wrong scaling), found by a read of the code; fixed, retested and rerun.
-  Both runs are kept.
-- One tightness control raised its alarm in both runs; diagnosed, recorded with the diagnosis.
-- **Known issue (open):** `iv_to_acb` is not outward-rounded. It feeds only cross-checks, not the bound. To be fixed
-  and those checks rerun before release.
+  All runs are kept.
+- One tightness control raised its alarm in every run; diagnosed, recorded with the diagnosis.
+- A second defect, found by our own checklist: `iv_to_acb` was not outward-rounded. It fed only cross-checks, not the
+  bound. Fixed, tested, and the full sequence rerun (run3, the reading): every record identical to run2 except timings.
 - One hold check (H5) of the segment certificate could not be evaluated from its records.
 
 ## Not changed

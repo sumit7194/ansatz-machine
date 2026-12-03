@@ -1,0 +1,18 @@
+{
+ "controls": {
+  "K1 9_10": true,
+  "K1 3_10": true,
+  "K4 s1flip 9_10": true,
+  "K5 homplant 9_10": true,
+  "K5 branchflip 9_10": true,
+  "K2 227_250": true,
+  "no revert in cert_9_10_even.json": true,
+  "no revert in cert_3_10_even.json": true,
+  "no revert in cert_9_10_s1flip.json": true,
+  "no revert in cert_9_10_homplant.json": true,
+  "no revert in cert_9_10_branchflip.json": true,
+  "no revert in cert_227_250.json": true
+ },
+ "all_refused_as_registered": true,
+ "verdict": "OK"
+}

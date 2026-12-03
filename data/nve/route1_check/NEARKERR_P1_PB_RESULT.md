@@ -34,7 +34,7 @@
     distance is 3.3e-7, so the ratio is 2.4e2; this carries no reading.
 
 ## Agreement with the k³ certificate (a statement of agreement, not a proof of either)
-The k³ certificate (data/nve/fable_c3/CERT_RESULT.md, 9866eb5) certifies (Z1)–(Z3) on 0 < |k| ≤ 1/80 at spin 9/10, which
+The k³ certificate (data/nve/fable_c3/CERT_RESULT.md, 9866eb5; the same numbers in run3) certifies (Z1)–(Z3) on 0 < |k| ≤ 1/80 at spin 9/10, which
 contains this segment. Both methods say CERTIFIED on [1/10240, 1/5120], by independent routes: a Chebyshev interpolation
 of Arb node values with the ATAP bound, and an order-4 analytic remainder bound in interval arithmetic.
 

@@ -85,3 +85,9 @@ and the record states both.
 - Code: c1ca9cf; corrected at a76a0ab.
 - Runs: 750c801 (first), 9866eb5 (corrected: the reading).
 - Summary of the result: data/nve/fable_c3/CERT_RESULT.md.
+
+## Added 2026-12-03, 14:00
+- **Your decisions are in** (coverage yes; credit by model family; release prepared, not published), and the draft
+  follows them.
+- **A second defect, in cross-checks only:** one conversion was not rounded outward. Fixed, with a test that fails on the
+  old line, and the whole sequence rerun (run3). Every record is identical to run2 except for timings.

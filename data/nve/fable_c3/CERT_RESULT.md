@@ -1,6 +1,26 @@
 # The k³ certificate near Kerr: the registered runs' results (2026-12-03)
 
-## THE READING: the corrected run (run2), after the independent code read
+## THE READING: run3, after CERT_PLAN Amendment A2 (outward `iv_to_acb`)
+**What changed:** the field checklist (D7) found that `iv_to_acb` (mpmath.iv to Arb) is not outward. It feeds only the ω
+gate and K4's overlaps of X and m. Amendment 592380e, then code cf355c1, then the run.
+- **The test:** `selftest_ivconv` PASSES at 9/10 and 3/10, and FAILS under its revert (on ω, I₋, I₀ and one planted
+  interval). `selftest_npb` PASSES, and FAILS under its revert, as before.
+
+**The run:** the full registered sequence at cf355c1, 13:10 to 13:50, one lane, one core, through the niced gate (limit
+8), controls first, into run3/.
+
+**Reading: R1 at spin 9/10 and at spin 3/10.** Every control was refused as registered, and no control carries a revert.
+- 9/10: certified on 0 < |k| ≤ 1/80, (Z1) margin 3.521. 3/10: certified on 0 < |k| ≤ 1/320, margin 1950.47.
+- K2: 1/80 is refused; certified only to 1.4417e-4, below the zero at 1.6253e-4.
+- **K6: ALARM (K6, literal), again, for the same item only** (ℓ̂1 at 9/10, 0.9998 of the grade float; the cross-loop
+  cause is below).
+
+**Against run2, record by record (every JSON):** identical except for the timing fields. The expectation stated in A2
+(same verdicts) is now measured: the conversion changed no recorded value and no verdict.
+
+---
+
+## run2 (the first corrected run), superseded as the reading by run3 above
 **What changed:**
 - The independent, non-author code read (TheBridge fleet/reads/opus_coldread_c3_certificate_code_2026-12-03.md) found
   ONE defect: the order-8 tails of σ and σ_A used ‖Φ_K(b)‖ unscaled where ‖Φ_K(b)T‖ (u0-scaled) is needed. The factor
@@ -39,7 +59,7 @@
 
 ---
 
-# The first registered run (c1ca9cf), superseded as the reading by run2 above
+# The first registered run (c1ca9cf), superseded as the reading by run2, then run3
 
 **Plan:** CERT_PLAN.md (b7836d3) + Amendment A1 (0d70c57). **Code:** `scripts/_nve_c3_certify.py`, sha256
 45ff0a28…ed80, at c1ca9cf. **Records:** 750c801 (this directory). **Run:** 03:00 to 03:40, one lane, 1 core, through the

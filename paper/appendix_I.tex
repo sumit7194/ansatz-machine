@@ -1,5 +1,5 @@
 % Appendix I: the order-4 remainder bound near Kerr at spins 9/10 and 3/10. Sources: data/nve/fable_c3/CERT_PLAN.md (with
-% Amendment A1), scripts/_nve_c3_certify.py (a76a0ab), records data/nve/fable_c3/run2/ (9866eb5). DRAFT, not published.
+% Amendment A1), scripts/_nve_c3_certify.py (cf355c1), records data/nve/fable_c3/run3/. DRAFT, not published.
 \section{The small-$k$ stretches at spins 0.9 and 0.3: an order-4 remainder bound}\label{app:order4}
 
 Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
@@ -130,6 +130,8 @@ radii of $1/10$ and above could not be evaluated. (v) One tightness control, whi
 earlier float, did not: $\hat\ell_1$ at spin $0.9$ is $0.02\%$ below a float computed on a different, homotopic polygon,
 and bounds the float on the same polygon. That control tests tightness and not validity. (vi) A read of the code by an AI
 session that did not write it found one defect (a tail in the wrong scaling); it was fixed, a test that fails on the old line
-was added, and the whole run was repeated with the same verdicts. (vii) The segment certificate on
+was added, and the whole run was repeated with the same verdicts. A later check found that one conversion
+used only in two cross-checks was not rounded outward; it was fixed in the same way, and the repeated run gave
+identical numbers. (vii) The segment certificate on
 $[1/10240,1/5120]$ at spin $0.9$, a different method, agrees. There is no second interval implementation, and the proof
 above is not machine-checked.

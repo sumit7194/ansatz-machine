@@ -7,8 +7,8 @@ of the four spins. Everything stays **relative to the applicability chain** (ite
 
 **Status words.** **Done**: proved in the text, or certified in interval arithmetic, in the record. **Checked**: also
 confirmed by something else (stated). **Open**: not settled. AI readers share failure modes with the authoring AI, so
-a read is never the only reason for "done". Paths are in this repository; run records are in `data/nve/fable_c3/run2/`
-(9866eb5), code at a76a0ab.
+a read is never the only reason for "done". Paths are in this repository; run records are in `data/nve/fable_c3/run3/`
+(the reading; run2/ at 9866eb5 has the same numbers), code at cf355c1.
 
 ## A. What the claim means, and what it does not
 | # | the question | status |
@@ -50,9 +50,9 @@ a read is never the only reason for "done". Paths are in this repository; run re
 | D4 | One implementation confirming itself | **checked in part**: X, Ξ and m each come by two routes that overlap. **But** the second routes share the box code, and there is **no second interval implementation**. The adopted engine comparison (C5) is floating point |
 | D5 | Wrapping, and k-tails | **done**: exact k-jets to order 8, with centred z-series. Jets agree with the closed formulas (orders 1–3; these share the c_m series) and with the independent engine's Cauchy means (orders 1–8); a wrong binomial is caught |
 | D6 | Series truncation in python-flint (the code read did not check it) | **checked today**: products, inverse, sqrt, exp, integral and derivative at order 32 against 80-digit references; a 1e-25 shift is flagged (`paper/checks/flint_series_check.py`, 6/6) |
-| D7 | Interval-to-ball conversion (mpmath.iv → Arb) | **OPEN, found today**: `iv_to_acb` is **not outward**; measured, its ball misses the interval by 2e-16. It is called only in the overlap checks and the ω gate, never in the bound (3 call lines). The walk's balls there are about 1e-9 wide, so no verdict should change, but those two checks are not rigorous as coded. Fix: outward conversion, rerun those checks |
+| D7 | Interval-to-ball conversion (mpmath.iv → Arb) | **done** (found by this checklist): `iv_to_acb` was not outward; its ball missed the interval by 2e-16. It is used only in the overlap checks and the ω gate, never in the bound. Fixed (cf355c1), with an exact containment test that fails on the old line, and the full sequence rerun into run3/: every control as required, and every record identical to run2 except timings |
 | D8 | Reused pieces not read in the code read (`box_bounds`, the first-order and ω certificates, the step helpers) | **checked earlier**: `box_bounds`' formulas and the reproduction, by a non-author session (`EPS_OFFICE_CHECK.md`); c2 and ω (`C2_OFFICE_CHECK.md`). **Open:** no fresh read of them in this use, with R_k = 1/5 and \|k\| on a full disc |
-| D9 | Defects found | **done**: one (a tail in the wrong scaling), fixed, with a test that fails on the old line; the whole sequence rerun, same verdict. Both runs kept |
+| D9 | Defects found | **done**: two (a tail in the wrong scaling; the conversion of D7), each fixed, with a test that fails on the old line, and the whole sequence rerun each time with the same verdicts. All three runs kept |
 | D10 | Any control that misbehaved? | **stated**: one tightness control (K6) raised its alarm in both runs. A certified constant is 0.02% below a float taken on a different, homotopic polygon; on the same polygon it bounds it. K6 tests tightness, not soundness |
 | D11 | Independent evidence that overlaps | **checked**: the segment certificate on [1/10240, 1/5120] at 9/10 (a different method) agrees, with its held-out check passed. It lies inside the claimed range; agreement only. One of its hold checks (H5) could not be evaluated from its records |
 | D12 | Formalised, or rerun by someone else? | **open**: neither. Run time is about 10 minutes per spin on one core, so a rerun is cheap |
@@ -65,7 +65,7 @@ a read is never the only reason for "done". Paths are in this repository; run re
 | E3 | Every reference read at its source | version 2's list carries over; **any new reference: open** until read |
 
 ## What stands between this and "ready"
-1. D7: fix the conversion and rerun the two checks.
+1. D7: done (run3).
 2. C2: Appendix I (written) to be read against the code.
 3. D8: one fresh read of the reused pieces in this use.
 4. E1: done for this pass; the four unread items above remain.

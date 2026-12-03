@@ -1,0 +1,1 @@
+{"spin": "9/10", "revert": "iv_to_acb", "contains": {"omega": false, "Iplus": true, "Iminus": false, "I0": false, "thin_neg": false, "zero_wide": true, "point": true}, "PASS": false}
