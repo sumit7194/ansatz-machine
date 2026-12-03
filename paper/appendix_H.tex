@@ -11,18 +11,40 @@ $4\le k<30/7$ both roots $w_\pm$ of $B(\cdot,k)$ are real (discriminant $240k(k-
 $(60-18k)/\alpha$ and positive product $(10-k)/\alpha$, so both are negative and the zeros of $B$ in $z=a\sqrt w$ are
 at $\pm ia\sqrt{|w_\pm|}$;
 at $k=30/7$, $B$ is linear with its root at $w=-1/3$; and $\pm ia$ are imaginary. On the real axis $B>0$ for $k>10/3$
-(all coefficients of $B$ in $w\ge0$ are positive). So the open half-plane $H=\{\operatorname{Re}z>0\}$ contains no
-singular point of $c_0''$; it is simply connected, and $c_0$, $c_0'$, normalised by integration from $+\infty$ along
-paths in $H$, are single-valued and holomorphic on $H$. $H$ contains the piece $(0,1-\sqrt{1-a^2})$ of the real lower
-outer axis, so the domain $H\setminus\{G_1G_2=0\}$ is connected, contains a piece of $\Gamma_0$, and contains the loops.
+(all coefficients of $B$ in $w\ge0$ are positive). So $K_k\subset\{0\le\operatorname{Re}u\le9/10\}$ (Appendix~\ref{app:prop2}), and the open half-plane $H=\{\operatorname{Re}z>0\}$
+contains no singular point of $c_0''$. Let $s_k$ be the largest modulus $|u|$ of a singular point ($s_k=|w_-|^{1/2}$ with $w_-$ the root of
+larger modulus for $4<k<30/7$, and $s_k=1$ at $k=4$ and at $k=30/7$), fix a finite $R_k>\max(s_k,10)$ and a small $\eta_k>0$, and set
+\[
+D_k=\{|u|<R_k,\ \operatorname{dist}(u,K_k/a)>\eta_k\}\setminus\big(\{f_0=0\}\cup\{G_1G_2=0\}\big)\subset W .
+\]
+$D_k$ is bounded and connected (a disc minus a compact set that is star-shaped about $9/10$, minus finitely many points), and $c_0$,
+$c_0'$ are single-valued on it (Appendix~\ref{app:prop2}). It contains the loops: every box on which the coefficient is enclosed has
+$\operatorname{Re}u>1$, namely $\operatorname{Re}u\ge6.41$, $2.90$, $1.90$, $1.51$ at $a=0.3,0.6,0.8,0.9$ (from the certificates' logs), to
+the right of $K_k$, and the points $f_0G_1G_2=0$ are removed as in Appendix~\ref{app:reduction}. It contains $(-R_ka,1-\sqrt{1-a^2})$
+(which has positive distance from $K_k$), a piece of the real lower outer axis, reached from the loops by going
+round all the singular points at $s_k<|u|<R_k$; there $c_0$ is the branch continued through $\infty$ that Lemma~\ref{lem:eminus} requires
+($U_a$ is simply connected). On $\operatorname{Re}u>9/10$, where the certificates work, this $c_0$ is the one obtained by integrating from
+$+\infty$ in that half-plane.
 
-\paragraph{The loops.} In $u=z/a$, all loops are based at a real point $u_0$ and lie in $\operatorname{Re}u>0$: two
+\emph{The half-plane itself is not such a domain.} On $(0,1-\sqrt{1-a^2})$ the branch continued straight in $H$ is
+$c_H(z)=\int_z^\infty(s-z)c_0''\,ds$ and the physical one is $c_L$, the continuation through $\infty$. With $I=\int_{\mathbb R}c_0''\,ds<0$ (the
+straight branch of $c_0''$, even and negative), $c_H-c_L=-zI$ for $4\le k<30/7$, where both are negative, and $c_H+c_L=-zI$ at $k=30/7$, where
+$c_L>0$; so $c_H^2\ne c_L^2$ and the equation differs. Versions~2 and~3 of this paper used $H$; the loops, the certificates and the
+numbers are the same.
+
+\emph{The size of the surface.} For $k<30/7$ the surface $\Gamma_0$ over $D_k$ is continued round the outermost pair at $|u|=s_k$, with
+$s_k^2\sim120/(7L)$ as $L\to0$; at the lower ends $k=30/7-\delta_a$ this is $s_k\approx1.05\times10^7$, $2.4\times10^5$,
+$5.8\times10^4$, $4.8\times10^4$ at $a=0.3,0.6,0.8,0.9$. It grows without bound as $k\to30/7^-$, so nothing is uniform there, and nothing below needs
+uniformity; at $k=30/7$ the pair is absent and $D_k$ is of fixed size. A path from the loops to the lower axis that crosses the imaginary
+axis at most once, and at $|u|<s_k$, arrives on another branch ($c_H$, or one with $c_0''$ of the opposite sign), so such a shortcut is not available.
+
+\paragraph{The loops.} In $u=z/a$, all loops are based at a real point $u_0$ and lie in $\operatorname{Re}u>1$: two
 squares around the poles $u_{p,\pm}$ of the equation (mirror images) and a rectangle around the turning point
 $u_{\rm tp}$, with vertices fixed per spin from the endpoint geometry (\texttt{data/nve/t48b\_spin/geo\_<spin>.json}).
 At $a=0.6$, $E=0.8$: $u_0=3.25$; squares of half-side $0.044$ about $3.005534\pm0.089019\,i$; the rectangle
 $[2.90,3.10]\times[-0.04,0.04]$. At the other spins: squares of half-side $0.49\operatorname{Im}u_{p,+}$ about
 $u_{p,\pm}$, and $u_0=\max(\operatorname{Re}u_{p,+},u_{\rm tp})+\max(0.25,2\operatorname{Im}u_{p,+})$. Every box on
-which the coefficient is enclosed lies in $\operatorname{Re}u>0$ (at $a=0.6$, in $\operatorname{Re}u\ge2.9$); a box
+which the coefficient is enclosed lies in $\operatorname{Re}u>1$ (the four minima are above); a box
 meeting a singular point of the coefficient
 cannot be enclosed, so the enclosures also certify that the loops avoid them.
 

@@ -100,3 +100,9 @@ myself; script `domain_check_v2.py`, output `domain_check_v2.out` (**PASS**; 17 
 
 **Where the error came in:** `data/nve/MRS_SECTION.md` sections 1 and 4 had the right domain; Appendix H did not. `git grep` finds the sentence in the tags v1.3.0 to v1.5.0 and not in v1.0.0 to v1.2.0 or preprint-v1.1.
 **Wording:** `WORDING_PROPOSAL.md` (ten replacements in five files; made by `make_wording.py`, which applies them to a copy, each old text exactly once; the copy compiles, 27 pages, nothing undefined). `paper/` is unchanged.
+
+## 10. What the paper now says (4 December 2026, on the branch for version 4)
+The wording of `WORDING_PROPOSAL.md` was applied to `paper/`, with these differences: the domain D_k keeps a small distance from the tree (so that only
+finitely many points are removed); the three other loop families are stated to miss the tree (Appendix B); "Re u > 1" with the four logged minima is given in
+Appendix H; a sentence after Theorem 1, a "Corrections in version 4" paragraph and a sentence in section 7 were added; the sign remark says "jumps".
+The disc guard of the counts (M2) is in the code (reach at most 0.6 of the distance to the nearest singular point), and the records show no failures of it.

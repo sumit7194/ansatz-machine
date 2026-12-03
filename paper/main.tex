@@ -20,7 +20,7 @@
 the rest\\
 (AI-assisted)}
 \author{Sumit Pal\\ Independent researcher \\ ORCID \href{https://orcid.org/0009-0000-9541-2793}{0009-0000-9541-2793}}
-\date{Version 3, December 2026 (not externally reviewed)}
+\date{Version 4, December 2026 (not externally reviewed)}
 
 \begin{document}
 \maketitle
@@ -43,6 +43,21 @@ chain includes our own proof that the off-axis metric exists near the orbit (Pro
 independently checked) and the assumption that an asymptotically flat solution with these axis data exists. The
 work is AI-assisted; no external expert has reviewed it.
 \end{abstract}
+
+\paragraph{Corrections in version 4 (December 2026).} Version~2 (\nolinkurl{doi:10.5281/zenodo.24659299}) and
+version~3 (\nolinkurl{doi:10.5281/zenodo.24784707}) contain an error in the proof of one piece of Theorem~\ref{thm:main}, found on 4~December 2026 by an AI session
+re-examining the loops' domains and confirmed by a second AI session that had not seen the finding.
+\emph{What was wrong:} Appendix~\ref{app:sliver} said that the open half-plane used for the end sliver contains a piece of the physical lower
+axis, and Appendix~\ref{app:reduction} repeated it. It does not: the twist there is a different branch from the physical one. So the step
+from the differential Galois group to ``no additional integral'' on $(30/7-\delta_a,30/7]$, at all four spins, was not proved as printed.
+\emph{The repair:} a bounded domain that goes round all the singular points of $c_0$ (Appendices~\ref{app:prop2}, \ref{app:reduction}
+and~\ref{app:sliver}). It proves the step relative to the same chain, for integrals meromorphic near a larger surface (Limits; the same
+holds for the remark on spin $0.6$).
+\emph{Also corrected:} the tree in Appendix~\ref{app:prop2}, which at $a=0.9$ met the square of Appendix~\ref{app:analytic}; the statement
+that the half-plane is free of $c_0$'s singularities, which fails for $k<4$ and for complex $k$ (it concerns the numerical counts only); and a
+remark on the sign of the twist at $k=30/7$ (Appendix~\ref{app:lower}).
+\emph{Unchanged:} every certificate, loop and number, the set $K_a$, and the other pieces of the theorem, whose domains already
+reach the physical lower axis at large negative $z$.
 
 \section{Introduction}
 Geodesics of the Kerr metric~\cite{Kerr1963} are integrable because of Carter's constant~\cite{Carter1968}, a hidden
@@ -117,8 +132,8 @@ $G_2$. Its system form is trace-free, so every monodromy matrix lies in $\mathrm
 \paragraph{Loops and the test.} For $k$ up to about 4, $M_0$ is the monodromy around a circle $|z|=R_0$ (with
 $R_0=1.1492,1.35,1.3382,1.2639$ at $a=0.3,0.6,0.8,0.9$; in the computations, a 96-gon) that encloses every
 singularity of $c_0$, and $M_1$ around a capsule lasso encircling $[r_+,p_+]$, based at $R_0$. Near $k=30/7$ a
-``half-plane'' picture is used instead: three loops in the open half-plane $\operatorname{Re}z>0$, which is free
-of $c_0$'s singularities (Appendix~\ref{app:sliver}). Let $F(k)=\tr[M_1,M_0]-2$, $T_0=\tr M_0$, $T_1=\tr M_1$, and let $P_{\rm fin}$ be the polynomial whose
+``half-plane'' picture is used instead: three loops to the right of the tree $K_k$ that joins
+$c_0$'s singularities (Appendices~\ref{app:prop2} and~\ref{app:sliver}). Let $F(k)=\tr[M_1,M_0]-2$, $T_0=\tr M_0$, $T_1=\tr M_1$, and let $P_{\rm fin}$ be the polynomial whose
 roots are the traces $T_{\rm fin}\subset[-2,2]$ of the elements of the binary tetrahedral, octahedral and icosahedral
 groups, $T_{\rm fin}=\{2\cos(2\pi j/n):n\in\{1,2,3,4,5,6,8,10\}\}=\{\pm2,\pm1,0,\pm\sqrt2,\pm\tfrac{1+\sqrt5}2,
 \pm\tfrac{\sqrt5-1}2\}$ (11 values; $0\in T_{\rm fin}$).
@@ -155,11 +170,16 @@ with the constants of Table~\ref{tab:Ka}, and each $D_a$ a finite set, not shown
 except at $a=0.3$ on $(30/7-10^{-12},30/7-7.37\times10^{-15}]$, which the counts do not reach either.
 \end{theorem}
 
+\noindent On the last interval of $K_a$ (the end sliver), ``the complexified $\Gamma_0$'' is the surface over the domain $D_k$ of
+Appendix~\ref{app:sliver}, which goes round all the singular points of $c_0$; what that costs is stated under Limits.
+
 \paragraph{Remark (spin $0.6$ above $4$; not part of Theorem~\ref{thm:main}).} At spin $0.6$, every real $k$ in $[4,30/7]$, both endpoints included and
 with no exceptional set, is covered by interval certificates published in the software releases v1.4.0~\cite{AM140} and v1.4.1~\cite{AM141}:
 for each such $k$ they prove $F\ne0$, $\tr M_0\ne0$ and $\tr M_1\notin[-2,2]$, the conditions of this paper's segment certificates, relative
 to the same chain of applicability results; Theorem~\ref{thm:main} does not use them, this text has not been extended to them, and the
-possible finitely many exceptions on $[3,4]$ remain.
+possible finitely many exceptions on $[3,4]$ remain. For these $k$ the surface is the one over the domain $D_k$ of
+Appendix~\ref{app:sliver}, continued round the outermost singular points of $c_0$ (Limits); the loops of those certificates lie in
+$\operatorname{Re}z>1.47$, to the right of $K_k$.
 
 \begin{table}[h]
 \centering\small
@@ -226,7 +246,8 @@ At each tested spin, 50-digit argument-principle counts show that $F$ has exactl
 near-Kerr rectangle, and that $F$, $\tr M_0$, $\tr M_1$ and $\tr M_1-s$ for every finite-subgroup trace $s$ are
 zero-free elsewhere, except the two cases below. The rectangles are $[-1/2,\approx4]\times[-1/2,1/2]\,i$ in the circle
 picture and $[3.95,30/7-10^{-12}]\times[-1/4,1/4]\,i$ in the half-plane picture ($[3.8,\dots]\times[-0.15,0.15]\,i$
-at $a=0.9$). Three degenerate cases were resolved after the counts, in floating point: at $a=0.8$ the test pair
+at $a=0.9$). For $k<4$, and for complex $k$, some singular points of $c_0$ have positive real part; in this picture $c_0$ is
+continued in a disc that contains the loops and has the branch points outside it, a condition the code checks in floating point at each sampled $k$. Three degenerate cases were resolved after the counts, in floating point: at $a=0.8$ the test pair
 degenerates at $k\approx4.0082$ (outside $[3,4]$) and an independent pair settles it; at $a=0.9$ an extra zero of $F$
 is non-real; at the untested spin $a_c\approx0.858446$ the endpoint pair degenerates and an independent pair settles
 it. The counts suggest every $D_a$ is empty, but they are floating point and presuppose holomorphy on a rectangle
@@ -371,6 +392,11 @@ hand, its certificate has one interval implementation, and nothing is machine-ch
 factor of $2{,}479$--$3{,}004$ at spin $0.9$ and $316$--$62{,}812$ at spin $0.3$, so an error in it of a factor of $300$ is not visible to
 the planted-error controls: \textbf{it rests on the proof and on the reads, not on the controls}. The claimed ranges include the
 points $1/320$ and $1/80$, where the first segments start; larger radii were certified but are not claimed.
+\item On the end sliver (and, at spin $0.6$, on $[4,30/7]$ in the remark after Theorem~\ref{thm:main}) ``the complexified orbit'' is
+the surface over the domain $D_k$ of Appendix~\ref{app:sliver}, continued round all the singular points of $c_0$. For $k<30/7$ the outermost pair is
+at $|z|=a\,s_k$, between $4.8\times10^4$ and $1.05\times10^7$ times $a$ at the lower ends of the slivers and unbounded as $k\to30/7^-$, so
+the class of excluded integrals is smaller than one would expect from the loops alone; at $k=30/7$ the pair is absent. Versions~2 and~3 described a half-plane instead, which does not
+contain a piece of the physical orbit (Appendix~\ref{app:sliver}).
 \item Only integrals meromorphic near the complexified orbit are excluded; integrals real-analytic on the physical
 exterior that do not continue meromorphically are not. Non-integrability in this sense is not a proof of chaos.
 \item Nothing off the axis is checked: horizons, the rod, singularities and causality are unexamined. These are not
@@ -382,7 +408,9 @@ All code, logs, certificates and records are archived as Ansatz Machine~v1.5.0,
 \href{https://doi.org/10.5281/zenodo.24784223}{\nolinkurl{doi:10.5281/zenodo.24784223}} (tag \texttt{v1.5.0} of
 \url{https://github.com/sumit7194/ansatz-machine}), which includes version~2's archive, v1.3.0
 (\href{https://doi.org/10.5281/zenodo.24658556}{\nolinkurl{doi:10.5281/zenodo.24658556}}). \nolinkurl{paper/REFEREE_GUIDE.md} maps
-each claim and each hypothesis to its proof or script, expected output and run time. Software: the counts and
+each claim and each hypothesis to its proof or script, expected output and run time. The copy of this paper in that archive is
+version~3's text; this version differs from it in the passages listed after the abstract, and the scripts behind the correction are in
+\nolinkurl{data/ext/domain} of the repository. Software: the counts and
 Statement A use mpmath 1.3.0~\cite{mpmath}, SymPy 1.14.0~\cite{SymPy2017} and NumPy 2.4.6~\cite{NumPy2020} under Python
 3.14.5; the end sliver also uses SciPy 1.18.0~\cite{SciPy2020}, whose DOP853 integrator~\cite{HairerNorsettWanner1993}
 only seeds the interval enclosures; the order-4 bound, the segment certificates and the $[3,4]$ inputs use Arb ball
@@ -409,7 +437,7 @@ does not rest on it.
 write the code, and hostile reads of the argument. They share a common failure mode with the authoring sessions and
 are not a verification pillar; we list them for completeness, not as evidence.
 
-\paragraph{Corrections.} Version~1.1 (\nolinkurl{doi:10.5281/zenodo.24646332}; the record's concept DOI is \nolinkurl{10.5281/zenodo.24623410}) lists ten corrections to version~1; all are
+\paragraph{Corrections.} The corrections made in this version are listed after the abstract. Version~1.1 (\nolinkurl{doi:10.5281/zenodo.24646332}; the record's concept DOI is \nolinkurl{10.5281/zenodo.24623410}) lists ten corrections to version~1; all are
 carried into this version.
 
 \section{AI assistance}\label{sec:ai}
