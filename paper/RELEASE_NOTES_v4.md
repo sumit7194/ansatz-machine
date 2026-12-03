@@ -7,7 +7,8 @@ Theorem 1's last interval, the end sliver (30/7 − δ_a, 30/7], uses loops in a
 piece of the physical lower axis, and Appendix C repeated it. It does not: the twist continued straight in the half-plane is a different branch
 from the physical one, which is continued round all its singular points. So on the end sliver, at all four spins, neither the statement on the
 differential Galois group (over the meromorphic functions on the complexified orbit) nor the step to "no additional integral" was proved as printed.
-Versions 1 and 1.1 do not have the error: they name no domain for this piece. It was found on 4 December 2026 by an AI session re-examining
+Versions 1 and 1.1 do not contain the false sentence: they say only that the loops lie in a disc free of the twist's singularities, and they do not spell out
+the domain on which the Morales–Ramis theorem is applied. It was found on 4 December 2026 by an AI session re-examining
 the loops' domains, and confirmed by a second AI session that had not seen the finding.
 
 ## What changed

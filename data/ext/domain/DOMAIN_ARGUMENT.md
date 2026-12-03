@@ -118,3 +118,5 @@ The disc guard of the counts (M2) is in the code (reach at most 0.6 of the dista
   nine digits at spins 0.6 and 0.9, k = 4.02, 4.1, 4.28 and 30/7. Section 9 item 6 ("I have not excluded a path that winds several times") still holds.
 - **Versions 1 and 1.1:** I read the text. They name no domain for the end piece; they state Zariski density there, and apply Morales-Ramis at the numerical grade. The false sentence is not in them.
 - `data/nve/MRS_SECTION.md` carries dated notes at the three places (sections 1 and 4); the old lines are kept.
+- **Correction to the line on versions 1 and 1.1 above (same day):** "they name no domain" is too strong. Both say that the loops lie in a disc in Re z > 0 that is free of the twist's
+  singularities; neither says that this region contains a piece of the orbit, and neither spells out the domain on which Morales-Ramis is applied (at the numerical grade, for the whole range). The paper's wording follows this.

@@ -32,7 +32,7 @@ So on that piece neither the statement on the differential Galois group (over th
 integral" was proved as printed. Version 4 uses a bounded domain that goes round all the singular points of the twist, and proves both there relative to the same chain, over a
 different surface. The exclusion on that interval is weaker than versions 2 and 3 implied: an integral is excluded only if it continues meromorphically along a surface that
 reaches |z| of about 4e4 to 3e6 at the lower ends of the slivers, without bound as k → 30/7 from below. Every certificate (none was rerun), loop and number, and the set K_a, are unchanged.
-Versions 1 and 1.1 do not have the error. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
+Versions 1 and 1.1 do not contain the false sentence, and do not spell out the domain. The error was found by an AI session and confirmed by a second AI session that had not seen the finding.
 
 **Result.** For a one-parameter family of stationary axisymmetric vacuum fields that keep Kerr's mass profile on the
 symmetry axis and deform only the twist (k = 0 is Kerr; the axis data are real exactly for 0 ≤ k ≤ 30/7), at energy
