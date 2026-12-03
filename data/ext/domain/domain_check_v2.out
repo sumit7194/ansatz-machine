@@ -1,0 +1,65 @@
+OK   spin 3/10: crossing z = 0.9 a = 0.27 lies inside the rod (0.04606, 1.9539)
+OK   spin 3/5: crossing z = 0.9 a = 0.54 lies inside the rod (0.2, 1.8)
+OK   spin 4/5: crossing z = 0.9 a = 0.72 lies inside the rod (0.4, 1.6)
+OK   spin 9/10: crossing z = 0.9 a = 0.81 lies inside the rod (0.5641, 1.4359)
+OK   B > 0 on the real line for 10/3 < k <= 30/7: all three coefficients are >= 0, the last > 0 (exact, linear in k)
+OK   for real k in (4, 30/7] every singular point is imaginary (samples)
+OK   59 audited segments, each with a loop entry inside; 63 entries, min Re u = 2.45959
+OK   spin 3/5 region-B loops clear the tree
+OK   PLANT refused: a tree crossing at u = 3 does not clear the same loops
+OK   end sliver, spin 3/10: enclosure boxes have Re u >= 6.41325 (the certificate's log), clear of the tree
+OK   end sliver, spin 3/5: enclosure boxes have Re u >= 2.9 (the certificate's log), clear of the tree
+OK   end sliver, spin 4/5: enclosure boxes have Re u >= 1.90589 (the certificate's log), clear of the tree
+OK   end sliver, spin 9/10: enclosure boxes have Re u >= 1.51041 (the certificate's log), clear of the tree
+k = 4.0: c_H = -1.97709446, c_L = -3.329020685; f0- from c_H 0.11152, physical 0.040684; step error 1.2e-10
+OK      c_H - c_L = -z int c0'' (1e-6)
+OK      c_H^2 != c_L^2 (the equation sees c0 only squared), difference > 0.5
+OK      PLANT refused: the same test on the pair (c_H, -c_H), which v1's test would have passed
+OK      round the tree by the lower arc gives the same c_L (1e-6)
+OK      c_L at the lower rod end -4.210833909 = rodend_c0.out -4.2108339092 (1e-6)
+k = 4.1: c_H = -1.883003348, c_L = -3.222953959; f0- from c_H 0.1223, physical 0.043351; step error 2.7e-10
+OK      c_H - c_L = -z int c0'' (1e-6)
+OK      c_H^2 != c_L^2 (the equation sees c0 only squared), difference > 0.5
+OK      PLANT refused: the same test on the pair (c_H, -c_H), which v1's test would have passed
+OK      round the tree by the lower arc gives the same c_L (1e-6)
+OK      c_L at the lower rod end -4.097725112 = rodend_c0.out -4.0977251119 (1e-6)
+   through the gap at i*1.372: c_G = 4.64764884 (imag 0.0889), distance to +-c_L 1.43, step error 7.2e-11
+OK      the gap path is not the physical branch (distance to +-c_L above 100 x step error)
+k = 4.28: c_H = -1.655066221, c_L = -2.96760722; f0- from c_H 0.15573, physical 0.05095; step error 4.3e-8
+OK      c_H - c_L = -z int c0'' (1e-6)
+OK      c_H^2 != c_L^2 (the equation sees c0 only squared), difference > 0.5
+OK      PLANT refused: the same test on the pair (c_H, -c_H), which v1's test would have passed
+OK      round the tree by the lower arc gives the same c_L (1e-6)
+   through the gap at i*6.451: c_G = 2.97107168 (imag 2.86e-5), distance to +-c_L 0.00346, step error 6.7e-11
+OK      the gap path is not the physical branch (distance to +-c_L above 100 x step error)
+k = 4.2857143: c_H = -1.6436764, c_L = 2.955068795; f0- from c_H 0.15774, physical 0.051373; step error 1.0e-10
+OK      c_H + c_L = -z int c0'' (1e-6)
+OK      c_H^2 != c_L^2 (the equation sees c0 only squared), difference > 0.5
+OK      PLANT refused: the same test on the pair (c_H, -c_H), which v1's test would have passed
+OK      round the tree by the lower arc gives the same c_L (1e-6)
+OK      c_L at the lower rod end 3.81358301 = rodend_c0.out 3.81358300953 (1e-6)
+spin 3/10, k = 30/7, z = 0.02303: c_H = -3.8853454, c_L = 5.093421, f0- 0.032027 against 0.01876 (physical)
+OK      spin 3/10: relative difference of the squares above 10 percent
+spin 3/5, k = 30/7, z = 0.1: c_H = -1.6436764, c_L = 2.9550688, f0- 0.15774 against 0.051373 (physical)
+OK      spin 3/5: relative difference of the squares above 10 percent
+spin 4/5, k = 30/7, z = 0.2: c_H = -1.0510231, c_L = 2.5263395, f0- 0.32316 against 0.062846 (physical)
+OK      spin 4/5: relative difference of the squares above 10 percent
+spin 9/10, k = 30/7, z = 0.2821: c_H = -0.82560403, c_L = 2.4695367, f0- 0.44864 against 0.058701 (physical)
+OK      spin 9/10: relative difference of the squares above 10 percent
+spin 9/10: largest Re z of a branch point on k in [1.895, 4]: 0.516868; rod inner end 0.56411; the square has Re z > 0.85
+OK   crossing 0.81 is right of every branch point and of the rod end, and left of the square
+OK   PLANT refused: the printed crossing z = a = 0.9 is inside the square
+OK   spin 3/10: tree in Re z <= 0.27 < 0.85 on k in [2.895, 4]
+OK   spin 3/5: tree in Re z <= 0.54 < 0.85 on k in [2.895, 4]
+OK   spin 4/5: tree in Re z <= 0.72 < 0.85 on k in [2.895, 4]
+OK   spin 9/10: tree in Re z <= 0.81 < 0.85 on k in [2.895, 4]
+OK   k = 3.95 has a branch point with Re u = 0.2638 > 0: the half-plane is not free of them
+counts' rectangle [3.95, 30/7 - 1e-12] x [-1/4, 1/4] i (grid 121 x 121): largest Re u of a branch point = 9.928
+OK   the half-plane is not free of branch points for complex k on that rectangle
+   the grid value depends on the grid: at the rectangle's point k = 30/7 - 1e-12 + 1e-12 i it is 2.907e+5
+   grid points with a branch point in Re z > 1.4, |Im z| < 0.6 at spin 3/5 (where the real-k loops are): 0
+spin 3/10: at k = 30/7 - 7.37e-15 the far pair is at |u| = 1.052e+7 (sqrt(17.14/L) = 1.052e+7)
+spin 3/5: at k = 30/7 - 1.37e-11 the far pair is at |u| = 2.441e+5 (sqrt(17.14/L) = 2.441e+5)
+spin 4/5: at k = 30/7 - 2.4e-10 the far pair is at |u| = 5.832e+4 (sqrt(17.14/L) = 5.832e+4)
+spin 9/10: at k = 30/7 - 3.6e-10 the far pair is at |u| = 4.762e+4 (sqrt(17.14/L) = 4.762e+4)
+VERDICT PASS

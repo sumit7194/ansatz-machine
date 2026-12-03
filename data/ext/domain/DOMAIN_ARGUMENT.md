@@ -68,3 +68,35 @@ other than 0.6 on (4, 30/7 - delta_a] are untouched. The repair of section 4 is 
 - **Two script faults, fixed before this result:** a root finder that cannot handle the double root at k = 4 (replaced by the
   quadratic formula), and a name pattern that missed one segment label with a space (so the first coverage count was 58, and the check failed as it should).
   A plant written so that it could not fail was replaced before the first run. The first two runs' outputs were overwritten, not kept.
+
+## 9. Corrections after the cold read (4 December 2026; sections 1 to 8 stay as written, and where they differ this section holds)
+The Bridge and a cold reader (non-author, blind first) confirmed V1 to V3 and the problem of section 4, and listed corrections. I checked each
+myself; script `domain_check_v2.py`, output `domain_check_v2.out` (**PASS**; 17 seconds). `domain_check.py` and its output are kept as they ran.
+
+1. **The domain must be bounded.** "Through infinity" in sections 2 to 4 is wrong for the domain: Appendix C needs a bounded D. The right one is
+   D_k = {|u| < R_k} minus the tree, minus the zeros of f_0, G_1, G_2, with R_k finite and larger than every singular point, and it goes round all
+   of them at finite |u|. What "through infinity" is right about is only which *branch* the physical one is.
+2. **The 30/7 test must be on squares.** The equation sees c_0 only squared, and my test would have passed c_L = -c_H, where the half-plane
+   would have been right. Tested now: at every k the squares differ by more than 0.5 at z = 0.1, spin 0.6, and by more than 10 percent at 30/7 at all four spins;
+   the plant (c_H, -c_H) is refused by the new test. At 30/7 the formula is c_H + c_L = -z int c_0'' (checked to 1e-6; it was not checked before).
+   Proof that the squares differ: for k < 30/7 both are negative and different; at 30/7, c_H < 0 < c_L and their sum is not zero.
+   c_L at the lower rod end agrees with `data/nve/rodend_c0.out`, a separate earlier program, at k = 4, 4.1 and 30/7; the upper and the lower arc round the tree agree.
+3. **Sliver minima.** Mine were guesses of rectangle widths. From the certificates' own logs the enclosure boxes have Re u >= 6.413, 2.900, 1.906, 1.510 at spins
+   0.3, 0.6, 0.8, 0.9 (mine, 6.496, 2.9, 1.925, 1.494, were wrong at 0.3 and 0.8). All are right of the tree.
+4. **Spin 0.9.** Confirmed: the chain's square S has Re z > 0.85 and contains z = a = 0.9, where Appendix B's tree crossed the real line, so Gamma_k was not inside W as printed.
+   On k in [1.895, 4] every branch point has Re z <= 0.517 (4,001 points), the rod's inner end is at 0.564, so any crossing in (0.564, 0.85) works.
+   I take one rule for all spins: **the tree is the star of straight segments from z* = 0.9 a to every singular point** (0.27, 0.54, 0.72, 0.81; inside the rod at
+   each spin). A star needs no choice of branches, meets the line only at z*, and at spins 0.3, 0.6 and 0.8 lies in Re z <= 0.72 on the chain. It replaces T_k of section 2 (which is also fine for k >= 4).
+5. **main.tex, "free of c_0's singularities".** Confirmed false for k < 4 (Re u = 0.264 at k = 3.95) and for complex k on the counts' rectangle. On a 121 x 121 grid the largest Re u is 9.93
+   (the reader's "about 9"); **that number depends on the grid**: at k = 30/7 - 1e-12 + 1e-12 i, in the rectangle, it is 2.9e5. Near the real-k loops at spin 0.6 (Re z > 1.4, |Im z| < 0.6) the grid has no branch point.
+   For real k in [4, 30/7] the half-plane is free of them. The counts are numerical, with a disc guard in the code.
+6. **The cost, in numbers.** For k < 30/7 the surface goes round the far pair at |u| = s_k, s_k^2 ~ 120/(7L): 1.05e7, 2.4e5, 5.8e4, 4.8e4 at the slivers' lower ends (reproduced). It grows without bound as k -> 30/7.
+   **"Cannot be shortened":** I can support a narrower statement than the reader's. A path that crosses the imaginary axis at most once, at |u| < s_k, arrives on another branch: c_H, or one with c_0'' of the opposite sign
+   (tested: through the gap below the far pair at k = 4.1 and 4.28 the result is neither c_L nor -c_L). I have not excluded a path that winds several times round the inner points; I don't claim it.
+7. **Section 3's condition** clears only the tree; the zeros of f_0 and G_2 that W also removes are outside the loops' enclosure (the certificates) or removed by Appendix C's paragraph on finitely many points.
+8. **Vacuous or near-vacuous tests of mine:** the plant (d) of v1 compared one number with 3 (the same function now tests both trees); "c_L = -c_H" (above).
+9. **Not checked, still:** the certificates (not rerun); Proposition 2 and Assumption (A) (taken as stated); that each audited segment's run used the matching floats entry (only that an entry exists inside each segment, 59 of 59; min Re z 1.4758 over 63 records, of which 61 are distinct k);
+   the double cover's connectedness is not needed (each component carries both the loops and the real piece).
+
+**Where the error came in:** `data/nve/MRS_SECTION.md` sections 1 and 4 had the right domain; Appendix H did not. `git grep` finds the sentence in the tags v1.3.0 to v1.5.0 and not in v1.0.0 to v1.2.0 or preprint-v1.1.
+**Wording:** `WORDING_PROPOSAL.md` (ten replacements in five files; made by `make_wording.py`, which applies them to a copy, each old text exactly once; the copy compiles, 27 pages, nothing undefined). `paper/` is unchanged.
