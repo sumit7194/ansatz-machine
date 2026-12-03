@@ -370,15 +370,16 @@ black holes. Null geodesics are untested.
 \end{itemize}
 
 \section{Reproducibility}
-All code, logs, certificates and records are archived together with this paper as Ansatz Machine~v1.3.0,
+The code, logs, certificates and records of version~2 are archived as Ansatz Machine~v1.3.0,
 \href{https://doi.org/10.5281/zenodo.24658556}{\nolinkurl{doi:10.5281/zenodo.24658556}} (tag \texttt{v1.3.0} of
-\url{https://github.com/sumit7194/ansatz-machine}). \nolinkurl{paper/REFEREE_GUIDE.md} maps
+\url{https://github.com/sumit7194/ansatz-machine}); those of Appendix~\ref{app:order4} are in the same repository and are to be archived
+with this version. \nolinkurl{paper/REFEREE_GUIDE.md} maps
 each claim and each hypothesis to its proof or script, expected output and run time. Software: the counts and
 Statement A use mpmath 1.3.0~\cite{mpmath}, SymPy 1.14.0~\cite{SymPy2017} and NumPy 2.4.6~\cite{NumPy2020} under Python
 3.14.5; the end sliver also uses SciPy 1.18.0~\cite{SciPy2020}, whose DOP853 integrator~\cite{HairerNorsettWanner1993}
-only seeds the interval enclosures; the segment certificates and the $[3,4]$ inputs use Arb ball
+only seeds the interval enclosures; the order-4 bound, the segment certificates and the $[3,4]$ inputs use Arb ball
 arithmetic~\cite{Arb2017} in FLINT 3.6.0~\cite{FLINT}, through python-flint 0.9.0 under Python 3.13. Run times, on one laptop core: counts minutes to hours; end sliver 3--15\,min; $\varepsilon_a$
-about 2--3\,min; segment productions 14--55\,h; chains 11--30\,min; peaks below 100\,MB.
+about 2--3\,min; order-4 certificate 4--6\,min per spin; segment productions 14--55\,h; chains 11--30\,min; peaks below 100\,MB.
 
 \section{Process, checks and corrections}\label{sec:process}
 \paragraph{Second implementation.} Every node value of every certified segment was recomputed by an independent
@@ -410,7 +411,7 @@ this text. Gemini (Google) was used for hostile reads of the version~2 argument;
 Appendix~\ref{app:order4}. AI outputs were treated as unverified until checked. The checks were: a comparison of the $c_3$ formula and
 the remainder bound, made without trusting the supplied numbers, against a 50-digit monodromy engine; exact computer algebra
 for the $c_2$ and $c_3$ formulas; reads of the derivation and of the code by AI sessions that had written neither; interval
-certificates; and deliberately planted errors that each certificate had to refuse (Appendix~\ref{app:order4} and
+certificates; and deliberately planted errors that the certificates had to refuse (Appendix~\ref{app:order4} and
 \S\ref{sec:process}). The reads share failure modes with the AI that wrote the work and are not independent verification.
 They are \emph{not} human peer review, and no external expert has read this work. The author chose the questions, directed
 and reviewed the work, and takes full responsibility for the content.

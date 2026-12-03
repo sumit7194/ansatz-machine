@@ -1,6 +1,48 @@
 # The k³ certificate near Kerr: the registered runs' results (2026-12-03)
 
-## THE READING: run3, after CERT_PLAN Amendment A2 (outward `iv_to_acb`)
+## THE READING: run5, after CERT_PLAN Amendment A4 (the Bridge, 2026-12-03)
+**Run:** the full registered sequence at 25bb86c, 15:25 to 16:06, one lane, one core, through the niced gate (limit 8),
+controls first, into run5/ (741c2f3).
+
+**Reading: R1 at spin 9/10 and at spin 3/10.**
+- 9/10: certified on 0 < |k| ≤ 1/80, (Z1) margin 3.5205370. 3/10: certified on 0 < |k| ≤ 1/320, margin 1950.4739.
+- Every control was refused as registered, and no control carries a revert. K2: 1/80 is refused; certified only to
+  1.4416e-4, below the zero at 1.6253e-4.
+- The winding of L about (r+, r−, p+, p−) is within 1e-15 of (1, 0, 1, 0). Closure ratios are 1 to within 8e-25 (circle)
+  and 8e-20 (lasso), and −1 is excluded.
+- **K6: ALARM (K6, literal), for the same item only** (ℓ̂1 at 9/10; the cross-loop cause is below). The c2 and c3 balls
+  contain the grade's 60-digit values.
+- Tests: selftest_npb, selftest_ivconv and selftest_a3 pass and every revert fails; the call-site tests, 26 of 26; the
+  series check, 40 of 40; the algebra check, 5 of 5.
+
+**Against run4, every field of every JSON (`tools/c3_run_compare.py`, `run5/compare_run4.out`):** no value differs. Added
+fields only: inputs, versions, and plant, modules and spin in the three NO_R records. The Bridge repeated the comparison.
+
+**History of the runs (all kept).**
+| run | code | why it was run | against the run before |
+|---|---|---|---|
+| first | c1ca9cf | the registered run | |
+| run2 | a76a0ab | the code read: a tail in the wrong scaling | margins at the largest radii moved as the reader predicted |
+| run3 | cf355c1 | A2: `iv_to_acb` was not outward (checklist D7) | identical apart from timings |
+| run4 | b9980ee | A3: two fresh reads of the text and the reused pieces (enclosures outward throughout, inputs pinned, winding, strip and closure checks) | rounding-size moves; the homotopy sup at two grid rows of 3/10 up by 1.9e-9 and 2.9e-9 |
+| run5 | 25bb86c | A4: the read of A3's diff (call-site tests, exact verdict strings, records) | no value differs |
+
+**run4's two shifts** were isolated before run4 was accepted (script and output in post_result/, commit d155a66): the 1.0000001 factor on the
+homotopy radius. A3 had predicted about 1e-16, which was wrong for that field; A3 carries a dated note.
+
+**Two findings of the new tests about themselves** (A4, before run5):
+1. The planted inward cos and sin went uncaught at first: the test process had widened them several times over, because each copy
+   of the module hardened an already hardened function. Each copy now starts from mpmath's own functions.
+2. One control of the cap-1 series check had no power at one of its three centres (the crude ball is too wide there). It is
+   now tested at the other two, and the output says so.
+Also before run4: the first verdict line for the two branch plants was vacuous (it looked for a word that the message prefix
+always contains). It was found in the smoke test and replaced by each plant's own refusal string.
+
+**What the controls cannot see:** Appendix I, last paragraph. The order-4 bound rests on its proof and on the reads.
+
+---
+
+## run3, after CERT_PLAN Amendment A2 (outward `iv_to_acb`), superseded as the reading by run4 and run5
 **What changed:** the field checklist (D7) found that `iv_to_acb` (mpmath.iv to Arb) is not outward. It feeds only the ω
 gate and K4's overlaps of X and m. Amendment 592380e, then code cf355c1, then the run.
 - **The test:** `selftest_ivconv` PASSES at 9/10 and 3/10, and FAILS under its revert (on ω, I₋, I₀ and one planted
@@ -104,8 +146,7 @@ The other K6 items:
 - ε2, ε3, ε̂2, σ and σ_A are each within 1.00–1.07× their floats;
 - A1's tightness check passes: ε3/t³ = 0.205 against 0.196.
 
-## What is still open
-- An independent, non-author read of the certificate code, started by the Bridge.
-- The field-expert checklist.
-- Sumit's decision on the theorem's coverage and on the credit line (CERT_PLAN §1).
-- The chain is held, not cancelled, until the code read is back.
+## What is still open (2026-12-03, evening)
+- The proof of the bound (Appendix I) is by hand: AI reads only, not machine-checked, no human check.
+- One interval implementation.
+- The release: prepared, on Sumit's word.

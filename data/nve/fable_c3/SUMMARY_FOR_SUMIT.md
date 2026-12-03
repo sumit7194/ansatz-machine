@@ -91,3 +91,10 @@ and the record states both.
   follows them.
 - **A second defect, in cross-checks only:** one conversion was not rounded outward. Fixed, with a test that fails on the
   old line, and the whole sequence rerun (run3). Every record is identical to run2 except for timings.
+
+## Added 2026-12-03, evening
+- **run5 is the reading.** Same results: 9/10 to 1/80 (margin 3.52), 3/10 to 1/320 (margin 1950). Three more reads of the text and code found
+  nothing wrong, and gaps in rigour, checks and wording. All are closed; no verdict changed.
+- **Where to be most careful:** the order-4 bound rests on its proof (by hand, AI reads only). The controls could not see an error of a
+  factor of 300 in it. The paper says so.
+- **Still yours:** the version number (v1.5.0 proposed), whether spin 0.6 on [4, 30/7] goes into the theorem, outside readers, and publishing.

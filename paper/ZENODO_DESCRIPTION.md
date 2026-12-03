@@ -1,23 +1,24 @@
-# Zenodo record, version 2 (a new version of concept DOI 10.5281/zenodo.24623410; for upload)
+# Zenodo record, version 3 DRAFT (a new version of concept DOI 10.5281/zenodo.24623410; NOT for upload until the go)
 
 - **Resource type:** Publication / Preprint
 - **Title:** Twisted Kerr-mass vacuum fields: non-integrability of geodesics along the symmetry axis. A computer-assisted proof
   for most of the twist range (finitely many possible exceptions), numerical on the rest (AI-assisted)
 - **Creator:** Pal, Sumit (Independent researcher; ORCID 0009-0000-9541-2793)
 - **Publication date:** at publication
-- **Version:** 2 (new version of the same record; version 1 was "draft 1", 2026-11-28)
+- **Version:** 3 (new version of the same record; version 2 was 2026-11-29, doi:10.5281/zenodo.24659299)
 - **Language:** English
-- **Notes (disclosure):** This PDF differs from the copy archived in Ansatz Machine v1.3.0 (doi:10.5281/zenodo.24658556, `paper/main.pdf`) only in §7 (the archive's DOI and the software citations) and in the bibliography (six software and method entries added).
+- **Notes (disclosure):** to be written when the software record of version 3 exists (its DOI goes in §7).
 - **License:** Creative Commons Attribution 4.0 International (CC BY 4.0), as version 1
 - **Files:**
   - `main.pdf` (the preprint, previewed on the page);
   - `SUMMARY.pdf` (one-page plain summary);
   - `REFEREE_GUIDE.md`, `README.md`, `SHA256SUMS.txt`;
-  - the LaTeX source `main.tex` with its eight appendices `appendix_A.tex` … `appendix_H.tex` (main.tex \input's
+  - the LaTeX source `main.tex` with its nine appendices `appendix_A.tex` … `appendix_I.tex` (main.tex \input's
     them), `SUMMARY.tex`, the figure data `fig_bounds_{3_10,3_5,4_5,9_10}.dat` and `make_figure_data.py`;
   - `checks/nve_derivation_check.py` (Appendix A's independent check; on Zenodo it appears as
     `nve_derivation_check.py`);
-  - `RELEASE_NOTES_v2.md` (what changed since version 1);
+  - `checks/c3_algebra_check.py` and `checks/flint_series_check.py` (Appendix I's exact checks);
+  - `RELEASE_NOTES_v3.md` and `RELEASE_NOTES_v2.md`;
   - `EXPERT_CHECKLIST.md` is internal and is NOT uploaded.
   - The record has few files, with no ZIP, so the preview works. The code lives in the software record below.
 
@@ -31,8 +32,7 @@ the transverse variational equation along the L_z = 0 timelike geodesic on the l
 Galois group with identity component SL(2, C); the full first variational equation then has a non-abelian identity
 component, and by the Morales–Ramis theorem the geodesic flow has no additional functionally independent first
 integral, in involution with H, p_t and p_φ, meromorphic near the complexified orbit. K_a contains all of (0, 3] at
-a = 0.6 and 0.8; all of (0, 3] at a = 0.3 except (2.79e−3, 1/320); all of (0, 2] at a = 0.9 except (1.06e−4, 1/80);
-every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The
+spins 0.3, 0.6 and 0.8; all of (0, 2] at spin 0.9; every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many; and the end sliver (30/7 − δ_a, 30/7]. The
 rest of (0, 30/7] is numerical only, and at
 a = 0.3 the stretch (30/7 − 1e−12, 30/7 − 7.37e−15] is covered by neither. The chain includes our own proof that
 the off-axis metric exists near the orbit (Proposition 2, not yet independently checked) and the assumption that an
@@ -41,20 +41,22 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 **Grades.**
 - **Computer-assisted next to Kerr,** relative to the chain, for 0 < |k| ≤ ε_a, with ε_a = 2.79e−3, 1.92e−3, 8.39e−4,
   1.06e−4 (outward rounding throughout, the branch certified at every vertex and pinned).
+- **Computer-assisted, at small k:** 0 < |k| ≤ 1/320 at spin 0.3 and 0 < |k| ≤ 1/80 at spin 0.9, by an order-4 remainder bound (new in
+  version 3; its proof is by hand, read by AI sessions only).
 - **Certified by computer-assisted interval arithmetic** for every real k in [1/320, 3], [1/640, 3], [1/1280, 3] and
   [1/80, 2] at a = 0.3, 0.6, 0.8, 0.9.
 - **Computer-assisted, by analyticity in k:** every k in [3, 4] ([2, 4] at a = 0.9) except possibly finitely many.
   The analyticity hypothesis is certified by box covers; the lemmas are proofs by hand, not machine-checked.
 - **Certified in interval arithmetic** at the end sliver near k = 30/7, including k = 30/7 (every junction jump of
   the interpolant enclosed).
-- **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, the two small-k stretches,
-  and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
+- **Numerical only** (50-digit argument-principle counts): (4, 30/7 − δ_a] at every spin, and the finite exceptional sets; at a = 0.3, (30/7 − 1e−12, 30/7 − 7.37e−15] is not covered at all.
 
 **Method.**
 - Monodromy of the axis variational equation around two loops, with
   F = tr[M1, M0] − 2, tr M0, tr M1 and the finite-group traces as tests.
 - Argument-principle counts over complex twist rectangles.
-- Near Kerr: a closed-form k² coefficient and a certified remainder bound.
+- Near Kerr: a closed-form k² coefficient and a certified remainder bound; at spins 0.3 and 0.9 also the k³ coefficient and an
+  order-4 bound, with the lasso compared with Kerr at an affinely moved point.
 - Over segments: Chebyshev interpolation of Arb node values, with a proved bound on a Bernstein ellipse.
 - On [3, 4]: the monodromies continued in k as one holomorphic family over a chain of k-intervals (certified box
   covers of the loops and their homotopies), anchored by one certified segment, so the test functions have only
@@ -77,7 +79,9 @@ asymptotically flat solution with these axis data exists. The proofs are in the 
 - Part of the applicability chain is our own unrefereed proof (Proposition 2).
 - The lemmas on [3, 4] are proofs by hand, read by AI sessions, not machine-checked; the exceptional sets are finite
   but not shown to be empty.
-- (4, 30/7 − δ_a] and the two small-k stretches are numerical only.
+- (4, 30/7 − δ_a] is numerical only.
+- The order-4 bound rests on its proof (by hand) and on reads by AI sessions: an error of a factor of 300 in it would not be visible to its
+  controls, and it has one implementation.
 - No external expert has reviewed this work.
 
 **AI assistance.**
@@ -112,6 +116,14 @@ AI-assisted research
 | cites | 10.5802/afst.1042 | Audin 2003 |
 | cites | 10.1016/S0747-7171(86)80010-4 | Kovacic 1986 |
 | cites | 10.1103/PhysRevD.88.064003 | Maciejewski, Przybylska and Stachowiak 2013 |
+| cites | 10.1103/PhysRevD.88.108501 | Lukes-Gerakopoulos 2013, the Comment on it (arXiv:1310.1097) |
+| cites | 10.1063/1.5133490 | Georgiev 2019 (arXiv:1906.07379) |
+| cites | arXiv:1303.4904 | Salnikov 2013 |
+| cites | 10.1007/s10883-014-9213-z | Salnikov 2014 (arXiv:1208.6252) |
+| cites | 10.1016/j.cnsns.2025.109408 | Ishige and Takayasu 2026 |
+| cites | 10.1016/j.jsc.2006.03.007 | van der Hoeven 2007 |
+| cites | arXiv:1607.01967 | Mezzarobba 2016 |
+| cites | 10.1145/3476446.3535503 | Chyzak, Goyer and Mezzarobba 2022 (arXiv:2205.08991) |
 | cites | 10.1103/PhysRevD.78.102002 | Brink 2008 |
 | cites | 10.1103/PhysRevD.85.124057 | Kruglikov and Matveev 2012 |
 | cites | 10.1103/PhysRevD.86.044013 | Lukes-Gerakopoulos 2012 (arXiv:1206.0660) |
@@ -138,3 +150,5 @@ AI-assisted research
 Every DOI above was resolved at Crossref, and the arXiv identifiers at the arXiv API, on 2026-11-28; Brink 2008, Kruglikov–Matveev 2012 and Lukes-Gerakopoulos 2012 (new in version 2)
 at Crossref and the arXiv API on 2026-11-29; Audin 2003
 (new in version 2) on 2026-11-29. Titles, venues and years match the reference list. Meinel–Neugebauer 1995, Bäckdahl 2007 and Beig–Simon 1981 (in the reference list, added here as identifiers) and the software and method entries (SymPy, NumPy, SciPy, Hairer–Nørsett–Wanner) were resolved at Crossref on 2026-11-29, and mpmath and FLINT in the forms their own sites request (mpmath.org, flintlib.org/citation.html), checked the same day.
+
+The eight entries new in version 3 were looked up at Crossref or the arXiv API on 2026-12-03 and read at source (passages or abstracts; see the referee guide).

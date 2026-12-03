@@ -1,6 +1,6 @@
 # Ansatz Machine: status (plain language; updated only when something changes)
 
-*Last change: 2026-12-02 (near-Kerr phase 1 code committed). Owner of the running work: the office ansatz-machine session.*
+*Last change: 2026-12-03 (the order-4 certificate read; version 3 drafted). Owner of the running work: the office ansatz-machine session.*
 
 ## What we know (with grades)
 - **Published (preprint version 2, doi:10.5281/zenodo.24659299; sources in `paper/`).** A computer-assisted theorem,
@@ -15,19 +15,16 @@
   `data/nve/route1_check/release/COVERAGE_3_5_REGION_B.md`. Any change to the theorem's coverage waits for a
   preprint version 3.
 
+## Prepared, not published (2026-12-03)
+- **The two small-k gaps are closed by a new certificate** (an order-4 remainder bound; `data/nve/fable_c3/CERT_RESULT.md`):
+  0 < |k| ≤ 1/80 at spin 0.9 and 0 < |k| ≤ 1/320 at spin 0.3, every complex k. Sumit has decided that the theorem adopts it.
+- A preprint version 3 and a software release are drafted on `personal/2026-12-03-preprint-v3` (`paper/EXPERT_CHECKLIST_K3.md`). Nothing public moves
+  before Sumit's word.
+- **The brute-force chain is not launched;** it stays on file as an option. Its pilot segment at spin 0.9, [1/10240, 1/5120], is
+  certified, and its held-out check passed (`data/nve/route1_check/NEARKERR_P1_PB_RESULT.md`).
+
 ## What is running
-- **Mac: near-Kerr phase 1** (`data/nve/route1_check/NEARKERR_P1_REGISTRATION.md`; the Bridge's go for its steps 1–5,
-  2026-12-02).
-  - Aim: certify the two small-k gaps of preprint v2's theorem, at walk order 140:
-    - spin 0.3 on [1/640, 1/320];
-    - spin 0.9, a downward chain from 1/80 to below Statement A's ε.
-  - Phase 0 (diagnosis) and its amendment A1 are done: `data/nve/route1_check/nk/NEARKERR_P0_RESULTS.md`.
-  - Order: batteries B1–B8, then a cold read, then the pilot (P-a, P-b). The chain launches only on the Bridge's
-    separate word.
-  - A segment counts only if `nk_p1_*_outcome.json` says CERTIFIED. The verdict files' own OUTCOME lines do not count.
-  - Pause-only date: Sun 6 Dec 2026 23:59 IST. No change to published coverage before a preprint version 3, on Sumit's
-    go.
-- **Air:** nothing of this repo's. The Air is Cuspis's until Thu 3 Dec 23:59 IST.
+- Nothing of this repo's, on the Mac or the Air.
 
 ## Releases
 - **v1.4.1** (2026-12-01, GitHub release on e7e2502): software 10.5281/zenodo.24705100. Raw per-cell outputs, with

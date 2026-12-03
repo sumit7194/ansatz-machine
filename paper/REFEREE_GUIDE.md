@@ -1,9 +1,9 @@
 # Referee guide: claim → file → expected output → run time
 
-For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relative to the repository root
+For the preprint `paper/main.pdf`, version 3 DRAFT (December 2026; not published). Paths are relative to the repository root
 (https://github.com/sumit7194/ansatz-machine).
-- **One tree:** every path below exists in Ansatz Machine v1.3.0, the archive of this paper (tag `v1.3.0` of the
-  repository). The marks say where each record was first written, for its history only:
+- **One tree:** every path below except §2b exists in Ansatz Machine v1.3.0, the archive of version 2 (tag `v1.3.0`). Version 3's
+  archive is not released yet; §2b's paths are on `personal/2026-12-03-preprint-v3`. The marks say where each record was first written, for its history only:
   - `main`: the counts, the end sliver and Statement A (also in the earlier v1.2.0 archive, doi:10.5281/zenodo.24593416);
   - `[branch]`: the segment certificates (§4.3), the analyticity chain (§4.4) and the proofs of §4.4, from
     `personal/2026-11-26-route1-check` at `d0cab6c`; the commits named per row are where each record was first written;
@@ -41,6 +41,22 @@ For the preprint `paper/main.pdf`, version 2 (29 November 2026). Paths are relat
 
 The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R0` = 1.1492, 1.3382, 1.2639.
 
+## 2b. The order-4 bound at small k, spins 0.9 and 0.3 (§4.2, Appendix I)
+
+Interpreter: Python 3.13 with python-flint 0.9.0 and mpmath 1.3.0. Plan and amendments: `data/nve/fable_c3/CERT_PLAN.md`.
+Results and the reading: `data/nve/fable_c3/CERT_RESULT.md`.
+
+| claim | command | expected output | run time |
+|---|---|---|---|
+| spin 0.9, 0 < \|k\| ≤ 1/80 | `NVE_SPIN=9/10 C3_R0=1.2639 C3_U0=-0.4 C3_MODE=run C3_TARGET=1/80 C3_OUT=out.json python -I -u scripts/_nve_c3_certify.py` | `VERDICT spin 9/10 ... CERTIFIED ...; target 1/80 passed: True`, margin 3.52 (records: `run5/cert_9_10.json/.out`) | about 6 min |
+| spin 0.3, 0 < \|k\| ≤ 1/320 | `NVE_SPIN=3/10 C3_R0=1.1492 C3_U0=0.7 ... C3_TARGET=1/320 ...` | `target 1/320 passed: True`, margin 1950 (`run5/cert_3_10.json/.out`) | about 4 min |
+| the whole sequence, controls first | `zsh tools/c3_cert_lane5.sh` (writes `run5/`; the paths at its top name the interpreters) | `controls all refused as registered`, then `LANE_DONE` (`run5/cert_lane.log`) | about 40 min |
+| a true zero inside (must refuse) | `run5/cert_227_250.json`, `run5/zero_227_250.json` | 1/80 refused; certified only to 1.4416e-4, below the zero at 1.6253e-4 | 5 min |
+| c2 and c3 algebra, exact | `python -I paper/checks/c3_algebra_check.py` | 5 lines, all PASS (two are controls) | seconds |
+| the series library, exact references | `python -I paper/checks/flint_series_check.py` | `ALL PASS` (40 checks) | seconds |
+| the tests of the code | `C3_MODE=selftest_npb`, `selftest_ivconv`, `selftest_a3` (each with its `C3_REVERT`); `python -I scripts/c3_selftest_sites.py` | PASS; each revert or mutation FAILS its own test (`run5/selftest_*.out`) | about 2 min |
+| what the controls cannot see | Appendix I, last paragraph | an error of 300× in the remainder bound is not visible to them | read |
+
 ## 3. Interval certificates over segments (§4.3, Table 3, Figure 1)
 
 | claim | where | expected output | run time |
@@ -68,7 +84,7 @@ The other spins are the same commands with `NVE_SPIN=3/10, 4/5, 9/10` and `EPS_R
 
 ## 5. Where each hypothesis of Theorem 1 is proved or cited (§3, "The hypotheses")
 
-The paper now contains every proof (Appendices A–H). The repo sources are the working records they came from.
+The paper now contains every proof (Appendices A–I). The repo sources are the working records they came from.
 
 | # | hypothesis | proved in the paper | repo source / check | status |
 |---|---|---|---|---|
@@ -79,6 +95,7 @@ The paper now contains every proof (Appendices A–H). The repo sources are the 
 | 1d | the reduction by t, the covering and gauge | Appendix C, Lemma C.2 | `[branch]` `MRS_SECTION.md` §1, §6 | Morales-Ruiz–Ramis 2001, Thm 5 |
 | 2 | density criterion; the full transverse block | §2, Lemma 2.1; Appendix C, Lemma C.1 | `[branch]` `MRS_SECTION.md` §5b, §5f | proofs by hand |
 | 3a | Statement A | Appendix E | `main` `scripts/_nve_c2_certify.py`, `_nve_eps_certify.py`; §2 of this guide | computer-assisted (outward rounding, branch certified; `[rigour]` `data/nve/rigour/RIGOUR_FIXES_RESULT.md`) |
+| 3a′ | the order-4 bound at spins 0.9 and 0.3 | Appendix I | §2b of this guide; `data/nve/fable_c3/CERT_RESULT.md` | computer-assisted (Arb); **proof by hand, AI reads only, not machine-checked; one implementation** |
 | 3b | the segment certificates | Appendix G | `[branch]` `scripts/_nve_route1_segment_v6.py`, `_nve_route1_production.py`, `_nve_route1_engine_gate.py`; §3 of this guide | computer-assisted (Arb) |
 | 3c | the end sliver and k = 30/7 | Appendix H | `[rigour]` `data/nve/t48b_fixed/`, `t48b_spin/`, `t48b_s4/` (`*_r2.txt`) | certified (junction jumps enclosed) |
 | 4 | the [3, 4] piece | Appendix F | `[branch]` `scripts/_nve_c2an.py`; §4 of this guide | inputs certified by box covers; lemmas by hand, **not machine-checked** |
@@ -89,7 +106,11 @@ Crossref, 2026-11-29). A reader's suggested arXiv:1311.6281 is "Adjusting chaoti
 which does not concern ZV in its abstract; the ZV paper cited is arXiv:1206.0660 (PRD 86, 044013).
 
 ## 6. Not in the paper's results (in progress, or out of scope)
-- **(4, 30/7 − δ_a] at spin 0.6:** interval certificates are running (the same segment method in the half-plane
-  picture, plus a fix near 30/7). No result is claimed in version 2.
-- **(4, 30/7 − δ_a] at the other spins, and the two small-k stretches at spins 0.3 and 0.9:** numerical only; no
-  run is planned yet.
+- **(4, 30/7 − δ_a] at spin 0.6:** interval certificates are published in the software releases v1.4.0 and v1.4.1 (not in this
+  paper's theorem).
+- **(4, 30/7 − δ_a] at the other spins:** numerical only.
+
+**Literature (version 3).** The papers added to the introduction were read at source on 2026-12-03: Salnikov 2013 and 2014, Ishige and Takayasu 2026,
+van der Hoeven 2007, Mezzarobba 2016, Chyzak, Goyer and Mezzarobba 2022, and the Comment on the Zipoy–Voorhees
+paper (its arXiv version in full); Georgiev 2019 by its abstract and first page. DOIs were looked up at Crossref. The search
+(arXiv, and the citing papers of six) was not exhaustive.
