@@ -1,0 +1,45 @@
+2026-12-04 00:38:37 LAUNCH_GUARD OK repo /Users/sumit/Github/conjecture_machine-ext HEAD 48b54a796628 launch-hash 48b54a7966286b2c2db7913dca1c514ccb419d26 files ['data/ext/ring/ring_test.py'] dirs ['scripts', 'tools', 'data/nve/route1_check/air'] cmd /Users/sumit/Github/conjecture_machine/.venv/bin/python -u data/ext/ring/ring_test.py data/ext/ring/run1/result.json
+[    2.2s] OK   Ricci-flat, balanced (1/3, 3/5, 4/5), 15 components at 4 rational points 
+[    3.8s] OK   Ricci-flat, unbalanced (1/6, 1/3, 1/3), 2 points 
+[    5.4s] OK   Ricci-flat, unbalanced (1/3, 1/2, 1/2), 2 points 
+[    6.5s] OK   PLANT 1 (2C in the metric) is refused by the Ricci check 4 nonzero components
+[    6.7s] OK   Myers-Perry (m = 5/2, a = 3/4) Ricci-flat, 2 points 
+[    6.9s] OK   O1 E = 5/4: the builder's q equals the registered formula 
+[    7.1s] OK   O2 E = 5/4: the builder's q equals the registered formula 
+[    7.4s] OK   O1 E = 4/5: the builder's q equals the registered formula 
+[    7.6s] OK   O2 E = 4/5: the builder's q equals the registered formula 
+[   10.6s] D1 O1 E = 5/4: worst relative difference 6.7804e-17 (integration error 1.91e-37)
+[   10.6s] OK   D1 O1: relative difference < 1e-12 6.78e-17
+[   15.4s] D1 O2 E = 5/4: worst relative difference 7.1379e-17 (integration error 1.93e-37)
+[   15.4s] OK   D1 O2: relative difference < 1e-12 7.138e-17
+[   18.3s] D1 PLANT 2 (2 C^2 in q): worst relative difference 0.11087 (integration error 1.91e-37)
+[   18.3s] OK   PLANT 2 is refused by D1 (difference > 1e-3) 0.1109
+[   43.8s] group O1 E = 5/4: 5 finite points ['(1.0 + 0.0j)', '(-3.0 + 0.0j)', '(-1.66667 + 0.0j)', '(-1.24 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(-2.36367e-33 + 7.39603e-33j)', '(-3.81219e-33 + 2.35049e-32j)', '(-3.6619e-32 + 2.21371e-32j)', '(-3.51236e-32 + 1.66348e-33j)', '(3.83229e-33 + 2.95447e-32j)']; gates {'closure': 2.061772441219894, 'det': 2.869636435945661e-32, 'agree': 2.0703836916284223e-32, 'clearance': 0.15066058828554763} FAIL; worst even commutator 47355.0; witness ((0, 1), (0, 2), '(797.333421152 + 1412.99487152j)', '(-2.08493235756 + 2.1625722576j)', '(7.67213641397 + 33.0524221815j)') -> INDETERMINATE
+[   69.3s] group O2 E = 5/4: 5 finite points ['(0.927546 + 0.0j)', '(-2.90628 + 0.0j)', '(-1.66667 + 0.0j)', '(-1.26126 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(-5.53306e-34 + 1.10353e-32j)', '(-4.20278e-32 + 8.2418e-32j)', '(2.21457e-32 - 2.93672e-32j)', '(3.96626e-32 - 4.05137e-32j)', '(-2.95243e-33 + 3.75422e-32j)']; gates {'closure': 2.090707429103245, 'det': 2.3408053496765053e-32, 'agree': 1.1656010419280811e-32, 'clearance': 0.16231688584044937} FAIL; worst even commutator 47797.0; witness ((0, 1), (0, 2), '(1129.95040441 + 2161.34039106j)', '(-2.08469140654 + 1.97692919439j)', '(12.0020523657 + 39.6616879806j)') -> INDETERMINATE
+[   83.6s] group O3 E = 5/4: 3 finite points ['(1.0 + 0.0j)', '(1.54545 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(-4.51944e-33 + 1.77339e-32j)', '(8.30331e-33 - 7.08524e-33j)', '(2.56218e-33 + 7.1648e-33j)']; gates {'closure': 1.585559433881099, 'det': 2.002035006017302e-32, 'agree': 8.062129422458274e-33, 'clearance': 0.29631887899487686} FAIL; worst even commutator 1.1766e-29; witness None -> INDETERMINATE
+[  106.1s] group O1 E = 4/5: 5 finite points ['(1.0 + 0.0j)', '(-3.0 + 0.0j)', '(-1.66667 + 0.0j)', '(-1.0 + 0.0j)', '(-0.625 + 0.0j)']; traces ['(-5.55936e-34 + 1.79985e-33j)', '(2.21899e-32 - 4.62441e-33j)', '(1.69764e-32 + 1.86966e-33j)', '(8.11653e-33 + 2.00987e-32j)', '(-2.73647e-33 + 2.78296e-32j)']; gates {'closure': 1.761307838003571, 'det': 2.0979702208787144e-32, 'agree': 1.9752887110752194e-32, 'clearance': 0.2651650429449553} FAIL; worst even commutator 92064.0; witness ((0, 1), (0, 2), '(92.0851949524 - 2.19607668101j)', '(0.0640888771886 + 4.46478350423j)', '(-0.39606511867 + 9.81921038997j)') -> INDETERMINATE
+[  129.8s] group O2 E = 4/5: 5 finite points ['(0.732917 + 0.0j)', '(-2.83073 + 0.0j)', '(-1.66667 + 0.0j)', '(-1.0 + 0.0j)', '(-0.527187 + 0.0j)']; traces ['(3.14716e-33 + 5.12012e-33j)', '(-8.52278e-32 + 4.48999e-32j)', '(2.65166e-32 + 2.96906e-32j)', '(4.56341e-33 + 1.7781e-32j)', '(-2.24638e-33 + 2.4724e-32j)']; gates {'closure': 1.6208004791296224, 'det': 1.884294267405156e-32, 'agree': 1.6002554154094682e-32, 'clearance': 0.33432914723905177} FAIL; worst even commutator 59673.0; witness ((0, 1), (0, 2), '(124.394452678 - 46.4645797488j)', '(0.995508821777 + 4.68718991503j)', '(2.37602133186 + 11.3233083699j)') -> INDETERMINATE
+[  143.6s] group O3 E = 4/5: 3 finite points ['(0.368421 + 0.0j)', '(1.0 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(2.13385e-33 + 1.93934e-32j)', '(3.34868e-33 + 2.08005e-32j)', '(-2.78968e-33 + 1.94563e-32j)']; gates {'closure': 0.5232224761500336, 'det': 1.495679979881104e-32, 'agree': 5.4998741722030514e-33, 'clearance': 0.4465937565388721} FAIL; worst even commutator 1.6698e-28; witness None -> INDETERMINATE
+[  167.9s] group PLANT 2 in the group test (expected not to notice): 5 finite points ['(1.0 + 0.0j)', '(-3.0 + 0.0j)', '(-1.66667 + 0.0j)', '(-1.24 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(-1.62286e-33 + 8.28558e-33j)', '(9.82612e-32 + 1.76994e-31j)', '(-4.26649e-33 + 4.40681e-32j)', '(-3.38633e-32 + 3.34146e-34j)', '(2.80938e-33 + 3.0848e-32j)']; gates {'closure': 7.396563616304327, 'det': 2.855218297245779e-32, 'agree': 2.526467365685785e-32, 'clearance': 0.15066058828554763} FAIL; worst even commutator 1.9001e+8; witness ((0, 1), (0, 2), '(133054.177439 + 46316.0820674j)', '(0.981532716533 + 44.8994300368j)', '(-4.89518496123 + 8.73465895659j)') -> INDETERMINATE
+[  167.9s] plant 2 in the group test: INDETERMINATE (registered: expected not to notice, i.e. SL2)
+[  168.0s] FAIL flat: the two closed-form solutions reproduced to 1e-40 2.97e-33
+[  177.9s] group flat: 2 finite points ['(1.0 + 0.0j)', '(-1.0 + 0.0j)']; traces ['(-1.42468e-33 + 8.61131e-33j)', '(1.42468e-33 + 8.61131e-33j)']; gates {'closure': 6.907030430179672e-33, 'det': 9.926503238050563e-33, 'agree': 4.712933364559172e-33, 'clearance': 1.4142135623730951} FAIL; worst even commutator 0.0; witness None -> INDETERMINATE
+[  177.9s] FAIL flat ABELIAN INDETERMINATE
+[  193.3s] group MP theta = pi/2, p_phi = 0: 3 finite points ['(-4.04007 + 0.0j)', '(-0.966878 + 0.0j)', '(0.0 + 0.0j)']; traces ['(-4.26944e-33 - 4.27995e-32j)', '(-9.75252e-34 + 2.25719e-32j)', '(-9.91351e-34 + 1.34827e-32j)']; gates {'closure': 1.1580584401341609e-32, 'det': 1.4293454495547425e-32, 'agree': 9.739947040036801e-33, 'clearance': 0.695100467258361} FAIL; worst even commutator 6.2595e-30; witness None -> INDETERMINATE
+[  193.3s] FAIL MP theta = pi/2, p_phi = 0 ABELIAN INDETERMINATE
+[  210.0s] group MP theta = pi/2, p_phi = 1/2: 3 finite points ['(-4.36773 + 0.0j)', '(-0.194768 + 0.0j)', '(0.0 + 0.0j)']; traces ['(9.9937e-33 + 8.70463e-34j)', '(1.54815e-34 + 2.77688e-32j)', '(-1.34701e-33 + 3.09596e-32j)']; gates {'closure': 6.605871431164345e-32, 'det': 2.3864080708032826e-32, 'agree': 7.700503083722473e-33, 'clearance': 0.1915186740796255} FAIL; worst even commutator 4.5843e-30; witness None -> INDETERMINATE
+[  210.0s] FAIL MP theta = pi/2, p_phi = 1/2 ABELIAN INDETERMINATE
+[  225.6s] group MP theta = 0, p_psi = 0: 3 finite points ['(-5.00694 + 0.0j)', '(-0.5625 + 0.0j)', '(0.0 + 0.0j)']; traces ['(-2.57708e-32 + 6.42073e-33j)', '(-4.2003e-33 + 1.01903e-32j)', '(-8.40657e-34 + 1.8243e-32j)']; gates {'closure': 3.181739979586135e-32, 'det': 1.4367338639601903e-32, 'agree': 1.1215695044477377e-32, 'clearance': 0.49026123963255896} FAIL; worst even commutator 1.1414e-30; witness None -> INDETERMINATE
+[  225.6s] FAIL MP theta = 0, p_psi = 0 ABELIAN INDETERMINATE
+[  241.5s] group MP theta = 0, p_psi = 1/2: 3 finite points ['(-4.36523 + 0.0j)', '(-0.5625 + 0.0j)', '(-0.197266 + 0.0j)']; traces ['(1.00814e-32 - 1.3613e-32j)', '(-7.41035e-35 + 6.91742e-33j)', '(-5.42762e-34 + 2.51469e-32j)']; gates {'closure': 3.66602672362551e-32, 'det': 1.971348798430621e-32, 'agree': 6.42676736270846e-33, 'clearance': 0.3183292579334214} FAIL; worst even commutator 3.1328e-30; witness None -> INDETERMINATE
+[  241.5s] FAIL MP theta = 0, p_psi = 1/2 ABELIAN INDETERMINATE
+[  249.4s] RESULTS 158 K: 4 points, closure 3.47e-31, worst second commutator 2.457e-34 -> SOLVABLE (recorded: SOLVABLE)
+[  249.4s] OK   RESULTS 158 K reproduced SOLVABLE
+[  255.2s] RESULTS 158 Z: 3 points, closure 1.6e-30, worst second commutator 3.530e-29 -> SOLVABLE (recorded: SOLVABLE)
+[  255.2s] OK   RESULTS 158 Z reproduced SOLVABLE
+[  267.0s] RESULTS 158 A3: 6 points, closure 4.68e-29, worst second commutator 2.004e-02 -> NON-SOLVABLE (recorded: NON-SOLVABLE)
+[  267.0s] OK   RESULTS 158 A3 reproduced NON-SOLVABLE
+[  274.5s] RESULTS 158 B3: 4 points, closure 1.65e-28, worst second commutator 2.232e-02 -> NON-SOLVABLE (recorded: NON-SOLVABLE)
+[  274.5s] OK   RESULTS 158 B3 reproduced NON-SOLVABLE
+[  274.5s] FAIL plant 2 in the group test: SL2, as registered (the group test cannot see it) INDETERMINATE
+[  274.5s] VERDICT INDETERMINATE (a control or a gate failed)

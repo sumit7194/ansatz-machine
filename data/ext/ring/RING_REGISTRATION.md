@@ -115,3 +115,23 @@ Code, record and output in one later commit. Version of everything: mpmath and s
   arXiv search: "black ring" with geodesic, integrab*, Killing tensor, Galois, Ziglin, Kovacic, chaos: titles. Nothing found that
   closes it. A web search for a differential Galois, Morales-Ramis, Melnikov or Ziglin proof found none.
 - **Not found in print is not "not done".** Not searched: theses, non-arXiv journals, paywalled text of citers. **No priority is claimed.**
+
+---
+# Amendment A1 (4 December 2026, after run 1 and before any change to the code)
+**Run 1** (code 48b54a7, `run1/`, 275 s, one core): verdict **INDETERMINATE**, by section 7, and it stays on record. Passed: the Ricci checks (balanced, two
+unbalanced, Myers-Perry), plant 1, the builder's q against the registered formula (four), D1 for O1 and O2 (7e-17), plant 2 in D1 (0.11), the four RESULTS 158 cases.
+Failed: every group case, on gates; so the flat and Myers-Perry controls, and plant 2 in the group test, too. **I have seen run 1's group numbers** (witnesses and commutators), so this amendment
+is not blind; it changes no bar, prediction, parameter of the physics or meaning of a verdict.
+
+Causes, both mine:
+1. **The numerical settings of section 4 cannot meet its own bars.** Taylor order 80 with steps of 0.4 of the radius truncates at about 0.4^80 = 1.5e-32, above the bars 1e-40 (det, flat closed form), and it feeds the
+   agreement bar. Registered settings and bars were inconsistent.
+2. **A bug in the code:** the loops were ordered by the argument measured with its cut pointing DOWN from the base point, where the singular points are; section 4's order needs the cut pointing up (no point
+   lies there). So the product of loops was taken in a wrong order when points lie on both sides below the base, and the closure gate failed, as it should. (It passes where all points lie on one side.)
+
+Changes, and only these:
+- Taylor order 130 at 50 digits (0.4^130 = 2e-52) and 150 at 70 digits with steps 0.3 (4e-79). Bars unchanged.
+- The order key is the argument of (c - b)/(-i). No other change to loops, base point, radius or gauge.
+- The loop matrices are written to the output (30 digits), so that a later reader can recompute the test.
+- **Two revert controls, which must FAIL their gate:** (R1) the old order key, on O1 at E = 5/4, must fail the closure gate; (R2) order 80 at 50 digits, on the same case, must fail the det gate.
+Run 2 is the whole sequence of sections 1 to 5 with these, and its verdict is the reading. If run 2 fails a gate again, the verdict is INDETERMINATE and I stop and report; there is no A2 without the Bridge.
