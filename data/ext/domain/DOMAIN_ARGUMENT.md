@@ -1,0 +1,60 @@
+# Spin 0.6 on [4, 30/7]: does Proposition 2's domain hold the loops? Hand argument and verdicts stated in advance
+
+*4 December 2026, ansatz. Hand part, written before the script `domain_check.py`. No paper text is changed. u = z/a,
+w = u^2, notation of the paper (Appendices B, C, D, H).*
+
+## 1. Singular points for 4 <= k <= 30/7 (hand)
+B(w,k) = (90-21k)w^2 - (60-18k)w + (10-k), discriminant 240k(k-4). For 4 <= k < 30/7 both roots are real; the sum
+(60-18k)/(90-21k) is negative and the product (10-k)/(90-21k) positive; so both are negative and the zeros in u are
++-i y1, +-i y2. At k = 4, B = 6(w+1)^2, so y1 = y2 = 1 at the poles +-i, the root is rational and there is no
+square-root branch, only the logarithms at +-i. For k in (4, 30/7), 0 < y1 < 1 < y2. At k = 30/7 the leading coefficient vanishes:
+y1 -> 1/sqrt3 and y2 -> infinity. On the real line B > 0 for k in [4, 30/7].
+
+## 2. A tree that works for every k in [4, 30/7] (hand)
+T_k: the segments of the imaginary axis joining the points i y1, i, i y2 (and their mirror images), and the polygon
+i y_min -> 1 -> -i y_min, y_min the smallest of them, which is at most 1. Then T_k is a compact tree; it contains every finite singular
+point of c_0; it lies in 0 <= Re u <= 1 (so in 0 <= Re z <= a); it meets the real line only at u = 1, inside the rod.
+At k = 30/7 drop the two points that went to infinity. Proposition 2's domain W is built from T_k as in Appendix B:
+c_0'' is single-valued on P^1 minus T_k, because a large circle encloses an even number of the square-root points and
+c_0'' = O(u^-4) (O(u^-5) at 30/7) gives no residues. **The far pair costs nothing for each k < 30/7**: the tree is compact for each k, but its size is not
+uniform as k -> 30/7. Nothing here needs uniformity: the theorem is pointwise in k.
+
+## 3. Where the loops are
+A loop lies in W if every vertex has Re z > a = 0.6 (the tree is in Re z <= a, the loops are polygons, and Re z > a is convex).
+Region B's loops are within 0.4992 of z = 2 in the records of the pilots, so Re z > 1.5; the end-sliver loops have Re u >= 2.9 (z >= 1.74).
+On Re u > 1 the branch of c_0 normalised at +infinity is the same in W and in the half-plane H = {Re z > 0}, because Re u > 1 is connected and lies in
+both. So the numbers of the certificates are the numbers for W.
+
+## 4. The physical lower axis (hand), and a problem in the published text
+The lower-axis data are continued **through z = infinity** (Appendix D). On the real line:
+c_0 from the right: c_H(z) = int_z^inf (s-z) c_0'' ds. From the left, through infinity: c_L(z) = int_{-inf}^z (z-s) c_0'' ds.
+- **k < 30/7:** sqrt(B) is even at infinity, so c_0'' has the same sign on the left, and c_0'' is even and not zero on the line, so
+  c_H(z) - c_L(z) = int (s-z) c_0'' ds = -z int c_0'' ds, **which is not zero for z != 0** on (0, 1-sqrt(1-a^2)).
+- **k = 30/7:** sqrt(B) is odd at infinity, so c_L uses -c_0'': the twist itself differs in sign from the branch continued directly.
+**Consequence.** In the half-plane H the branch on the piece (0, 1-sqrt(1-a^2)) of the real axis is c_H, and the physical lower-axis
+twist is c_L. So the sentence of Appendix H (the half-plane domain "contains the piece (0, 1-sqrt(1-a^2)) of the real lower outer axis, so the
+domain ... contains a piece of Gamma_0") **does not hold for the physical branch**, and the same for Appendix C's list, its fourth domain.
+It is in the text of versions 2 and 3 (tags v1.3.0 to v1.5.0). The theorem uses it for the end sliver at all four spins.
+**Repair (hand):** replace H by W built from T_k. W contains the loops (section 3) and, by going round T_k through infinity,
+the whole physical lower outer axis; it is connected (the plane minus a tree minus isolated points). Every inequality, loop and
+enclosure is untouched. What changes is only the domain in which the integral is required to be meromorphic: near the orbit
+continued round the far branch pair.
+
+## 5. Verdicts, stated in advance
+- **V1 (the question asked):** does W of Proposition 2, with T_k, contain the spin 0.6 loops for every k in [4, 30/7]?
+  Prediction **YES**, for all of it, including k = 4 and k = 30/7. If some recorded loop has a vertex with Re z <= 0.6, the answer is "covers up to k = X" with X from that loop.
+- **V2:** does the half-plane domain of Appendix H contain a piece of the physical lower axis? Prediction **NO** (a text error in the published
+  versions, repairable, with no number changed).
+- **V3:** with W in place of H, do sections 2 and 3 repair it at the other three spins' end slivers (all loops with Re u > 1)? Prediction **YES**.
+
+## 6. The script `domain_check.py` (symbolic and numerical parts)
+(a) the discriminant, the signs, the factorisation at k = 4 and the limit at 30/7, with sympy;
+(b) every vertex of every spin 0.6 region-B floats entry in the repository, and the end-sliver geometry at four spins: min Re z over a;
+(c) c_H against c_L by direct quadrature with the sqrt(B) branch continued along two explicit complex paths (through u = 1, and round T_k), at
+    k = 4, 4.1, 4.28 and 30/7, at z = 0.1, 40 digits; must agree with the formula -z int c_0'' where k < 30/7;
+(d) **plants that must be refused:** a tree crossing the line at u = 3 (would cut loops); a claim c_H = c_L (must be refused at each k).
+One core, seconds. A verdict of PASS needs (a), (b), (c) and (d).
+
+## 7. What it does not say
+Not a claim that the segments themselves are right (that is the audit), nor that the theorem is extended: the paper is unchanged. The [3, 4] part, D_a, and spins
+other than 0.6 on (4, 30/7 - delta_a] are untouched. The repair of section 4 is mine, one hand argument, not yet attacked.
