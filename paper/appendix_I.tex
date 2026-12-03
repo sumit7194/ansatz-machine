@@ -1,0 +1,135 @@
+% Appendix I: the order-4 remainder bound near Kerr at a = 0.9 and 0.3. Sources: data/nve/fable_c3/CERT_PLAN.md (with
+% Amendment A1), scripts/_nve_c3_certify.py (a76a0ab), records data/nve/fable_c3/run2/ (9866eb5). DRAFT, not published.
+\section{The small-$k$ stretches at $a=0.9$ and $a=0.3$: an order-4 remainder bound}\label{app:order4}
+
+Statement A bounds $F-c_2k^2$ by a term that is effectively first order on the lasso, where the bound is dominated by
+the motion of $r_+(k)$ and $p_+(k)$ under a fixed Kerr frame. Here the lasso is compared with Kerr at a moved point, the
+$k^3$ coefficient is kept, and the remainder is bounded at order $4$.
+
+\begin{theorem}[computer-assisted]\label{thm:order4}
+Let $M=\mu=1$, $E=4/5$. For every complex $k$ with $0<|k|\le1/80$ at $a=9/10$, and $0<|k|\le1/320$ at $a=3/10$,
+\[
+\text{(Z1) } F(k)\ne0,\qquad\text{(Z2) } \tr M_0\ne0 \text{ and } \tr M_1\ne0,\qquad\text{(Z3) } \tr M_1\notin[-2,2].
+\]
+\end{theorem}
+The loops are those of Statement A. Every matrix is written in the Kerr basis $\Phi_K=(v_+,v_-)$ scaled by
+$T=\operatorname{diag}(e^{-\kappa u_0},e^{\kappa u_0})$, norms are Frobenius, $t=|k|$, $D=M_1(0)=-\operatorname{diag}(m,1/m)$,
+$\mu^2=\max(|m|^2,|m|^{-2})$, and $V=\begin{psmallmatrix}v_+v_-&v_-^2\\-v_+^2&-v_+v_-\end{psmallmatrix}$ in the scaled basis.
+
+\paragraph{The coefficients.} Let $M_0=I+N$, $N=kX+k^2Y+O(k^3)$, and $M_1=D(I+k\Xi+O(k^2))$, with $\tr X=\tr\Xi=0$ and
+$\tr Y=-\det X$ from the determinants. Expanding the identity $F=\tr N^2-\tr(M_1NM_1^{-1}N)$ gives
+$F=c_2k^2+c_3k^3+O(k^4)$, $c_2=-4\sinh^2(\kappa\omega)\,x_{12}x_{21}$ and
+\begin{equation}\label{eq:c3}
+\begin{aligned}
+c_3={}&-4\sinh^2(\kappa\omega)(x_{12}y_{21}+x_{21}y_{12})+2(m^2-1)\,x_{11}x_{21}\xi_{12}\\
+&+2(1-m^{-2})\,x_{11}x_{12}\xi_{21}-2(m^2-m^{-2})\,\xi_{11}x_{12}x_{21}.
+\end{aligned}
+\end{equation}
+Both coefficients hold for arbitrary unimodular jets and are verified exactly by computer algebra
+(\texttt{checks/c3\_algebra\_check.py}); a dropped term or a flipped sign is detected there.
+
+\begin{lemma}[circle]\label{lem:circle4}
+Let $\Delta q=q(z;k)-q(z;0)=kq_1+k^2q_2+\cdots$ on $C$, $\ell_1=\oint|q_1|\psi$,
+$\varepsilon_2\ge\oint|\Delta q-kq_1|\psi$, $\varepsilon_3\ge\oint|\Delta q-kq_1-k^2q_2|\psi$ and $\ell=t\ell_1+\varepsilon_2$.
+Then $\|N-kX-k^2Y\|\le\nu:=\varepsilon_3+t\ell_1\varepsilon_2+\varepsilon_2^2/2+\ell^3e^\ell/6$.
+\end{lemma}
+\begin{proof}
+$\Phi_K$ is single-valued round $C$, so $N$ is the sum of the ordered integrals of $B=kB_1+k^2B_2+\cdots$,
+$\|B\|=|\Delta q|\psi$. The first differs from its part up to $k^2$ by at most $\varepsilon_3$. With $B=kB_1+E$,
+$\oint\|E\|\le\varepsilon_2$, the second differs from $k^2\iint B_1B_1$ by at most $t\ell_1\varepsilon_2+\varepsilon_2^2/2$:
+the two mixed ordered integrals together are bounded by the product of the full integrals. The rest is at most
+$\sum_{j\ge3}\ell^j/j!\le\ell^3e^\ell/6$.
+\end{proof}
+
+\begin{lemma}[lasso, moved frame]\label{lem:lasso4}
+Let $\alpha,\beta$ be analytic near $|k|\le t$ with $\alpha(0)=1$, $\beta(0)=0$, $\alpha\ne0$, and suppose that
+\begin{equation}\label{eq:hom}
+\sup_{z\in L,\,|k|\le t}|(\alpha-1)z+\beta|<\operatorname{dist}(L,\{r_\pm,p_\pm\}).
+\end{equation}
+Put $\zeta_b=\alpha b+\beta$ and $S(k)=\Phi_K(\zeta_b)^{-1}\operatorname{diag}(1,1/\alpha)\,\Phi_K(b)$. Then
+$M_1(k)=S^{-1}D\widehat ZS$, where $\widehat Z$ is the ordered exponential over $L$ of
+$G=\big(\alpha^{-1}q(z;k)-\alpha\,q_K(\alpha z+\beta)\big)V(\alpha z+\beta)/W$.
+\end{lemma}
+\begin{proof}
+If $v''+q(z;k)v=0$ then $w(\zeta)=v((\zeta-\beta)/\alpha)$ solves $w''+\alpha^{-2}q((\zeta-\beta)/\alpha;k)w=0$: the change is
+affine, so there is no Schwarzian term. Let $Y$ be the fundamental matrix with $Y(b)=\Phi_K(b)$; its continuation round $L$
+is $\Phi_K(b)M_1$. Then $\operatorname{diag}(1,1/\alpha)Y$ is a fundamental matrix in $\zeta$, equal at the start to
+$\Phi_K(\zeta_b)S$, and at the end to $\Phi_K(\zeta_b)D\widehat ZS$, provided $\Phi_K$ continued round
+$\alpha L+\beta$ returns multiplied by $D$. By \eqref{eq:hom} the straight-line homotopy from $L$ to $\alpha L+\beta$ stays
+off Kerr's singular set, and it carries the base path $b\to\zeta_b$ with it, so this holds. (Equal winding numbers
+would not suffice: a commutator loop has the same winding numbers.) Comparing the two expressions gives $SM_1=D\widehat ZS$.
+\end{proof}
+Since $\det S=1/\alpha$, $S^{-1}$ is formed directly and not as $\operatorname{adj}S$. Write $\widehat Z=I+k\widehat\Xi+\cdots$
+and $S=I+kS_1+\cdots$. Let $\hat\ell_1=\int\|G_1\|$, $\hat\varepsilon_2\ge\int\|G-kG_1\|$, $\hat\ell=t\hat\ell_1+\hat\varepsilon_2$,
+$\rho_Z=\hat\varepsilon_2+\hat\ell^2e^{\hat\ell}/2$, $\sigma\ge\|S-I-kS_1\|$ and
+$\sigma_A\ge\|D^{-1}S^{-1}D-I+kD^{-1}S_1D\|$. Then $\|\widehat Z-I-k\widehat\Xi\|\le\rho_Z$. Multiplying out
+$Z_1:=D^{-1}M_1=(D^{-1}S^{-1}D)\,\widehat Z\,S$ gives $Z_1=I+k\Xi+R_1$ with $\Xi=\widehat\Xi+S_1-D^{-1}S_1D$ and
+\[
+\|R_1\|\le\zeta:=\sigma_A+\rho_Z+\sigma+a'b'+a'c'+b'c'+a'b'c',
+\]
+$a'=t\|D^{-1}S_1D\|+\sigma_A$, $b'=t\|\widehat\Xi\|+\rho_Z$, $c'=t\|S_1\|+\sigma$.
+
+\begin{proposition}[the bound]\label{prop:order4}
+With $n_2=t^2\|Y\|+\nu$ and $n=t\|X\|+n_2$, $|F-c_2k^2-c_3k^3|\le E_C+E_L$, where
+\begin{align*}
+E_C&=4|\sinh^2\kappa\omega|\,\big[t^4|y_{12}y_{21}|+(t|x_{12}|+t^2|y_{12}|)\nu+(t|x_{21}|+t^2|y_{21}|)\nu+\nu^2/2\big],\\
+E_L&=\mu^2\big[2t\|\Xi\|\,n_2n+2t^2\|\Xi\|\|X\|\,n_2+\big((t\|\Xi\|+\zeta)^2+2\zeta\big)n^2\big].
+\end{align*}
+\end{proposition}
+\begin{proof}
+Since $\det Z_1=1$, $Z_1^{-1}=\operatorname{adj}Z_1=I+\operatorname{adj}Q$ with $Q=k\Xi+R_1$. The adjugate is linear on $2\times2$
+matrices and preserves the norm, and $\operatorname{adj}\Xi=-\Xi$. So $Z_1NZ_1^{-1}-N=k[\Xi,N]+V_2$ with
+$V_2=R_1N+N\operatorname{adj}R_1+QN\operatorname{adj}Q$ and $\|V_2\|\le\|N\|\big(2\zeta+(t\|\Xi\|+\zeta)^2\big)$.
+Hence $F=F_0-\tr\big(D(k[\Xi,N]+V_2)D^{-1}N\big)$, $F_0=\tr N^2-\tr(DND^{-1}N)=-4\sinh^2(\kappa\omega)\,n_{12}n_{21}$.
+In $F_0$ put $n_{ij}=kx_{ij}+k^2y_{ij}+\rho_{ij}$, with $|\rho_{ij}|\le\nu$ and $|\rho_{12}\rho_{21}|\le\nu^2/2$: the terms past
+$k^3$ are bounded by $E_C$. For the rest, subtract $k^3\tr(D[\Xi,X]D^{-1}X)$ and use
+\[
+k\tr(D[\Xi,N]D^{-1}N)-k^3\tr(D[\Xi,X]D^{-1}X)=k\tr(D[\Xi,N-kX]D^{-1}N)+k^2\tr(D[\Xi,X]D^{-1}(N-kX)),
+\]
+with $\|N-kX\|\le n_2$, $|\tr(DAD^{-1}B)|\le\mu^2\|A\|\|B\|$ and $\|[\Xi,A]\|\le2\|\Xi\|\|A\|$.
+\end{proof}
+
+\paragraph{One radius covers the disc.} Each of $\varepsilon_2,\varepsilon_3,\hat\varepsilon_2,\sigma,\sigma_A$ is bounded by
+$\sum_{m=j}^8t^m\|f_m\|$ plus a Cauchy tail $K(t/R)^9/(1-t/R)$, with $R=1/5$ ($1/10$ for $S$). Every term of $E_C+E_L$ is then
+$t^4$ or a higher power times a nondecreasing function of $t$, and $(|c_3|t^3+E_C+E_L)/t^2$ is nondecreasing. So
+$|c_2|t^2>|c_3|t^3+E_C+E_L$ at $t=r$ proves (Z1) for $0<|k|\le r$. Likewise (Z2) follows from
+$\sqrt2\,(t\|X\|+t^2\|Y\|+\nu)<2$, and (Z3) from $|\operatorname{Im}\tr M_1(0)|>t\,|(m-m^{-1})\xi_{11}|+\sqrt{|m|^2+|m|^{-2}}\,\rho_Z$,
+because $\tr M_1=\tr(D\widehat Z)$ and $\hat\xi_{11}=\xi_{11}$; (Z3) gives $\tr M_1\ne0$.
+
+\paragraph{The choice of $\alpha$, $\beta$.} They match the Taylor polynomials of degree two of $r_+(k)$ and $p_+(k)$, as exact
+rational functions of $k$ with rounded rational coefficients. Any admissible choice is valid; this one makes the bound small,
+since $G_1$ then has no inverse-cube growth at $r_+$ and $p_+$.
+
+\paragraph{What is enclosed.} $X,Y,\Xi$ and $m$ come from a ball-arithmetic Taylor integration of the variational equations
+at $k=0$ (Arb, 256 bits). On 4000 boxes of $C$ and pieces of length $0.002$ of $L$, the $k$-jets of order up to 8
+are computed as centred $z$-series of order 32 with Cauchy tails; the bound that certifies holomorphy for $|k|\le1/5$ on every
+box is that of Appendix~\ref{app:A}. The branch of $\sqrt{ND}$ is continued by containment and must return to itself
+round both loops, Kerr's frame must be single-valued in $|z|\le R_0$, and \eqref{eq:hom} is checked at every radius used.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$a$ & claimed radius & $E_C$ & $E_L$ & margin in (Z1) & $\sup|(\alpha-1)z+\beta|$ against distance\\
+\midrule
+$0.9$ & $1/80$ & $2.32\times10^{-7}$ & $3.93\times10^{-7}$ & $3.52$ & $2.93\times10^{-3}<0.148$\\
+$0.3$ & $1/320$ & $9.51\times10^{-12}$ & $2.89\times10^{-11}$ & $1950$ & $4.83\times10^{-4}<0.118$\\
+\bottomrule
+\end{tabular}
+\caption{The certificate at the claimed radii ($E_C$, $E_L$ rounded up, distances rounded down; margins truncated).
+Larger radii passed too, which makes the ranges overlap the first segments; they are not claimed.}
+\label{tab:order4}
+\end{table}
+
+\paragraph{Checks.} (i) At $a=227/250$, $F$ has a true zero at $|k|=1.6253\times10^{-4}$ (50-digit engine). The certificate
+refuses $1/80$ and reaches only $1.4417\times10^{-4}$. (ii) With the twist replaced by $k\mapsto k^2$ the true $c_2$ and $c_3$
+vanish; no radius is returned at either spin, and both enclosures contain $0$. (iii) At $a=0.9$ a sign flip of $S_1$, a lasso
+shifted too far and a branch flipped on one piece are each refused by their own check. (iv) The certified bound lies above the
+50-digit engine's remainder at all 16 points of every radius tested, by factors of 2,480--3,004 at $a=0.9$; at $a=0.3$,
+radii of $1/10$ and above could not be evaluated. (v) One tightness control, which asks each certified constant to bound an
+earlier float, did not: $\hat\ell_1$ at $a=0.9$ is $0.02\%$ below a float computed on a different, homotopic polygon,
+and bounds the float on the same polygon. That control tests tightness and not validity. (vi) A read of the code by an AI
+session that did not write it found one defect (a tail in the wrong scaling); it was fixed, a test that fails on the old line
+was added, and the whole run was repeated with the same verdicts. (vii) The segment certificate on
+$[1/10240,1/5120]$ at $a=0.9$, a different method, agrees. There is no second interval implementation, and the proof
+above is not machine-checked.

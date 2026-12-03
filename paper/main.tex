@@ -20,7 +20,7 @@
 the rest\\
 (AI-assisted)}
 \author{Sumit Pal\\ Independent researcher \\ ORCID \href{https://orcid.org/0009-0000-9541-2793}{0009-0000-9541-2793}}
-\date{Version 2, 29 November 2026 (not yet externally reviewed)}
+\date{Version 3 DRAFT, December 2026 (not published; not externally reviewed)}
 
 \begin{document}
 \maketitle
@@ -35,9 +35,8 @@ the transverse $L_z=0$ block (the ``$\rho$-equation'') has differential Galois g
 $\SL$; hence the identity component for the full first variational equation is non-abelian, and by the
 Morales--Ramis theorem the geodesic flow has no additional functionally independent first integral, in involution
 with $H$, $p_t$ and $p_\phi$, meromorphic near the complexified orbit. $K_a$ contains every $k$ in $(0,3]$ at
-$a=0.6$ and $0.8$; in $(0,3]$ at $a=0.3$ except $(2.79\times10^{-3},1/320)$; in $(0,2]$ at $a=0.9$ except
-$(1.06\times10^{-4},1/80)$; every $k\in[3,4]$ ($[2,4]$ at $a=0.9$) except possibly finitely many; and the end sliver
-$(30/7-\delta_a,30/7]$. The rest of the
+$a=0.3$, $0.6$ and $0.8$; every $k$ in $(0,2]$ at $a=0.9$; every $k\in[3,4]$ ($[2,4]$ at $a=0.9$) except possibly
+finitely many; and the end sliver $(30/7-\delta_a,30/7]$. The rest of the
 range is numerical only (50-digit counts), and at $a=0.3$ a stretch just below $30/7$ is covered by neither. The
 chain includes our own proof that the off-axis metric exists near the orbit (Proposition~\ref{prop:2}, not yet
 independently checked) and the assumption that an asymptotically flat solution with these axis data exists. The
@@ -52,7 +51,11 @@ spacetimes, such as the Manko--Novikov family~\cite{MankoNovikov1992}, find chao
 numbers~\cite{GairLiMandel2008,LukesGerakopoulos2010}. Those are statements about sampled orbits. A different,
 algebraic route is Morales--Ramis theory~\cite{MoralesRuiz1999,MoralesRamis2001,MRS2007}: if the variational
 equation along one particular solution has a differential Galois group whose identity component is not abelian,
-then there is no complete set of first integrals meromorphic near that orbit.
+then there is no complete set of first integrals meromorphic near that orbit. Monodromy generators computed numerically
+have been used in this way, with controlled precision and described as computer-assisted proofs~\cite{Salnikov2013,Salnikov2014};
+monodromy matrices of a Picard--Fuchs equation have been enclosed in interval arithmetic by a validated integrator, and
+non-integrability proofs through Morales--Ramis theory are named there as a possible application~\cite{IshigeTakayasu2026}.
+We have made no systematic search of this literature and claim no priority for the method.
 
 The static Zipoy--Voorhees fields show how these routes interact. Orbit pictures suggested that such spacetimes might
 admit a quartic fourth constant~\cite{Brink2008}; integrals polynomial in momenta of degree below 7 were then
@@ -75,7 +78,7 @@ on a short stretch of the real lower axis the real-axis data do not tend to Kerr
 We state each result at its grade: \emph{computer-assisted} (a proof, relative to stated inputs, whose inequalities
 are checked in interval arithmetic), \emph{certified} (by interval arithmetic), or \emph{numerical} (50-digit floating
 point, with controls). The arithmetic of each piece is in \S\ref{sec:methods}.
-The proofs are in Appendices~\ref{app:nve}--\ref{app:sliver}; the body states results.
+The proofs are in Appendices~\ref{app:nve}--\ref{app:order4}; the body states results.
 
 \section{Setting}
 \paragraph{Units and coordinates.} $M=1$; the particle is timelike ($\mu=1$), with energy per unit mass $E$. The
@@ -134,14 +137,13 @@ Morales--Ramis theorem~\cite{MoralesRamis2001} the geodesic flow has no first in
 $p_\phi$ that is functionally independent of them, in involution with them, and meromorphic in a neighbourhood of
 the complexified $\Gamma_0$. The set is
 \[
-K_a=(0,\varepsilon_a]\cup[k_a,3]\cup\big([3,4]\setminus D_a\big)\cup(30/7-\delta_a,30/7]\quad(a=0.3,0.6,0.8),
+K_a=(0,3]\cup\big([3,4]\setminus D_a\big)\cup(30/7-\delta_a,30/7]\quad(a=0.3,0.6,0.8),
 \]
 \[
-K_{0.9}=(0,\varepsilon_{0.9}]\cup[1/80,2]\cup\big([2,4]\setminus D_{0.9}\big)\cup(30/7-\delta_{0.9},30/7],
+K_{0.9}=(0,2]\cup\big([2,4]\setminus D_{0.9}\big)\cup(30/7-\delta_{0.9},30/7],
 \]
 with the constants of Table~\ref{tab:Ka}, and each $D_a$ a finite set, not shown to be empty.
-\textbf{Not covered:} $(2.79\times10^{-3},1/320)$ at $a=0.3$; $(1.06\times10^{-4},1/80)$ at $a=0.9$;
-$(4,30/7-\delta_a]$ at every spin; and the points of $D_a$. On these, Zariski density holds only at the numerical grade,
+\textbf{Not covered:} $(4,30/7-\delta_a]$ at every spin; and the points of $D_a$. On these, Zariski density holds only at the numerical grade,
 except at $a=0.3$ on $(30/7-10^{-12},30/7-7.37\times10^{-15}]$, which the counts do not reach either.
 \end{theorem}
 
@@ -149,15 +151,15 @@ except at $a=0.3$ on $(30/7-10^{-12},30/7-7.37\times10^{-15}]$, which the counts
 \centering\small
 \begin{tabular}{@{}lllll@{}}
 \toprule
-spin $a$ & $\varepsilon_a$ (Statement A) & $k_a$ (lowest certified segment) & gap above Statement A & $\delta_a$\\
+spin $a$ & $\varepsilon_a$ (Statement A) & App.~\ref{app:order4} & $k_a$ (lowest certified segment) & $\delta_a$\\
 \midrule
-$0.3$ & $2.79\times10^{-3}$ & $1/320=3.125\times10^{-3}$ & $(2.79\times10^{-3},\,1/320)$ & $7.37\times10^{-15}$\\
-$0.6$ & $1.92\times10^{-3}$ & $1/640=1.5625\times10^{-3}$ & none & $1.37\times10^{-11}$\\
-$0.8$ & $8.39\times10^{-4}$ & $1/1280=7.8125\times10^{-4}$ & none & $2.4\times10^{-10}$\\
-$0.9$ & $1.06\times10^{-4}$ & $1/80=1.25\times10^{-2}$ & $(1.06\times10^{-4},\,1/80)$ & $3.6\times10^{-10}$\\
+$0.3$ & $2.79\times10^{-3}$ & $(0,1/320]$ & $1/320=3.125\times10^{-3}$ & $7.37\times10^{-15}$\\
+$0.6$ & $1.92\times10^{-3}$ & not needed & $1/640=1.5625\times10^{-3}$ & $1.37\times10^{-11}$\\
+$0.8$ & $8.39\times10^{-4}$ & not needed & $1/1280=7.8125\times10^{-4}$ & $2.4\times10^{-10}$\\
+$0.9$ & $1.06\times10^{-4}$ & $(0,1/80]$ & $1/80=1.25\times10^{-2}$ & $3.6\times10^{-10}$\\
 \bottomrule
 \end{tabular}
-\caption{The constants of Theorem~\ref{thm:main}, each rounded down from its certificate. $\delta_a$: at $a=0.6$ the
+\caption{The constants of Theorem~\ref{thm:main}, each rounded down from its certificate. The small-$k$ range up to $k_a$ is Statement A at $a=0.6,0.8$, and the order-4 certificate of Appendix~\ref{app:order4} at $a=0.3,0.9$, where Statement A stops below $k_a$. $\delta_a$: at $a=0.6$ the
 T48b certificate (\texttt{data/nve/t48b\_fixed/out\_fixed.txt}, $1.3728776\times10^{-11}$; a later spin-general run
 gives $1.32\times10^{-11}$); at $a=0.3$, $7.3719242\times10^{-15}$ (\texttt{data/nve/t48b\_s4/out\_3\_10.txt}).}
 \label{tab:Ka}
@@ -170,7 +172,9 @@ our own majorant proof, \textbf{not yet independently checked}) and Lemma~\ref{l
 holomorphic in regular coordinates; new, by hand); Assumption (A) for $e_-=1/e_+$ (Appendix~\ref{app:lower});
 Morales--Ruiz--Ramis 2001, Theorem~5, for the covering step (Appendix~\ref{app:reduction}).
 \item \textbf{The density criterion} (Lemma~\ref{lem:G}) and the full-block lemma (Lemma~\ref{lem:block}).
-\item \textbf{The pointwise pieces} are computer-assisted: Statement A (Appendix~\ref{app:A}), the segment
+\item \textbf{The pointwise pieces} are computer-assisted: Statement A (Appendix~\ref{app:A}), the order-4 bound at
+$a=0.3$ and $0.9$ (Appendix~\ref{app:order4}; its proof is by hand, read by AI sessions only, and is \textbf{not
+machine-checked}), the segment
 certificates (Appendix~\ref{app:segments}) and the end sliver (Appendix~\ref{app:sliver}), with the arithmetic of
 \S\ref{sec:methods}.
 \item \textbf{The piece on $[3,4]$} (Appendix~\ref{app:analytic}): its analyticity inputs are certified by box covers
@@ -187,6 +191,8 @@ range of real $k$ & method & grade\\
 \midrule
 $(0,\varepsilon_a]$ (Statement A) & closed-form $c_2$ plus a certified remainder bound & computer-assisted, relative to
 the chain\\
+$(0,1/320]$ at $a=0.3$, $(0,1/80]$ at $a=0.9$ & closed-form $c_2$, $c_3$ plus a certified order-4 remainder bound &
+computer-assisted, relative to the chain\\
 $[k_a,3]$ ($[1/80,2]$ at $a=0.9$) & segment certificates (Chebyshev and Arb) & certified, computer-assisted\\
 $[3,4]$ ($[2,4]$ at $a=0.9$), except finitely many $k$ & analyticity in $k$, certified box covers, one anchor segment
 & computer-assisted; lemmas by hand\\
@@ -221,6 +227,11 @@ $a^*\approx0.908$, where $\operatorname{Im}I_+$ changes sign, so Statement A is 
 $|F-c_2k^2|<|c_2||k|^2$ on $0<|k|\le\varepsilon_a$, from an exact $\mathrm{SL}_2$ identity and Dyson bounds in Kerr's
 basis, gives the radius; the same run certifies $\tr M_0\ne0$ and $\tr M_1\notin[-2,2]$.
 
+At $a=0.3$ and $0.9$ the radius $\varepsilon_a$ stops below the lowest certified segment. Appendix~\ref{app:order4} keeps the
+$k^3$ coefficient, compares the lasso with Kerr at an affinely moved point, and bounds the remainder at order 4. It
+proves the same three conditions for every complex $0<|k|\le1/320$ at $a=0.3$ and $0<|k|\le1/80$ at $a=0.9$, which meets
+the segments at both spins. The margin at $a=0.9$ is $3.52$; at $a=0.3$ it is $1950$.
+
 \subsection{Interval certificates over segments}\label{sec:segments}
 Each certificate proves $F\neq0$, $\tr M_0\neq0$ and $\tr M_1\notin[-2,2]$ for every real $k$ in a segment, by
 Chebyshev interpolation of validated Arb node values with the ATAP error bound on a Bernstein ellipse, a proved bound
@@ -244,8 +255,8 @@ $0.9$ & $[1/80,2]$ & $3+19$ & 0 & 54.5\,h\\
 \end{table}
 
 At $a=0.3$ and $0.9$ the downward chain stops by the registered radius-limited rule: the node radii, propagated
-through the interpolant, defeat the condition even with zero interpolation error. That leaves the two small-$k$
-stretches not covered. The value method stops near the top of the range: segment centres above $k\approx3.7$--$3.8$
+through the interpolant, defeat the condition even with zero interpolation error. The two small-$k$ stretches below are
+covered by Appendix~\ref{app:order4}. The value method stops near the top of the range: segment centres above $k\approx3.7$--$3.8$
 fail, because the Laurent evaluation of $c_0$ cannot be enclosed tightly enough there. So $[3,4]$ uses the argument of
 \S\ref{sec:analytic}, which certifies no values there.
 
@@ -270,7 +281,7 @@ fail, because the Laurent evaluation of $c_0$ cannot be enclosed tightly enough 
 \end{tikzpicture}
 \caption{Certified lower bounds on $|F|=|\tr[M_1,M_0]-2|$, one horizontal step per certified segment, at the four
 spins. On dyadic segments the certified bound $|F/k^2|\ge b$ is drawn as $|F|\ge b\,k_{\rm lo}^2$. Below each curve,
-Statement A covers $(0,\varepsilon_a]$ (Table~\ref{tab:Ka}). Blue band: $[3,4]$ ($[2,4]$ at $a=0.9$), covered by
+Statement A or the order-4 bound covers the rest of the range down to $0$ (Table~\ref{tab:Ka}). Blue band: $[3,4]$ ($[2,4]$ at $a=0.9$), covered by
 analyticity in $k$ except possibly finitely many $k$, with no values certified. Grey band: $(4,30/7)$, numerical
 only, except the certified end sliver (and, at $a=0.3$, not reached by the counts on
 $(30/7-10^{-12},30/7-7.37\times10^{-15}]$). Black line: $k=30/7$. On this log scale both bands are narrow. Data:
@@ -316,6 +327,8 @@ of two pieces the two branch enclosures have a sum excluding $0$ (so they are th
 and the first branch is pinned at the base point against the reference branch. The winding numbers are enclosed
 in interval arithmetic. Must-fail controls (a flipped branch on one piece, a global sign flip, an inward-rounded
 bound) are each refused by their own check (Appendix~\ref{app:A}).
+\item \textbf{Order-4 bound:} Arb ball arithmetic (python-flint) for the $k$-jets, the box sums and the assembly;
+\texttt{mpmath.iv} for the holomorphy boxes (Appendix~\ref{app:order4}).
 \item \textbf{End sliver:} \texttt{mpmath.iv}, seeded by a floating-point ODE solution through Hermite interpolants
 with an a-posteriori defect bound. At every junction (the start, each polygon vertex, the end) the jump $J$ of the
 piecewise interpolant is enclosed, and $\|\tilde\Phi_{\rm right}^{-1}J\|_\infty$ is added to the defect bound
@@ -334,7 +347,7 @@ the new Lemma~\ref{lem:omgam}, and Assumption (A).
 \item The lemmas of Appendix~\ref{app:analytic} and Lemma~\ref{lem:omgam} are proofs by hand, read by AI sessions
 only; nothing is machine-checked.
 \item The sets $D_a$ are finite but not shown to be empty, and nothing is said about which $k$ they contain.
-\item $(4,30/7-\delta_a]$ and the two small-$k$ stretches are numerical only; at $a=0.3$,
+\item $(4,30/7-\delta_a]$ is numerical only; at $a=0.3$,
 $(30/7-10^{-12},30/7-7.37\times10^{-15}]$ is not covered at all. The circle picture ends where the circle stops
 enclosing all branch points ($k\approx4.05$--$4.23$ by spin), so Appendix~\ref{app:analytic} does not extend there.
 \item Four spins and one energy ($E=1.5$ only on the end sliver at $a=0.6$). The obstruction weakens roughly like
@@ -360,7 +373,7 @@ about 2--3\,min; segment productions 14--55\,h; chains 11--30\,min; peaks below 
 \paragraph{Second implementation.} Every node value of every certified segment was recomputed by an independent
 50-digit engine (mpmath) and had to lie inside its Arb enclosure. This covers the segment certificates only; Statement
 A's $c_2$ formula was checked symbolically and against a 50-digit engine at eight points per spin, but the
-$\varepsilon_a$ certificate and the end-sliver certificates have no second implementation.
+$\varepsilon_a$, order-4 and end-sliver certificates have no second implementation.
 
 \paragraph{Predictions fixed before the data were examined.} Each production's predictions were committed before it
 ran, and hits and misses are recorded: at $a=0.3$ seven hit and two alternative outcomes did not occur; at $a=0.6$ and
@@ -380,9 +393,16 @@ are not a verification pillar; we list them for completeness, not as evidence.
 carried into this version.
 
 \section{AI assistance}\label{sec:ai}
-This work was carried out with AI assistance. Code and analysis were written mainly by Claude (Anthropic): Claude Fable~5.2 wrote the first segment-certificate prototype, the $\varepsilon_a$ certifier and the $c_2$ derivation (their file headers say so), and Claude Opus~5.5 (\texttt{claude-opus-5-5}) wrote the rest, ran the analyses and drafted this text, under the author's direction. Hostile reads of the argument were run with Google Gemini (model shown as ``Neon'' in the Gemini app, Task mode; November 2026; no further version information available); every Gemini read in this work's history used that model. Further reads were made by fresh Claude Opus~5.5 sessions given no project context beyond the prompt. All readers, though instructed by a human, are AI systems and share common-mode risks with the AI that wrote the code; their reads are not independent verification. These are \emph{not} human peer review, and no
-external expert has read this work. The author chose the questions, directed and reviewed the work, and takes full
-responsibility for the content.
+This work is AI-assisted. Claude (Anthropic) was used for derivations, including the $c_2$ and $c_3$ formulas, the moved-frame
+lasso representation and the order-4 remainder bound, for nearly all of the code, for running the analyses and for drafting
+this text. Gemini (Google) was used for hostile reads of the version~2 argument; it was not used on
+Appendix~\ref{app:order4}. AI outputs were treated as unverified until checked. The checks were: a comparison of the $c_3$ formula and
+the remainder bound, made without trusting the supplied numbers, against a 50-digit monodromy engine; exact computer algebra
+for the $c_2$ and $c_3$ formulas; reads of the derivation and of the code by AI sessions that had written neither; interval
+certificates; and deliberately planted errors that each certificate had to refuse (Appendix~\ref{app:order4} and
+\S\ref{sec:process}). The reads share failure modes with the AI that wrote the work and are not independent verification.
+They are \emph{not} human peer review, and no external expert has read this work. The author chose the questions, directed
+and reviewed the work, and takes full responsibility for the content.
 
 \appendix
 \input{appendix_A.tex}
@@ -393,6 +413,7 @@ responsibility for the content.
 \input{appendix_F.tex}
 \input{appendix_G.tex}
 \input{appendix_H.tex}
+\input{appendix_I.tex}
 
 \begin{thebibliography}{99}\small
 \bibitem{Carter1968} B.~Carter, Global structure of the Kerr family of gravitational fields, Phys.\ Rev.\ 174
@@ -449,6 +470,12 @@ Ast\'erisque 321 (2008) 195; arXiv:0806.0016.
 SIAM Rev.\ 56 (2014) 385. \href{https://doi.org/10.1137/130932132}{doi:10.1137/130932132}
 \bibitem{ATAP} L.~N.~Trefethen, \emph{Approximation Theory and Approximation Practice}, extended edition, SIAM (2019).
 \href{https://doi.org/10.1137/1.9781611975949}{doi:10.1137/1.9781611975949}
+\bibitem{Salnikov2013} V.~Salnikov, Integrability of the double pendulum --- the Ramis' question, arXiv:1303.4904 (2013).
+\bibitem{Salnikov2014} V.~Salnikov, Effective algorithm of analysis of integrability via the Ziglin's method, J.\ Dyn.\
+Control Syst.\ 20 (2014) 465; arXiv:1208.6252. \href{https://doi.org/10.1007/s10883-014-9213-z}{doi:10.1007/s10883-014-9213-z}
+\bibitem{IshigeTakayasu2026} T.~Ishige and A.~Takayasu, Computer-assisted proofs for finding the monodromy of
+Picard--Fuchs differential equations for a family of K3 toric hypersurfaces, Commun.\ Nonlinear Sci.\ Numer.\ Simul.\ 152
+(2026) 109408; arXiv:2501.03792. \href{https://doi.org/10.1016/j.cnsns.2025.109408}{doi:10.1016/j.cnsns.2025.109408}
 \bibitem{Arb2017} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, IEEE Trans.\
 Comput.\ 66 (2017) 1281. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}
 \bibitem{MankoNovikov1992} V.~S.~Manko and I.~D.~Novikov, Generalizations of the Kerr and Kerr--Newman metrics

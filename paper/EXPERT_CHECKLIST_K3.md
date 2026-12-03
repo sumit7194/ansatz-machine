@@ -35,7 +35,7 @@ a read is never the only reason for "done". Paths are in this repository; run re
 | # | the question | status |
 |---|---|---|
 | C1 | F = tr N² − tr(M1 N M1⁻¹ N), and the k² and k³ coefficients | **checked today**: exact symbolic algebra for general unimodular jets, no Kerr input (`paper/checks/c3_algebra_check.py`, 5/5; a dropped term and a flipped sign both disagree). Before that: agreement with the 50-digit engine to about 21 digits at five spins |
-| C2 | Is the order-4 remainder bound proved? | **done by hand**; an independent cold read found no failing step and five unstated hypotheses, all now certified. **Open:** the proof is in the plan and docstrings, not yet written out for the paper; no human check |
+| C2 | Is the order-4 remainder bound proved? | **done by hand**; an independent cold read found no failing step and five unstated hypotheses, all now certified. Written out as Appendix I of the draft. **Open:** Appendix I has not been read against the code; no human check |
 | C3 | det S = 1/α (S is not unimodular): is the adjugate used wrongly anywhere? | **done**: S⁻¹ is formed directly; the adjugate is used only on unimodular matrices |
 | C4 | Is the bound monotone, so that one radius covers the whole disc? | **done**: each term is t to a power ≥ 4 times a nondecreasing function; the k-tails are Cauchy majorants on fixed circles (1/5 and 1/10) |
 | C5 | Does the bound really lie above the remainder, and could the test fail? | **checked**: above the engine's remainder at all 16 points of every radius tested (9/10: factor 2,480–3,004; 3/10: 317–62,812). Divided by 1e4 it falls below at 9/10, so the test can fail. At 3/10 that power test is not met at radius 1/20, and radii ≥ 1/10 could not be evaluated |
@@ -60,14 +60,14 @@ a read is never the only reason for "done". Paths are in this repository; run re
 ## E. Literature
 | # | the question | status |
 |---|---|---|
-| E1 | Prior art for certified monodromy and for rigorous Morales–Ramis arguments by interval arithmetic | **open**: no systematic search for this step; no novelty claim is made. To do with the revision, at source |
+| E1 | Prior art for certified monodromy and for rigorous Morales–Ramis arguments by interval arithmetic | **partly done**: three found and read at source (abstract and the relevant passages): Salnikov 2013 and 2014 (numerical monodromy generators, controlled precision, called computer-assisted proof), Ishige–Takayasu 2026 (interval-enclosed monodromy; names non-integrability as an application). Now cited in the introduction. **Open:** no systematic search; van der Hoeven 2007 and Chyzak–Goyer–Mezzarobba 2022 seen but not read, so not cited. No priority claim |
 | E2 | Prior art for this family or this orbit | unchanged from version 2 (its E3): no systematic search |
 | E3 | Every reference read at its source | version 2's list carries over; **any new reference: open** until read |
 
 ## What stands between this and "ready"
 1. D7: fix the conversion and rerun the two checks.
-2. C2: write the remainder proof out in an appendix, then have it read against the code.
+2. C2: Appendix I (written) to be read against the code.
 3. D8: one fresh read of the reused pieces in this use.
-4. E1: the literature search, at source.
+4. E1: a systematic literature search, at source.
 
 The rest of the open items (A5, D12, no human check, E2) are limits to state, not work that blocks a draft.
